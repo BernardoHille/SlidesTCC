@@ -1,0 +1,145 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-forest-deep);
+  color: var(--fg);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- tipografia utilitária ---------- */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 340;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 72;
+}
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-title);
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+  text-wrap: balance;
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-title);
+  font-variation-settings: 'opsz' 60;
+  text-wrap: balance;
+}
+.t-h3 {
+  font-family: var(--font-text);
+  font-weight: 560;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.t-lead {
+  font-family: var(--font-text);
+  font-weight: 380;
+  font-size: var(--fs-lead);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.t-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-text);
+  text-wrap: pretty;
+}
+.t-small {
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+.t-caption {
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.t-label {
+  font-family: var(--font-text);
+  font-size: var(--fs-label);
+  font-weight: 560;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.t-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.t-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+.muted {
+  color: var(--fg-muted);
+}
+.accent-mark {
+  box-shadow: inset 0 -0.32em 0 var(--c-yellow);
+}
+[data-theme='dark'] .accent-mark,
+[data-theme='earth'] .accent-mark {
+  box-shadow: none;
+  color: var(--c-yellow);
+}

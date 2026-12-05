@@ -1,0 +1,107 @@
+/*
+ * Tokens de design — fonte única de cores, tipografia e espaçamento.
+ * Medidas em px referem-se ao palco de 1920 × 1080; o palco inteiro é escalado.
+ * Documentação: documentation/design-system.md
+ */
+:root {
+  /* Paleta base (briefing, refinada) */
+  --c-forest: #17241e;        /* fundo escuro principal, capa */
+  --c-forest-deep: #0f1713;   /* letterbox, áreas mais profundas */
+  --c-forest-raised: #1f2f27; /* superfícies elevadas no escuro */
+  --c-green: #426b4f;         /* diagramas, informação secundária */
+  --c-green-soft: #8aa592;    /* linhas e rótulos sobre escuro */
+  --c-earth: #b49a75;         /* elementos associados ao solo */
+  --c-earth-deep: #6f5a3f;    /* marrom de texto/linhas sobre claro */
+  --c-sand: #e8e5dc;          /* superfícies neutras */
+  --c-paper: #f5f3ed;         /* fundo claro */
+  --c-graphite: #202720;      /* texto principal no claro */
+  --c-yellow: #e4bf38;        /* destaque e interação — uso parcimonioso */
+  --c-yellow-deep: #8a6d09;   /* amarelo legível sobre claro (texto) */
+
+  /* Papéis semânticos — tema claro (padrão) */
+  --bg: var(--c-paper);
+  --surface: var(--c-sand);
+  --fg: var(--c-graphite);
+  --fg-muted: #586155;
+  --fg-faint: #7d8579;
+  --line: rgba(32, 39, 32, 0.16);
+  --line-strong: rgba(32, 39, 32, 0.42);
+  --accent: var(--c-yellow);
+  --accent-ink: var(--c-yellow-deep);
+  /* Séries de dados — validadas (dataviz/validate_palette.js) sobre #f5f3ed:
+     faixa de luminosidade, croma ≥ 0,10, separação CVD ΔE 11,1, visão normal ΔE 22,3.
+     --data-2 tem contraste 2,86:1 → gráficos sempre com rótulos de valor visíveis. */
+  --data-1: #1d754c;
+  --data-2: #c0843c;
+  --data-muted: #b9bcb1;
+
+  /* Tipografia */
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Geist', 'Segoe UI', system-ui, sans-serif;
+
+  --fs-display: 104px;
+  --fs-h1: 68px;
+  --fs-h2: 50px;
+  --fs-h3: 36px;
+  --fs-lead: 34px;
+  --fs-body: 28px;
+  --fs-small: 23px;
+  --fs-caption: 20px;
+  --fs-label: 18px;
+  --fs-metric: 132px;
+
+  --lh-tight: 1.04;
+  --lh-title: 1.1;
+  --lh-text: 1.38;
+
+  /* Espaçamento e grade (palco 1920 × 1080) */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --pad-x: 120px;
+  --pad-top: 96px;
+  --pad-bottom: 104px;
+  --gutter: 32px;
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 64px;
+  --s-7: 96px;
+
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-step: 420ms;
+}
+
+/* Tema escuro, aplicado por slide (data-theme="dark") */
+[data-theme='dark'] {
+  --bg: var(--c-forest);
+  --surface: var(--c-forest-raised);
+  --fg: #eeebe2;
+  --fg-muted: #b3bcb0;
+  --fg-faint: #85907f;
+  --line: rgba(232, 229, 220, 0.16);
+  --line-strong: rgba(232, 229, 220, 0.4);
+  --accent-ink: var(--c-yellow);
+  /* validadas sobre #17241e: ΔE CVD 10,7, visão normal 18,8, contraste ≥ 3:1 */
+  --data-1: #51a67c;
+  --data-2: #ac6820;
+  --data-muted: #3d4d43;
+}
+
+/* Variação "terra" para momentos de transição */
+[data-theme='earth'] {
+  --bg: #2a241f;
+  --surface: #352e27;
+  --fg: #f1ebe0;
+  --fg-muted: #c9bba5;
+  --fg-faint: #9a8b74;
+  --line: rgba(241, 235, 224, 0.16);
+  --line-strong: rgba(241, 235, 224, 0.4);
+  --accent-ink: var(--c-yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-step: 0ms; }
+}

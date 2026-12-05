@@ -1,0 +1,42 @@
+# Dependências e builds (gerados por npm ci / npm run build*)
+node_modules/
+dist/
+dist-public/
+dist-standalone/
+.vite/
+
+# Exportações e registros de testes (gerados localmente)
+exports/
+logs/
+*.log
+
+# Material PRIVADO da versão local de defesa (nunca publicar)
+#   private/notes/  notas do apresentador (lidas pelo build local via virtual:private-notes)
+#   private/        roteiro de demonstração, contingência e demais anotações pessoais
+private/
+backups/
+documentation/progress.md
+
+# Documentos-fonte e mídia pesada não versionados
+*.pdf
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Credenciais e configurações pessoais
+.env
+.env.*
+*.local
+*.local.*
+.vercel/
+.claude/
+.vscode/
+.idea/
+
+# Python e sistema operacional
+__pycache__/
+*.pyc
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,874 @@
+{
+  "sourcePdf": "TCC - Bernardo de CLC Hille.pdf",
+  "frames": [
+    {
+      "number": 1,
+      "id": "quadro-01",
+      "title": "TIPOLOGIA DAS EXPOSIÇÕES MUSEOLÓGICAS",
+      "titleFound": true,
+      "pdfPages": [
+        28
+      ],
+      "printedPage": 27,
+      "columns": [
+        "Tipo de exposição",
+        "Característica principal",
+        "Implicações para o projeto expográfico",
+        "Experiência do visitante"
+      ],
+      "rows": [
+        [
+          "Longa duração",
+          "Montagem de referência institucional.",
+          "Registrar configuração e alterações.",
+          "Percurso relativamente estável."
+        ],
+        [
+          "Temporária",
+          "Renovação temática e expográfica.",
+          "Documentar antes da desmontagem.",
+          "Contato com conteúdos renovados."
+        ],
+        [
+          "Itinerante",
+          "Remontagem em diferentes locais.",
+          "Registrar suportes e diferenças entre montagens.",
+          "Percurso condicionado ao espaço receptor."
+        ],
+        [
+          "Virtual ou híbrida",
+          "Consulta digital ou combinada à presença física.",
+          "Relacionar conteúdos, navegação e acessibilidade.",
+          "Consulta remota ou complementar."
+        ],
+        [
+          "Interativa, imersiva ou participativa",
+          "Ações, presença sensorial ou contribuição do público.",
+          "Registrar dispositivos e como são acionados.",
+          "Participação em diferentes graus."
+        ],
+        [
+          "Territorial ou didático-científica",
+          "Patrimônio situado ou mediação orientada ao ensino.",
+          "Registrar o contexto territorial ou educativo.",
+          "Percurso associado ao lugar ou à investigação."
+        ]
+      ],
+      "source": "elaborado pelo autor com base em Ibram (2017), Dubrull; Deccache-Maia (2021), Jahn (2016), Simon (2010), Lemos; Karpinski (2020) e Silva; Bruno (2019).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 2,
+      "id": "quadro-02",
+      "title": "FASES DO FLUXO DE DIGITALIZAÇÃO 3D",
+      "titleFound": true,
+      "pdfPages": [
+        32
+      ],
+      "printedPage": 31,
+      "columns": [
+        "Fase",
+        "Descrição",
+        "Atividades principais"
+      ],
+      "rows": [
+        [
+          "1. Preparação",
+          "Delimitar o registro.",
+          "Selecionar o objeto ou espaço, o equipamento e as posições de aquisição."
+        ],
+        [
+          "2. Aquisição",
+          "Obter dados de origem.",
+          "Capturar imagens sobrepostas ou amostras de superfície com sensores ativos."
+        ],
+        [
+          "3. Pós-processamento",
+          "Produzir a representação.",
+          "Alinhar dados, construir a representação e exportar para análise ou consulta."
+        ]
+      ],
+      "source": "elaborado pelo autor com base em Pavlidis et al. (2007).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 3,
+      "id": "quadro-03",
+      "title": "APLICAÇÃO DAS ATIVIDADES DA DSRM NESTA PESQUISA",
+      "titleFound": true,
+      "pdfPages": [
+        49
+      ],
+      "printedPage": 48,
+      "columns": [
+        "Etapa da DSRM",
+        "Aplicação nesta pesquisa",
+        "Produto ou evidência"
+      ],
+      "rows": [
+        [
+          "Identificação do problema e motivação",
+          "Delimitação do problema de documentação de exposições e seleção da exposição-caso, com reconhecimento das condições do espaço",
+          "Registro de caracterização da exposição-caso"
+        ],
+        [
+          "Definição dos objetivos da solução",
+          "Conversão da fundamentação teórica e da caracterização da exposição em requisitos museológicos, técnicos, de reconstrução e de interação",
+          "Matriz de requisitos do artefato"
+        ],
+        [
+          "Design e desenvolvimento",
+          "Planejamento e execução da captura, preparação dos dados, reconstrução por Gaussian Splatting, modelagem complementar e construção do ambiente web",
+          "Protocolo de captura, registros técnicos, representação espacial, modelos complementares e protótipo"
+        ],
+        [
+          "Demonstração",
+          "Execução do protótipo em navegador segundo um cenário de uso integrado",
+          "Registro do cenário de uso e evidências da demonstração"
+        ],
+        [
+          "Avaliação",
+          "Inspeção técnica do artefato com base na matriz de requisitos",
+          "Lista de verificação e resultados da inspeção documental e funcional"
+        ],
+        [
+          "Comunicação",
+          "Apresentação do artefato e sistematização do procedimento realizado",
+          "Trabalho de conclusão de curso e procedimento sistematizado"
+        ]
+      ],
+      "source": "elaborado pelo autor com base em Peffers et al. (2007).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 4,
+      "id": "quadro-04",
+      "title": "MATRIZ DE REQUISITOS E ESTRATÉGIAS DO ARTEFATO",
+      "titleFound": true,
+      "pdfPages": [
+        52
+      ],
+      "printedPage": 51,
+      "columns": [
+        "Categoria",
+        "Requisito",
+        "Estratégia adotada",
+        "Forma de verificação"
+      ],
+      "rows": [
+        [
+          "Museológicos e documentais",
+          "Preservar organização espacial e relação entre módulos e conteúdos.",
+          "Captura do ambiente e associação dos recursos aos módulos da exposição.",
+          "Reconhecer configuração, distribuição dos módulos e percurso; conferir associações."
+        ],
+        [
+          "Técnicos",
+          "Reduzir inconsistências visuais das imagens.",
+          "Padronização manual de exposição e balanço de branco.",
+          "Inspecionar variações de brilho e cor e sua relação com falhas visuais."
+        ],
+        [
+          "Reconstrução tridimensional",
+          "Obter continuidade espacial para navegação.",
+          "Sobreposição de imagens e captura em duas alturas.",
+          "Examinar continuidade, falhas, artefatos e reconhecimento dos elementos principais."
+        ],
+        [
+          "Técnicos",
+          "Viabilizar transferência e visualização em navegador.",
+          "SOG compactado e publicação dos arquivos da cena para o visualizador web.",
+          "Registrar a transferência e o tempo até a cena ficar navegável."
+        ],
+        [
+          "Interação e navegação",
+          "Permitir deslocamento coerente com o percurso.",
+          "Walk Mode, geometria de colisão e retorno à entrada.",
+          "Percorrer o ambiente e verificar controles, restrições e retorno."
+        ],
+        [
+          "Reconstrução tridimensional",
+          "Complementar objetos pouco legíveis no ambiente.",
+          "Modelagem de objetos e exportação GLB.",
+          "Comparar renderizações às fotografias, identificando superfícies inferidas."
+        ],
+        [
+          "Interação e navegação",
+          "Identificar e inspecionar objetos individualmente.",
+          "Destaque de seleção e interface de rotação, aproximação e alternância.",
+          "Verificar seleção, abertura, manipulação, etapas e fechamento da inspeção."
+        ],
+        [
+          "Museológicos e documentais",
+          "Relacionar objetos a informações educativas.",
+          "Associação de textos, narrações e animações aos módulos.",
+          "Conferir correspondência dos conteúdos e funcionamento dos recursos associados."
+        ],
+        [
+          "Reconstrução tridimensional",
+          "Adequar o detalhamento à posição do observador.",
+          "Streamed SOG com quatro níveis de detalhe e carregamento por região.",
+          "Registrar os LODs por região ao mudar a posição da câmera e observar a continuidade visual."
+        ],
+        [
+          "Técnicos",
+          "Ajustar a qualidade gráfica às condições de execução.",
+          "Perfis manuais e controlador automático com orçamento de gaussianas e resolução.",
+          "Conferir os ajustes manuais e registrar a resposta automática à queda sustentada de FPS durante a navegação."
+        ],
+        [
+          "Interação e navegação",
+          "Apoiar a orientação espacial.",
+          "Minimapa com posição, direção e pontos de interesse.",
+          "Comparar a indicação do mapa com a posição e a direção durante o percurso."
+        ],
+        [
+          "Interação e navegação",
+          "Oferecer um percurso guiado.",
+          "Sequência de módulos do roteiro, indicação de destino e registro de progresso.",
+          "Conferir o próximo módulo indicado e o progresso após sua exploração."
+        ]
+      ],
+      "source": "elaborado pelo autor (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 5,
+      "id": "quadro-05",
+      "title": "PARÂMETROS ADOTADOS NA PREPARAÇÃO DO CONJUNTO DE REFERÊNCIA",
+      "titleFound": true,
+      "pdfPages": [
+        58,
+        59
+      ],
+      "printedPage": 57,
+      "columns": [
+        "Etapa",
+        "Configuração adotada"
+      ],
+      "rows": [
+        [
+          "Importação",
+          "Predefinição 360 camera. Separação das duas lentes e recodificação em JPEG."
+        ],
+        [
+          "Câmeras",
+          "Qualidade High. Fisheye (thin prism). Um grupo de parâmetros intrínsecos por pasta. Vínculo entre as duas lentes em cada tomada."
+        ],
+        [
+          "Máscaras",
+          "Leitura de máscaras preexistentes habilitada. Geração automática e máscara para extração de feições desativadas na execução de referência."
+        ],
+        [
+          "Feições e pares",
+          "SIFT, lado máximo de 2.400 pixels na extração, seleção automática de pares, busca por força bruta e verificação geométrica."
+        ],
+        [
+          "Modelo esparso",
+          "Motor interno de SfM. Nivelamento pelo plano do chão, em escala relativa."
+        ],
+        [
+          "Reconstrução densa",
+          "Qualidade Balanced. RoMa v2, checkpoint 2.0.1."
+        ],
+        [
+          "Mapas geométricos",
+          "MoGe-2 base (ViT-B), resolução de saída de 1.064 × 1.064 pixels. Profundidade relativa e normais em PNG."
+        ],
+        [
+          "Processamento",
+          "Spirula Studio v2026.10.16. GPU NVIDIA GeForce RTX 3060."
+        ]
+      ],
+      "source": "registros de configuração e processamento (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 6,
+      "id": "quadro-06",
+      "title": "PARÂMETROS DO TREINAMENTO SELECIONADO DE 60.000 ITERAÇÕES",
+      "titleFound": true,
+      "pdfPages": [
+        63
+      ],
+      "printedPage": 62,
+      "columns": [
+        "Grupo",
+        "Parâmetros adotados"
+      ],
+      "rows": [
+        [
+          "Dados e início",
+          "Predefinição 360 camera e qualidade Medium. Nuvem esparsa. Reprojeção pinhole com ajuste uniforme."
+        ],
+        [
+          "Representação",
+          "3DGS, 60.000 iterações, teto de 3.000.000 de gaussianas e harmônicas esféricas de grau 3. Otimização de câmeras desativada."
+        ],
+        [
+          "Mapas e máscaras",
+          "Leitura de normais, profundidade e máscaras habilitada. Pesos de supervisão de 0,01 para normais e zero para profundidade. Perda alfa desativada."
+        ],
+        [
+          "Correção e regularização",
+          "PPISP e Bilateral Grid. Supressão Mild de gaussianas flutuantes."
+        ]
+      ],
+      "source": "configuração do treinamento adotado (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 7,
+      "id": "quadro-07",
+      "title": "CONFIGURAÇÕES QUE DIFERIRAM ENTRE OS ENSAIOS DE TREINAMENTO",
+      "titleFound": true,
+      "pdfPages": [
+        65
+      ],
+      "printedPage": 64,
+      "columns": [
+        "Parâmetro",
+        "30.000 preliminar",
+        "30.000 comparativo",
+        "60.000 e 120.000"
+      ],
+      "rows": [
+        [
+          "Escala inicial das primitivas",
+          "Automática",
+          "0,35",
+          "0,35"
+        ],
+        [
+          "Acumulação para refinamento",
+          "Média",
+          "Soma",
+          "Soma"
+        ],
+        [
+          "Supervisão por profundidade",
+          "0",
+          "0,05",
+          "0"
+        ],
+        [
+          "Harmônicas de grau 3",
+          "Ativação gradual",
+          "Sem ativação gradual",
+          "Sem ativação gradual"
+        ]
+      ],
+      "source": "configurações dos ensaios de desenvolvimento (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 8,
+      "id": "quadro-08",
+      "title": "PARÂMETROS ADOTADOS PARA ESCALA, COLISÃO E PLANTA",
+      "titleFound": true,
+      "pdfPages": [
+        77
+      ],
+      "printedPage": 76,
+      "columns": [
+        "Parâmetro",
+        "Valor adotado",
+        "Função no procedimento"
+      ],
+      "rows": [
+        [
+          "Escala uniforme",
+          "5,4",
+          "Ajusta o referencial à altura de 2,10 m adotada para o vão da entrada."
+        ],
+        [
+          "Colisão",
+          "Voxels de 0,05 m e cápsula de 1,60 m de altura e 0,20 m de raio",
+          "Delimita o espaço usado para caminhar."
+        ],
+        [
+          "Câmera de visita",
+          "1,50 m acima do piso de colisão",
+          "Estabelece a altura do olhar durante a caminhada."
+        ],
+        [
+          "Grade do percurso",
+          "Células de 0,10 m",
+          "Representa a circulação conectada à entrada."
+        ]
+      ],
+      "source": "parâmetros de geração da colisão e da planta da aplicação (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 9,
+      "id": "quadro-09",
+      "title": "ADAPTAÇÃO DOS CONTEÚDOS DO MÓDULO EROSÃO EÓLICA DO SOLO",
+      "titleFound": true,
+      "pdfPages": [
+        82
+      ],
+      "printedPage": 81,
+      "columns": [
+        "Orientação do roteiro",
+        "Texto apresentado na aplicação",
+        "Recurso e finalidade"
+      ],
+      "rows": [
+        [
+          "Apresentar primeiro a condição com vegetação e observar o comportamento do solo (p. 55).",
+          "“Observe esta primeira animação!”",
+          "Primeiro aquário. Substitui o acionamento do compressor por uma observação orientada do modelo."
+        ],
+        [
+          "Explicar a proteção resultante da cobertura vegetal e a redução do vento junto ao solo (p. 55).",
+          "“Quando o vento começa a soprar, a vegetação funciona como uma barreira, diminuindo sua velocidade próximo à superfície.”",
+          "Narração e clipe do primeiro aquário. A frase coincide com o início do vento."
+        ],
+        [
+          "Repetir a observação com solo descoberto e comparar o movimento das partículas (p. 55–56).",
+          "“Veja como as partículas começam a se movimentar!”",
+          "Segundo aquário. Dirige a atenção à movimentação representada e prepara a comparação entre condições."
+        ]
+      ],
+      "source": "síntese das orientações de Silva et al. (2026, p. 54–56) e excertos da adaptação apresentada no protótipo.",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 10,
+      "id": "quadro-10",
+      "title": "PARÂMETROS DOS MODOS MANUAIS DE QUALIDADE GRÁFICA",
+      "titleFound": true,
+      "pdfPages": [
+        83
+      ],
+      "printedPage": 82,
+      "columns": [
+        "Modo",
+        "Escala por eixo",
+        "Orçamento do Streamed SOG"
+      ],
+      "rows": [
+        [
+          "Alto",
+          "100%",
+          "3.000.000 gaussianas"
+        ],
+        [
+          "Médio",
+          "75%",
+          "1.500.000 gaussianas"
+        ],
+        [
+          "Baixo",
+          "50%",
+          "750.000 gaussianas"
+        ],
+        [
+          "Muito baixo",
+          "25%",
+          "350.000 gaussianas"
+        ]
+      ],
+      "source": "configuração dos modos de qualidade do ambiente web (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 11,
+      "id": "quadro-11",
+      "title": "DIMENSÕES E PROCEDIMENTOS DA AVALIAÇÃO DO ARTEFATO",
+      "titleFound": true,
+      "pdfPages": [
+        86
+      ],
+      "printedPage": 85,
+      "columns": [
+        "Dimensão de avaliação",
+        "Aspectos observados",
+        "Referências documentais",
+        "Procedimento"
+      ],
+      "rows": [
+        [
+          "Correspondência visual e espacial",
+          "Montagem, relações entre módulos, mobiliário e passagens.",
+          "Vistas gerais do roteiro e fotografias do levantamento.",
+          "Aproximar vistas e observar posições relativas e continuidade em deslocamento."
+        ],
+        [
+          "Elementos expositivos e legibilidade",
+          "Contornos, texturas, cores aparentes, títulos, etiquetas e diagramas.",
+          "Fotografias institucionais e registros de detalhe do levantamento.",
+          "Observar a cena e os recortes correspondentes em escalas distintas."
+        ],
+        [
+          "Recursos complementares",
+          "Aparência dos modelos e acesso a textos, áudios, marcadores e animações.",
+          "Fotografias de referência, descrições e experimentos do roteiro.",
+          "Confrontar os modelos com as referências e consultar os conteúdos associados."
+        ],
+        [
+          "Funcionamento e viabilidade técnica",
+          "Navegação, orientação, seleção, inspeção e qualidade gráfica.",
+          "Matriz de requisitos e registros de execução.",
+          "Executar o percurso e os comandos, verificar estados da interface e consultar diagnósticos."
+        ]
+      ],
+      "source": "elaborado com base nos procedimentos e registros da inspeção documental e funcional (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 12,
+      "id": "quadro-12",
+      "title": "COBERTURA DOS RECURSOS DE VISITA E INSPEÇÃO",
+      "titleFound": true,
+      "pdfPages": [
+        117
+      ],
+      "printedPage": 116,
+      "columns": [
+        "Recurso",
+        "Cobertura verificada"
+      ],
+      "rows": [
+        [
+          "Catálogo e resumo",
+          "27 módulos do roteiro cadastrados."
+        ],
+        [
+          "Inspeção e visita guiada",
+          "27 módulos com inspeção e destino na visita guiada. Os itens se organizam em 15 catálogos e 12 conjuntos de entrada direta."
+        ],
+        [
+          "Texto e narração na inspeção",
+          "Textos vinculados aos 27 módulos. A narração integra 24 módulos."
+        ],
+        [
+          "Recursos visuais de inspeção",
+          "109 modelos GLB em 26 módulos e quatro imagens no microscópio de Solo Ampliado."
+        ],
+        [
+          "GLB com clipes sincronizados",
+          "11 clipes em oito módulos. A sincronização foi conferida em pontos amostrados do áudio."
+        ],
+        [
+          "Animação em ciclo",
+          "Solo como Filtro, Impacto da Gota da Chuva no Solo e Compactação do Solo e Infiltração da Água."
+        ]
+      ],
+      "source": "elaborado pelo autor com base na auditoria da aplicação publicada, 26 nov. 2026.",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 13,
+      "id": "quadro-13",
+      "title": "UNIDADES DA INSPEÇÃO DOCUMENTAL E EVIDÊNCIAS",
+      "titleFound": true,
+      "pdfPages": [
+        125
+      ],
+      "printedPage": 124,
+      "columns": [
+        "Unidade",
+        "Região ou objeto",
+        "Referência e evidência"
+      ],
+      "rows": [
+        [
+          "U1",
+          "Vista frontal e corredor dos perfis",
+          "Roteiro, p. 9. Figuras 86 e 87."
+        ],
+        [
+          "U2",
+          "Formação do Solo, Caixa 1",
+          "Roteiro, p. 10. Figura 88."
+        ],
+        [
+          "U3",
+          "Material de Origem, rochas ígneas",
+          "Roteiro, p. 13 e Galaxy S25. Figuras 89 e 90."
+        ],
+        [
+          "U4",
+          "Coleção de Perfis do Solo",
+          "Roteiro, p. 36. Figura 91."
+        ],
+        [
+          "U5",
+          "Painel sobre textura do solo",
+          "Galaxy S25. Figura 92."
+        ],
+        [
+          "U6",
+          "Janelas junto às bancadas",
+          "Galaxy S25 e amostra INSP. Figura 93."
+        ],
+        [
+          "U7",
+          "Maquete da Voçoroca",
+          "Roteiro, p. 60 e Galaxy S25. Figura 94."
+        ],
+        [
+          "U8",
+          "Erosão Eólica do Solo",
+          "Roteiro, p. 54–56 e Galaxy S25. Figuras 95 e 96."
+        ]
+      ],
+      "source": "elaborado pelo autor com base no roteiro (Silva et al., 2026), no levantamento e nos registros documentais conferidos na aplicação publicada em 26 nov. 2026.",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 14,
+      "id": "quadro-14",
+      "title": "SÍNTESE DA VERIFICAÇÃO DOS REQUISITOS DO ARTEFATO",
+      "titleFound": true,
+      "pdfPages": [
+        137
+      ],
+      "printedPage": 136,
+      "columns": [
+        "Requisito",
+        "Resultado e evidência",
+        "Classificação"
+      ],
+      "rows": [
+        [
+          "1. Organização e módulos",
+          "Os 27 módulos correspondem aos temas e à sequência do roteiro. Verificaram-se o destino, a chegada e a abertura da inspeção em cada módulo por meio da navegação.",
+          "Atendido"
+        ],
+        [
+          "2. Consistência das imagens",
+          "A configuração de captura foi padronizada. Nas vistas das janelas e de alto contraste permanecem regiões difusas e diferenças visuais, conforme a seção 4.7.2.",
+          "Parcialmente atendido"
+        ],
+        [
+          "3. Continuidade espacial",
+          "A navegação entre a entrada, o setor de erosão e Solo Ampliado preservou a continuidade do percurso. As vistas documentais mostram os corredores e expositores reconhecíveis.",
+          "Atendido"
+        ],
+        [
+          "4. Visualização no navegador",
+          "O navegador carregou o Streamed SOG e tornou a visita disponível. O diagnóstico registrou o estado navegável em cerca de 1,2 s nesta sessão.",
+          "Atendido"
+        ],
+        [
+          "5. Coerência do deslocamento",
+          "O deslocamento foi restringido diante da estante. O comando de retorno restituiu a posição e direção da entrada.",
+          "Atendido"
+        ],
+        [
+          "6. Complementação visual",
+          "As inspeções da Caixa 1, do granito e da maquete permitem examinar formas e superfícies encobertas na cena. A seção 4.7.3 delimita as aproximações.",
+          "Atendido"
+        ],
+        [
+          "7. Inspeção individual",
+          "Foram observados destaque, clique, tecla E, retirada da caixa, aproximação, alternância e fechamento nas inspeções registradas.",
+          "Atendido"
+        ],
+        [
+          "8. Conteúdo educativo",
+          "Foram carregados 113 itens. Áudio, clipes e imagens foram verificados na aplicação. O conteúdo dos trechos narrados foi comparado por amostragem.",
+          "Parcialmente atendido"
+        ],
+        [
+          "9. Detalhamento espacial",
+          "A leitura do mesmo nó registrou LOD 1, LOD 0 e LOD 1 na entrada, aproximação e recuo. A rotação na entrada alterou novamente sua seleção.",
+          "Atendido"
+        ],
+        [
+          "10. Qualidade gráfica",
+          "Os quatro perfis manuais foram aplicados. Sob taxa sustentada abaixo da meta, o controlador reduziu o orçamento de gaussianas e a escala de resolução.",
+          "Atendido"
+        ],
+        [
+          "11. Orientação espacial",
+          "A indicação no minimapa e no painel acompanhou a mudança de posição, direção e destino nos percursos registrados.",
+          "Atendido"
+        ],
+        [
+          "12. Percurso guiado",
+          "A interface indicou o destino, atualizou a orientação ao selecionar outra etapa e registrou a exploração após abrir a inspeção.",
+          "Atendido"
+        ]
+      ],
+      "source": "elaborado pelo autor com base no Quadro 4, nos registros da inspeção e no painel de diagnóstico (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 15,
+      "id": "quadro-15",
+      "title": "RECURSOS EMPREGADOS E CONDIÇÕES DE ACESSO NO ESTUDO",
+      "titleFound": true,
+      "pdfPages": [
+        149
+      ],
+      "printedPage": 148,
+      "columns": [
+        "Recurso",
+        "Função no procedimento",
+        "Condição de acesso"
+      ],
+      "rows": [
+        [
+          "Insta360 X5 e tripé",
+          "Aquisição de imagens 360° e estabilização da câmera.",
+          "Equipamentos comerciais do segmento de consumo."
+        ],
+        [
+          "Samsung Galaxy S25",
+          "Referências fotográficas para modelagem complementar e avaliação documental.",
+          "Smartphone comercial de consumo."
+        ],
+        [
+          "Computador com RTX 3060",
+          "Preparação registrada e ensaios preliminares no navegador.",
+          "Equipamento comercial com GPU dedicada."
+        ],
+        [
+          "Spirula Studio",
+          "Preparação, alinhamento e treinamento.",
+          "Código aberto, GNU GPL v3 no repositório."
+        ],
+        [
+          "Blender",
+          "Modelagem e preparação dos objetos em GLB.",
+          "Software livre, GNU GPL."
+        ],
+        [
+          "SuperSplat e SplatTransform",
+          "Tratamento, exportação e preparação dos recursos para LOD e streaming.",
+          "Componentes sob licença MIT."
+        ],
+        [
+          "PlayCanvas Engine e SuperSplat Viewer",
+          "Visualização e navegação da cena.",
+          "Bibliotecas sob licença MIT."
+        ],
+        [
+          "Next.js, React, Tailwind CSS e TypeScript",
+          "Estrutura, interface e tipagem da aplicação.",
+          "MIT para Next.js, React e Tailwind CSS. Apache-2.0 para TypeScript."
+        ],
+        [
+          "Vercel",
+          "Hospedagem da aplicação e dos arquivos publicados.",
+          "Serviço comercial sujeito aos termos do provedor."
+        ]
+      ],
+      "source": "elaborado pelo autor com base nos registros da pesquisa, na relação de dependências do projeto e nas licenças oficiais (Blender, [s. d.]; PlayCanvas, [s. d.]; Spirula Studio, [s. d.]; Vercel, [s. d.]).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 16,
+      "id": "quadro-16",
+      "title": "FINALIDADES DOCUMENTAIS E RECURSOS COMPLEMENTARES",
+      "titleFound": true,
+      "pdfPages": [
+        154
+      ],
+      "printedPage": 153,
+      "columns": [
+        "Finalidade",
+        "Contribuição observada",
+        "Limite observado",
+        "Recurso complementar"
+      ],
+      "rows": [
+        [
+          "Configuração espacial",
+          "Corredores, suportes e posições relativas reconhecíveis.",
+          "Oclusões e diferenças de enquadramento entre as fontes.",
+          "Vistas adicionais e planta ou medidas de referência, conforme a finalidade."
+        ],
+        [
+          "Aparência",
+          "Texturas e diferenças de tonalidade visíveis na coleção de perfis.",
+          "Perdas junto a janelas, reflexos e superfícies transparentes.",
+          "Fotografias dirigidas e referências de cor quando houver exigência colorimétrica."
+        ],
+        [
+          "Detalhe de objetos",
+          "Modelos individuais permitem manipular e aproximar amostras.",
+          "Faces ocultas podem incluir geometria inferida.",
+          "Fotografias de faces ausentes e registro das decisões de modelagem."
+        ],
+        [
+          "Informação escrita",
+          "Títulos e elementos gráficos permitem identificar painéis.",
+          "Caracteres pequenos e rótulos oblíquos têm leitura irregular.",
+          "Fotografias próximas, transcrições e textos vinculados ao módulo."
+        ],
+        [
+          "Processo temporal",
+          "Clipes e narrações explicam a sucessão da atividade.",
+          "A cena estática registra a disposição dos materiais.",
+          "Vídeo do experimento ou animação identificada como explicativa."
+        ]
+      ],
+      "source": "elaborado pelo autor com base nas evidências do Capítulo 4 (2026).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    },
+    {
+      "number": 17,
+      "id": "quadro-17",
+      "title": "DIRETRIZES PARA DOCUMENTAR DIGITALMENTE OUTRAS MONTAGENS EXPOSITIVAS",
+      "titleFound": true,
+      "pdfPages": [
+        157
+      ],
+      "printedPage": 156,
+      "columns": [
+        "Diretriz de projeto",
+        "Evidência no caso estudado",
+        "Aplicação em outra exposição"
+      ],
+      "rows": [
+        [
+          "Definir a finalidade antes de fotografar",
+          "Os requisitos distinguiram a leitura da sala, dos objetos e dos conteúdos (seção 3.2).",
+          "Identificar com a equipe quais relações espaciais, detalhes e processos precisam permanecer consultáveis."
+        ],
+        [
+          "Capturar as relações entre os elementos",
+          "As vistas da coleção de perfis permitem situar as amostras, os painéis e o corredor (seção 4.7.1).",
+          "Planejar tomadas sobrepostas ao longo dos percursos e em alturas adequadas. Fixar os ajustes de captura quando as condições permitirem."
+        ],
+        [
+          "Complementar as informações com baixa definição ou ausentes da cena",
+          "Textos pequenos e partes da Caixa 1 tiveram leitura limitada. Os aquários exigiram recursos temporais (seções 4.7.2 e 4.7.3).",
+          "Escolher fotografias próximas, transcrições, modelos, vídeos ou animações conforme a informação a registrar."
+        ],
+        [
+          "Trabalhar com a documentação da instituição",
+          "O roteiro orientou a identificação dos módulos, das peças e dos experimentos (seção 4.5).",
+          "Vincular os itens da cena ao inventário, aos textos e às fotografias. Produzir esses registros com a equipe quando estiverem ausentes."
+        ],
+        [
+          "Explicitar a origem de cada representação",
+          "Na Maquete da Voçoroca, as vistas sustentaram parte do modelo e as faces menos visíveis foram interpretadas (seção 4.7.3).",
+          "Indicar quais aspectos foram fotografados, quais foram inferidos e quais foram elaborados para explicar um fenômeno."
+        ],
+        [
+          "Ajustar a cena às condições de consulta",
+          "As comparações orientaram a escolha da reconstrução, e os níveis de detalhe permitiram refinar regiões durante a visita (seções 4.3 e 4.4).",
+          "Comparar as vistas importantes e definir o nível de detalhe, a transferência e as alternativas de acesso conforme a finalidade."
+        ],
+        [
+          "Avaliar a correspondência com as fontes de referência",
+          "A inspeção examinou a disposição das peças, a legibilidade e o acesso aos conteúdos (seção 4.7).",
+          "Comparar a cena com fotografias, plantas, inventário e roteiro. Registrar separadamente a resposta funcional da aplicação."
+        ],
+        [
+          "Registrar decisões, versões e limites",
+          "O procedimento distingue as execuções e explicita lacunas de cobertura e de duração (seções 4.2, 4.3 e 4.8).",
+          "Documentar a captura, o processamento e a publicação, com datas e fontes, para apoiar a manutenção e futuras adaptações."
+        ]
+      ],
+      "source": "elaborado pelo autor com base nas evidências do Capítulo 4 e na discussão de conhecimento de projeto em Gregor e Hevner (2013).",
+      "extraction": "pymupdf.find_tables + limpeza estrutural"
+    }
+  ]
+}

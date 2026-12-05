@@ -1,0 +1,130 @@
+/**
+ * Plano da apresentação — estrutura acordada (24 slides principais + apêndice A1–A11).
+ * Fonte única para: navegação, rótulos de seção, tempo estimado, notas do apresentador
+ * dos slides pendentes e documentation/presentation-plan.md.
+ *
+ * `sources` lista evidências planejadas, com identificadores dos manifestos:
+ *   fig-NNN (data/figures.json), tabela-NN (data/tables.json), quadro-NN (data/frames.json),
+ *   rd:secao.item (data/research-data.json).
+ * Nenhum texto definitivo de slide é escrito aqui para os pendentes: apenas propósito e fontes.
+ */
+
+export const PARTS = {
+  I: 'Introdução e objetivos',
+  II: 'Fundamentação teórica',
+  III: 'Método',
+  IV: 'Resultados',
+  V: 'Discussão',
+  VI: 'Considerações finais',
+  VII: 'Demonstração',
+  AP: 'Apêndice',
+  LAB: 'Laboratório visual',
+};
+
+export const TARGET_MIN = 25;
+export const MAX_MIN = 30;
+
+const S = (key, title, part, theme, duration, purpose, sources, extra = {}) => ({
+  key,
+  title,
+  part,
+  theme,
+  duration,
+  purpose,
+  sources,
+  status: 'pending',
+  ...extra,
+});
+
+export const MAIN = [
+  S('01', 'Capa', 'I', 'dark', 15, 'Abertura: identificação institucional, título integral, autoria e orientação.', ['fig-091', 'logos'], { status: 'final' }),
+  S('02', 'Introdução e problematização', 'I', 'dark', 60,
+    'Problema documental: os objetos permanecem no acervo, mas o arranjo da montagem pode deixar de estar disponível; registros dispersos não restituem a organização espacial.',
+    ['fig-002', 'rd:fundamentacao.exposicao-construcao', 'rd:fundamentacao.desmontagem', 'rd:fundamentacao.peca-conservada', 'rd:fundamentacao.registros-dispersos'], { status: 'final' }),
+  S('03', 'Pergunta de pesquisa e objetivos', 'I', 'light', 45,
+    'Pergunta e objetivo geral em redação integral; quatro objetivos específicos como sequência reutilizável (retomada no slide 22).',
+    ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral', 'rd:pesquisa.objetivo-a', 'rd:pesquisa.objetivo-b', 'rd:pesquisa.objetivo-c', 'rd:pesquisa.objetivo-d'], { status: 'final' }),
+  S('04', 'Exposições museológicas e documentação', 'II', 'dark', 50,
+    'Exposição como organização espacial e comunicacional: elementos da montagem numa fotografia real e tipologia (Quadro 1) como necessidade de registro.',
+    ['fig-091', 'quadro-01', 'rd:fundamentacao.registrar-forma', 'rd:fundamentacao.organizacao-comunica', 'rd:fundamentacao.tipologia-orienta'], { status: 'final' }),
+  S('05', 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 80,
+    'Três estados: tecnologias de digitalização 3D (sem ranking), as quatro etapas da Figura 12 e a representação por gaussianas (Figura 13), distinguindo fotorrealismo de precisão geométrica.',
+    ['fig-012', 'fig-013', 'rd:fundamentacao.digitalizacao-def', 'rd:fundamentacao.criterios-proprios', 'rd:fundamentacao.atributos', 'rd:fundamentacao.renderizacao', 'rd:fundamentacao.fig13-ressalva'], { status: 'final', lab: 'lab-a' }),
+  S('06', 'Ambientes digitais interativos', 'II', 'dark', 50,
+    'Observar × explorar; exemplos externos de navegação, camada informativa e GS na web (Figuras 15, 18, 16); o modelo como base visual e espacial da interface.',
+    ['fig-015', 'fig-018', 'fig-016', 'rd:fundamentacao.interagir', 'rd:fundamentacao.base-visual'], { status: 'final' }),
+  S('07', 'Design Science Research', 'III', 'earth', 60,
+    'Pesquisa aplicada, exploratória e qualitativa; DSR/DSRM: seis atividades iterativas (Quadro 3) com Design e desenvolvimento em destaque e seu desdobramento nos Resultados.',
+    ['rd:pesquisa.caracterizacao', 'quadro-03', 'rd:metodo.artefato-meio', 'rd:metodo.dsrm-iterativa', 'rd:metodo.gregor-separacao'], { status: 'final' }),
+  S('08', 'A exposição selecionada', 'IV', 'dark', 45,
+    'Exposição Didática de Solos (Programa Solo na Escola/UFPR): cerca de 100 m², 27 módulos; registro espacial × inspeção individual; roteiro institucional (Silva et al., 2026).',
+    ['fig-019', 'rd:exposicao.nome', 'rd:exposicao.area', 'rd:exposicao.modulos', 'rd:metodo.registro-espacial', 'rd:metodo.inspecao-individual', 'rd:exposicao.roteiro-autores', 'roteiro-capa'], { status: 'final' }),
+  S('09', 'Aquisição fotográfica', 'IV', 'light', 60,
+    'Dois estados: equipamento, duas passagens e cobertura (270 tomadas → 540 fisheye; 211 fotos do Galaxy S25 fora do treinamento) · ajustes manuais fixos e ensaio preliminar sem par controlado.',
+    ['fig-022', 'fig-053', 'fig-052', 'fig-051', 'rd:aquisicao.altura-1', 'rd:aquisicao.altura-2', 'rd:aquisicao.tomadas', 'rd:aquisicao.fisheye', 'rd:aquisicao.exposicao-manual', 'rd:metodo.fatores-indeterminados'], { status: 'final' }),
+  S('10', 'Preparação dos dados', 'IV', 'light', 75,
+    'Dois estados: nove etapas da Figura 23 e os modelos integrados (SAM 3 em ensaios, SIFT, RoMa v2, MoGe-2) · nuvem esparsa e densa com os indicadores da Tabela 1 e suas ressalvas.',
+    ['fig-023', 'fig-026', 'fig-027', 'fig-028', 'fig-054', 'fig-055', 'tabela-01', 'rd:preparacao.modelos-integrados', 'rd:preparacao.sam3', 'rd:metodo.erro-concordancia'], { status: 'final' }),
+  S('11', 'Reconstrução por Gaussian Splatting', 'IV', 'light', 75,
+    'Dois estados: série comparativa fotografia × 30k/60k/120k em três enquadramentos (tamanho nativo; cortina só com enquadramento compatível) · irregularidades da Figura 61 (ampliação de 1,5× declarada) e critério do 60k, com configurações distintas (Quadro 7).',
+    ['fig-058', 'fig-059', 'fig-060', 'fig-061', 'quadro-06', 'quadro-07', 'tabela-02', 'tabela-03', 'rd:reconstrucao.criterio-60k', 'rd:resultados.ganhos-120k', 'rd:resultados.irreg-causa'], { status: 'final', lab: 'lab-b' }),
+  S('12', 'Otimização para publicação web', 'IV', 'light', 75,
+    'Dois estados: 742,8 MB → SOG v2 de 45,7 MB (−93,84%) e quatro conceitos (SOG, LOD, Streamed SOG, controle gráfico) · escada de LODs (Tabela 4) com LOD 0 × nível escolhido e transferência após 8 s (ensaio local).',
+    ['tabela-03', 'tabela-04', 'fig-064', 'fig-065', 'fig-040', 'quadro-10', 'rd:otimizacao.sog-reducao', 'rd:otimizacao.transferencia-8s'], { status: 'final' }),
+  S('13', 'Modelagem complementar dos objetos', 'IV', 'light', 75,
+    'Dois estados: por que complementar (Figura 88), fontes, procedimento (síntese da Figura 32) e procedência dos 109 GLB (32/4/73, sem fotogrametria atribuível) · Caixa 1 da fotografia à inspeção, com granito, Horizonte A e voçoroca; RMSE e IoU com ressalvas.',
+    ['fig-032', 'fig-033', 'fig-035', 'fig-036', 'fig-037', 'fig-067', 'fig-088', 'rd:artefato.glb-producao', 'rd:resultados.sem-fotogrametria'], { status: 'final' }),
+  S('14', 'Desenvolvimento da experiência web', 'IV', 'dark', 50,
+    'Dois estados: visita e orientação na Figura 71 (marcadores numerados; controles da Figura 74c em emulação) · destaque, seleção e inspeção (Figuras 75a e 76b); faixa comum com os papéis da arquitetura: PlayCanvas desenha, SuperSplat Viewer exibe, Vercel hospeda.',
+    ['fig-039', 'fig-071', 'fig-072', 'fig-074', 'fig-075', 'fig-076', 'quadro-10', 'rd:resultados.playcanvas-motor', 'rd:resultados.supersplat-viewer', 'rd:resultados.vercel-hospedagem'], { status: 'final' }),
+  S('15', 'Conteúdos e animações', 'IV', 'dark', 50,
+    'Dois estados: Figura 80 ligada ao Quadro 9 e cadeia de autoria (equipe → texto adaptado → voz gravada com o modo de voz do ChatGPT → sincronia) · Figuras 68 e 81 como demonstrações visuais, sem calibração física; sem vídeo local.',
+    ['fig-068', 'fig-080', 'fig-081', 'quadro-09', 'quadro-12', 'rd:resultados.narracao-gpt', 'rd:resultados.conteudo-equipe', 'rd:resultados.demonstracoes-completo', 'rd:resultados.sem-calibracao'], { status: 'final' }),
+  S('16', 'Dimensão da produção', 'IV', 'light', 40,
+    'Um estado, composição editorial: Tabela 6 (2,99 mi gaussianas; 27 módulos e 113 itens; 109 GLB com procedência 32/4/73; 125 narrações, 1 h 15 min 39 s; 14 clipes), sem somar categorias · Tabela 7: uma tarde de campo, 29 dias entre marcos (não esforço), linha do tempo e tempos não recuperados sem estimativa.',
+    ['tabela-06', 'tabela-07', 'rd:resultados.glb-distinto', 'rd:resultados.captura-auditoria', 'rd:resultados.tempos-indeterminados-8', 'rd:resultados.campo-total'], { status: 'final' }),
+  S('17', 'Avaliação do artefato', 'IV', 'light', 55,
+    'Dois estados: quatro dimensões (Quadro 11), oito unidades (Quadro 13) e exemplo U8 (Figura 95) com alcance e limite · 12 requisitos em segmentos rotulados (10 atendidos, 2 parciais: 2 e 8; sem porcentagem), 27 módulos e 79 testes (não é avaliação com visitantes), o que não foi demonstrado e transição para a Discussão.',
+    ['quadro-11', 'quadro-13', 'quadro-14', 'fig-095', 'rd:avaliacao.req-sintese', 'rd:resultados.dez-dois', 'rd:resultados.testes-79', 'rd:resultados.sem-visitantes', 'rd:resultados.fora-avaliacao'], { status: 'final' }),
+  S('18', 'Fotorrealismo como valor documental', 'V', 'dark', 60,
+    'Dois estados: aparência — Figura 91 lado a lado (pontos de vista diferentes) com detalhe na resolução da figura e a interpretação literal "valor documental" (p. 142) · organização — Figura 87 com marcadores de correspondência e "cada registro responde a uma pergunta" (complementa, não substitui); aparência ≠ aferição.',
+    ['fig-091', 'fig-087', 'rd:interpretacao.reconhecer-montagem', 'rd:interpretacao.valor-documental', 'rd:interpretacao.apos-reorganizacao', 'rd:interpretacao.perguntas-diferentes', 'rd:interpretacao.aferir-cor'], { status: 'final', lab: 'lab-c' }),
+  S('19', 'Limitações e documentação integrada', 'V', 'light', 60,
+    'Dois estados: configuração espacial como base e quatro finalidades do Quadro 16 com evidência na cena × registro complementar (Figuras 92, 89, 95–96, 93) · exemplo integrado da Maquete da Voçoroca (roteiro p. 60 → Figura 94b → 94c) e o roteiro institucional como decisivo, com créditos.',
+    ['quadro-16', 'fig-092', 'fig-089', 'fig-095', 'fig-096', 'fig-093', 'fig-094', 'roteiro-p60', 'rd:interpretacao.reconhecer-recuperar', 'rd:interpretacao.etapa-propria', 'rd:interpretacao.roteiro-decisivo', 'rd:interpretacao.vocoroca-marcadores'], { status: 'final' }),
+  S('20', 'Acessibilidade tecnológica e evolução da IA', 'V', 'light', 60,
+    'Estado único: quatro dimensões que convergem para o artefato — equipamentos de consumo (Figura 22; ≈ 100 m² sem laser terrestre nem luz estruturada), ferramentas abertas com a condição de acesso de cada recurso (Figura 62; Quadro 15, Vercel como serviço comercial), modelos de IA no Spirula Studio (Figura 55; SAM 3 em ensaios, MoGe-2, RoMa v2) e agentes de programação (Figura 75a; atividades da p. 151) · decisões do pesquisador e reprodução como investigação futura.',
+    ['quadro-15', 'fig-022', 'fig-062', 'fig-055', 'fig-075', 'rd:interpretacao.consumo-dispensou', 'rd:interpretacao.pilha-condicoes', 'rd:preparacao.modelos-integrados', 'rd:interpretacao.mascaras-indeterminada', 'rd:interpretacao.agentes-web', 'rd:interpretacao.pesquisador-definiu', 'rd:interpretacao.reproducao-futura', 'rd:interpretacao.opcao-concreta'], { status: 'final' }),
+  S('21', 'Generalização conforme a DSR', 'V', 'light', 60,
+    'Diagrama progressivo (PDF: estado completo): problema geral (p. 154) → caso (Figura 50a) e artefato (Figura 69) → oito diretrizes com a formulação exata do Quadro 17 em quatro agrupamentos gráficos → contextos propostos (p. 155), não realizados · níveis de rigor (derivado do caso, transferência proposta, validação futura) e condições de adaptação.',
+    ['quadro-17', 'fig-050', 'fig-069', 'rd:interpretacao.problema-geral', 'rd:interpretacao.contribuicao-transferivel', 'rd:interpretacao.ctx-temporarias', 'rd:interpretacao.diretrizes-testar', 'rd:interpretacao.utilidade-depende'], { status: 'final' }),
+  S('22', 'Retomada dos objetivos', 'VI', 'light', 30,
+    'Estado único: a sequência a–d do slide 03 (mesmos títulos e sínteses) com a evidência de cada objetivo nas Considerações finais (Figuras 50b, 52b, 58c, 71; Quadro 4, 270 tomadas, 60.000 iterações, 27 módulos) · objetivo geral "alcançado" (p. 158) · Quadro 14 como avaliação distinta dos requisitos.',
+    ['fig-050', 'fig-052', 'fig-058', 'fig-071', 'rd:conclusao.obj-a', 'rd:conclusao.obj-b', 'rd:conclusao.obj-c', 'rd:conclusao.obj-d', 'rd:conclusao.geral-alcancado', 'rd:conclusao.quadro14'], { status: 'final' }),
+  S('23', 'Conclusão e trabalhos futuros', 'VI', 'dark', 30,
+    'Dois estados: pergunta → resposta (Resumo; p. 158) → representação, integração e aplicabilidade → trabalhos futuros com a comparação entre técnicas em destaque (p. 160) · eco da capa (Figura 91b) e a frase final sobre a memória institucional (p. 161), com passagem para a demonstração.',
+    ['fig-091', 'rd:pesquisa.pergunta', 'rd:conclusao.resumo-base', 'rd:conclusao.alcance-parcial', 'rd:conclusao.associacao-ampliou', 'rd:conclusao.futuro-comparar', 'rd:conclusao.fecho-memoria'], { status: 'final' }),
+  S('24', 'Explore a exposição', 'VII', 'dark', 240,
+    'Transição para a demonstração ao vivo do artefato publicado (com contingência offline).',
+    ['fig-069', 'rd:avaliacao.demonstracao']),
+];
+
+export const APPENDIX = [
+  S('a1', 'Referências principais', 'AP', 'light', 0, 'Referências citadas na apresentação (ABNT), geradas de data/references.json.', ['references']),
+  S('a2', 'Configurações da Insta360 X5', 'AP', 'light', 0, 'Parâmetros de captura documentados.', ['rd:aquisicao.insp', 'rd:aquisicao.exposicao-manual', 'rd:aquisicao.altura-1', 'rd:aquisicao.altura-2']),
+  S('a3', 'Configurações de preparação dos dados', 'AP', 'light', 0, 'Quadro 5 integral.', ['quadro-05', 'fig-024']),
+  S('a4', 'Parâmetros dos treinamentos', 'AP', 'light', 0, 'Quadros 6 e 7.', ['quadro-06', 'quadro-07', 'fig-029']),
+  S('a5', 'Comparações detalhadas das reconstruções', 'AP', 'light', 0, 'Figuras 58–61 em resolução de extração.', ['fig-058', 'fig-059', 'fig-060', 'fig-061']),
+  S('a6', 'Gaussianas por LOD', 'AP', 'light', 0, 'Tabela 4 e Figuras 64–65.', ['tabela-04', 'fig-064', 'fig-065']),
+  S('a7', 'Resultados de PSNR', 'AP', 'light', 0, 'PSNR dos treinamentos e Tabela 5 (LODs).', ['tabela-05', 'rd:reconstrucao.psnr-treino', 'rd:reconstrucao.psnr-detalhe']),
+  S('a8', 'Matriz completa de requisitos', 'AP', 'light', 0, 'Quadros 4 e 14.', ['quadro-04', 'quadro-14']),
+  S('a9', 'Tempos de desenvolvimento', 'AP', 'light', 0, 'Tabela 7.', ['tabela-07']),
+  S('a10', 'Diretrizes da DSR', 'AP', 'light', 0, 'Quadro 17 integral.', ['quadro-17']),
+  S('a11', 'Uso da IA e contribuição autoral', 'AP', 'light', 0, 'Declaração do uso de IA (§3.6) e responsabilidade autoral.', ['rd:artefato.ia-responsabilidade', 'rd:artefato.narracao-ia', 'rd:artefato.agentes']),
+];
+
+export const LAB = [
+  S('lab-a', 'Protótipo A — conceitual', 'LAB', 'light', 0, 'Prévia de design do futuro slide 05 (Figura 12 redesenhada em SVG).', ['fig-012'], { status: 'prototype', target: '05' }),
+  S('lab-b', 'Protótipo B — técnico', 'LAB', 'light', 0, 'Prévia de design do futuro slide 11 (Figuras 58–61, alternância 30k/60k/120k).', ['fig-058', 'fig-059', 'fig-060', 'fig-061'], { status: 'prototype', target: '11' }),
+  S('lab-c', 'Protótipo C — impacto', 'LAB', 'dark', 0, 'Prévia de design do futuro slide 18 (Figura 91, lado a lado).', ['fig-091', 'fig-086', 'fig-087'], { status: 'prototype', target: '18' }),
+];

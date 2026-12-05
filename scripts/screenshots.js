@@ -1,0 +1,70 @@
+/**
+ * Capturas de tela para revisão visual (não fazem parte da apresentação).
+ *
+ *   node scripts/screenshots.js                 dist/ via file://, 1920×1080 e 1366×768
+ *   node scripts/screenshots.js --target dev    servidor de desenvolvimento
+ *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
+ *
+ * Saída: exports/screenshots/<largura>/<slide>[-passoN].png
+ * Slides com passos: captura cada passo (estado inicial → final).
+ */
+import { mkdirSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { launch } from './lib/browser.js';
+import { openTarget, ROOT } from './lib/target.js';
+
+const args = process.argv.slice(2);
+const ti = args.indexOf('--target');
+const target = ti >= 0 ? args[ti + 1] : 'file';
+const includeAll = args.includes('--all');
+
+const VIEWPORTS = [
+  [1920, 1080],
+  [1366, 768],
+];
+
+const t = await openTarget(target);
+const browser = await launch();
+const out = resolve(ROOT, 'exports', 'screenshots');
+rmSync(out, { recursive: true, force: true });
+let n = 0;
+const errors = [];
+
+for (const [w, hgt] of VIEWPORTS) {
+  const dir = resolve(out, String(w));
+  mkdirSync(dir, { recursive: true });
+  const ctx = await browser.newContext({ viewport: { width: w, height: hgt } });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(t.url('#slide-01'), { waitUntil: 'load' });
+  await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
+  // lista de slides a capturar, lida do próprio registro
+  const list = await p.evaluate((all) => {
+    const st = window.__deck;
+    const tracks = { main: 24, appendix: 11, lab: 3 };
+    const res = [];
+    for (const [track, count] of Object.entries(tracks)) {
+      for (let i = 0; i < count; i++) {
+        st.go(track, i, 0);
+        const s = st.state;
+        const status = document.querySelector('.stage .slide')?.dataset.status;
+        if (all || status !== 'pending' || (track === 'main' && i < 3)) res.push({ track, index: i, total: s.total, hash: location.hash.slice(1) });
+      }
+    }
+    return res;
+  }, includeAll);
+  for (const s of list) {
+    for (let step = 0; step <= s.total; step++) {
+      await p.evaluate(([tr, i, st]) => window.__deck.go(tr, i, st), [s.track, s.index, step]);
+      await p.evaluate(() => Promise.all([...document.querySelectorAll('.stage img')].map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r))))));
+      await p.waitForTimeout(s.total ? 250 : 120);
+      await p.screenshot({ path: resolve(dir, `${s.hash}${s.total ? `-passo${step}` : ''}.png`) });
+      n++;
+    }
+  }
+  await ctx.close();
+}
+await browser.close();
+await t.close();
+console.log(`${n} capturas em exports/screenshots/${errors.length ? `\nErros: ${errors.join(' | ')}` : ''}`);
+process.exit(errors.length ? 1 : 0);

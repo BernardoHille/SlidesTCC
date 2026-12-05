@@ -1,0 +1,553 @@
+/**
+ * Testes automatizados da apresentação (navegador real, sem downloads).
+ *
+ *   node scripts/test-deck.js                 file:// (dist), vite preview e, se existir, o arquivo único
+ *   node scripts/test-deck.js --target file,standalone
+ *   node scripts/test-deck.js --target file   apenas file://
+ *   node scripts/test-deck.js --target preview
+ *   node scripts/test-deck.js --target dev    servidor de desenvolvimento em :5173
+ *
+ * Pré-requisito para file/preview: `npm run build`.
+ * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { launch } from './lib/browser.js';
+import { openTarget, ROOT } from './lib/target.js';
+
+const args = process.argv.slice(2);
+const ti = args.indexOf('--target');
+const targets = ti >= 0 ? args[ti + 1].split(',') : ['file', 'preview', ...(existsSync(resolve(ROOT, 'dist-standalone', 'defesa-tcc.html')) ? ['standalone'] : [])];
+
+const results = [];
+const aborted = [];
+function record(target, group, name, ok, detail = '') {
+  results.push({ target, group, name, ok: !!ok, detail: String(detail) });
+  const mark = ok ? 'ok  ' : 'FALHA';
+  console.log(`  [${mark}] ${group} · ${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const RD = JSON.parse(readFileSync(resolve(ROOT, 'data/research-data.json'), 'utf8'));
+const rdv = (sec, id) => RD.sections[sec].items.find((i) => i.id === id).value;
+const OFFICIAL = { q: rdv('pesquisa', 'pergunta'), g: rdv('pesquisa', 'objetivo-geral') };
+const state = (p) => p.evaluate(() => window.__deck.state);
+const hash = (p) => p.evaluate(() => location.hash);
+
+/** Página nova com coleta de erros e bloqueio de rede externa. */
+async function newPage(ctx, errs) {
+  const p = await ctx.newPage();
+  p.on('console', (m) => m.type() === 'error' && errs.push(`console: ${m.text()}`));
+  p.on('pageerror', (e) => errs.push(`pageerror: ${e.message}`));
+  p.on('requestfailed', (r) => {
+    const why = r.failure()?.errorText || '';
+    // ERR_ABORTED = pré-carregamento cancelado pela navegação seguinte do próprio teste (não é arquivo ausente)
+    if (/ERR_ABORTED/.test(why)) aborted.push(r.url());
+    else errs.push(`requestfailed (${why}): ${r.url()}`);
+  });
+  return p;
+}
+
+async function newContext(browser, external, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, ...opts });
+  // offline: qualquer requisição que não seja file:// ou localhost é bloqueada e registrada
+  await ctx.route('**/*', (route) => {
+    const u = route.request().url();
+    if (/^(file:|data:|blob:|about:)/.test(u) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u)) return route.continue();
+    external.push(u);
+    return route.abort();
+  });
+  return ctx;
+}
+
+async function load(p, url) {
+  await p.goto('about:blank');
+  await p.goto(url, { waitUntil: 'load' });
+  await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
+}
+
+async function runTarget(browser, kind) {
+  console.log(`\n== Alvo: ${kind} ==`);
+  const t = await openTarget(kind);
+  const R = (g, n, ok, d) => record(kind, g, n, ok, d);
+  const external = [];
+  const errs = [];
+  const ctx = await newContext(browser, external);
+  const p = await newPage(ctx, errs);
+
+  try {
+    // ---------- carregamento ----------
+    const t0 = Date.now();
+    await load(p, t.url('#slide-01'));
+    R('carregamento', 'tempo até a apresentação pronta (fontes carregadas)', true, `${Date.now() - t0} ms`);
+    const fonts = await p.evaluate(() => ({
+      geist: document.fonts.check('500 20px "Geist"'),
+      news: document.fonts.check('400 40px "Newsreader"'),
+      newsItalic: document.fonts.check('italic 400 40px "Newsreader"'),
+      loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.style}`),
+    }));
+    R('carregamento', 'fontes locais (Geist, Newsreader, Newsreader itálico)', fonts.geist && fonts.news && fonts.newsItalic && fonts.loaded.length >= 3, fonts.loaded.join(', '));
+    const imgs = await p.evaluate(async () => {
+      const list = [...document.querySelectorAll('.stage img')];
+      await Promise.all(list.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))));
+      return list.map((i) => ({ src: i.getAttribute('src'), ok: i.naturalWidth > 0 }));
+    });
+    R('carregamento', 'imagens da capa carregadas', imgs.length > 0 && imgs.every((i) => i.ok), `${imgs.filter((i) => i.ok).length}/${imgs.length}`);
+    const st0 = await state(p);
+    R('carregamento', 'abre na capa (#slide-01)', st0.track === 'main' && st0.index === 0);
+
+    // ---------- navegação ----------
+    // a capa não tem passos; o slide 02 tem 2 (→ · PgDn · Espaço avançam passo e depois slide)
+    await p.keyboard.press('ArrowRight');
+    let ns = await state(p);
+    R('navegação', '→ avança', (await hash(p)) === '#slide-02' && ns.step === 0, `${await hash(p)} passo ${ns.step}`);
+    await p.keyboard.press('PageDown');
+    ns = await state(p);
+    R('navegação', 'PgDn avança (passo 1 do slide 02)', (await hash(p)) === '#slide-02' && ns.step === 1);
+    await p.keyboard.press(' ');
+    ns = await state(p);
+    R('navegação', 'Espaço avança (passo 2 do slide 02)', (await hash(p)) === '#slide-02' && ns.step === 2);
+    await p.keyboard.press('ArrowRight');
+    ns = await state(p);
+    R('navegação', '→ no último passo avança ao slide 03 (passo 0)', (await hash(p)) === '#slide-03' && ns.step === 0);
+    await p.keyboard.press('ArrowLeft');
+    ns = await state(p);
+    R('navegação', '← volta ao slide 02 no estado final', (await hash(p)) === '#slide-02' && ns.step === 2);
+    await p.keyboard.press('PageUp');
+    ns = await state(p);
+    R('navegação', 'PgUp volta um passo', (await hash(p)) === '#slide-02' && ns.step === 1);
+    await p.keyboard.press('End');
+    R('navegação', 'End → último slide (24)', (await hash(p)) === '#slide-24');
+    await p.keyboard.press('Home');
+    R('navegação', 'Home → capa', (await hash(p)) === '#slide-01');
+    await p.keyboard.press('1');
+    await p.keyboard.press('2');
+    await p.keyboard.press('Enter');
+    R('navegação', 'número + Enter (12)', (await hash(p)) === '#slide-12');
+    await p.evaluate(() => (location.hash = '#slide-07'));
+    await sleep(100);
+    R('navegação', 'mudança de hash (#slide-07)', (await state(p)).index === 6);
+    await load(p, t.url('#slide-a3'));
+    const sa = await state(p);
+    R('navegação', 'carga direta por hash do apêndice (#slide-a3)', sa.track === 'appendix' && sa.index === 2);
+
+    // ---------- apêndice ----------
+    await load(p, t.url('#slide-05'));
+    await p.keyboard.press('a');
+    R('apêndice', 'A entra no apêndice (A1)', (await hash(p)) === '#slide-a1');
+    await p.keyboard.press('ArrowRight');
+    await p.keyboard.press('a');
+    R('apêndice', 'A volta ao ponto de saída (05)', (await hash(p)) === '#slide-05');
+
+    // ---------- passos ----------
+    await load(p, t.url('#lab-b'));
+    let s = await state(p);
+    R('passos', 'Protótipo B começa no passo 0 de 3', s.step === 0 && s.total === 3, `${s.step}/${s.total}`);
+    await p.keyboard.press('ArrowRight');
+    s = await state(p);
+    const v1 = await p.evaluate(() => document.querySelector('.vsw__tabs [aria-selected="true"]')?.textContent || '');
+    R('passos', '→ avança um passo (60k)', s.step === 1 && /60\.000/.test(v1), v1.trim());
+    await p.keyboard.press('Shift+ArrowRight');
+    s = await state(p);
+    R('passos', 'Shift+→ vai ao estado final', s.step === 3 && s.index === 1);
+    const irreg = await p.evaluate(() => {
+      const el = document.querySelector('.labB__irreg');
+      return el && el.classList.contains('is-shown') && getComputedStyle(el).opacity === '1';
+    });
+    R('passos', 'estado final instantâneo (Fig. 61 visível)', irreg);
+    await p.keyboard.press('Shift+ArrowLeft');
+    s = await state(p);
+    R('passos', 'Shift+← reinicia os passos', s.step === 0 && s.index === 1);
+    await p.keyboard.press('ArrowLeft');
+    s = await state(p);
+    R('passos', '← no passo 0 volta ao slide anterior no estado final', s.index === 0 && s.step === s.total && s.total === 4, `${s.step}/${s.total}`);
+
+    // estados exclusivos do slide 05 (data-step-until): um estado visível por vez, trilho sincronizado
+    await load(p, t.url('#slide-05'));
+    const s05 = () =>
+      p.evaluate(() => {
+        const st = [...document.querySelectorAll('.stage .s05__state')].map((e) => e.classList.contains('is-shown') && getComputedStyle(e).opacity !== '0');
+        const cur = [...document.querySelectorAll('.stage .s05__rail li')].findIndex((li) => li.classList.contains('is-current'));
+        return { st: st.map(Number).join(''), cur };
+      });
+    let e5 = await s05();
+    s = await state(p);
+    R('passos', 'slide 05 abre no estado 1 de 3 (Tecnologias)', s.total === 2 && s.step === 0 && e5.st === '100' && e5.cur === 0, `${e5.st} trilho ${e5.cur}`);
+    await p.keyboard.press('ArrowRight');
+    await sleep(500);
+    e5 = await s05();
+    R('passos', 'slide 05: → mostra só o estado 2 (Etapas)', e5.st === '010' && e5.cur === 1, `${e5.st} trilho ${e5.cur}`);
+    await p.keyboard.press('ArrowRight');
+    await sleep(500);
+    e5 = await s05();
+    R('passos', 'slide 05: → mostra só o estado 3 (Representação)', e5.st === '001' && e5.cur === 2, `${e5.st} trilho ${e5.cur}`);
+    await p.keyboard.press('ArrowRight');
+    await p.keyboard.press('ArrowLeft');
+    await sleep(100);
+    e5 = await s05();
+    s = await state(p);
+    R('passos', 'slide 05: ao voltar do 06, estado final previsível (Representação)', s.index === 4 && s.step === 2 && e5.st === '001', `${e5.st}`);
+    const anim = await p.evaluate(() => document.querySelector('.stage .s05').classList.contains('s05--animate'));
+    R('passos', 'slide 05: sem animação de entrada em salto instantâneo', !anim);
+
+    // conteúdo científico: pergunta, objetivo geral e objetivos exibidos = texto oficial do TCC
+    await load(p, t.url('#slide-03'));
+    const txt = await p.evaluate(() => ({
+      q: document.querySelector('.stage .s03__q').textContent,
+      g: document.querySelector('.stage .s03__g').textContent,
+      objs: [...document.querySelectorAll('.stage .objtrack__item')].map((li) => li.dataset.objective).join(''),
+    }));
+    R('conteúdo', 'pergunta e objetivo geral idênticos ao TCC; quatro objetivos a–d na ordem', txt.q === OFFICIAL.q && txt.g === OFFICIAL.g && txt.objs === 'abcd', txt.objs);
+
+    // posição de elementos SVG ainda ocultos (atenuados) = posição quando revelados
+    await load(p, t.url('#lab-a'));
+    await p.evaluate(() => window.__deck.go('lab', 0, 1));
+    const hiddenBox = await p.evaluate(() => {
+      const r = document.querySelector('.labA__svg > g[data-step="3"]').getBoundingClientRect();
+      return [r.x, r.y];
+    });
+    await p.evaluate(() => window.__deck.go('lab', 0, 4));
+    const shownBox = await p.evaluate(() => {
+      const r = document.querySelector('.labA__svg > g[data-step="3"]').getBoundingClientRect();
+      return [r.x, r.y];
+    });
+    R('passos', 'ilustração SVG atenuada fica na mesma posição antes e depois de revelada', Math.abs(hiddenBox[0] - shownBox[0]) < 2 && Math.abs(hiddenBox[1] - shownBox[1]) < 2, `oculta (${hiddenBox.map(Math.round)}) · revelada (${shownBox.map(Math.round)})`);
+
+    // ---------- sobreposições ----------
+    await load(p, t.url('#slide-03'));
+    await p.keyboard.press('g');
+    const ovOpen = await p.evaluate(() => !document.querySelector('.overview').hidden);
+    const thumbs = await p.evaluate(() => document.querySelectorAll('.overview__thumb').length);
+    await p.keyboard.press('Escape');
+    const ovClosed = await p.evaluate(() => document.querySelector('.overview').hidden);
+    R('sobreposições', 'G abre visão geral; Esc fecha', ovOpen && ovClosed, `${thumbs} miniaturas`);
+    await p.keyboard.press('b');
+    const bOn = await p.evaluate(() => !document.querySelector('.blackout').hidden);
+    await p.keyboard.press('b');
+    const bOff = await p.evaluate(() => document.querySelector('.blackout').hidden);
+    R('sobreposições', 'B liga/desliga tela preta', bOn && bOff);
+    await p.keyboard.press('?');
+    const hOn = await p.evaluate(() => !document.querySelector('.help').hidden);
+    await p.keyboard.press('Escape');
+    const hOff = await p.evaluate(() => document.querySelector('.help').hidden);
+    R('sobreposições', '? abre atalhos; Esc fecha', hOn && hOff);
+    await p.keyboard.press('l');
+    R('sobreposições', 'L abre o laboratório visual', (await state(p)).track === 'lab');
+
+    // ---------- interatividade dos componentes ----------
+    await load(p, t.url('#lab-b'));
+    await p.focus('.cmp__handle');
+    const before = await p.evaluate(() => Number(document.querySelector('.cmp__handle').getAttribute('aria-valuenow')));
+    await p.keyboard.press('ArrowRight');
+    const after = await p.evaluate(() => Number(document.querySelector('.cmp__handle').getAttribute('aria-valuenow')));
+    s = await state(p);
+    R('componentes', 'cortina com foco consome → (não troca de passo)', after > before && s.step === 0, `${before} → ${after}`);
+    await p.keyboard.press('PageDown');
+    s = await state(p);
+    R('componentes', 'PgDn navega mesmo com a cortina focada', s.step === 1);
+    await p.evaluate(() => document.activeElement && document.activeElement.blur());
+    const box = await p.locator('.cmp__slider').boundingBox();
+    await p.mouse.click(box.x + box.width * 0.25, box.y + box.height * 0.5);
+    const posPtr = await p.evaluate(() => Number(document.querySelector('.cmp__handle').getAttribute('aria-valuenow')));
+    const focusAfterPtr = await p.evaluate(() => document.activeElement === document.body);
+    R('componentes', 'ponteiro move a cortina sem tomar o foco', Math.abs(posPtr - 25) <= 2 && focusAfterPtr, `posição ${posPtr}%`);
+    await p.keyboard.press('ArrowRight');
+    R('componentes', '→ volta a navegar após uso com ponteiro', (await state(p)).step === 2);
+    await p.click('.cmp__toolbar button:nth-child(2)');
+    await sleep(120);
+    const side = await p.evaluate(() => document.querySelector('.cmp').dataset.mode === 'side' && document.activeElement === document.body);
+    R('componentes', 'alternar para "lado a lado" (sem reter foco)', side);
+    await p.click('.labB__sets button:nth-child(2)');
+    const fig59 = await p.evaluate(() => document.querySelector('.labB__caption').textContent.startsWith('Figura 59'));
+    R('componentes', 'troca de figura (Fig. 59)', fig59);
+    await load(p, t.url('#lab-c'));
+    const sideOnly = await p.evaluate(() => !document.querySelector('.labC .cmp__handle') && !!document.querySelector('.labC__pair'));
+    R('componentes', 'Protótipo C sem cortina (pontos de vista diferentes)', sideOnly);
+
+    // ---------- Etapa 3 (slides 07–17): estados exclusivos, botões e cortina sem saltos ----------
+    await load(p, t.url('#slide-14'));
+    const sx = (cls) =>
+      p.evaluate((c) => {
+        const st = [...document.querySelectorAll(`.stage .${c}__state`)].map((e) => e.classList.contains('is-shown') && getComputedStyle(e).opacity !== '0');
+        const cur = [...document.querySelectorAll('.stage .srail li')].findIndex((li) => li.classList.contains('is-current'));
+        return { st: st.map(Number).join(''), cur };
+      }, cls);
+    let e14 = await sx('s14');
+    R('etapa 3', 'slide 14 abre só no estado 1 (Visita e orientação), trilho no 1', e14.st === '10' && e14.cur === 0, `${e14.st} trilho ${e14.cur}`);
+    await p.keyboard.press('ArrowRight');
+    await sleep(500);
+    e14 = await sx('s14');
+    R('etapa 3', 'slide 14: → mostra só o estado 2 (Seleção e inspeção)', e14.st === '01' && e14.cur === 1, `${e14.st} trilho ${e14.cur}`);
+
+    await load(p, t.url('#slide-11'));
+    await p.click('.stage .s11__sets button:nth-child(3)');
+    await sleep(80);
+    const sel = await p.evaluate(() => ({
+      pressed: document.querySelector('.stage .s11__sets button:nth-child(3)').getAttribute('aria-pressed'),
+      body: document.activeElement === document.body,
+    }));
+    R('etapa 3', 'slide 11: escolha de enquadramento por clique, sem reter o foco', sel.pressed === 'true' && sel.body, JSON.stringify(sel));
+    await p.keyboard.press('ArrowRight');
+    s = await state(p);
+    R('etapa 3', 'slide 11: → após o clique avança um passo do deck (sem salto)', (await hash(p)) === '#slide-11' && s.step === 1, `passo ${s.step}`);
+    await p.click('.stage .pair__modes button[data-id="slider"]');
+    await sleep(80);
+    const mode = await p.evaluate(() => document.querySelector('.stage .pair').dataset.mode);
+    await p.focus('.stage .pair__handle');
+    const hv0 = await p.evaluate(() => Number(document.querySelector('.stage .pair__handle').getAttribute('aria-valuenow')));
+    await p.keyboard.press('ArrowRight');
+    const hv1 = await p.evaluate(() => Number(document.querySelector('.stage .pair__handle').getAttribute('aria-valuenow')));
+    s = await state(p);
+    R('etapa 3', 'slide 11: cortina (enquadramento compatível) consome → com o puxador focado', mode === 'slider' && hv1 > hv0 && s.step === 1, `${mode}; ${hv0} → ${hv1}; passo ${s.step}`);
+    await p.keyboard.press('PageDown');
+    s = await state(p);
+    R('etapa 3', 'slide 11: PgDn navega mesmo com o puxador focado', s.step === 2, `passo ${s.step}`);
+
+    await load(p, t.url('#slide-17'));
+    await p.keyboard.press('ArrowRight');
+    await sleep(400);
+    const q14 = await p.evaluate(() => {
+      const li = [...document.querySelectorAll('.stage .s17__reqs li')];
+      const txt = document.querySelector('.stage .s17').textContent;
+      return {
+        n: li.length,
+        ok: li.filter((x) => x.classList.contains('is-ok')).length,
+        part: li.filter((x) => x.classList.contains('is-partial')).map((x) => x.querySelector('.s17__rn').textContent).join(','),
+        labels: li.every((x) => /Atendido|Parcial/.test(x.textContent)),
+        pct: /83,3|%/.test(txt),
+      };
+    });
+    R('conteúdo', 'slide 17: 12 segmentos rotulados — 10 atendidos, parciais 2 e 8, sem porcentagem', q14.n === 12 && q14.ok === 10 && q14.part === '2,8' && q14.labels && !q14.pct, JSON.stringify(q14));
+    await load(p, t.url('#slide-16'));
+    const t16 = await p.evaluate(() => document.querySelector('.stage .s16').textContent);
+    R('conteúdo', 'slide 16: 29 dias como intervalo entre marcos; tempos não recuperados declarados', /29 dias/.test(t16) && /não horas de trabalho/.test(t16) && /Não recuperadas, e não estimadas/.test(t16));
+
+    // ---------- Etapa 4 (slides 18–23): estados, conteúdo verificável e restrições de linguagem ----------
+    for (const [n, cls] of [
+      ['18', 's18'],
+      ['19', 's19'],
+      ['23', 's23'],
+    ]) {
+      await load(p, t.url(`#slide-${n}`));
+      let e = await sx(cls);
+      const ok0 = e.st === '10' && e.cur === 0;
+      await p.keyboard.press('ArrowRight');
+      await sleep(500);
+      e = await sx(cls);
+      R('etapa 4', `slide ${n}: abre no estado 1 e → mostra só o estado 2`, ok0 && e.st === '01' && e.cur === 1, `${e.st} trilho ${e.cur}`);
+    }
+    await load(p, t.url('#slide-18'));
+    const t18 = await p.evaluate(() => ({ slider: !!document.querySelector('.stage .s18 .cmp__handle, .stage .s18 .pair__handle'), txt: document.querySelector('.stage .s18').textContent }));
+    R('etapa 4', 'slide 18: Figuras 91 e 87 lado a lado (sem cortina), sem porcentagem de fidelidade', !t18.slider && !/%/.test(t18.txt) && /valor documental/.test(t18.txt));
+    await load(p, t.url('#slide-20'));
+    const t20 = await p.evaluate(() => document.querySelector('.stage .s20').textContent);
+    R('etapa 4', 'slide 20: Vercel como serviço comercial, SAM 3 em ensaios, 29 dias sem economia de tempo, reprodução futura', /serviço comercial/.test(t20) && /em ensaios/.test(t20) && /29 dias não medem economia de tempo/.test(t20) && /investigações futuras/.test(t20) && !/%/.test(t20));
+    await load(p, t.url('#slide-21'));
+    await p.keyboard.press('Shift+ArrowRight');
+    await sleep(400);
+    const q17 = await p.evaluate(() => {
+      const names = [...document.querySelectorAll('.stage .s21__g li')].map((li) => li.textContent.replace(/^\d+/, '').trim());
+      const txt = document.querySelector('.stage .s21').textContent;
+      const shown = [...document.querySelectorAll('.stage .s21 [data-step]')].every((e) => e.classList.contains('is-shown'));
+      return { names, shown, grafico: /organização gráfica desta apresentação/.test(txt), naoRealizadas: /não realizadas nesta pesquisa/.test(txt), futura: /Validação futura/.test(txt) };
+    });
+    const Q17 = ['Definir a finalidade antes de fotografar', 'Capturar as relações entre os elementos', 'Complementar as informações com baixa definição ou ausentes da cena', 'Trabalhar com a documentação da instituição', 'Explicitar a origem de cada representação', 'Ajustar a cena às condições de consulta', 'Avaliar a correspondência com as fontes de referência', 'Registrar decisões, versões e limites'];
+    R('etapa 4', 'slide 21: oito diretrizes com a formulação exata do Quadro 17, agrupamento identificado como gráfico, contextos não realizados, validação futura', q17.shown && q17.names.join('|') === Q17.join('|') && q17.grafico && q17.naoRealizadas && q17.futura, JSON.stringify({ ...q17, names: q17.names.length }));
+    await load(p, t.url('#slide-03'));
+    const obj03 = await p.evaluate(() => [...document.querySelectorAll('.stage .objtrack__title, .stage .objtrack__desc')].map((e) => e.textContent).join('|'));
+    await load(p, t.url('#slide-22'));
+    const t22 = await p.evaluate(() => ({ obj: [...document.querySelectorAll('.stage .objtrack__title, .stage .objtrack__desc')].map((e) => e.textContent).join('|'), txt: document.querySelector('.stage .s22').textContent }));
+    R('etapa 4', 'slide 22: mesmos títulos e sínteses do slide 03; objetivo geral "foi alcançado"; Quadro 14 como avaliação distinta', obj03.length > 0 && t22.obj === obj03 && /foi alcançado/.test(t22.txt) && /Avaliação distinta/.test(t22.txt) && !/%/.test(t22.txt));
+    await load(p, t.url('#slide-23'));
+    await p.keyboard.press('ArrowRight');
+    await sleep(500);
+    const t23 = await p.evaluate(() => document.querySelector('.stage .s23').textContent);
+    R('etapa 4', 'slide 23: pergunta integral, comparação entre técnicas em destaque e frase final da memória institucional', /Quais são as potencialidades e limitações/.test(t23) && /Comparar fotogrametria, escaneamento a laser, LiDAR, luz estruturada, NeRF e Gaussian Splatting/.test(t23) && /voltar a situar objetos, informações e processos no espaço em que foram apresentados/.test(t23));
+    const lang = [];
+    for (const n of ['18', '19', '20', '21', '22', '23']) {
+      await load(p, t.url(`#slide-${n}`));
+      await p.keyboard.press('Shift+ArrowRight');
+      await sleep(200);
+      const txt = await p.evaluate(() => document.querySelector('.stage .slide').textContent);
+      if (/revolucion|disruptiv|transformador|potencial ilimitado/i.test(txt)) lang.push(n);
+    }
+    R('etapa 4', 'slides 18–23: sem "revolucionário", "disruptivo", "transformador" ou "potencial ilimitado"', lang.length === 0, lang.join(','));
+
+    // ---------- cobertura de todos os slides: sem barras de rolagem internas / transbordo ----------
+    const overflow = [];
+    for (const [track, count] of [
+      ['main', 24],
+      ['appendix', 11],
+      ['lab', 3],
+    ]) {
+      const runs = [];
+      for (let i = 0; i < count; i++) {
+        runs.push([i, null]);
+        if (track === 'main' && i === 4) runs.push([i, 0], [i, 1]); // estados exclusivos do slide 05
+        if (track === 'main' && [8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 20, 22].includes(i)) runs.push([i, 0]); // estado 1 dos slides 09–15, 17–19, 21 e 23
+      }
+      for (const [i, stp] of runs) {
+        if (stp == null) await p.evaluate(([tr, idx]) => window.__deck.go(tr, idx, 0, { final: true }), [track, i]);
+        else await p.evaluate(([tr, idx, sp]) => window.__deck.go(tr, idx, sp), [track, i, stp]);
+        await sleep(30);
+        const issues = await p.evaluate(() => {
+          const stage = document.querySelector('.stage');
+          const sr = stage.getBoundingClientRect();
+          const out = [];
+          const slide = stage.querySelector('.slide');
+          for (const el of slide.querySelectorAll('*')) {
+            const cs = getComputedStyle(el);
+            if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) out.push(`rolagem interna: ${el.className}`);
+            if (cs.visibility === 'hidden' || cs.display === 'none' || el.closest('svg')) continue;
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) continue;
+            if (r.right > sr.right + 2 || r.bottom > sr.bottom + 2 || r.left < sr.left - 2 || r.top < sr.top - 2) {
+              // a imagem de um recorte (figcrop.js) é recortada pela janela .fcrop (overflow oculto); a janela é verificada
+              const clippedCrop = el.parentElement && el.parentElement.classList.contains('fcrop');
+              if (!el.closest('.slide__bleed, canvas') && !clippedCrop) out.push(`fora do palco: ${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`);
+            }
+          }
+          return [...new Set(out)].slice(0, 4);
+        });
+        const st = await state(p);
+        if (issues.length) overflow.push(`${st.track}:${st.index + 1}${stp != null ? `@${stp}` : ''} ${issues.join('; ')}`);
+      }
+    }
+    R('layout', 'todos os 38 slides (estado final) + estados iniciais dos slides 05, 09–15, 17–19, 21 e 23: sem rolagem interna nem transbordo do palco', overflow.length === 0, overflow.join(' | '));
+
+    // ---------- resoluções ----------
+    const sizes = [
+      [1366, 768],
+      [1920, 1080],
+      [2560, 1440],
+      [3840, 2160],
+      [1280, 1024],
+      [1024, 768],
+    ];
+    for (const [w, hgt] of sizes) {
+      await p.setViewportSize({ width: w, height: hgt });
+      await load(p, t.url('#lab-b'));
+      const m = await p.evaluate(() => {
+        const r = document.querySelector('.stage').getBoundingClientRect();
+        const d = document.documentElement;
+        return {
+          w: r.width,
+          h: r.height,
+          x: r.left,
+          y: r.top,
+          vw: innerWidth,
+          vh: innerHeight,
+          scroll: d.scrollWidth > d.clientWidth || d.scrollHeight > d.clientHeight || document.body.scrollHeight > innerHeight + 1,
+        };
+      });
+      const scale = Math.min(m.vw / 1920, m.vh / 1080);
+      const fits = Math.abs(m.w - 1920 * scale) < 2 && Math.abs(m.h - 1080 * scale) < 2;
+      const centered = Math.abs(m.x - (m.vw - m.w) / 2) < 2 && Math.abs(m.y - (m.vh - m.h) / 2) < 2;
+      R('resoluções', `${w}×${hgt}: palco 16:9 escalado e centralizado, sem rolagem`, fits && centered && !m.scroll, `escala ${scale.toFixed(3)}, palco ${Math.round(m.w)}×${Math.round(m.h)} em (${Math.round(m.x)}, ${Math.round(m.y)})`);
+    }
+    await p.setViewportSize({ width: 1920, height: 1080 });
+
+    // ---------- movimento reduzido ----------
+    const rctx = await newContext(browser, external, { reducedMotion: 'reduce' });
+    const rp = await newPage(rctx, errs);
+    await load(rp, t.url('#lab-a'));
+    await rp.keyboard.press('ArrowRight');
+    const dur = await rp.evaluate(() => getComputedStyle(document.querySelector('.labA [data-step="2"]')).transitionDuration);
+    R('acessibilidade', 'prefers-reduced-motion: transições de passo instantâneas', dur.split(',').every((d) => parseFloat(d) === 0), dur);
+    await rctx.close();
+
+    // ---------- apresentador (duas janelas) ----------
+    const deck = await newPage(ctx, errs);
+    await load(deck, t.url('#slide-01'));
+    const pres = await newPage(ctx, errs);
+    await pres.goto(t.url('?mode=presenter'), { waitUntil: 'load' });
+    let synced = false;
+    try {
+      await pres.waitForFunction(() => document.querySelector('.pv__status')?.classList.contains('is-ok'), null, { timeout: 6000 });
+      synced = true;
+    } catch {
+      synced = false;
+    }
+    R('apresentador', 'janela do apresentador conecta à apresentação', synced);
+    await pres.keyboard.press('ArrowRight');
+    await sleep(400);
+    R('apresentador', '→ no apresentador avança a apresentação', (await hash(deck)) === '#slide-02');
+    await deck.keyboard.press('Shift+ArrowRight'); // estado final do 02
+    await deck.keyboard.press('ArrowRight'); // slide 03
+    await sleep(400);
+    const meta = await pres.evaluate(() => document.querySelector('.pv__meta b')?.textContent || '');
+    const nextMeta = await pres.evaluate(() => document.querySelector('.pv__meta--next')?.textContent || '');
+    R('apresentador', 'apresentador acompanha a apresentação (atual e próximo)', meta.startsWith('03') && nextMeta.startsWith('04'), `${meta} | próximo: ${nextMeta}`);
+    const notesOk = await pres.evaluate(() => document.querySelector('.pv__notes')?.textContent.length > 0);
+    R('apresentador', 'notas exibidas', notesOk);
+    await pres.bringToFront(); // janelas em segundo plano têm temporizadores reduzidos
+    await pres.keyboard.press('t');
+    await sleep(2200);
+    const clock = await pres.evaluate(() => document.querySelector('.pv__clock').textContent);
+    await pres.keyboard.press('t');
+    await pres.keyboard.press('r');
+    R('apresentador', 'cronômetro inicia (T), pausa e zera (R)', clock !== '00:00' && (await pres.evaluate(() => document.querySelector('.pv__clock').textContent)) === '00:00', `marcou ${clock}`);
+    await pres.keyboard.press('b');
+    await sleep(400);
+    const black = await deck.evaluate(() => !document.querySelector('.blackout').hidden);
+    await pres.keyboard.press('b');
+    R('apresentador', 'B no apresentador aciona tela preta na apresentação', black);
+    await pres.close();
+    // tecla N abre a janela do apresentador (window.open) e ela sincroniza
+    await deck.bringToFront();
+    const [popup] = await Promise.all([ctx.waitForEvent('page', { timeout: 6000 }), deck.keyboard.press('n')]);
+    let popupOk = false;
+    try {
+      await popup.waitForFunction(() => document.querySelector('.pv__status')?.classList.contains('is-ok'), null, { timeout: 6000 });
+      popupOk = /mode=presenter/.test(popup.url());
+    } catch {
+      popupOk = false;
+    }
+    R('apresentador', 'tecla N abre o apresentador em nova janela, já sincronizado', popupOk, popup.url().replace(/^.*\//, ''));
+    await popup.close();
+    await deck.close();
+
+    // ---------- impressão ----------
+    for (const [kind2, expected] of [
+      ['preview', 5],
+      ['plan', 37], // 24 slides; o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
+      ['main', 36], // 01–23 prontos (24 pendente, fora); o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
+      ['lab', 4],
+    ]) {
+      await p.goto('about:blank');
+      await p.goto(t.url(`?print=${kind2}`), { waitUntil: 'load' });
+      await p.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 20000 });
+      const pages = await p.evaluate(() => document.querySelectorAll('.print__page').length);
+      const brokenImgs = await p.evaluate(() => [...document.querySelectorAll('.print img')].filter((i) => !i.naturalWidth).length);
+      R('impressão', `?print=${kind2}: ${expected} página(s), imagens carregadas`, pages === expected && brokenImgs === 0, `${pages} páginas, ${brokenImgs} imagens com falha`);
+    }
+
+    // ---------- erros e rede ----------
+    R('offline', 'nenhuma requisição externa (rede bloqueada fora de file://localhost)', external.length === 0, external.slice(0, 5).join(', '));
+    R('console', 'sem erros de console, de página ou de requisição', errs.length === 0, errs.slice(0, 5).join(' | '));
+    // requisições canceladas pela navegação: confirma que os arquivos existem em dist/
+    const uniq = [...new Set(aborted.splice(0))];
+    const missing = uniq.filter((u) => {
+      // arquivo único: nenhuma requisição a arquivo deveria existir além do próprio HTML
+      if (t.kind === 'standalone') return !u.startsWith('data:');
+      const rel = decodeURIComponent(u.replace(t.base.replace(/index\.html$/, ''), '').split(/[?#]/)[0]);
+      return !existsSync(resolve(ROOT, 'dist', rel));
+    });
+    R('console', 'pré-carregamentos cancelados pela navegação apontam para arquivos existentes', missing.length === 0, `${uniq.length} cancelados${missing.length ? `; ausentes: ${missing.slice(0, 3).join(', ')}` : ''}`);
+  } catch (e) {
+    R('execução', 'exceção durante os testes', false, e.stack || e.message);
+  } finally {
+    await ctx.close();
+    await t.close();
+  }
+}
+
+const browser = await launch();
+for (const kind of targets) await runTarget(browser, kind);
+await browser.close();
+
+const failed = results.filter((r) => !r.ok);
+mkdirSync(resolve(ROOT, 'logs'), { recursive: true });
+writeFileSync(resolve(ROOT, 'logs', 'test-report.json'), JSON.stringify({ date: new Date().toISOString(), targets, total: results.length, failed: failed.length, results }, null, 2));
+console.log(`\n${results.length - failed.length}/${results.length} verificações aprovadas${failed.length ? ` — ${failed.length} falha(s)` : ''}. Relatório: logs/test-report.json`);
+process.exit(failed.length ? 1 : 0);

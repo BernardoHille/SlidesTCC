@@ -1,0 +1,56 @@
+/* ============ Impressão / exportação PDF ============ */
+.print-mode,
+.print-mode body {
+  overflow: visible;
+  height: auto;
+  background: #fff;
+}
+.print {
+  width: 1920px;
+}
+.print__page {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+.print__page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+.print__empty {
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+}
+.print-mode .controls,
+.print-mode .overlay,
+.print-mode .afig__zoom,
+.print-mode .cmp__toolbar,
+.print-mode .lvideo__btn,
+.print-mode .labC__picker,
+.print-mode .labB__sets {
+  display: none !important;
+}
+.print-mode [data-step] {
+  transition: none !important;
+}
+.slide.is-print-staged [data-step]:not(.is-shown) {
+  visibility: hidden;
+}
+
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    width: 1920px;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

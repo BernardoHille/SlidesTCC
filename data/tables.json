@@ -1,0 +1,451 @@
+{
+  "sourcePdf": "TCC - Bernardo de CLC Hille.pdf",
+  "tables": [
+    {
+      "number": 1,
+      "pdfPage": 96,
+      "title": "INDICADORES DE AQUISIÇÃO E PROCESSAMENTO DAS IMAGENS PANORÂMICAS",
+      "columns": [
+        "Indicador",
+        "Valor"
+      ],
+      "rows": [
+        [
+          "Tomadas 360°",
+          "270"
+        ],
+        [
+          "Imagens fisheye registradas",
+          "540 de 540 (100%)"
+        ],
+        [
+          "Imagens registradas por lente",
+          "270 de 270 em cada série"
+        ],
+        [
+          "Pontos da reconstrução esparsa",
+          "501.670"
+        ],
+        [
+          "Observações usadas no cálculo da reprojeção",
+          "1.386.052"
+        ],
+        [
+          "Erro de reprojeção médio e mediano",
+          "1,162 px e 0,894 px"
+        ],
+        [
+          "Duração do alinhamento",
+          "3 min 37 s"
+        ],
+        [
+          "Pontos da nuvem densa ao término da etapa",
+          "15.430.252"
+        ],
+        [
+          "Tempo da reconstrução densa",
+          "1 h 45 min 30 s"
+        ]
+      ],
+      "source": "elaborado pelo autor com base nos registros de aquisição e processamento (2026).",
+      "section": "4.2 RESULTADOS DA AQUISIÇÃO E PREPARAÇÃO DOS DADOS",
+      "printedPage": 95,
+      "id": "tabela-01",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    },
+    {
+      "number": 2,
+      "pdfPage": 99,
+      "title": "DURAÇÃO E CONTAGEM DAS RECONSTRUÇÕES DE TREINAMENTO",
+      "columns": [
+        "Treinamento",
+        "Duração",
+        "Gaussianas no PLY"
+      ],
+      "rows": [
+        [
+          "30.000 iterações, preliminar",
+          "6 h 19 min",
+          "2.990.298"
+        ],
+        [
+          "30.000 iterações, comparativo",
+          "Não determinada",
+          "2.984.684"
+        ],
+        [
+          "60.000 iterações",
+          "Não determinada",
+          "2.995.006"
+        ],
+        [
+          "120.000 iterações",
+          "Não determinada",
+          "2.998.382"
+        ]
+      ],
+      "source": "dados dos treinamentos e inspeção dos modelos exportados (2026).",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "printedPage": 98,
+      "id": "tabela-02",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    },
+    {
+      "number": 3,
+      "pdfPage": 105,
+      "title": "RECONSTRUÇÕES OBTIDAS NO TREINAMENTO, NO TRATAMENTO E NA EXPORTAÇÃO",
+      "columns": [
+        "Registro",
+        "Gaussianas",
+        "Tamanho (MB)"
+      ],
+      "rows": [
+        [
+          "Reconstrução preliminar, 30.000 iterações (PLY)",
+          "2.990.298",
+          "741,6"
+        ],
+        [
+          "Reconstrução selecionada, 60.000 iterações (PLY)",
+          "2.995.006",
+          "742,8"
+        ],
+        [
+          "Modelo tratado no SuperSplat (PLY)",
+          "2.994.965",
+          "742,8"
+        ],
+        [
+          "Exportação para visualização web (SOG v2 de arquivo único)",
+          "2.994.965",
+          "45,7"
+        ]
+      ],
+      "source": "elaborado pelo autor a partir dos registros de treinamento, tratamento e exportação da reconstrução (2026).",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "printedPage": 104,
+      "id": "tabela-03",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    },
+    {
+      "number": 4,
+      "pdfPage": 106,
+      "title": "NÍVEIS DE DETALHE NO CONJUNTO STREAMED SOG",
+      "columns": [
+        "Nível",
+        "Gaussianas",
+        "Redução (%)",
+        "Blocos",
+        "Tamanho (MB)"
+      ],
+      "rows": [
+        [
+          "LOD 0",
+          "2.994.965",
+          "0",
+          "11",
+          "71,6"
+        ],
+        [
+          "LOD 1",
+          "1.497.483",
+          "50",
+          "6",
+          "36,5"
+        ],
+        [
+          "LOD 2",
+          "748.741",
+          "75",
+          "3",
+          "18,1"
+        ],
+        [
+          "LOD 3",
+          "299.497",
+          "90",
+          "1",
+          "6,7"
+        ]
+      ],
+      "source": "elaborado pelo autor com base nos registros de preparação do Streamed SOG (2026).",
+      "section": "4.4 RESULTADOS DA OTIMIZAÇÃO E PUBLICAÇÃO WEB",
+      "printedPage": 105,
+      "id": "tabela-04",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    },
+    {
+      "number": 5,
+      "pdfPage": 108,
+      "title": "PSNR EM RELAÇÃO AO LOD 0 POR VISTA E ESTRATÉGIA",
+      "columns": [
+        "Vista",
+        "Nível",
+        "Uniforme (dB)",
+        "Adaptativa (dB)"
+      ],
+      "rows": [
+        [
+          "Visão geral",
+          "LOD 1",
+          "36,21",
+          "33,83"
+        ],
+        [
+          "Visão geral",
+          "LOD 2",
+          "32,26",
+          "30,07"
+        ],
+        [
+          "Visão geral",
+          "LOD 3",
+          "29,03",
+          "26,93"
+        ],
+        [
+          "Fundo dos painéis",
+          "LOD 1",
+          "38,84",
+          "36,63"
+        ],
+        [
+          "Fundo dos painéis",
+          "LOD 2",
+          "31,84",
+          "30,64"
+        ],
+        [
+          "Fundo dos painéis",
+          "LOD 3",
+          "28,91",
+          "28,00"
+        ]
+      ],
+      "source": "elaborado pelo autor com base nas renderizações e nos registros de cálculo do PSNR (2026).",
+      "section": "4.4 RESULTADOS DA OTIMIZAÇÃO E PUBLICAÇÃO WEB",
+      "printedPage": 107,
+      "id": "tabela-05",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    },
+    {
+      "number": 6,
+      "pdfPage": 139,
+      "title": "SÍNTESE QUANTITATIVA DA PRODUÇÃO PARA A DOCUMENTAÇÃO DA EXPOSIÇÃO",
+      "columns": [
+        "Categoria",
+        "Produto ou indicador",
+        "Quantidade"
+      ],
+      "rows": [
+        [
+          "Documentação espacial",
+          "Exposição registrada e área aproximada",
+          "1 exposição · 100 m²"
+        ],
+        [
+          "Aquisição",
+          "Tomadas panorâmicas e arquivos correspondentes",
+          "270 tomadas · 270 INSP e 270 DNG"
+        ],
+        [
+          "Aquisição",
+          "Fotografias complementares de detalhe",
+          "211"
+        ],
+        [
+          "Preparação de referência",
+          "Imagens fisheye registradas no alinhamento",
+          "540"
+        ],
+        [
+          "Preparação de referência",
+          "Mapas geométricos gerados",
+          "540 de normais · 540 de profundidade relativa"
+        ],
+        [
+          "Reconstrução",
+          "Reconstruções obtidas nos treinamentos",
+          "4, com 1 selecionado"
+        ],
+        [
+          "Reconstrução",
+          "Gaussianas do modelo tratado para publicação",
+          "2.994.965"
+        ],
+        [
+          "Publicação",
+          "Representações derivadas da cena",
+          "1 SOG único e 1 Streamed SOG"
+        ],
+        [
+          "Publicação",
+          "Níveis de detalhe e blocos do conjunto progressivo",
+          "4 níveis · 21 blocos"
+        ],
+        [
+          "Inspeção",
+          "Itens publicados",
+          "113 em 27 módulos"
+        ],
+        [
+          "Inspeção",
+          "Modelos GLB únicos",
+          "109 em 26 módulos"
+        ],
+        [
+          "Inspeção",
+          "Modelos estáticos e animados",
+          "95 estáticos · 14 animados"
+        ],
+        [
+          "Produção dos GLB",
+          "Modelagem por referências fotográficas e scripts",
+          "32"
+        ],
+        [
+          "Produção dos GLB",
+          "Suportes gráficos gerados diretamente por scripts",
+          "4"
+        ],
+        [
+          "Produção dos GLB",
+          "Classificação individual da técnica incompleta",
+          "73"
+        ],
+        [
+          "Conteúdo visual",
+          "Imagens do microscópio digital",
+          "4"
+        ],
+        [
+          "Conteúdo educativo",
+          "Clipes tridimensionais",
+          "14 em 11 módulos"
+        ],
+        [
+          "Conteúdo educativo",
+          "Textos de inspeção e introduções",
+          "113 itens com texto · 15 introduções"
+        ],
+        [
+          "Conteúdo educativo",
+          "Faixas de narração e duração total",
+          "125 em 24 módulos · 1 h 15 min 39 s"
+        ],
+        [
+          "Conteúdo educativo",
+          "Itens com marcadores explicativos",
+          "7 itens · 29 marcadores"
+        ],
+        [
+          "Ambiente interativo",
+          "Aplicação e destinos da visita guiada",
+          "1 aplicação · 27 destinos"
+        ],
+        [
+          "Ambiente interativo",
+          "Organização da inspeção",
+          "15 catálogos · 12 conjuntos diretos"
+        ]
+      ],
+      "source": "elaborado pelo autor com base no levantamento, nos resultados de processamento e na inspeção da aplicação publicada (2026).",
+      "section": "4.8 SÍNTESE DA PRODUÇÃO E DOS TEMPOS DE DESENVOLVIMENTO",
+      "printedPage": 138,
+      "id": "tabela-06",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    },
+    {
+      "number": 7,
+      "pdfPage": 141,
+      "title": "TEMPOS DE AQUISIÇÃO, PROCESSAMENTO E DESENVOLVIMENTO DO ARTEFATO",
+      "columns": [
+        "Atividade",
+        "Tempo ou período",
+        "Natureza da informação"
+      ],
+      "rows": [
+        [
+          "Captura panorâmica",
+          "28 out. · cerca de 2 h 20 min",
+          "Intervalo entre as tomadas extremas"
+        ],
+        [
+          "Captura complementar de detalhe",
+          "28 out. · 13 min 37 s",
+          "Intervalo entre as fotografias extremas"
+        ],
+        [
+          "Importação e separação por lente",
+          "2 min 33 s",
+          "Intervalo registrado da operação"
+        ],
+        [
+          "Alinhamento de referência",
+          "3 min 37 s",
+          "Duração registrada"
+        ],
+        [
+          "Reconstrução densa intermediária",
+          "1 h 45 min 30 s",
+          "Duração registrada"
+        ],
+        [
+          "Geração de mapas geométricos",
+          "20 min 26 s",
+          "Duração registrada"
+        ],
+        [
+          "Preparação completa de referência",
+          "29 out. · 2 h 12 min 17 s",
+          "Intervalo entre importação e encerramento"
+        ],
+        [
+          "Ensaios dos estados intermediários",
+          "24 min 15 s e 2 h 4 min 47 s",
+          "Durações registradas para 7.008 e 12.682 iterações"
+        ],
+        [
+          "Treinamento preliminar de 30.000 iterações",
+          "6 h 19 min",
+          "Duração registrada"
+        ],
+        [
+          "Reconstrução escolhida e disponibilização da cena",
+          "2 a 15 nov.",
+          "Marcos de conclusão, tratamento e publicação"
+        ],
+        [
+          "Ambiente web e integração dos módulos",
+          "3 a 16 nov.",
+          "Marcos da implementação e da integração"
+        ],
+        [
+          "Integração de modelos e narrações",
+          "4 a 16 nov.",
+          "Marcos dos primeiros e dos últimos módulos"
+        ],
+        [
+          "Demonstrações e inspeções documentadas",
+          "16 a 26 nov.",
+          "Período das sessões registradas"
+        ],
+        [
+          "Sessão de demonstração e inspeção de 16 nov.",
+          "13 min 17 s",
+          "Intervalo documentado de uma sessão"
+        ],
+        [
+          "Da captura à auditoria final",
+          "28 out. a 26 nov. de 2026 · 29 dias",
+          "Intervalo entre marcos da produção e avaliação"
+        ]
+      ],
+      "source": "elaborado pelo autor com base nos metadados das fotografias e nos registros de execução, desenvolvimento e avaliação (2026).",
+      "section": "4.8 SÍNTESE DA PRODUÇÃO E DOS TEMPOS DE DESENVOLVIMENTO",
+      "printedPage": 140,
+      "id": "tabela-07",
+      "extraction": "transcrição manual verificada automaticamente contra o texto da página"
+    }
+  ]
+}

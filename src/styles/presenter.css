@@ -1,0 +1,221 @@
+/* ============ Janela do apresentador (layout fluido, não escalado) ============ */
+.presenter-mode,
+.presenter-mode body {
+  background: #0f1713;
+  color: #e9e6dd;
+  overflow: hidden;
+}
+.pv {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  grid-template-areas:
+    'head head'
+    'current aside'
+    'notes aside'
+    'foot foot';
+  gap: 14px 20px;
+  padding: 16px 20px;
+  font-size: 16px;
+}
+.pv__head {
+  grid-area: head;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #a7b0a3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.pv__section {
+  display: flex;
+  gap: 14px;
+}
+.pv__track {
+  color: var(--c-yellow);
+}
+.pv__status {
+  color: #e0a35a;
+}
+.pv__status.is-ok {
+  color: #8fc29d;
+}
+.pv__current {
+  grid-area: current;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.pv__screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  outline: 1px solid rgba(232, 229, 220, 0.12);
+}
+.pv__current .pv__screen {
+  max-height: 100%;
+  width: auto;
+  align-self: flex-start;
+  height: 100%;
+}
+.pv__screen > .slide {
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.pv__meta {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: #b8c0b4;
+  font-size: 15px;
+}
+.pv__meta b {
+  color: #f2efe6;
+  font-weight: 600;
+}
+.pv__aside {
+  grid-area: aside;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
+.pv__timer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(232, 229, 220, 0.14);
+}
+.pv__clock {
+  font-family: var(--font-text);
+  font-size: 64px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.is-over-target .pv__clock {
+  color: var(--c-yellow);
+}
+.is-over-max .pv__clock {
+  color: #ef7d5e;
+}
+.pv__timer-controls {
+  display: flex;
+  gap: 8px;
+}
+.pv__bar {
+  position: relative;
+  height: 8px;
+  background: rgba(232, 229, 220, 0.12);
+}
+.pv__bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #8fc29d;
+}
+.is-over-target .pv__bar-fill {
+  background: var(--c-yellow);
+}
+.is-over-max .pv__bar-fill {
+  background: #ef7d5e;
+}
+.pv__bar-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: #e9e6dd;
+}
+.pv__bar-mark--target {
+  left: var(--target);
+}
+.pv__bar-mark--max {
+  right: 0;
+}
+.pv__planned {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  color: #a7b0a3;
+}
+.pv__planned .is-late {
+  color: #ef7d5e;
+}
+.pv__planned .is-early {
+  color: #8fc29d;
+}
+.pv__next {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pv__meta--next {
+  font-size: 14px;
+}
+.pv__end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #8f998b;
+}
+.pv__label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f998b;
+}
+.pv__notes-wrap {
+  grid-area: notes;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.pv__notes {
+  overflow: auto;
+  padding: 14px 16px;
+  background: #16211b;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.pv__notes p + p {
+  margin-top: 10px;
+}
+.pv__foot {
+  grid-area: foot;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pv__controls {
+  display: flex;
+  gap: 8px;
+}
+.pv button {
+  padding: 9px 16px;
+  border: 1px solid rgba(232, 229, 220, 0.25);
+  background: transparent;
+  color: #e9e6dd;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pv button.is-primary {
+  border-color: var(--c-yellow);
+  color: var(--c-yellow);
+}
+.pv__hint {
+  color: #7f8a7b;
+  font-size: 13px;
+}
+.presenter-mode.is-black .pv__current .pv__screen {
+  outline: 3px solid #000;
+  opacity: 0.4;
+}

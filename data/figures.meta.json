@@ -1,0 +1,1034 @@
+{
+ "about": "Curadoria manual das 96 figuras do PDF definitivo. Mesclada por scripts/build-figures-manifest.py com data/figures.extraction.json e data/crops.json para gerar data/figures.json. As descrições parafraseiam a legenda, a fonte e o texto do TCC; não acrescentam resultados. `uses` aponta slides candidatos (s01–s24, a1–a11), sem decisão final de roteiro; para os slides 01–23 já produzidos, registra o uso efetivo. `panels` descreve a composição interna conforme a legenda/fonte ou a inspeção visual da extração.",
+ "categories": [
+  "Fundamentação museológica",
+  "Fundamentação tecnológica",
+  "Exposição física",
+  "Método",
+  "Captura fotográfica",
+  "Preparação dos dados",
+  "Algoritmos e estimativas geométricas",
+  "Reconstrução",
+  "Comparação de treinamentos",
+  "Otimização e LOD",
+  "Modelagem complementar",
+  "Arquitetura web",
+  "Interface e navegação",
+  "Inspeção dos objetos",
+  "Animações",
+  "Avaliação documental",
+  "Comparações entre realidade e reconstrução"
+ ],
+ "categoryNote": "\"Método\" foi acrescentada à lista sugerida no briefing para a Figura 20 (frentes de desenvolvimento), que não se enquadra nas demais.",
+ "figures": [
+  {
+   "n": 1,
+   "category": "Reconstrução",
+   "description": "Vista geral da reconstrução da Exposição Didática de Solos em duas representações lado a lado: a cena renderizada e a mesma vista exibida como pontos.",
+   "panels": "2 vistas (renderizada; por pontos), mesmo enquadramento",
+   "uses": [
+    "s05",
+    "s11"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 2,
+   "category": "Fundamentação museológica",
+   "description": "Sala expositiva do Museu Nacional de Belas Artes, exemplo de exposição física tradicional.",
+   "panels": null,
+   "uses": [
+    "s04"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 3,
+   "category": "Fundamentação museológica",
+   "description": "Visita guiada com mediação humana no Museu Histórico e Geográfico de Poços de Caldas.",
+   "panels": null,
+   "uses": [
+    "s04"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 4,
+   "category": "Fundamentação museológica",
+   "description": "Painel interpretativo “Lunar Soil”, exemplo de dispositivo interpretativo em exposição.",
+   "panels": null,
+   "uses": [
+    "s04"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 5,
+   "category": "Fundamentação museológica",
+   "description": "Interface do acervo digital do Museu do Ipiranga, exemplo de acervo digital planejado.",
+   "panels": null,
+   "uses": [
+    "s04",
+    "s06"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 6,
+   "category": "Fundamentação museológica",
+   "description": "Exposição “Do Cosmos a Nós”, do Museu do Amanhã.",
+   "panels": null,
+   "uses": [
+    "s04"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 7,
+   "category": "Fundamentação tecnológica",
+   "description": "Nuvem de pontos obtida por digitalização 3D de um ambiente interno.",
+   "panels": null,
+   "uses": [
+    "s05"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 8,
+   "category": "Fundamentação tecnológica",
+   "description": "Mesa de chá de Carlo Bugatti (c. 1907) digitalizada como modelo tridimensional pelo Cleveland Museum of Art.",
+   "panels": null,
+   "uses": [
+    "s04",
+    "s05"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 9,
+   "category": "Fundamentação tecnológica",
+   "description": "Digitalização por luz estruturada de uma máscara histórica e a malha resultante, reunidas para comparar aquisição e modelo.",
+   "panels": "(a) aquisição com luz estruturada; (b) modelo em malha",
+   "uses": [
+    "s05"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 10,
+   "category": "Fundamentação tecnológica",
+   "description": "Modelo 3D com a reconstrução digital do Fortim de Santo Antônio.",
+   "panels": null,
+   "uses": [
+    "s05"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 11,
+   "category": "Fundamentação tecnológica",
+   "description": "Modelo 3D de fóssil de Protocyon pertencente ao Museu de Ciências Naturais da UFPR.",
+   "panels": null,
+   "uses": [
+    "s04",
+    "s05"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 12,
+   "category": "Fundamentação tecnológica",
+   "description": "Esquema das etapas da reconstrução tridimensional por Gaussian Splatting, adaptado de CoVince com tradução do autor.",
+   "panels": "esquema único com etapas sequenciais",
+   "uses": [
+    "s05",
+    "lab-a"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 13,
+   "category": "Fundamentação tecnológica",
+   "description": "Modelo em Gaussian Splatting de terceiros: cena renderizada à esquerda e nuvem de pontos e gaussianas à direita.",
+   "panels": "2 vistas (renderizada; pontos e gaussianas)",
+   "uses": [
+    "s05"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 14,
+   "category": "Fundamentação tecnológica",
+   "description": "Cena “Roc Spreading Its Wings” no SuperSplat: aparência da reconstrução e sua representação de colisão.",
+   "panels": "(a) cena renderizada; (b) colisão sobreposta",
+   "uses": [
+    "s05",
+    "s06"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 15,
+   "category": "Fundamentação tecnológica",
+   "description": "Tour virtual do Smithsonian National Museum of Natural History com menu lateral, pontos de interesse e mapa de orientação (navegação híbrida).",
+   "panels": null,
+   "uses": [
+    "s06"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 16,
+   "category": "Fundamentação tecnológica",
+   "description": "Aplicação web “3D Gaussian Splat Statues” (PlayCanvas) integrando Gaussian Splatting e painel informativo sobre a escultura Narciso.",
+   "panels": null,
+   "uses": [
+    "s06"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 17,
+   "category": "Fundamentação tecnológica",
+   "description": "Mapa de orientação com indicação de localização no tour virtual da exposição “Fruturos — Tempos Amazônicos”, do Museu do Amanhã.",
+   "panels": null,
+   "uses": [
+    "s06"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 18,
+   "category": "Fundamentação tecnológica",
+   "description": "Topsham Museum Virtual Tour com camada de informação (texto, áudio e BSL) sobreposta ao espaço tridimensional.",
+   "panels": null,
+   "uses": [
+    "s06"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 19,
+   "category": "Exposição física",
+   "description": "Duas fotografias institucionais das áreas de circulação e das bancadas da Exposição Didática de Solos (Silva et al., 2026, p. 9).",
+   "panels": "2 fotografias",
+   "uses": [
+    "s02",
+    "s08"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 20,
+   "category": "Método",
+   "description": "Diagrama das frentes de desenvolvimento do artefato e de sua integração, elaborado com base no fluxo da pesquisa e no roteiro institucional.",
+   "panels": "diagrama vetorial (renderizado a 400 dpi)",
+   "uses": [
+    "s07",
+    "s16"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 21,
+   "category": "Captura fotográfica",
+   "description": "Imagem fisheye de uma das lentes da Insta360 X5, separada por lente no Spirula Studio.",
+   "panels": null,
+   "uses": [
+    "s09"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 22,
+   "category": "Captura fotográfica",
+   "description": "Câmera Insta360 X5 posicionada em um ponto de captura durante o levantamento.",
+   "panels": null,
+   "uses": [
+    "s09",
+    "s20"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 23,
+   "category": "Preparação dos dados",
+   "description": "Diagrama da sequência de preparação no Spirula Studio: Frames, Masks, Features, Matching, Mapping, Align, Dense point cloud, Depth e Finishing.",
+   "panels": "diagrama sequencial",
+   "uses": [
+    "s10",
+    "a3"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 24,
+   "category": "Preparação dos dados",
+   "description": "Captura da interface do Spirula Studio com a configuração da câmera e da estimativa geométrica.",
+   "panels": null,
+   "uses": [
+    "s10",
+    "a3"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 25,
+   "category": "Preparação dos dados",
+   "description": "Pré-visualização das imagens fisheye do levantamento no Spirula Studio.",
+   "panels": null,
+   "uses": [
+    "s09",
+    "s10"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 26,
+   "category": "Algoritmos e estimativas geométricas",
+   "description": "Demonstração complementar de segmentação com o SAM 3 sobre uma fotografia do levantamento (fotografia, máscara e sobreposição). Não representa o processamento final, no qual a geração de máscaras ficou desativada.",
+   "panels": "(a) fotografia; (b) máscara; (c) sobreposição",
+   "uses": [
+    "s10"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 27,
+   "category": "Algoritmos e estimativas geométricas",
+   "description": "Matriz de correspondências e feições detectadas em duas imagens fisheye no Spirula Studio.",
+   "panels": "matriz e par de imagens",
+   "uses": [
+    "s10"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 28,
+   "category": "Algoritmos e estimativas geométricas",
+   "description": "Fotografia fisheye e as estimativas da mesma vista: profundidade relativa e normais.",
+   "panels": "(a) fotografia; (b) profundidade relativa; (c) normais",
+   "uses": [
+    "s10"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 29,
+   "category": "Reconstrução",
+   "description": "Captura ilustrativa, de 25 nov. 2026, dos controles de treinamento disponíveis no Spirula Studio; não registra os valores dos ensaios.",
+   "panels": null,
+   "uses": [
+    "a4"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 30,
+   "category": "Reconstrução",
+   "description": "Diagrama do fluxo da reconstrução e da preparação para publicação.",
+   "panels": "diagrama de fluxo",
+   "uses": [
+    "s11",
+    "s12"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 31,
+   "category": "Modelagem complementar",
+   "description": "Páginas do roteiro institucional usadas como referência para a Caixa 1 e para a maquete da voçoroca (fotografias de Daniel Treml de Lima).",
+   "panels": "(a) Caixa 1 — rocha não alterada; (b) maquete da voçoroca (recortes do roteiro)",
+   "uses": [
+    "s13"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 32,
+   "category": "Modelagem complementar",
+   "description": "Diagrama do fluxo da modelagem complementar dos objetos expositivos.",
+   "panels": "diagrama de fluxo",
+   "uses": [
+    "s13"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 33,
+   "category": "Modelagem complementar",
+   "description": "Marcação inicial e refinamento dos contornos na bandeja de granito sobre fotografia do roteiro.",
+   "panels": "(a) marcação inicial; (b) contornos refinados",
+   "uses": [
+    "s13"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 34,
+   "category": "Modelagem complementar",
+   "description": "Conferência das máscaras das amostras de rochas sedimentares sobre fotografia do roteiro.",
+   "panels": null,
+   "uses": [
+    "s13"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 35,
+   "category": "Modelagem complementar",
+   "description": "Sequência da silhueta fotográfica ao modelo 3D da Caixa 1.",
+   "panels": "(a) fotografia com contorno; (b–d) etapas do modelo",
+   "uses": [
+    "s13"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 36,
+   "category": "Modelagem complementar",
+   "description": "Projeção e mapas de material da rocha da Caixa 1, com cor derivada de fotografia do roteiro.",
+   "panels": "(a) cobertura da projeção; (b) atlas de cor; (c) normais; (d) oclusão ambiental",
+   "uses": [
+    "s13",
+    "a1"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 37,
+   "category": "Modelagem complementar",
+   "description": "Ajuste de câmera, retificação e geração de relevo no Horizonte A.",
+   "panels": "(a) ajuste sobre o roteiro; (b) fotografia retificada; (c–d) relevo gerado",
+   "uses": [
+    "s13"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 38,
+   "category": "Modelagem complementar",
+   "description": "Ajuste da perspectiva e modelagem do relevo da maquete da voçoroca.",
+   "panels": "perspectiva (a–b) e relevo (a–d), conforme a fonte",
+   "uses": [
+    "s13"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 39,
+   "category": "Arquitetura web",
+   "description": "Esquema da arquitetura do ambiente web interativo.",
+   "panels": "arquivos publicados na Vercel → navegador (interface React; visualizador PlayCanvas/SuperSplat; inspeção GLB)",
+   "uses": [
+    "s14"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 40,
+   "category": "Otimização e LOD",
+   "description": "Esquema da inicialização e do refinamento progressivo da representação espacial em Streamed SOG.",
+   "panels": "índice espacial → preparação da sala (LOD 3) → entrada liberada → refinamento entre LOD 0–3",
+   "uses": [
+    "s12"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 41,
+   "category": "Interface e navegação",
+   "description": "Colisão voxelizada (seção com cápsula esquemática) e conferência da sobreposição com a reconstrução no Ciclo do Nitrogênio.",
+   "panels": "seção esquemática + capturas na mesma pose",
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 42,
+   "category": "Interface e navegação",
+   "description": "Esquema da seleção de um volume orientado e da projeção do contorno de destaque.",
+   "panels": null,
+   "uses": [
+    "s14"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 43,
+   "category": "Interface e navegação",
+   "description": "Volume de interação e contorno amarelo de destaque no Ciclo do Nitrogênio, na interface de visita e na ferramenta de calibração.",
+   "panels": "3 capturas",
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 44,
+   "category": "Interface e navegação",
+   "description": "Contornos da planta e grade caminhável derivada da colisão.",
+   "panels": "2 vistas",
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 45,
+   "category": "Interface e navegação",
+   "description": "Percurso calculado da entrada ao módulo Ciclo do Nitrogênio com a grade e o algoritmo de navegação do protótipo.",
+   "panels": "3 vistas",
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 46,
+   "category": "Inspeção dos objetos",
+   "description": "Esquema do encadeamento entre seleção espacial, inspeção e conteúdo educativo.",
+   "panels": "esquema em 2 partes",
+   "uses": [
+    "s14",
+    "s15"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 47,
+   "category": "Animações",
+   "description": "Visualização da sincronização entre narração, texto e clipe no aquário com cobertura vegetal (módulo Erosão Eólica do Solo).",
+   "panels": "linha do tempo",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 48,
+   "category": "Otimização e LOD",
+   "description": "Fluxograma dos critérios do controle automático de qualidade gráfica (janela de medição, comparação com a meta e ajustes de orçamento ou resolução).",
+   "panels": "fluxograma de decisão (medição, comparação com a meta, ações)",
+   "uses": [
+    "s12"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 49,
+   "category": "Comparações entre realidade e reconstrução",
+   "description": "Exemplo do procedimento de comparação visual: fotografia de referência e captura da aplicação com marcação e ampliação da região de interesse.",
+   "panels": "fotografia, captura e ampliações",
+   "uses": [
+    "s17"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 50,
+   "category": "Exposição física",
+   "description": "Fotografias do autor dos setores da Exposição Didática de Solos registrados no levantamento.",
+   "panels": "2 fotografias",
+   "uses": [
+    "s08",
+    "s21",
+    "s22"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 51,
+   "category": "Captura fotográfica",
+   "description": "Perda de definição e irregularidades de contorno em um ensaio preliminar com captura automática.",
+   "panels": null,
+   "uses": [
+    "s09"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 52,
+   "category": "Captura fotográfica",
+   "description": "Par de imagens fisheye de uma mesma tomada do levantamento 360°, separadas por lente.",
+   "panels": "2 imagens (uma por lente)",
+   "uses": [
+    "s09",
+    "s22"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 53,
+   "category": "Preparação dos dados",
+   "description": "Vista elaborada pelo autor com as posições estimadas das câmeras e os pontos da reconstrução esparsa.",
+   "panels": null,
+   "uses": [
+    "s10"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 54,
+   "category": "Preparação dos dados",
+   "description": "Nuvem esparsa e posições estimadas das câmeras na interface do Spirula Studio.",
+   "panels": null,
+   "uses": [
+    "s10"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 55,
+   "category": "Preparação dos dados",
+   "description": "Nuvem densa intermediária e posições das imagens no Spirula Studio.",
+   "panels": null,
+   "uses": [
+    "s10",
+    "s20"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 56,
+   "category": "Reconstrução",
+   "description": "Mesma vista renderizada dos checkpoints preservados de 6.000, 12.000 e 30.000 iterações, com câmera e resolução fixas.",
+   "panels": "(a) 6.000; (b) 12.000; (c) 30.000 iterações — mesma câmera",
+   "uses": [
+    "s11",
+    "a4"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 57,
+   "category": "Reconstrução",
+   "description": "Gráfico das quantidades de gaussianas observadas durante o ensaio preliminar (valores arredondados).",
+   "panels": "gráfico",
+   "uses": [
+    "s11",
+    "a6"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 58,
+   "category": "Comparação de treinamentos",
+   "description": "Aparência geral da exposição na fotografia de referência e nas renderizações de 30.000, 60.000 e 120.000 iterações, no mesmo enquadramento.",
+   "panels": "(a) fotografia; (b) 30k; (c) 60k; (d) 120k",
+   "uses": [
+    "s11",
+    "s22",
+    "a5",
+    "lab-b"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 59,
+   "category": "Comparação de treinamentos",
+   "description": "Detalhe expositivo na fotografia de referência e nas três reconstruções.",
+   "panels": "(a) fotografia; (b) 30k; (c) 60k; (d) 120k",
+   "uses": [
+    "s11",
+    "a5",
+    "lab-b"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 60,
+   "category": "Comparação de treinamentos",
+   "description": "Textos e contornos de um painel na fotografia de referência e nas três reconstruções.",
+   "panels": "(a) fotografia; (b) 30k; (c) 60k; (d) 120k",
+   "uses": [
+    "s11",
+    "a5",
+    "lab-b"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 61,
+   "category": "Comparação de treinamentos",
+   "description": "Recortes correspondentes com irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações, em duas regiões.",
+   "panels": "2 regiões × (60k; 120k)",
+   "uses": [
+    "s11",
+    "a5",
+    "lab-b"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 62,
+   "category": "Reconstrução",
+   "description": "Modelo de 60.000 iterações durante o tratamento no SuperSplat, com a faixa de contagem de gaussianas ampliada.",
+   "panels": "captura + ampliação da contagem",
+   "uses": [
+    "s11",
+    "s12",
+    "s20"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 63,
+   "category": "Comparações entre realidade e reconstrução",
+   "description": "Comparação visual aproximada entre fotografia e renderização da base tratada na região da coleção de perfis de solo.",
+   "panels": "(a) fotografia; (b) modelo tratado — enquadramentos diferentes",
+   "uses": [
+    "s11"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 64,
+   "category": "Otimização e LOD",
+   "description": "Vista geral da exposição renderizada nos quatro níveis de detalhe do ensaio de simplificação.",
+   "panels": "(a) LOD 0; (b) LOD 1; (c) LOD 2; (d) LOD 3",
+   "uses": [
+    "s12",
+    "a6"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 65,
+   "category": "Otimização e LOD",
+   "description": "Recorte equivalente da vista geral nos quatro níveis publicados (renderizações de 960 × 540 px, redução uniforme).",
+   "panels": "LOD 0 a LOD 3 com quantidade de gaussianas",
+   "uses": [
+    "s12",
+    "a6"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 66,
+   "category": "Otimização e LOD",
+   "description": "Recortes equivalentes comparando as estratégias de redução no LOD 3.",
+   "panels": "(a) redução uniforme; (b) redução adaptativa",
+   "uses": [
+    "s12",
+    "a7"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 67,
+   "category": "Modelagem complementar",
+   "description": "Registros da modelagem complementar da maquete da voçoroca.",
+   "panels": "(a) fotografia do levantamento; (b) sobreposição; (c) renderização",
+   "uses": [
+    "s13"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 68,
+   "category": "Animações",
+   "description": "Estados das animações de deslizamento e de inundação em visualizador de teste.",
+   "panels": "(a–c) encosta em 0, 10 e 24 s; (d–f) plano em 0, 10 e 24 s",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 69,
+   "category": "Interface e navegação",
+   "description": "Tela inicial da aplicação publicada com a visita disponível.",
+   "panels": null,
+   "uses": [
+    "s14",
+    "s21",
+    "s24"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 70,
+   "category": "Interface e navegação",
+   "description": "Estados da interface durante a preparação inicial da visita, em sessão sem cache, com ampliação do indicador.",
+   "panels": "(a) preparação em curso; (b) visita liberada",
+   "uses": [
+    "s12",
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 71,
+   "category": "Interface e navegação",
+   "description": "Vista da entrada com minimapa e indicação da primeira etapa guiada.",
+   "panels": null,
+   "uses": [
+    "s14",
+    "s22"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 72,
+   "category": "Interface e navegação",
+   "description": "Mapa expandido e catálogo de módulos na aplicação publicada.",
+   "panels": null,
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 73,
+   "category": "Interface e navegação",
+   "description": "Minimapa e indicação do percurso até o Ciclo do Nitrogênio em três posições, com recortes ampliados.",
+   "panels": "3 posições × recortes",
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 74,
+   "category": "Interface e navegação",
+   "description": "Adaptação dos controles da visita às dimensões e orientações da tela (computador e emulação de smartphone).",
+   "panels": "2 grupos (computador; smartphone)",
+   "uses": [
+    "s14"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 75,
+   "category": "Inspeção dos objetos",
+   "description": "Destaque da estante e abertura da inspeção de rochas.",
+   "panels": "2 estados",
+   "uses": [
+    "s14",
+    "s15",
+    "s20"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 76,
+   "category": "Inspeção dos objetos",
+   "description": "Inspeção da amostra de granito antes e após a manipulação.",
+   "panels": "2 estados",
+   "uses": [
+    "s15"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 77,
+   "category": "Inspeção dos objetos",
+   "description": "Organização dos conteúdos em quatro módulos de inspeção.",
+   "panels": "(a) Ciclo do Nitrogênio; (b) Ciclo do Cálcio; (c) Vermicompostagem; (d) Objetos e Artes Feitos com Solo",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 78,
+   "category": "Inspeção dos objetos",
+   "description": "Inspeção bidimensional das amostras do módulo Solo Ampliado.",
+   "panels": "3 capturas",
+   "uses": [
+    "s15"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 79,
+   "category": "Animações",
+   "description": "Narração, texto e marcadores na maquete do Solo na Paisagem.",
+   "panels": "capturas com recortes do modelo, painel e legenda",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 80,
+   "category": "Animações",
+   "description": "Três instantes da animação e da legenda sincronizada no aquário com cobertura vegetal (Aquário 1).",
+   "panels": "(a) 14,95 s; (b) 16,45 s; (c) 36,28 s — modelo e legenda sincronizada",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 81,
+   "category": "Animações",
+   "description": "Experimentos com animação em ciclo na inspeção.",
+   "panels": "(a) Solo como Filtro; (b) Impacto da Gota da Chuva; (c) Compactação e Infiltração",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 82,
+   "category": "Otimização e LOD",
+   "description": "Painel de configurações de qualidade gráfica da visita.",
+   "panels": null,
+   "uses": [
+    "s12"
+   ],
+   "priority": "baixa"
+  },
+  {
+   "n": 83,
+   "category": "Otimização e LOD",
+   "description": "Perfis gráficos no mesmo enquadramento e painel de diagnóstico (FPS, tick, heap JS).",
+   "panels": "perfis + diagnóstico",
+   "uses": [
+    "s12"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 84,
+   "category": "Interface e navegação",
+   "description": "Chegada ao primeiro módulo e atualização do percurso guiado durante a demonstração.",
+   "panels": "3 capturas",
+   "uses": [
+    "s14",
+    "s24"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 85,
+   "category": "Inspeção dos objetos",
+   "description": "Manipulação da rocha e mudança de etapa no módulo Formação do Solo.",
+   "panels": "2 estados",
+   "uses": [
+    "s15"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 86,
+   "category": "Comparações entre realidade e reconstrução",
+   "description": "Vista frontal do ambiente físico na fotografia institucional e vista da entrada na reconstrução navegável.",
+   "panels": "(a) fotografia do roteiro; (b) captura da aplicação — enquadramentos diferentes",
+   "uses": [
+    "s17",
+    "lab-c"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 87,
+   "category": "Comparações entre realidade e reconstrução",
+   "description": "Corredor da coleção de perfis na fotografia do roteiro e na reconstrução.",
+   "panels": "(a) roteiro; (b) reconstrução — enquadramentos diferentes",
+   "uses": [
+    "s17",
+    "s18",
+    "lab-c"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 88,
+   "category": "Avaliação documental",
+   "description": "Caixa 1 de Formação do Solo na fotografia do roteiro, no Gaussian Splatting e no modelo de inspeção.",
+   "panels": "(a) roteiro; (b) reconstrução; (c) inspeção",
+   "uses": [
+    "s13"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 89,
+   "category": "Avaliação documental",
+   "description": "Rochas ígneas na fotografia do roteiro, na estante reconstruída e na inspeção do granito.",
+   "panels": "(a) roteiro; (b) reconstrução; (c) inspeção",
+   "uses": [
+    "s13",
+    "s19"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 90,
+   "category": "Avaliação documental",
+   "description": "Detalhes de identificação na prateleira de rochas ígneas na fotografia do levantamento e na aplicação publicada.",
+   "panels": "(a) fotografia; (b) reconstrução — enquadramento aproximado",
+   "uses": [],
+   "priority": "alta"
+  },
+  {
+   "n": 91,
+   "category": "Comparações entre realidade e reconstrução",
+   "description": "Coleção de perfis de solo na documentação institucional e em vista oblíqua da reconstrução.",
+   "panels": "(a) roteiro; (b) reconstrução — enquadramentos diferentes",
+   "uses": [
+    "s01",
+    "s18",
+    "s23",
+    "lab-c"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 92,
+   "category": "Avaliação documental",
+   "description": "Legibilidade do título, do diagrama e do texto no painel sobre textura do solo, na fotografia e na aplicação.",
+   "panels": "(a) fotografia; (b) reconstrução — enquadramentos diferentes",
+   "uses": [
+    "s19"
+   ],
+   "priority": "alta"
+  },
+  {
+   "n": 93,
+   "category": "Avaliação documental",
+   "description": "Caixilhos, malha e exterior no setor dos experimentos, na fotografia e na aplicação.",
+   "panels": "(a) fotografia; (b) reconstrução — enquadramentos diferentes",
+   "uses": [
+    "s19"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 94,
+   "category": "Avaliação documental",
+   "description": "Maquete da voçoroca na fotografia do roteiro, no ambiente reconstruído e na inspeção.",
+   "panels": "(a) roteiro; (b) reconstrução; (c) inspeção",
+   "uses": [
+    "s13",
+    "s19"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 95,
+   "category": "Avaliação documental",
+   "description": "Aquários de erosão eólica nas fotografias do roteiro e sua disposição na reconstrução.",
+   "panels": "(a–b) roteiro; (c) reconstrução",
+   "uses": [
+    "s19"
+   ],
+   "priority": "média"
+  },
+  {
+   "n": 96,
+   "category": "Animações",
+   "description": "Quadros da animação no aquário sem cobertura vegetal na aplicação publicada.",
+   "panels": "(a) início da reprodução; (b) durante a reprodução",
+   "uses": [
+    "s15",
+    "s19"
+   ],
+   "priority": "baixa"
+  }
+ ]
+}

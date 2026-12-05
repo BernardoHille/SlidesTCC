@@ -1,0 +1,25 @@
+{
+  "name": "defesa-tcc-gaussian-splatting",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Apresentação de defesa do TCC — Gaussian Splatting na documentação digital de exposições museológicas (UFPR, Expressão Gráfica).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:standalone": "vite build --mode standalone",
+    "preview": "vite preview --port 4173 --strictPort",
+    "data": "python scripts/build-figures-manifest.py",
+    "validate": "node scripts/validate-assets.js",
+    "export:pdf": "node scripts/export-pdf.js",
+    "screenshots": "node scripts/screenshots.js",
+    "test": "node scripts/test-deck.js",
+    "docs": "node scripts/build-plan-doc.js && node scripts/build-inventory-doc.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "playwright-core": "1.65.2",
+    "vite": "6.4.6"
+  }
+}

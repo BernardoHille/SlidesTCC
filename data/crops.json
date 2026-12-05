@@ -1,0 +1,800 @@
+[
+  {
+    "figure": 1,
+    "panel": "a",
+    "slug": "render",
+    "label": "Vista renderizada",
+    "provenance": "elaborado pelo autor (2026)",
+    "file": "assets/figures/crops/fig-001-a-render.png",
+    "sourceFile": "assets/figures/original/fig-001.png",
+    "bboxPx": [
+      6,
+      10,
+      692,
+      424
+    ],
+    "width": 686,
+    "height": 414,
+    "alignment": "matched",
+    "alignmentNote": "Mesma vista da reconstrução em dois modos de visualização (renderizada e por pontos)."
+  },
+  {
+    "figure": 1,
+    "panel": "b",
+    "slug": "pontos",
+    "label": "Vista por pontos",
+    "provenance": "elaborado pelo autor (2026)",
+    "file": "assets/figures/crops/fig-001-b-pontos.png",
+    "sourceFile": "assets/figures/original/fig-001.png",
+    "bboxPx": [
+      693,
+      6,
+      1380,
+      422
+    ],
+    "width": 687,
+    "height": 416,
+    "alignment": "matched",
+    "alignmentNote": "Mesma vista da reconstrução em dois modos de visualização (renderizada e por pontos)."
+  },
+  {
+    "figure": 58,
+    "panel": "a",
+    "slug": "fotografia",
+    "label": "(a) Fotografia de referência",
+    "provenance": "fotografia da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-058-a-fotografia.png",
+    "sourceFile": "assets/figures/original/fig-058.jpg",
+    "bboxPx": [
+      0,
+      63,
+      745,
+      446
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 58,
+    "panel": "b",
+    "slug": "30k",
+    "label": "(b) 30.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-058-b-30k.png",
+    "sourceFile": "assets/figures/original/fig-058.jpg",
+    "bboxPx": [
+      763,
+      63,
+      1508,
+      446
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 58,
+    "panel": "c",
+    "slug": "60k",
+    "label": "(c) 60.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-058-c-60k.png",
+    "sourceFile": "assets/figures/original/fig-058.jpg",
+    "bboxPx": [
+      0,
+      542,
+      745,
+      925
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 58,
+    "panel": "d",
+    "slug": "120k",
+    "label": "(d) 120.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-058-d-120k.png",
+    "sourceFile": "assets/figures/original/fig-058.jpg",
+    "bboxPx": [
+      763,
+      542,
+      1508,
+      925
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 59,
+    "panel": "a",
+    "slug": "fotografia",
+    "label": "(a) Fotografia de referência",
+    "provenance": "fotografia da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-059-a-fotografia.png",
+    "sourceFile": "assets/figures/original/fig-059.jpg",
+    "bboxPx": [
+      0,
+      63,
+      745,
+      446
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 59,
+    "panel": "b",
+    "slug": "30k",
+    "label": "(b) 30.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-059-b-30k.png",
+    "sourceFile": "assets/figures/original/fig-059.jpg",
+    "bboxPx": [
+      763,
+      63,
+      1508,
+      446
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 59,
+    "panel": "c",
+    "slug": "60k",
+    "label": "(c) 60.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-059-c-60k.png",
+    "sourceFile": "assets/figures/original/fig-059.jpg",
+    "bboxPx": [
+      0,
+      542,
+      745,
+      925
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 59,
+    "panel": "d",
+    "slug": "120k",
+    "label": "(d) 120.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-059-d-120k.png",
+    "sourceFile": "assets/figures/original/fig-059.jpg",
+    "bboxPx": [
+      763,
+      542,
+      1508,
+      925
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 60,
+    "panel": "a",
+    "slug": "fotografia",
+    "label": "(a) Fotografia de referência",
+    "provenance": "fotografia da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-060-a-fotografia.png",
+    "sourceFile": "assets/figures/original/fig-060.jpg",
+    "bboxPx": [
+      0,
+      63,
+      745,
+      446
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 60,
+    "panel": "b",
+    "slug": "30k",
+    "label": "(b) 30.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-060-b-30k.png",
+    "sourceFile": "assets/figures/original/fig-060.jpg",
+    "bboxPx": [
+      763,
+      63,
+      1508,
+      446
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 60,
+    "panel": "c",
+    "slug": "60k",
+    "label": "(c) 60.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-060-c-60k.png",
+    "sourceFile": "assets/figures/original/fig-060.jpg",
+    "bboxPx": [
+      0,
+      542,
+      745,
+      925
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 60,
+    "panel": "d",
+    "slug": "120k",
+    "label": "(d) 120.000 iterações",
+    "provenance": "renderização comparativa da pesquisa (2026)",
+    "file": "assets/figures/crops/fig-060-d-120k.png",
+    "sourceFile": "assets/figures/original/fig-060.jpg",
+    "bboxPx": [
+      763,
+      542,
+      1508,
+      925
+    ],
+    "width": 745,
+    "height": 383,
+    "alignment": "matched",
+    "alignmentNote": "Renderizações na câmera da fotografia de referência (Seção 3.3.4; Figuras 58–60)."
+  },
+  {
+    "figure": 61,
+    "panel": "a",
+    "slug": "60k-r1",
+    "label": "60.000 | região 1",
+    "provenance": "recorte das renderizações comparativas (2026)",
+    "file": "assets/figures/crops/fig-061-a-60k-r1.png",
+    "sourceFile": "assets/figures/original/fig-061.jpg",
+    "bboxPx": [
+      19,
+      63,
+      269,
+      287
+    ],
+    "width": 250,
+    "height": 224,
+    "alignment": "matched",
+    "alignmentNote": "Recortes correspondentes das renderizações comparativas."
+  },
+  {
+    "figure": 61,
+    "panel": "b",
+    "slug": "120k-r1",
+    "label": "120.000 | região 1",
+    "provenance": "recorte das renderizações comparativas (2026)",
+    "file": "assets/figures/crops/fig-061-b-120k-r1.png",
+    "sourceFile": "assets/figures/original/fig-061.jpg",
+    "bboxPx": [
+      325,
+      63,
+      575,
+      287
+    ],
+    "width": 250,
+    "height": 224,
+    "alignment": "matched",
+    "alignmentNote": "Recortes correspondentes das renderizações comparativas."
+  },
+  {
+    "figure": 61,
+    "panel": "c",
+    "slug": "60k-r2",
+    "label": "60.000 | região 2",
+    "provenance": "recorte das renderizações comparativas (2026)",
+    "file": "assets/figures/crops/fig-061-c-60k-r2.png",
+    "sourceFile": "assets/figures/original/fig-061.jpg",
+    "bboxPx": [
+      19,
+      377,
+      269,
+      613
+    ],
+    "width": 250,
+    "height": 236,
+    "alignment": "matched",
+    "alignmentNote": "Recortes correspondentes das renderizações comparativas."
+  },
+  {
+    "figure": 61,
+    "panel": "d",
+    "slug": "120k-r2",
+    "label": "120.000 | região 2",
+    "provenance": "recorte das renderizações comparativas (2026)",
+    "file": "assets/figures/crops/fig-061-d-120k-r2.png",
+    "sourceFile": "assets/figures/original/fig-061.jpg",
+    "bboxPx": [
+      325,
+      377,
+      575,
+      613
+    ],
+    "width": 250,
+    "height": 236,
+    "alignment": "matched",
+    "alignmentNote": "Recortes correspondentes das renderizações comparativas."
+  },
+  {
+    "figure": 63,
+    "panel": "a",
+    "slug": "fotografia",
+    "label": "(a) Fotografia de referência",
+    "provenance": "fotografia de 28 out. 2026",
+    "file": "assets/figures/crops/fig-063-a-fotografia.png",
+    "sourceFile": "assets/figures/original/fig-063.jpg",
+    "bboxPx": [
+      0,
+      1,
+      620,
+      351
+    ],
+    "width": 620,
+    "height": 350,
+    "alignment": "different",
+    "alignmentNote": "Dois enquadramentos distintos da mesma região (Seção 4.3)."
+  },
+  {
+    "figure": 63,
+    "panel": "b",
+    "slug": "modelo-tratado",
+    "label": "(b) Vista do modelo tratado",
+    "provenance": "renderização da base tratada (2026)",
+    "file": "assets/figures/crops/fig-063-b-modelo-tratado.png",
+    "sourceFile": "assets/figures/original/fig-063.jpg",
+    "bboxPx": [
+      637,
+      1,
+      1257,
+      351
+    ],
+    "width": 620,
+    "height": 350,
+    "alignment": "different",
+    "alignmentNote": "Dois enquadramentos distintos da mesma região (Seção 4.3)."
+  },
+  {
+    "figure": 64,
+    "panel": "a",
+    "slug": "lod0",
+    "label": "(a) LOD 0",
+    "provenance": "renderização do ensaio de simplificação (2026)",
+    "file": "assets/figures/crops/fig-064-a-lod0.png",
+    "sourceFile": "assets/figures/original/fig-064.jpg",
+    "bboxPx": [
+      0,
+      25,
+      671,
+      402
+    ],
+    "width": 671,
+    "height": 377,
+    "alignment": "matched",
+    "alignmentNote": "Mesma câmera e resolução nas quatro renderizações (Seção 4.4)."
+  },
+  {
+    "figure": 64,
+    "panel": "b",
+    "slug": "lod1",
+    "label": "(b) LOD 1",
+    "provenance": "renderização do ensaio de simplificação (2026)",
+    "file": "assets/figures/crops/fig-064-b-lod1.png",
+    "sourceFile": "assets/figures/original/fig-064.jpg",
+    "bboxPx": [
+      678,
+      25,
+      1349,
+      402
+    ],
+    "width": 671,
+    "height": 377,
+    "alignment": "matched",
+    "alignmentNote": "Mesma câmera e resolução nas quatro renderizações (Seção 4.4)."
+  },
+  {
+    "figure": 64,
+    "panel": "c",
+    "slug": "lod2",
+    "label": "(c) LOD 2",
+    "provenance": "renderização do ensaio de simplificação (2026)",
+    "file": "assets/figures/crops/fig-064-c-lod2.png",
+    "sourceFile": "assets/figures/original/fig-064.jpg",
+    "bboxPx": [
+      0,
+      440,
+      671,
+      817
+    ],
+    "width": 671,
+    "height": 377,
+    "alignment": "matched",
+    "alignmentNote": "Mesma câmera e resolução nas quatro renderizações (Seção 4.4)."
+  },
+  {
+    "figure": 64,
+    "panel": "d",
+    "slug": "lod3",
+    "label": "(d) LOD 3",
+    "provenance": "renderização do ensaio de simplificação (2026)",
+    "file": "assets/figures/crops/fig-064-d-lod3.png",
+    "sourceFile": "assets/figures/original/fig-064.jpg",
+    "bboxPx": [
+      678,
+      440,
+      1349,
+      817
+    ],
+    "width": 671,
+    "height": 377,
+    "alignment": "matched",
+    "alignmentNote": "Mesma câmera e resolução nas quatro renderizações (Seção 4.4)."
+  },
+  {
+    "figure": 65,
+    "panel": "a",
+    "slug": "lod0",
+    "label": "LOD 0 | 2.994.965",
+    "provenance": "recorte do ensaio de redução uniforme (2026)",
+    "file": "assets/figures/crops/fig-065-a-lod0.png",
+    "sourceFile": "assets/figures/original/fig-065.jpg",
+    "bboxPx": [
+      87,
+      113,
+      532,
+      437
+    ],
+    "width": 445,
+    "height": 324,
+    "alignment": "matched",
+    "alignmentNote": "Recorte equivalente da vista geral nos quatro níveis (renderizações de 960 × 540 px)."
+  },
+  {
+    "figure": 65,
+    "panel": "b",
+    "slug": "lod1",
+    "label": "LOD 1 | 1.497.483",
+    "provenance": "recorte do ensaio de redução uniforme (2026)",
+    "file": "assets/figures/crops/fig-065-b-lod1.png",
+    "sourceFile": "assets/figures/original/fig-065.jpg",
+    "bboxPx": [
+      725,
+      113,
+      1170,
+      437
+    ],
+    "width": 445,
+    "height": 324,
+    "alignment": "matched",
+    "alignmentNote": "Recorte equivalente da vista geral nos quatro níveis (renderizações de 960 × 540 px)."
+  },
+  {
+    "figure": 65,
+    "panel": "c",
+    "slug": "lod2",
+    "label": "LOD 2 | 748.741",
+    "provenance": "recorte do ensaio de redução uniforme (2026)",
+    "file": "assets/figures/crops/fig-065-c-lod2.png",
+    "sourceFile": "assets/figures/original/fig-065.jpg",
+    "bboxPx": [
+      87,
+      632,
+      532,
+      956
+    ],
+    "width": 445,
+    "height": 324,
+    "alignment": "matched",
+    "alignmentNote": "Recorte equivalente da vista geral nos quatro níveis (renderizações de 960 × 540 px)."
+  },
+  {
+    "figure": 65,
+    "panel": "d",
+    "slug": "lod3",
+    "label": "LOD 3 | 299.497",
+    "provenance": "recorte do ensaio de redução uniforme (2026)",
+    "file": "assets/figures/crops/fig-065-d-lod3.png",
+    "sourceFile": "assets/figures/original/fig-065.jpg",
+    "bboxPx": [
+      725,
+      632,
+      1170,
+      956
+    ],
+    "width": 445,
+    "height": 324,
+    "alignment": "matched",
+    "alignmentNote": "Recorte equivalente da vista geral nos quatro níveis (renderizações de 960 × 540 px)."
+  },
+  {
+    "figure": 66,
+    "panel": "a",
+    "slug": "uniforme",
+    "label": "(a) Redução uniforme",
+    "provenance": "recorte das renderizações do ensaio (2026)",
+    "file": "assets/figures/crops/fig-066-a-uniforme.png",
+    "sourceFile": "assets/figures/original/fig-066.jpg",
+    "bboxPx": [
+      0,
+      34,
+      671,
+      271
+    ],
+    "width": 671,
+    "height": 237,
+    "alignment": "matched",
+    "alignmentNote": "Recortes equivalentes das renderizações do ensaio no LOD 3."
+  },
+  {
+    "figure": 66,
+    "panel": "b",
+    "slug": "adaptativa",
+    "label": "(b) Redução adaptativa",
+    "provenance": "recorte das renderizações do ensaio (2026)",
+    "file": "assets/figures/crops/fig-066-b-adaptativa.png",
+    "sourceFile": "assets/figures/original/fig-066.jpg",
+    "bboxPx": [
+      681,
+      34,
+      1352,
+      271
+    ],
+    "width": 671,
+    "height": 237,
+    "alignment": "matched",
+    "alignmentNote": "Recortes equivalentes das renderizações do ensaio no LOD 3."
+  },
+  {
+    "figure": 86,
+    "panel": "a",
+    "slug": "roteiro",
+    "label": "(a) Vista do roteiro",
+    "provenance": "fotografia de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9)",
+    "file": "assets/figures/crops/fig-086-a-roteiro.png",
+    "sourceFile": "assets/figures/original/fig-086.jpg",
+    "bboxPx": [
+      165,
+      40,
+      960,
+      634
+    ],
+    "width": 795,
+    "height": 594,
+    "alignment": "different",
+    "alignmentNote": "Vistas obtidas de posições distintas; data da fotografia institucional não indicada (Seção 4.7.1)."
+  },
+  {
+    "figure": 86,
+    "panel": "b",
+    "slug": "aplicacao",
+    "label": "(b) Vista da entrada na aplicação",
+    "provenance": "captura do autor, 16 nov. 2026",
+    "file": "assets/figures/crops/fig-086-b-aplicacao.png",
+    "sourceFile": "assets/figures/original/fig-086.jpg",
+    "bboxPx": [
+      117,
+      688,
+      1009,
+      1285
+    ],
+    "width": 892,
+    "height": 597,
+    "alignment": "different",
+    "alignmentNote": "Vistas obtidas de posições distintas; data da fotografia institucional não indicada (Seção 4.7.1)."
+  },
+  {
+    "figure": 87,
+    "panel": "a",
+    "slug": "roteiro",
+    "label": "(a) Corredor no roteiro",
+    "provenance": "fotografia de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9)",
+    "file": "assets/figures/crops/fig-087-a-roteiro.png",
+    "sourceFile": "assets/figures/original/fig-087.jpg",
+    "bboxPx": [
+      12,
+      38,
+      658,
+      524
+    ],
+    "width": 646,
+    "height": 486,
+    "alignment": "different",
+    "alignmentNote": "Ordem dos elementos coincide; a aplicação mostra extensão diferente de piso e teto (Seção 4.7.1)."
+  },
+  {
+    "figure": 87,
+    "panel": "b",
+    "slug": "reconstrucao",
+    "label": "(b) Corredor na reconstrução",
+    "provenance": "captura do autor, 16 nov. 2026",
+    "file": "assets/figures/crops/fig-087-b-reconstrucao.png",
+    "sourceFile": "assets/figures/original/fig-087.jpg",
+    "bboxPx": [
+      683,
+      38,
+      1352,
+      423
+    ],
+    "width": 669,
+    "height": 385,
+    "alignment": "different",
+    "alignmentNote": "Ordem dos elementos coincide; a aplicação mostra extensão diferente de piso e teto (Seção 4.7.1)."
+  },
+  {
+    "figure": 90,
+    "panel": "a",
+    "slug": "levantamento",
+    "label": "(a) Estante no levantamento",
+    "provenance": "fotografia do autor, 28 out. 2026",
+    "file": "assets/figures/crops/fig-090-a-levantamento.png",
+    "sourceFile": "assets/figures/original/fig-090.jpg",
+    "bboxPx": [
+      31,
+      44,
+      1321,
+      529
+    ],
+    "width": 1290,
+    "height": 485,
+    "alignment": "approximate",
+    "alignmentNote": "Mesma estante; câmera virtual aproximada por referências visíveis (Seção 3.5)."
+  },
+  {
+    "figure": 90,
+    "panel": "b",
+    "slug": "reconstrucao",
+    "label": "(b) A mesma estante na reconstrução",
+    "provenance": "captura da aplicação publicada, 16 nov. 2026",
+    "file": "assets/figures/crops/fig-090-b-reconstrucao.png",
+    "sourceFile": "assets/figures/original/fig-090.jpg",
+    "bboxPx": [
+      30,
+      584,
+      1321,
+      1069
+    ],
+    "width": 1291,
+    "height": 485,
+    "alignment": "approximate",
+    "alignmentNote": "Mesma estante; câmera virtual aproximada por referências visíveis (Seção 3.5)."
+  },
+  {
+    "figure": 91,
+    "panel": "a",
+    "slug": "roteiro",
+    "label": "(a) Coleção no roteiro",
+    "provenance": "Silva et al. (2026, p. 36), fotografia sem crédito individual junto à imagem",
+    "file": "assets/figures/crops/fig-091-a-roteiro.png",
+    "sourceFile": "assets/figures/original/fig-091.jpg",
+    "bboxPx": [
+      186,
+      47,
+      1084,
+      720
+    ],
+    "width": 898,
+    "height": 673,
+    "alignment": "different",
+    "alignmentNote": "Fotografia institucional e vista oblíqua da reconstrução, de pontos de vista distintos (Seção 4.7.2)."
+  },
+  {
+    "figure": 91,
+    "panel": "b",
+    "slug": "reconstrucao",
+    "label": "(b) Vista oblíqua da reconstrução",
+    "provenance": "captura do autor, 16 nov. 2026",
+    "file": "assets/figures/crops/fig-091-b-reconstrucao.png",
+    "sourceFile": "assets/figures/original/fig-091.jpg",
+    "bboxPx": [
+      38,
+      778,
+      1231,
+      1454
+    ],
+    "width": 1193,
+    "height": 676,
+    "alignment": "different",
+    "alignmentNote": "Fotografia institucional e vista oblíqua da reconstrução, de pontos de vista distintos (Seção 4.7.2)."
+  },
+  {
+    "figure": 92,
+    "panel": "a",
+    "slug": "levantamento",
+    "label": "(a) Painel no levantamento",
+    "provenance": "fotografia do autor, 28 out. 2026",
+    "file": "assets/figures/crops/fig-092-a-levantamento.png",
+    "sourceFile": "assets/figures/original/fig-092.jpg",
+    "bboxPx": [
+      0,
+      46,
+      647,
+      838
+    ],
+    "width": 647,
+    "height": 792,
+    "alignment": "different",
+    "alignmentNote": "Fotografia do painel e vista na reconstrução, de enquadramentos distintos (Seção 4.7.2)."
+  },
+  {
+    "figure": 92,
+    "panel": "b",
+    "slug": "reconstrucao",
+    "label": "(b) Painel na reconstrução",
+    "provenance": "captura da aplicação publicada, 16 nov. 2026",
+    "file": "assets/figures/crops/fig-092-b-reconstrucao.png",
+    "sourceFile": "assets/figures/original/fig-092.jpg",
+    "bboxPx": [
+      733,
+      46,
+      1243,
+      843
+    ],
+    "width": 510,
+    "height": 797,
+    "alignment": "different",
+    "alignmentNote": "Fotografia do painel e vista na reconstrução, de enquadramentos distintos (Seção 4.7.2)."
+  },
+  {
+    "figure": 93,
+    "panel": "a",
+    "slug": "levantamento",
+    "label": "(a) Caixilhos e exterior no levantamento",
+    "provenance": "fotografia do autor, 28 out. 2026",
+    "file": "assets/figures/crops/fig-093-a-levantamento.png",
+    "sourceFile": "assets/figures/original/fig-093.jpg",
+    "bboxPx": [
+      0,
+      35,
+      669,
+      412
+    ],
+    "width": 669,
+    "height": 377,
+    "alignment": "different",
+    "alignmentNote": "Enquadramentos e condições fotográficas diferem (Seção 4.7.2)."
+  },
+  {
+    "figure": 93,
+    "panel": "b",
+    "slug": "reconstrucao",
+    "label": "(b) Caixilhos e exterior na reconstrução",
+    "provenance": "captura da aplicação publicada, 16 nov. 2026",
+    "file": "assets/figures/crops/fig-093-b-reconstrucao.png",
+    "sourceFile": "assets/figures/original/fig-093.jpg",
+    "bboxPx": [
+      682,
+      35,
+      1351,
+      330
+    ],
+    "width": 669,
+    "height": 295,
+    "alignment": "different",
+    "alignmentNote": "Enquadramentos e condições fotográficas diferem (Seção 4.7.2)."
+  }
+]

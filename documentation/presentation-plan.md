@@ -1,0 +1,435 @@
+# Plano da apresentação
+
+> Gerado por `node scripts/build-plan-doc.js` a partir de `src/slides/plan.js`. Não editar à mão.
+
+Meta: **25 min** (máximo 30 min). Soma planejada dos 24 slides: **25 min 00 s**, incluindo a demonstração de 4 min 00 s no slide 24.
+
+Status: **pronto** = produção definitiva; **prévia** = protótipo do laboratório visual; **pendente** = apenas planejamento (Etapas 2–7). Páginas = numeração impressa do TCC.
+
+## Tempo por parte
+
+| Parte | Slides | Tempo |
+|---|---|---|
+| I · Introdução e objetivos | 01, 02, 03 | 2 min 00 s |
+| II · Fundamentação teórica | 04, 05, 06 | 3 min 00 s |
+| III · Método | 07 | 1 min 00 s |
+| IV · Resultados | 08, 09, 10, 11, 12, 13, 14, 15, 16, 17 | 10 min 00 s |
+| V · Discussão | 18, 19, 20, 21 | 4 min 00 s |
+| VI · Considerações finais | 22, 23 | 1 min 00 s |
+| VII · Demonstração | 24 | 4 min 00 s |
+| **Total** | 24 | **25 min 00 s** |
+
+## Slides principais
+
+### I · Introdução e objetivos
+
+**01 · Capa** — pronto · tema escuro · 15 s (acumulado 0 s → 15 s)
+
+- Propósito: Abertura: identificação institucional, título integral, autoria e orientação.
+- Evidências previstas:
+  - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
+  - Marcas: UFPR e Programa Solo na Escola
+
+**02 · Introdução e problematização** — pronto · tema escuro · 1 min 00 s (acumulado 15 s → 1 min 15 s)
+
+- Propósito: Problema documental: os objetos permanecem no acervo, mas o arranjo da montagem pode deixar de estar disponível; registros dispersos não restituem a organização espacial.
+- Evidências previstas:
+  - Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23)
+  - Dado: Exposição como construção intencional (p. 16)
+  - Dado: Desmontagem desfaz o arranjo (p. 16)
+  - Dado: Peça conservada, arranjo perdido (p. 29)
+  - Dado: Registros dispersos insuficientes (p. 18)
+
+**03 · Pergunta de pesquisa e objetivos** — pronto · tema claro · 45 s (acumulado 1 min 15 s → 2 min 00 s)
+
+- Propósito: Pergunta e objetivo geral em redação integral; quatro objetivos específicos como sequência reutilizável (retomada no slide 22).
+- Evidências previstas:
+  - Dado: Pergunta de pesquisa (p. 18)
+  - Dado: Objetivo geral (p. 19)
+  - Dado: Objetivo específico (a) (p. 19)
+  - Dado: Objetivo específico (b) (p. 19)
+  - Dado: Objetivo específico (c) (p. 19)
+  - Dado: Objetivo específico (d) (p. 19)
+
+### II · Fundamentação teórica
+
+**04 · Exposições museológicas e documentação** — pronto · tema escuro · 50 s (acumulado 2 min 00 s → 2 min 50 s)
+
+- Propósito: Exposição como organização espacial e comunicacional: elementos da montagem numa fotografia real e tipologia (Quadro 1) como necessidade de registro.
+- Evidências previstas:
+  - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
+  - Quadro 1 — Tipologia das exposições museológicas (p. 27)
+  - Dado: Registrar o que foi exposto e a forma (p. 29)
+  - Dado: A organização comunica relações (p. 24)
+  - Dado: A tipologia orienta a documentação (p. 28)
+
+**05 · Digitalização 3D e Gaussian Splatting** — pronto · tema claro · 1 min 20 s (acumulado 2 min 50 s → 4 min 10 s) · prévia em `lab-a`
+
+- Propósito: Três estados: tecnologias de digitalização 3D (sem ranking), as quatro etapas da Figura 12 e a representação por gaussianas (Figura 13), distinguindo fotorrealismo de precisão geométrica.
+- Evidências previstas:
+  - Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39)
+  - Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40)
+  - Dado: Definição de digitalização 3D (p. 29)
+  - Dado: Critérios de escolha próprios (p. 37)
+  - Dado: Atributos de cada gaussiana (p. 38)
+  - Dado: Renderização e aparência fotorrealista (p. 38)
+  - Dado: Ressalva da Figura 13 (p. 39)
+
+**06 · Ambientes digitais interativos** — pronto · tema escuro · 50 s (acumulado 4 min 10 s → 5 min 00 s)
+
+- Propósito: Observar × explorar; exemplos externos de navegação, camada informativa e GS na web (Figuras 15, 18, 16); o modelo como base visual e espacial da interface.
+- Evidências previstas:
+  - Fig. 15 — Exemplo de navegação híbrida em tour virtual museológico, com menu lateral, pontos de interesse e mapa de orientação (p. 43)
+  - Fig. 18 — Interface de navegação do Topsham Museum Virtual Tour, com camada de informação sobreposta ao espaço tridimensional (p. 47)
+  - Fig. 16 — Exemplo de integração entre Gaussian Splatting e interface informativa em ambiente web (p. 45)
+  - Dado: Interagir (p. 42)
+  - Dado: Modelo como base visual e espacial (p. 44)
+
+### III · Método
+
+**07 · Design Science Research** — pronto · tema terra · 1 min 00 s (acumulado 5 min 00 s → 6 min 00 s)
+
+- Propósito: Pesquisa aplicada, exploratória e qualitativa; DSR/DSRM: seis atividades iterativas (Quadro 3) com Design e desenvolvimento em destaque e seu desdobramento nos Resultados.
+- Evidências previstas:
+  - Dado: Caracterização metodológica (p. 48)
+  - Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48)
+  - Dado: Artefato como meio de investigação (p. 48)
+  - Dado: DSRM em seis atividades iterativas (p. 48)
+  - Dado: Apresentação separada (Gregor e Hevner) (p. 48)
+
+### IV · Resultados
+
+**08 · A exposição selecionada** — pronto · tema escuro · 45 s (acumulado 6 min 00 s → 6 min 45 s)
+
+- Propósito: Exposição Didática de Solos (Programa Solo na Escola/UFPR): cerca de 100 m², 27 módulos; registro espacial × inspeção individual; roteiro institucional (Silva et al., 2026).
+- Evidências previstas:
+  - Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49)
+  - Dado: Exposição (p. 92)
+  - Dado: Área aproximada (p. 92)
+  - Dado: Módulos (p. 92)
+  - Dado: Necessidade de registro espacial (p. 49)
+  - Dado: Necessidade de inspeção individual (p. 49)
+  - Dado: Autores do roteiro institucional
+  - Capa do roteiro institucional (Silva et al., 2026), CC BY-NC-ND 4.0 — ver public/assets/roteiro/PROVENANCE.md
+
+**09 · Aquisição fotográfica** — pronto · tema claro · 1 min 00 s (acumulado 6 min 45 s → 7 min 45 s)
+
+- Propósito: Dois estados: equipamento, duas passagens e cobertura (270 tomadas → 540 fisheye; 211 fotos do Galaxy S25 fora do treinamento) · ajustes manuais fixos e ensaio preliminar sem par controlado.
+- Evidências previstas:
+  - Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54)
+  - Fig. 53 — Posições estimadas no alinhamento e pontos da reconstrução esparsa (p. 96)
+  - Fig. 52 — Imagens fisheye de uma mesma tomada do levantamento 360° (p. 95)
+  - Fig. 51 — Perda de definição e irregularidades de contorno em um ensaio preliminar com captura automática (p. 94)
+  - Dado: Primeira passagem (p. 53)
+  - Dado: Segunda passagem (p. 53)
+  - Dado: Tomadas panorâmicas (p. 138)
+  - Dado: Imagens fisheye no processamento (p. 53)
+  - Dado: Configurações manuais (p. 53)
+  - Dado: Comparação entre modos não controlada (p. 94)
+
+**10 · Preparação dos dados** — pronto · tema claro · 1 min 15 s (acumulado 7 min 45 s → 9 min 00 s)
+
+- Propósito: Dois estados: nove etapas da Figura 23 e os modelos integrados (SAM 3 em ensaios, SIFT, RoMa v2, MoGe-2) · nuvem esparsa e densa com os indicadores da Tabela 1 e suas ressalvas.
+- Evidências previstas:
+  - Fig. 23 — Sequência de preparação dos dados no Spirula Studio (p. 56)
+  - Fig. 26 — Demonstração complementar de segmentação com o SAM 3 (p. 59)
+  - Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60)
+  - Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61)
+  - Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96)
+  - Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97)
+  - Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95)
+  - Dado: Modelos de IA no Spirula Studio (p. 55)
+  - Dado: SAM 3 (segmentação) (p. 97) [parcial]
+  - Dado: Erro de reprojeção — significado (p. 95)
+
+**11 · Reconstrução por Gaussian Splatting** — pronto · tema claro · 1 min 15 s (acumulado 9 min 00 s → 10 min 15 s) · prévia em `lab-b`
+
+- Propósito: Dois estados: série comparativa fotografia × 30k/60k/120k em três enquadramentos (tamanho nativo; cortina só com enquadramento compatível) · irregularidades da Figura 61 (ampliação de 1,5× declarada) e critério do 60k, com configurações distintas (Quadro 7).
+- Evidências previstas:
+  - Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100)
+  - Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101)
+  - Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101)
+  - Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102)
+  - Quadro 6 — Parâmetros do treinamento selecionado de 60.000 iterações (p. 62)
+  - Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64)
+  - Tabela 2 — Duração e contagem das reconstruções de treinamento (p. 98)
+  - Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104)
+  - Dado: Critérios de escolha da reconstrução de 60.000 (p. 103)
+  - Dado: 120.000 — ganhos locais e irregularidades (p. 101)
+  - Dado: Irregularidade visual × causa geométrica (p. 102)
+
+**12 · Otimização para publicação web** — pronto · tema claro · 1 min 15 s (acumulado 10 min 15 s → 11 min 30 s)
+
+- Propósito: Dois estados: 742,8 MB → SOG v2 de 45,7 MB (−93,84%) e quatro conceitos (SOG, LOD, Streamed SOG, controle gráfico) · escada de LODs (Tabela 4) com LOD 0 × nível escolhido e transferência após 8 s (ensaio local).
+- Evidências previstas:
+  - Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104)
+  - Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105)
+  - Fig. 64 — Quatro níveis de detalhe na vista geral da exposição (p. 105)
+  - Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106)
+  - Fig. 40 — Inicialização e refinamento da representação espacial em Streamed SOG (p. 75)
+  - Quadro 10 — Parâmetros dos modos manuais de qualidade gráfica (p. 82)
+  - Dado: Redução de armazenamento do SOG (p. 104)
+  - Dado: Transferência após 8 s (ensaio local) (p. 107)
+
+**13 · Modelagem complementar dos objetos** — pronto · tema claro · 1 min 15 s (acumulado 11 min 30 s → 12 min 45 s)
+
+- Propósito: Dois estados: por que complementar (Figura 88), fontes, procedimento (síntese da Figura 32) e procedência dos 109 GLB (32/4/73, sem fotogrametria atribuível) · Caixa 1 da fotografia à inspeção, com granito, Horizonte A e voçoroca; RMSE e IoU com ressalvas.
+- Evidências previstas:
+  - Fig. 32 — Fluxo da modelagem complementar dos objetos expositivos (p. 68)
+  - Fig. 33 — Marcação inicial e refinamento dos contornos na bandeja de granito (p. 68)
+  - Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70)
+  - Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70)
+  - Fig. 37 — Ajuste de câmera, retificação e geração de relevo no Horizonte A (p. 71)
+  - Fig. 67 — Registros da modelagem complementar da maquete da voçoroca (p. 109)
+  - Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127)
+  - Dado: Produção dos GLB (p. 139)
+  - Dado: Nenhum item por fotogrametria convencional (p. 139)
+
+**14 · Desenvolvimento da experiência web** — pronto · tema escuro · 50 s (acumulado 12 min 45 s → 13 min 35 s)
+
+- Propósito: Dois estados: visita e orientação na Figura 71 (marcadores numerados; controles da Figura 74c em emulação) · destaque, seleção e inspeção (Figuras 75a e 76b); faixa comum com os papéis da arquitetura: PlayCanvas desenha, SuperSplat Viewer exibe, Vercel hospeda.
+- Evidências previstas:
+  - Fig. 39 — Arquitetura do ambiente web interativo (p. 74)
+  - Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111)
+  - Fig. 72 — Mapa expandido e catálogo de módulos (p. 112)
+  - Fig. 74 — Adaptação dos controles de visita às dimensões e orientações da tela (p. 113)
+  - Fig. 75 — Destaque da estante e abertura da inspeção de rochas (p. 114)
+  - Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115)
+  - Quadro 10 — Parâmetros dos modos manuais de qualidade gráfica (p. 82)
+  - Dado: PlayCanvas — motor gráfico (p. 73)
+  - Dado: SuperSplat Viewer — exibição da sala (p. 73)
+  - Dado: Vercel — hospedagem (p. 73)
+
+**15 · Conteúdos e animações** — pronto · tema escuro · 50 s (acumulado 13 min 35 s → 14 min 25 s)
+
+- Propósito: Dois estados: Figura 80 ligada ao Quadro 9 e cadeia de autoria (equipe → texto adaptado → voz gravada com o modo de voz do ChatGPT → sincronia) · Figuras 68 e 81 como demonstrações visuais, sem calibração física; sem vídeo local.
+- Evidências previstas:
+  - Fig. 68 — Estados das animações de deslizamento e inundação (p. 109)
+  - Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120)
+  - Fig. 81 — Experimentos com animação em ciclo na inspeção (p. 120)
+  - Quadro 9 — Adaptação dos conteúdos do módulo erosão eólica do solo (p. 81)
+  - Quadro 12 — Cobertura dos recursos de visita e inspeção (p. 116)
+  - Dado: Modo de voz do ChatGPT (p. 81)
+  - Dado: Conteúdo elaborado pela equipe (p. 152)
+  - Dado: Chuva, vento e aquários como demonstrações visuais (p. 73)
+  - Dado: Sem calibração da dinâmica (p. 134)
+
+**16 · Dimensão da produção** — pronto · tema claro · 40 s (acumulado 14 min 25 s → 15 min 05 s)
+
+- Propósito: Um estado, composição editorial: Tabela 6 (2,99 mi gaussianas; 27 módulos e 113 itens; 109 GLB com procedência 32/4/73; 125 narrações, 1 h 15 min 39 s; 14 clipes), sem somar categorias · Tabela 7: uma tarde de campo, 29 dias entre marcos (não esforço), linha do tempo e tempos não recuperados sem estimativa.
+- Evidências previstas:
+  - Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138)
+  - Tabela 7 — Tempos de aquisição, processamento e desenvolvimento do artefato (p. 140)
+  - Dado: Cada GLB distinto contado como um modelo (p. 139)
+  - Dado: 29 dias entre captura e auditoria (p. 140)
+  - Dado: Horas e durações não recuperadas (p. 140)
+  - Dado: Da primeira panorâmica à última foto de detalhe (p. 139)
+
+**17 · Avaliação do artefato** — pronto · tema claro · 55 s (acumulado 15 min 05 s → 16 min 00 s)
+
+- Propósito: Dois estados: quatro dimensões (Quadro 11), oito unidades (Quadro 13) e exemplo U8 (Figura 95) com alcance e limite · 12 requisitos em segmentos rotulados (10 atendidos, 2 parciais: 2 e 8; sem porcentagem), 27 módulos e 79 testes (não é avaliação com visitantes), o que não foi demonstrado e transição para a Discussão.
+- Evidências previstas:
+  - Quadro 11 — Dimensões e procedimentos da avaliação do artefato (p. 85)
+  - Quadro 13 — Unidades da inspeção documental e evidências (p. 124)
+  - Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136)
+  - Fig. 95 — Aquários de erosão eólica do roteiro e sua disposição na reconstrução (p. 134)
+  - Dado: Requisitos verificados
+  - Dado: Dez atendidos, dois parcialmente (p. 136)
+  - Dado: 79 testes automatizados aprovados (p. 137)
+  - Dado: Sem visitantes nem aferições (p. 153)
+  - Dado: Fora da avaliação realizada (p. 89)
+
+### V · Discussão
+
+**18 · Fotorrealismo como valor documental** — pronto · tema escuro · 1 min 00 s (acumulado 16 min 00 s → 17 min 00 s) · prévia em `lab-c`
+
+- Propósito: Dois estados: aparência — Figura 91 lado a lado (pontos de vista diferentes) com detalhe na resolução da figura e a interpretação literal "valor documental" (p. 142) · organização — Figura 87 com marcadores de correspondência e "cada registro responde a uma pergunta" (complementa, não substitui); aparência ≠ aferição.
+- Evidências previstas:
+  - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
+  - Fig. 87 — Corredor da coleção de perfis no roteiro e na reconstrução (p. 126)
+  - Dado: O que ajuda a reconhecer a montagem (p. 142)
+  - Dado: Fotorrealismo com valor documental (p. 142)
+  - Dado: Voltar a observar após reorganização (p. 142)
+  - Dado: Registros que respondem a perguntas diferentes (p. 143)
+  - Dado: Aferir cor ou dimensões (p. 142)
+
+**19 · Limitações e documentação integrada** — pronto · tema claro · 1 min 00 s (acumulado 17 min 00 s → 18 min 00 s)
+
+- Propósito: Dois estados: configuração espacial como base e quatro finalidades do Quadro 16 com evidência na cena × registro complementar (Figuras 92, 89, 95–96, 93) · exemplo integrado da Maquete da Voçoroca (roteiro p. 60 → Figura 94b → 94c) e o roteiro institucional como decisivo, com créditos.
+- Evidências previstas:
+  - Quadro 16 — Finalidades documentais e recursos complementares (p. 153)
+  - Fig. 92 — Legibilidade de título, diagrama e texto no painel sobre textura do solo (p. 131)
+  - Fig. 89 — Rochas ígneas no roteiro, na estante reconstruída e na inspeção do granito (p. 128)
+  - Fig. 95 — Aquários de erosão eólica do roteiro e sua disposição na reconstrução (p. 134)
+  - Fig. 96 — Quadros da animação no aquário sem cobertura vegetal (p. 135)
+  - Fig. 93 — Caixilhos, malha e exterior no setor dos experimentos (p. 131)
+  - Fig. 94 — Maquete da voçoroca na fotografia, no ambiente e na inspeção (p. 133)
+  - Página 60 do roteiro institucional, Maquete da voçoroca (Silva et al., 2026), CC BY-NC-ND 4.0 — ver public/assets/roteiro/PROVENANCE.md
+  - Dado: Reconhecer não é recuperar o conteúdo (p. 143)
+  - Dado: Cena convincente ainda precisa de etapa própria (p. 147)
+  - Dado: Roteiro decisivo para a documentação integrada (p. 146)
+  - Dado: Maquete da Voçoroca: marcadores do roteiro (p. 132)
+
+**20 · Acessibilidade tecnológica e evolução da IA** — pronto · tema claro · 1 min 00 s (acumulado 18 min 00 s → 19 min 00 s)
+
+- Propósito: Estado único: quatro dimensões que convergem para o artefato — equipamentos de consumo (Figura 22; ≈ 100 m² sem laser terrestre nem luz estruturada), ferramentas abertas com a condição de acesso de cada recurso (Figura 62; Quadro 15, Vercel como serviço comercial), modelos de IA no Spirula Studio (Figura 55; SAM 3 em ensaios, MoGe-2, RoMa v2) e agentes de programação (Figura 75a; atividades da p. 151) · decisões do pesquisador e reprodução como investigação futura.
+- Evidências previstas:
+  - Quadro 15 — Recursos empregados e condições de acesso no estudo (p. 148)
+  - Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54)
+  - Fig. 62 — Modelo de 60.000 iterações durante o tratamento no SuperSplat (p. 103)
+  - Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97)
+  - Fig. 75 — Destaque da estante e abertura da inspeção de rochas (p. 114)
+  - Dado: Equipamentos de consumo para a finalidade estudada (p. 147)
+  - Dado: Pilha web, hospedagem e assistência (p. 148)
+  - Dado: Modelos de IA no Spirula Studio (p. 55)
+  - Dado: Cobertura de máscaras indeterminada (p. 151)
+  - Dado: Agentes no ambiente web (p. 151)
+  - Dado: O pesquisador definiu; os agentes assistiram (p. 152)
+  - Dado: Reprodução e replicação como investigações futuras (p. 149)
+  - Dado: Opção concreta para museus universitários (p. 150)
+
+**21 · Generalização conforme a DSR** — pronto · tema claro · 1 min 00 s (acumulado 19 min 00 s → 20 min 00 s)
+
+- Propósito: Diagrama progressivo (PDF: estado completo): problema geral (p. 154) → caso (Figura 50a) e artefato (Figura 69) → oito diretrizes com a formulação exata do Quadro 17 em quatro agrupamentos gráficos → contextos propostos (p. 155), não realizados · níveis de rigor (derivado do caso, transferência proposta, validação futura) e condições de adaptação.
+- Evidências previstas:
+  - Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156)
+  - Fig. 50 — Setores da Exposição Didática de Solos registrados no levantamento (p. 93)
+  - Fig. 69 — Tela inicial da exposição com a visita disponível (p. 110)
+  - Dado: Montagens desmontadas, transferidas ou reorganizadas (p. 154)
+  - Dado: A contribuição transferível (p. 154)
+  - Dado: Exposições temporárias (p. 155)
+  - Dado: Diretrizes como decisões a testar (p. 156)
+  - Dado: Da que depende a utilidade das diretrizes (p. 156)
+
+### VI · Considerações finais
+
+**22 · Retomada dos objetivos** — pronto · tema claro · 30 s (acumulado 20 min 00 s → 20 min 30 s)
+
+- Propósito: Estado único: a sequência a–d do slide 03 (mesmos títulos e sínteses) com a evidência de cada objetivo nas Considerações finais (Figuras 50b, 52b, 58c, 71; Quadro 4, 270 tomadas, 60.000 iterações, 27 módulos) · objetivo geral "alcançado" (p. 158) · Quadro 14 como avaliação distinta dos requisitos.
+- Evidências previstas:
+  - Fig. 50 — Setores da Exposição Didática de Solos registrados no levantamento (p. 93)
+  - Fig. 52 — Imagens fisheye de uma mesma tomada do levantamento 360° (p. 95)
+  - Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100)
+  - Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111)
+  - Dado: Primeiro objetivo (p. 158)
+  - Dado: Segundo objetivo (p. 158)
+  - Dado: Terceiro objetivo (p. 158)
+  - Dado: Quarto objetivo (p. 159)
+  - Dado: Objetivo geral alcançado (p. 158)
+  - Dado: Quadro 14 nas considerações finais (p. 159)
+
+**23 · Conclusão e trabalhos futuros** — pronto · tema escuro · 30 s (acumulado 20 min 30 s → 21 min 00 s)
+
+- Propósito: Dois estados: pergunta → resposta (Resumo; p. 158) → representação, integração e aplicabilidade → trabalhos futuros com a comparação entre técnicas em destaque (p. 160) · eco da capa (Figura 91b) e a frase final sobre a memória institucional (p. 161), com passagem para a demonstração.
+- Evidências previstas:
+  - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
+  - Dado: Pergunta de pesquisa (p. 18)
+  - Dado: Resumo: base fotorrealista e navegável
+  - Dado: Alcance parcial (p. 158)
+  - Dado: A associação ampliou a consulta (p. 158)
+  - Dado: Futuro: comparar técnicas (p. 160)
+  - Dado: Contribuição à memória institucional (p. 161)
+
+### VII · Demonstração
+
+**24 · Explore a exposição** — pendente · tema escuro · 4 min 00 s (acumulado 21 min 00 s → 25 min 00 s)
+
+- Propósito: Transição para a demonstração ao vivo do artefato publicado (com contingência offline).
+- Evidências previstas:
+  - Fig. 69 — Tela inicial da exposição com a visita disponível (p. 110)
+  - Dado: Ambiente da demonstração (p. 84)
+
+## Apêndice (fora do tempo principal; tecla A)
+
+**A1 · Referências principais** — pendente
+
+- Propósito: Referências citadas na apresentação (ABNT), geradas de data/references.json.
+  - Lista de referências (data/references.json)
+
+**A2 · Configurações da Insta360 X5** — pendente
+
+- Propósito: Parâmetros de captura documentados.
+  - Dado: Formato e dimensões (p. 53)
+  - Dado: Configurações manuais (p. 53)
+  - Dado: Primeira passagem (p. 53)
+  - Dado: Segunda passagem (p. 53)
+
+**A3 · Configurações de preparação dos dados** — pendente
+
+- Propósito: Quadro 5 integral.
+  - Quadro 5 — Parâmetros adotados na preparação do conjunto de referência (p. 57)
+  - Fig. 24 — Configuração da câmera e da estimativa geométrica no Spirula Studio (p. 57)
+
+**A4 · Parâmetros dos treinamentos** — pendente
+
+- Propósito: Quadros 6 e 7.
+  - Quadro 6 — Parâmetros do treinamento selecionado de 60.000 iterações (p. 62)
+  - Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64)
+  - Fig. 29 — Exemplo ilustrativo dos controles de treinamento disponíveis no Spirula Studio (p. 63)
+
+**A5 · Comparações detalhadas das reconstruções** — pendente
+
+- Propósito: Figuras 58–61 em resolução de extração.
+  - Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100)
+  - Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101)
+  - Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101)
+  - Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102)
+
+**A6 · Gaussianas por LOD** — pendente
+
+- Propósito: Tabela 4 e Figuras 64–65.
+  - Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105)
+  - Fig. 64 — Quatro níveis de detalhe na vista geral da exposição (p. 105)
+  - Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106)
+
+**A7 · Resultados de PSNR** — pendente
+
+- Propósito: PSNR dos treinamentos e Tabela 5 (LODs).
+  - Tabela 5 — Psnr em relação ao LOD 0 por vista e estratégia (p. 107)
+  - Dado: PSNR — 68 recortes das fotografias 360° de treinamento (p. 102)
+  - Dado: PSNR — 165 enquadramentos de detalhe externos ao treinamento (p. 102)
+
+**A8 · Matriz completa de requisitos** — pendente
+
+- Propósito: Quadros 4 e 14.
+  - Quadro 4 — Matriz de requisitos e estratégias do artefato (p. 51)
+  - Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136)
+
+**A9 · Tempos de desenvolvimento** — pendente
+
+- Propósito: Tabela 7.
+  - Tabela 7 — Tempos de aquisição, processamento e desenvolvimento do artefato (p. 140)
+
+**A10 · Diretrizes da DSR** — pendente
+
+- Propósito: Quadro 17 integral.
+  - Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156)
+
+**A11 · Uso da IA e contribuição autoral** — pendente
+
+- Propósito: Declaração do uso de IA (§3.6) e responsabilidade autoral.
+  - Dado: Uso de IA e responsabilidade (p. 91)
+  - Dado: Geração das narrações (p. 81)
+  - Dado: Agentes de programação (p. 83)
+
+## Laboratório visual (tecla L)
+
+**lab-a · Protótipo A — conceitual** — prévia do slide 05
+
+- Prévia de design do futuro slide 05 (Figura 12 redesenhada em SVG).
+  - Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39)
+
+**lab-b · Protótipo B — técnico** — prévia do slide 11
+
+- Prévia de design do futuro slide 11 (Figuras 58–61, alternância 30k/60k/120k).
+  - Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100)
+  - Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101)
+  - Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101)
+  - Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102)
+
+**lab-c · Protótipo C — impacto** — prévia do slide 18
+
+- Prévia de design do futuro slide 18 (Figura 91, lado a lado).
+  - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
+  - Fig. 86 — Vista frontal do ambiente físico e da reconstrução navegável (p. 125)
+  - Fig. 87 — Corredor da coleção de perfis no roteiro e na reconstrução (p. 126)

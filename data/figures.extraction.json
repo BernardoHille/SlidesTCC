@@ -1,0 +1,5714 @@
+{
+  "sourcePdf": "TCC - Bernardo de CLC Hille.pdf",
+  "sourceSha256": "daaf1dc376bb31ac6eaf9f53399e0b31794f98cb8a806d9b7bb43281b7509b69",
+  "pdfPages": 174,
+  "figuresFound": 96,
+  "missing": [],
+  "duplicates": [],
+  "figures": [
+    {
+      "number": 1,
+      "id": "fig-001",
+      "caption": "FIGURA 1 – RECONSTRUÇÃO DA EXPOSIÇÃO DIDÁTICA DE SOLOS DA UFPR POR GAUSSIAN SPLATTING EM VISTA RENDERIZADA E EM VISTA POR PONTOS",
+      "titleFromList": "RECONSTRUÇÃO DA EXPOSIÇÃO DIDÁTICA DE SOLOS DA UFPR POR GAUSSIAN SPLATTING EM VISTA RENDERIZADA E EM VISTA POR PONTOS",
+      "pdfPage": 18,
+      "printedPage": 17,
+      "printedPageFromList": 17,
+      "source": "elaborado pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        250.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 388,
+          "pixelWidth": 686,
+          "pixelHeight": 416,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            311.8,
+            111.0,
+            536.3,
+            247.0
+          ],
+          "effectivePpi": 220.1,
+          "aspectMismatch": 0.0008,
+          "file": "assets/figures/panels/fig-001-a.jpg"
+        },
+        {
+          "xref": 387,
+          "pixelWidth": 686,
+          "pixelHeight": 413,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            86.8,
+            112.3,
+            311.3,
+            247.5
+          ],
+          "effectivePpi": 220.1,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/panels/fig-001-b.jpg"
+        }
+      ],
+      "chapter": "1 INTRODUÇÃO",
+      "section": null,
+      "subsection": null,
+      "extraction": "embedded-multi+rendered-composite",
+      "file": "assets/figures/original/fig-001.png",
+      "width": 1386,
+      "height": 430,
+      "renderDpi": 220,
+      "optimized": "assets/figures/optimized/fig-001.webp",
+      "bytesOriginal": 1280537,
+      "bytesOptimized": 220472,
+      "detectedPanels": [
+        [
+          6,
+          6,
+          692,
+          424
+        ],
+        [
+          693,
+          6,
+          1380,
+          424
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "id": "fig-002",
+      "caption": "FIGURA 2 – SALA EXPOSITIVA DO MUSEU NACIONAL DE BELAS ARTES (MNBA)",
+      "titleFromList": "SALA EXPOSITIVA DO MUSEU NACIONAL DE BELAS ARTES (MNBA)",
+      "pdfPage": 24,
+      "printedPage": 23,
+      "printedPageFromList": 23,
+      "source": "Ibram ([s. d.]).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        169.1,
+        555.3,
+        473.6
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 398,
+          "pixelWidth": 905,
+          "pixelHeight": 599,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            86.0,
+            171.6,
+            537.7,
+            470.6
+          ],
+          "effectivePpi": 144.3,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-002.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.1 EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-002.jpg",
+      "width": 905,
+      "height": 599,
+      "optimized": "assets/figures/optimized/fig-002.webp",
+      "bytesOriginal": 67323,
+      "bytesOptimized": 81428,
+      "detectedPanels": [
+        [
+          0,
+          1,
+          905,
+          599
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "id": "fig-003",
+      "caption": "FIGURA 3 – VISITA GUIADA COM MEDIAÇÃO HUMANA NO MUSEU HISTÓRICO E GEOGRÁFICO DE POÇOS DE CALDAS",
+      "titleFromList": "VISITA GUIADA COM MEDIAÇÃO HUMANA NO MUSEU HISTÓRICO E GEOGRÁFICO DE POÇOS DE CALDAS",
+      "pdfPage": 25,
+      "printedPage": 24,
+      "printedPageFromList": 24,
+      "source": "Prefeitura Municipal de Poços de Caldas (2025).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        367.0,
+        555.3,
+        588.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 402,
+          "pixelWidth": 984,
+          "pixelHeight": 609,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            134.1,
+            369.4,
+            489.6,
+            585.4
+          ],
+          "effectivePpi": 199.3,
+          "aspectMismatch": 0.0183,
+          "file": "assets/figures/original/fig-003.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.1 EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.1.1 Comunicação museológica",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-003.jpg",
+      "width": 984,
+      "height": 609,
+      "optimized": "assets/figures/optimized/fig-003.webp",
+      "bytesOriginal": 97013,
+      "bytesOptimized": 129922,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          984,
+          609
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "id": "fig-004",
+      "caption": "FIGURA 4 – EXEMPLO DE DISPOSITIVOS INTERPRETATIVOS",
+      "titleFromList": "EXEMPLO DE DISPOSITIVOS INTERPRETATIVOS",
+      "pdfPage": 26,
+      "printedPage": 25,
+      "printedPageFromList": 25,
+      "source": "atribuição ao Goddard Space Flight Center, NASA ([s. d.]).",
+      "note": "O painel “Lunar Soil” apresenta o solo lunar. A expressão “Get the Scoop” convida o visitante a explorar o tema.",
+      "regionPt": [
+        40.0,
+        169.1,
+        555.3,
+        459.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 405,
+          "pixelWidth": 1080,
+          "pixelHeight": 720,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            97.9,
+            171.6,
+            525.8,
+            456.6
+          ],
+          "effectivePpi": 181.7,
+          "aspectMismatch": 0.0009,
+          "file": "assets/figures/original/fig-004.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.1 EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.1.1 Comunicação museológica",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-004.jpg",
+      "width": 1080,
+      "height": 720,
+      "optimized": "assets/figures/optimized/fig-004.webp",
+      "bytesOriginal": 117917,
+      "bytesOptimized": 162788,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1080,
+          720
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "id": "fig-005",
+      "caption": "FIGURA 5 – EXEMPLO DE ACERVO DIGITAL PLANEJADO",
+      "titleFromList": "EXEMPLO DE ACERVO DIGITAL PLANEJADO",
+      "pdfPage": 27,
+      "printedPage": 26,
+      "printedPageFromList": 26,
+      "source": "Acervo digital do Museu do Ipiranga. (2026)",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        446.6
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 407,
+          "pixelWidth": 1092,
+          "pixelHeight": 955,
+          "storedFormat": "png",
+          "bboxPt": [
+            115.1,
+            99.5,
+            508.5,
+            443.7
+          ],
+          "effectivePpi": 199.8,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-005.png"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.1 EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.1.1 Comunicação museológica",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-005.png",
+      "width": 1092,
+      "height": 955,
+      "optimized": "assets/figures/optimized/fig-005.webp",
+      "bytesOriginal": 288853,
+      "bytesOptimized": 65106,
+      "detectedPanels": [
+        [
+          123,
+          355,
+          424,
+          590
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "id": "fig-006",
+      "caption": "FIGURA 6 – DO COSMOS A NÓS: EXPOSIÇÃO DO MUSEU DO AMANHÃ",
+      "titleFromList": "DO COSMOS A NÓS: EXPOSIÇÃO DO MUSEU DO AMANHÃ",
+      "pdfPage": 29,
+      "printedPage": 28,
+      "printedPageFromList": 28,
+      "source": "Museu do Amanhã (2026a).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        352.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 412,
+          "pixelWidth": 984,
+          "pixelHeight": 655,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            124.1,
+            99.5,
+            499.5,
+            349.6
+          ],
+          "effectivePpi": 188.7,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-006.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.1 EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.1.2 Tipos de exposição e a experiência do visitante",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-006.jpg",
+      "width": 984,
+      "height": 655,
+      "optimized": "assets/figures/optimized/fig-006.webp",
+      "bytesOriginal": 120490,
+      "bytesOptimized": 164980,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          984,
+          655
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "id": "fig-007",
+      "caption": "FIGURA 7 – EXEMPLO DE NUVEM DE PONTOS GERADA POR DIGITALIZAÇÃO 3D DE UM AMBIENTE INTERNO",
+      "titleFromList": "EXEMPLO DE NUVEM DE PONTOS GERADA POR DIGITALIZAÇÃO 3D DE UM AMBIENTE INTERNO",
+      "pdfPage": 31,
+      "printedPage": 30,
+      "printedPageFromList": 30,
+      "source": "atribuição a Souza (2024), no ArchDaily.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        339.0
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 416,
+          "pixelWidth": 1221,
+          "pixelHeight": 687,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            111.6,
+            111.0,
+            511.6,
+            336.1
+          ],
+          "effectivePpi": 219.8,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-007.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.2 DIGITALIZAÇÃO 3D PARA DOCUMENTAÇÃO DE EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.2.1 Digitalização 3D: conceitos e princípios",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-007.jpg",
+      "width": 1221,
+      "height": 687,
+      "optimized": "assets/figures/optimized/fig-007.webp",
+      "bytesOriginal": 115995,
+      "bytesOptimized": 161704,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1221,
+          687
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "id": "fig-008",
+      "caption": "FIGURA 8 – MESA DE CHÁ (TEA TABLE), DE CARLO BUGATTI, C. 1907, DIGITALIZADA EM MODELO TRIDIMENSIONAL.",
+      "titleFromList": "MESA DE CHÁ (TEA TABLE), DE CARLO BUGATTI, C. 1907, DIGITALIZADA EM MODELO TRIDIMENSIONAL.",
+      "pdfPage": 33,
+      "printedPage": 32,
+      "printedPageFromList": 32,
+      "source": "Cleveland Museum of Art ([s. d.]).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        469.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 420,
+          "pixelWidth": 622,
+          "pixelHeight": 721,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            158.6,
+            111.0,
+            465.0,
+            466.3
+          ],
+          "effectivePpi": 146.1,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-008.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.2 DIGITALIZAÇÃO 3D PARA DOCUMENTAÇÃO DE EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.2.2 Fluxo de aquisição e processamento de modelos 3D",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-008.jpg",
+      "width": 622,
+      "height": 721,
+      "optimized": "assets/figures/optimized/fig-008.webp",
+      "bytesOriginal": 58427,
+      "bytesOptimized": 73542,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          622,
+          721
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "id": "fig-009",
+      "caption": "FIGURA 9 – DIGITALIZAÇÃO POR LUZ ESTRUTURADA E MALHA DE UMA MÁSCARA HISTÓRICA",
+      "titleFromList": "DIGITALIZAÇÃO POR LUZ ESTRUTURADA E MALHA DE UMA MÁSCARA HISTÓRICA",
+      "pdfPage": 35,
+      "printedPage": 34,
+      "printedPageFromList": 34,
+      "source": "imagens de Panta (2024), reunidas para comparar a aquisição e o modelo.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        337.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 425,
+          "pixelWidth": 1230,
+          "pixelHeight": 619,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.3,
+            111.0,
+            533.3,
+            334.2
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0011,
+          "file": "assets/figures/original/fig-009.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.2 DIGITALIZAÇÃO 3D PARA DOCUMENTAÇÃO DE EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.2.3 Digitalização 3D aplicada a museus e objetos culturais",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-009.jpg",
+      "width": 1230,
+      "height": 619,
+      "optimized": "assets/figures/optimized/fig-009.webp",
+      "bytesOriginal": 75529,
+      "bytesOptimized": 80106,
+      "detectedPanels": [
+        [
+          5,
+          47,
+          759,
+          614
+        ],
+        [
+          783,
+          47,
+          1225,
+          614
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "id": "fig-010",
+      "caption": "FIGURA 10 – MODELO EM 3D COM A RECONSTRUÇÃO DIGITAL DO FORTIM DE SANTO ANTÔNIO",
+      "titleFromList": "MODELO EM 3D COM A RECONSTRUÇÃO DIGITAL DO FORTIM DE SANTO ANTÔNIO",
+      "pdfPage": 36,
+      "printedPage": 35,
+      "printedPageFromList": 35,
+      "source": "Cavalcanti (2019).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        338.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 428,
+          "pixelWidth": 581,
+          "pixelHeight": 327,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            111.9,
+            111.0,
+            511.6,
+            336.0
+          ],
+          "effectivePpi": 104.7,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-010.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.2 DIGITALIZAÇÃO 3D PARA DOCUMENTAÇÃO DE EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.2.3 Digitalização 3D aplicada a museus e objetos culturais",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-010.jpg",
+      "width": 581,
+      "height": 327,
+      "optimized": "assets/figures/optimized/fig-010.webp",
+      "bytesOriginal": 33900,
+      "bytesOptimized": 49896,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          581,
+          327
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "id": "fig-011",
+      "caption": "FIGURA 11 – MODELO 3D DE UM FÓSSIL DE UM PROTOCYON, ANIMAL QUE HABITOU CAVERNAS NO BRASIL DURANTE O PLEISTOCENO. FÓSSIL PERTENCENTE AO MUSEU DE CIÊNCIAS NATURAIS DA UFPR.",
+      "titleFromList": "MODELO 3D DE UM FÓSSIL DE UM PROTOCYON, ANIMAL QUE HABITOU CAVERNAS NO BRASIL DURANTE O PLEISTOCENO. FÓSSIL PERTENCENTE AO MUSEU DE CIÊNCIAS NATURAIS DA UFPR.",
+      "pdfPage": 37,
+      "printedPage": 36,
+      "printedPageFromList": 36,
+      "source": "Mendes (2010, p. 25, painel d da Figura 4.3).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        120.0,
+        555.3,
+        403.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 430,
+          "pixelWidth": 800,
+          "pixelHeight": 601,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            126.6,
+            122.5,
+            496.6,
+            400.5
+          ],
+          "effectivePpi": 155.7,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-011.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.2 DIGITALIZAÇÃO 3D PARA DOCUMENTAÇÃO DE EXPOSIÇÕES MUSEOLÓGICAS",
+      "subsection": "2.2.3 Digitalização 3D aplicada a museus e objetos culturais",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-011.jpg",
+      "width": 800,
+      "height": 601,
+      "optimized": "assets/figures/optimized/fig-011.webp",
+      "bytesOriginal": 31523,
+      "bytesOptimized": 28936,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          800,
+          601
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "id": "fig-012",
+      "caption": "FIGURA 12 – ETAPAS DO PROCESSO DE RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "titleFromList": "ETAPAS DO PROCESSO DE RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "pdfPage": 40,
+      "printedPage": 39,
+      "printedPageFromList": 39,
+      "source": "adaptada de CoVince ([s. d.]), com tradução pelo autor.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        618.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 436,
+          "pixelWidth": 1024,
+          "pixelHeight": 1024,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.3,
+            162.4,
+            538.3,
+            615.4
+          ],
+          "effectivePpi": 162.8,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-012.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.3 TECNOLOGIAS DE RECONSTRUÇÃO TRIDIMENSIONAL APLICADAS À DOCUMENTAÇÃO DE EXPOSIÇÕES",
+      "subsection": "2.3.2 Gaussian Splatting como técnica de reconstrução tridimensional por imagens",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-012.jpg",
+      "width": 1024,
+      "height": 1024,
+      "optimized": "assets/figures/optimized/fig-012.webp",
+      "bytesOriginal": 103130,
+      "bytesOptimized": 102582,
+      "detectedPanels": []
+    },
+    {
+      "number": 13,
+      "id": "fig-013",
+      "caption": "FIGURA 13 – EXEMPLO DE UM MODELO 3D FEITO EM GAUSSIAN SPLATTING, À ESQUERDA A CENA RENDERIZADA E À DIREITA SUA NUVEM DE PONTOS E GAUSSIANAS.",
+      "titleFromList": "EXEMPLO DE UM MODELO 3D FEITO EM GAUSSIAN SPLATTING, À ESQUERDA A CENA RENDERIZADA E À DIREITA SUA NUVEM DE PONTOS E GAUSSIANAS.",
+      "pdfPage": 41,
+      "printedPage": 40,
+      "printedPageFromList": 40,
+      "source": "atribuição a Innoarea ([s. d.]).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        368.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 438,
+          "pixelWidth": 1280,
+          "pixelHeight": 720,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.3,
+            111.0,
+            538.3,
+            366.0
+          ],
+          "effectivePpi": 203.4,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-013.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.3 TECNOLOGIAS DE RECONSTRUÇÃO TRIDIMENSIONAL APLICADAS À DOCUMENTAÇÃO DE EXPOSIÇÕES",
+      "subsection": "2.3.2 Gaussian Splatting como técnica de reconstrução tridimensional por imagens",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-013.jpg",
+      "width": 1280,
+      "height": 720,
+      "optimized": "assets/figures/optimized/fig-013.webp",
+      "bytesOriginal": 159831,
+      "bytesOptimized": 228500,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1280,
+          720
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "id": "fig-014",
+      "caption": "FIGURA 14 – APARÊNCIA E COLISÃO NA RECONSTRUÇÃO DA CENA ROC SPREADING ITS WINGS",
+      "titleFromList": "APARÊNCIA E COLISÃO NA RECONSTRUÇÃO DA CENA ROC SPREADING ITS WINGS",
+      "pdfPage": 42,
+      "printedPage": 41,
+      "printedPageFromList": 41,
+      "source": "cena do museu histórico de Daming Lake, publicada por ddz3d no SuperSplat ([s. d.]).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        615.4,
+        555.3,
+        766.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 441,
+          "pixelWidth": 1230,
+          "pixelHeight": 403,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.3,
+            617.8,
+            533.2,
+            763.1
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0013,
+          "file": "assets/figures/original/fig-014.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.3 TECNOLOGIAS DE RECONSTRUÇÃO TRIDIMENSIONAL APLICADAS À DOCUMENTAÇÃO DE EXPOSIÇÕES",
+      "subsection": "2.3.3 Aplicabilidade do Gaussian Splatting na documentação de exposições museológicas",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-014.jpg",
+      "width": 1230,
+      "height": 403,
+      "optimized": "assets/figures/optimized/fig-014.webp",
+      "bytesOriginal": 88248,
+      "bytesOptimized": 123852,
+      "detectedPanels": [
+        [
+          5,
+          47,
+          603,
+          398
+        ],
+        [
+          627,
+          47,
+          1225,
+          398
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "id": "fig-015",
+      "caption": "FIGURA 15 – EXEMPLO DE NAVEGAÇÃO HÍBRIDA EM TOUR VIRTUAL MUSEOLÓGICO, COM MENU LATERAL, PONTOS DE INTERESSE E MAPA DE ORIENTAÇÃO.",
+      "titleFromList": "EXEMPLO DE NAVEGAÇÃO HÍBRIDA EM TOUR VIRTUAL MUSEOLÓGICO, COM MENU LATERAL, PONTOS DE INTERESSE E MAPA DE ORIENTAÇÃO.",
+      "pdfPage": 44,
+      "printedPage": 43,
+      "printedPageFromList": 43,
+      "source": "Smithsonian National Museum of Natural History ([s. d.]).",
+      "note": "No menu, “Stops” são as paradas, “Fossils” são os fósseis, “Text Panels” são os painéis de texto, “Murals” são os murais e “Videos” são os vídeos.",
+      "regionPt": [
+        40.0,
+        387.6,
+        555.3,
+        633.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 448,
+          "pixelWidth": 1385,
+          "pixelHeight": 732,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.1,
+            390.1,
+            538.6,
+            629.6
+          ],
+          "effectivePpi": 219.9,
+          "aspectMismatch": 0.0008,
+          "file": "assets/figures/original/fig-015.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.4 AMBIENTES DIGITAIS INTERATIVOS",
+      "subsection": "2.4.1 Tipos de interatividade: liberdade de exploração versus condução do percurso",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-015.jpg",
+      "width": 1385,
+      "height": 732,
+      "optimized": "assets/figures/optimized/fig-015.webp",
+      "bytesOriginal": 225622,
+      "bytesOptimized": 324722,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1385,
+          732
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "id": "fig-016",
+      "caption": "FIGURA 16 – EXEMPLO DE INTEGRAÇÃO ENTRE GAUSSIAN SPLATTING E INTERFACE INFORMATIVA EM AMBIENTE WEB",
+      "titleFromList": "EXEMPLO DE INTEGRAÇÃO ENTRE GAUSSIAN SPLATTING E INTERFACE INFORMATIVA EM AMBIENTE WEB",
+      "pdfPage": 46,
+      "printedPage": 45,
+      "printedPageFromList": 45,
+      "source": "Captura de tela da aplicação 3D Gaussian Splat Statues (PlayCanvas, 2024).",
+      "note": "O painel identifica Narciso, em mármore, de cerca de 1560, possivelmente de Valerio Cioli. O texto também apresenta o mito de Narciso e sua relação com a escultura de jardim.",
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        369.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 454,
+          "pixelWidth": 1383,
+          "pixelHeight": 779,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.3,
+            111.0,
+            538.3,
+            366.4
+          ],
+          "effectivePpi": 219.8,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/original/fig-016.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.4 AMBIENTES DIGITAIS INTERATIVOS",
+      "subsection": "2.4.2 Recursos gráficos de interatividade e feedback visual em ambientes digitais",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-016.jpg",
+      "width": 1383,
+      "height": 779,
+      "optimized": "assets/figures/optimized/fig-016.webp",
+      "bytesOriginal": 101395,
+      "bytesOptimized": 121160,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1383,
+          779
+        ]
+      ]
+    },
+    {
+      "number": 17,
+      "id": "fig-017",
+      "caption": "FIGURA 17 – MAPA DE ORIENTAÇÃO E INDICAÇÃO DE LOCALIZAÇÃO NO TOUR VIRTUAL DA EXPOSIÇÃO FRUTUROS TEMPOS AMAZÔNICOS.",
+      "titleFromList": "MAPA DE ORIENTAÇÃO E INDICAÇÃO DE LOCALIZAÇÃO NO TOUR VIRTUAL DA EXPOSIÇÃO FRUTUROS TEMPOS AMAZÔNICOS.",
+      "pdfPage": 47,
+      "printedPage": 46,
+      "printedPageFromList": 46,
+      "source": "Museu do Amanhã (2026b).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        353.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 457,
+          "pixelWidth": 1383,
+          "pixelHeight": 733,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.3,
+            111.0,
+            537.8,
+            351.0
+          ],
+          "effectivePpi": 220.1,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-017.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.4 AMBIENTES DIGITAIS INTERATIVOS",
+      "subsection": "2.4.2 Recursos gráficos de interatividade e feedback visual em ambientes digitais",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-017.jpg",
+      "width": 1383,
+      "height": 733,
+      "optimized": "assets/figures/optimized/fig-017.webp",
+      "bytesOriginal": 61177,
+      "bytesOptimized": 60004,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1383,
+          733
+        ]
+      ]
+    },
+    {
+      "number": 18,
+      "id": "fig-018",
+      "caption": "FIGURA 18 – INTERFACE DE NAVEGAÇÃO DO TOPSHAM MUSEUM VIRTUAL TOUR, COM CAMADA DE INFORMAÇÃO SOBREPOSTA AO ESPAÇO TRIDIMENSIONAL.",
+      "titleFromList": "INTERFACE DE NAVEGAÇÃO DO TOPSHAM MUSEUM VIRTUAL TOUR, COM CAMADA DE INFORMAÇÃO SOBREPOSTA AO ESPAÇO TRIDIMENSIONAL.",
+      "pdfPage": 48,
+      "printedPage": 47,
+      "printedPageFromList": 47,
+      "source": "Topsham Museum ([s. d.]).",
+      "note": "“Dutch tiles” significa azulejos holandeses. O painel reúne texto e áudio, com opções em inglês e em Língua de Sinais Britânica (BSL).",
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        352.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 459,
+          "pixelWidth": 1385,
+          "pixelHeight": 728,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.1,
+            111.0,
+            538.6,
+            349.5
+          ],
+          "effectivePpi": 219.9,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-018.jpg"
+        }
+      ],
+      "chapter": "2 FUNDAMENTAÇÃO TEÓRICA",
+      "section": "2.4 AMBIENTES DIGITAIS INTERATIVOS",
+      "subsection": "2.4.3 Navegação em ambientes virtuais culturais: orientação espacial, percurso e experiência do usuário",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-018.jpg",
+      "width": 1385,
+      "height": 728,
+      "optimized": "assets/figures/optimized/fig-018.webp",
+      "bytesOriginal": 63452,
+      "bytesOptimized": 70994,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1385,
+          728
+        ]
+      ]
+    },
+    {
+      "number": 19,
+      "id": "fig-019",
+      "caption": "FIGURA 19 – VISTAS DAS ÁREAS DE CIRCULAÇÃO E DAS BANCADAS DA EXPOSIÇÃO DIDÁTICA DE SOLOS",
+      "titleFromList": "VISTAS DAS ÁREAS DE CIRCULAÇÃO E DAS BANCADAS DA EXPOSIÇÃO DIDÁTICA DE SOLOS",
+      "pdfPage": 50,
+      "printedPage": 49,
+      "printedPageFromList": 49,
+      "source": "fotografias de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        491.2,
+        555.3,
+        657.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 463,
+          "pixelWidth": 594,
+          "pixelHeight": 445,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            92.3,
+            493.6,
+            306.3,
+            654.1
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0014,
+          "file": "assets/figures/panels/fig-019-a.jpg"
+        },
+        {
+          "xref": 464,
+          "pixelWidth": 594,
+          "pixelHeight": 445,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            316.8,
+            493.6,
+            530.8,
+            654.1
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0014,
+          "file": "assets/figures/panels/fig-019-b.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.1 ETAPA 1: IDENTIFICAÇÃO DO PROBLEMA E MOTIVAÇÃO",
+      "subsection": null,
+      "extraction": "embedded-multi+rendered-composite",
+      "file": "assets/figures/original/fig-019.png",
+      "width": 1230,
+      "height": 458,
+      "renderDpi": 200,
+      "optimized": "assets/figures/optimized/fig-019.webp",
+      "bytesOriginal": 1082841,
+      "bytesOptimized": 122188,
+      "detectedPanels": [
+        [
+          6,
+          6,
+          601,
+          452
+        ],
+        [
+          630,
+          6,
+          1225,
+          452
+        ]
+      ]
+    },
+    {
+      "number": 20,
+      "id": "fig-020",
+      "caption": "FIGURA 20 – FRENTES DE DESENVOLVIMENTO E INTEGRAÇÃO DO ARTEFATO",
+      "titleFromList": "FRENTES DE DESENVOLVIMENTO E INTEGRAÇÃO DO ARTEFATO",
+      "pdfPage": 53,
+      "printedPage": 52,
+      "printedPageFromList": 52,
+      "source": "elaborado pelo autor com base no fluxo da pesquisa e em Silva et al. (2026).",
+      "note": null,
+      "regionPt": [
+        84.3,
+        409.4,
+        539.3,
+        770.4
+      ],
+      "embeddedObjects": [],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": null,
+      "extraction": "rendered-vector",
+      "file": "assets/figures/original/fig-020.png",
+      "width": 2529,
+      "height": 2006,
+      "renderDpi": 400,
+      "optimized": "assets/figures/optimized/fig-020.webp",
+      "bytesOriginal": 163633,
+      "bytesOptimized": 47170,
+      "detectedPanels": [
+        [
+          31,
+          1703,
+          2497,
+          1975
+        ]
+      ]
+    },
+    {
+      "number": 21,
+      "id": "fig-021",
+      "caption": "FIGURA 21 – IMAGEM FISHEYE DA EXPOSIÇÃO REGISTRADA POR UMA LENTE DA INSTA360 X5",
+      "titleFromList": "IMAGEM FISHEYE DA EXPOSIÇÃO REGISTRADA POR UMA LENTE DA INSTA360 X5",
+      "pdfPage": 55,
+      "printedPage": 54,
+      "printedPageFromList": 54,
+      "source": "imagem do levantamento de 28 out. 2026, separada por lente no Spirula Studio.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        341.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 474,
+          "pixelWidth": 488,
+          "pixelHeight": 488,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            223.8,
+            162.4,
+            399.8,
+            338.4
+          ],
+          "effectivePpi": 199.6,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-021.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.2 Captura da exposição",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-021.jpg",
+      "width": 488,
+      "height": 488,
+      "optimized": "assets/figures/optimized/fig-021.webp",
+      "bytesOriginal": 34043,
+      "bytesOptimized": 44540,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          488,
+          488
+        ]
+      ]
+    },
+    {
+      "number": 22,
+      "id": "fig-022",
+      "caption": "FIGURA 22 – POSICIONAMENTO DA CÂMERA INSTA360 X5 EM UM PONTO DE CAPTURA",
+      "titleFromList": "POSICIONAMENTO DA CÂMERA INSTA360 X5 EM UM PONTO DE CAPTURA",
+      "pdfPage": 55,
+      "printedPage": 54,
+      "printedPageFromList": 54,
+      "source": "registro de campo da pesquisa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        446.1,
+        555.3,
+        716.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 475,
+          "pixelWidth": 413,
+          "pixelHeight": 734,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            237.3,
+            448.5,
+            386.3,
+            713.1
+          ],
+          "effectivePpi": 199.6,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-022.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.2 Captura da exposição",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-022.jpg",
+      "width": 413,
+      "height": 734,
+      "optimized": "assets/figures/optimized/fig-022.webp",
+      "bytesOriginal": 53361,
+      "bytesOptimized": 76338,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          413,
+          734
+        ]
+      ]
+    },
+    {
+      "number": 23,
+      "id": "fig-023",
+      "caption": "FIGURA 23 – SEQUÊNCIA DE PREPARAÇÃO DOS DADOS NO SPIRULA STUDIO",
+      "titleFromList": "SEQUÊNCIA DE PREPARAÇÃO DOS DADOS NO SPIRULA STUDIO",
+      "pdfPage": 57,
+      "printedPage": 56,
+      "printedPageFromList": 56,
+      "source": "elaborado a partir dos registros de processamento (2026).",
+      "note": "Na interface, as etapas aparecem como Frames, Masks, Features, Matching, Mapping, Align, Dense point cloud, Depth e Finishing, nessa ordem.",
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        313.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 481,
+          "pixelWidth": 1400,
+          "pixelHeight": 667,
+          "storedFormat": "png",
+          "bboxPt": [
+            89.8,
+            99.5,
+            533.8,
+            311.0
+          ],
+          "effectivePpi": 227.0,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-023.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.3 Preparação dos dados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-023.png",
+      "width": 1400,
+      "height": 667,
+      "optimized": "assets/figures/optimized/fig-023.webp",
+      "bytesOriginal": 72813,
+      "bytesOptimized": 26072,
+      "detectedPanels": []
+    },
+    {
+      "number": 24,
+      "id": "fig-024",
+      "caption": "FIGURA 24 – CONFIGURAÇÃO DA CÂMERA E DA ESTIMATIVA GEOMÉTRICA NO SPIRULA STUDIO",
+      "titleFromList": "CONFIGURAÇÃO DA CÂMERA E DA ESTIMATIVA GEOMÉTRICA NO SPIRULA STUDIO",
+      "pdfPage": 58,
+      "printedPage": 57,
+      "printedPageFromList": 57,
+      "source": "captura de tela no Spirula Studio em 29 de outubro de 2026.",
+      "note": "Device: dispositivo. Quality: qualidade. Camera/lens: câmera/lente. Camera sharing: compartilhamento da calibração da câmera. Image matching: correspondência entre imagens. Remove moving or unwanted objects: remover objetos em movimento ou indesejados. Remove fixed areas of the frame: remover áreas fixas da imagem. Estimate depth and normals: estimar profundidade e normais. Geometry model: modelo geométrico. Normal maps: mapas de normais. Depth maps: mapas de profundidade.",
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        368.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 483,
+          "pixelWidth": 802,
+          "pixelHeight": 612,
+          "storedFormat": "png",
+          "bboxPt": [
+            144.6,
+            111.0,
+            478.5,
+            365.9
+          ],
+          "effectivePpi": 172.9,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-024.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.3 Preparação dos dados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-024.png",
+      "width": 802,
+      "height": 612,
+      "optimized": "assets/figures/optimized/fig-024.webp",
+      "bytesOriginal": 55169,
+      "bytesOptimized": 22056,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          802,
+          612
+        ]
+      ]
+    },
+    {
+      "number": 25,
+      "id": "fig-025",
+      "caption": "FIGURA 25 – PRÉ-VISUALIZAÇÃO DAS IMAGENS FISHEYE DO LEVANTAMENTO",
+      "titleFromList": "PRÉ-VISUALIZAÇÃO DAS IMAGENS FISHEYE DO LEVANTAMENTO",
+      "pdfPage": 59,
+      "printedPage": 58,
+      "printedPageFromList": 58,
+      "source": "captura de tela no Spirula Studio em 29 de outubro de 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        318.2,
+        555.3,
+        490.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 486,
+          "pixelWidth": 1236,
+          "pixelHeight": 462,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            89.1,
+            320.7,
+            534.1,
+            487.1
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-025.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.3 Preparação dos dados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-025.jpg",
+      "width": 1236,
+      "height": 462,
+      "optimized": "assets/figures/optimized/fig-025.webp",
+      "bytesOriginal": 110263,
+      "bytesOptimized": 142200,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1236,
+          462
+        ]
+      ]
+    },
+    {
+      "number": 26,
+      "id": "fig-026",
+      "caption": "FIGURA 26 – DEMONSTRAÇÃO COMPLEMENTAR DE SEGMENTAÇÃO COM O SAM 3",
+      "titleFromList": "DEMONSTRAÇÃO COMPLEMENTAR DE SEGMENTAÇÃO COM O SAM",
+      "pdfPage": 60,
+      "printedPage": 59,
+      "printedPageFromList": 59,
+      "source": "elaborado a partir de fotografia do levantamento e do teste complementar com o SAM 3 (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        272.6,
+        555.3,
+        449.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 490,
+          "pixelWidth": 1188,
+          "pixelHeight": 475,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            97.8,
+            275.1,
+            525.7,
+            446.2
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-026.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.3 Preparação dos dados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-026.jpg",
+      "width": 1188,
+      "height": 475,
+      "optimized": "assets/figures/optimized/fig-026.webp",
+      "bytesOriginal": 46110,
+      "bytesOptimized": 47174,
+      "detectedPanels": [
+        [
+          0,
+          34,
+          388,
+          475
+        ],
+        [
+          400,
+          34,
+          788,
+          475
+        ],
+        [
+          800,
+          34,
+          1188,
+          475
+        ]
+      ]
+    },
+    {
+      "number": 27,
+      "id": "fig-027",
+      "caption": "FIGURA 27 – MATRIZ DE CORRESPONDÊNCIAS E FEIÇÕES EM DUAS IMAGENS FISHEYE",
+      "titleFromList": "MATRIZ DE CORRESPONDÊNCIAS E FEIÇÕES EM DUAS IMAGENS FISHEYE",
+      "pdfPage": 61,
+      "printedPage": 60,
+      "printedPageFromList": 60,
+      "source": "captura de tela no Spirula Studio em 29 de outubro de 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        402.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 494,
+          "pixelWidth": 1191,
+          "pixelHeight": 832,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            97.3,
+            99.5,
+            526.3,
+            399.1
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0003,
+          "file": "assets/figures/original/fig-027.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.3 Preparação dos dados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-027.jpg",
+      "width": 1191,
+      "height": 832,
+      "optimized": "assets/figures/optimized/fig-027.webp",
+      "bytesOriginal": 180283,
+      "bytesOptimized": 228258,
+      "detectedPanels": [
+        [
+          0,
+          39,
+          762,
+          808
+        ],
+        [
+          794,
+          39,
+          1178,
+          808
+        ]
+      ]
+    },
+    {
+      "number": 28,
+      "id": "fig-028",
+      "caption": "FIGURA 28 – ESTIMATIVAS GEOMÉTRICAS A PARTIR DE UMA FOTOGRAFIA FISHEYE",
+      "titleFromList": "ESTIMATIVAS GEOMÉTRICAS A PARTIR DE UMA FOTOGRAFIA FISHEYE",
+      "pdfPage": 62,
+      "printedPage": 61,
+      "printedPageFromList": 61,
+      "source": "fotografia e mapas da mesma vista do conjunto processado em 29 de outubro de 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        479.5,
+        555.3,
+        642.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 499,
+          "pixelWidth": 1233,
+          "pixelHeight": 437,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            89.8,
+            482.1,
+            533.8,
+            639.5
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0003,
+          "file": "assets/figures/original/fig-028.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.3 Preparação dos dados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-028.jpg",
+      "width": 1233,
+      "height": 437,
+      "optimized": "assets/figures/optimized/fig-028.webp",
+      "bytesOriginal": 63154,
+      "bytesOptimized": 72276,
+      "detectedPanels": [
+        [
+          0,
+          33,
+          404,
+          437
+        ],
+        [
+          414,
+          33,
+          819,
+          437
+        ],
+        [
+          829,
+          33,
+          1233,
+          437
+        ]
+      ]
+    },
+    {
+      "number": 29,
+      "id": "fig-029",
+      "caption": "FIGURA 29 – EXEMPLO ILUSTRATIVO DOS CONTROLES DE TREINAMENTO DISPONÍVEIS NO SPIRULA STUDIO",
+      "titleFromList": "EXEMPLO ILUSTRATIVO DOS CONTROLES DE TREINAMENTO DISPONÍVEIS NO SPIRULA STUDIO",
+      "pdfPage": 64,
+      "printedPage": 63,
+      "printedPageFromList": 63,
+      "source": "captura ilustrativa da interface do Spirula Studio em 25 de novembro de 2026.",
+      "note": "Training steps: iterações de treinamento. Max splats: limite de gaussianas. Primitive: primitiva. Image resolution: resolução das imagens. Color detail: detalhe de cor. Bilateral Grid e PPISP: correções de cor. Floater suppression: supressão de artefatos flutuantes. Distraction robustness: robustez a elementos de distração. Use dataset depth maps e Use dataset normal maps: usar mapas de profundidade e de normais do conjunto. Starting points: pontos iniciais.",
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        442.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 504,
+          "pixelWidth": 641,
+          "pixelHeight": 682,
+          "storedFormat": "png",
+          "bboxPt": [
+            157.3,
+            111.0,
+            465.8,
+            439.2
+          ],
+          "effectivePpi": 149.6,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-029.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.4 Reconstrução por Gaussian Splatting",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-029.png",
+      "width": 641,
+      "height": 682,
+      "optimized": "assets/figures/optimized/fig-029.webp",
+      "bytesOriginal": 53202,
+      "bytesOptimized": 22102,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          641,
+          682
+        ]
+      ]
+    },
+    {
+      "number": 30,
+      "id": "fig-030",
+      "caption": "FIGURA 30 – FLUXO DA RECONSTRUÇÃO E DA PREPARAÇÃO PARA PUBLICAÇÃO",
+      "titleFromList": "FLUXO DA RECONSTRUÇÃO E DA PREPARAÇÃO PARA PUBLICAÇÃO",
+      "pdfPage": 67,
+      "printedPage": 66,
+      "printedPageFromList": 66,
+      "source": "elaborado pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        231.2,
+        555.3,
+        520.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 514,
+          "pixelWidth": 1460,
+          "pixelHeight": 935,
+          "storedFormat": "png",
+          "bboxPt": [
+            90.6,
+            233.7,
+            532.6,
+            516.8
+          ],
+          "effectivePpi": 237.8,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-030.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.4 Reconstrução por Gaussian Splatting",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-030.png",
+      "width": 1460,
+      "height": 935,
+      "optimized": "assets/figures/optimized/fig-030.webp",
+      "bytesOriginal": 74489,
+      "bytesOptimized": 22034,
+      "detectedPanels": []
+    },
+    {
+      "number": 31,
+      "id": "fig-031",
+      "caption": "FIGURA 31 – REFERÊNCIAS DO ROTEIRO INSTITUCIONAL PARA A CAIXA 1 E A MAQUETE DA VOÇOROCA",
+      "titleFromList": "REFERÊNCIAS DO ROTEIRO INSTITUCIONAL PARA A CAIXA 1 E A MAQUETE DA VOÇOROCA",
+      "pdfPage": 68,
+      "printedPage": 67,
+      "printedPageFromList": 67,
+      "source": "Silva et al. (2026, p. 10 e 60), com fotografias creditadas a Daniel Treml de Lima.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        272.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 517,
+          "pixelWidth": 1166,
+          "pixelHeight": 439,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            101.8,
+            111.1,
+            521.8,
+            269.2
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-031.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-031.jpg",
+      "width": 1166,
+      "height": 439,
+      "optimized": "assets/figures/optimized/fig-031.webp",
+      "bytesOriginal": 60769,
+      "bytesOptimized": 65466,
+      "detectedPanels": [
+        [
+          154,
+          168,
+          484,
+          399
+        ],
+        [
+          603,
+          168,
+          880,
+          399
+        ],
+        [
+          890,
+          168,
+          1156,
+          399
+        ]
+      ]
+    },
+    {
+      "number": 32,
+      "id": "fig-032",
+      "caption": "FIGURA 32 – FLUXO DA MODELAGEM COMPLEMENTAR DOS OBJETOS EXPOSITIVOS",
+      "titleFromList": "FLUXO DA MODELAGEM COMPLEMENTAR DOS OBJETOS EXPOSITIVOS",
+      "pdfPage": 69,
+      "printedPage": 68,
+      "printedPageFromList": 68,
+      "source": "elaborado pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        332.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 521,
+          "pixelWidth": 1208,
+          "pixelHeight": 639,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            94.3,
+            99.5,
+            529.3,
+            329.6
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-032.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-032.jpg",
+      "width": 1208,
+      "height": 639,
+      "optimized": "assets/figures/optimized/fig-032.webp",
+      "bytesOriginal": 81212,
+      "bytesOptimized": 65734,
+      "detectedPanels": []
+    },
+    {
+      "number": 33,
+      "id": "fig-033",
+      "caption": "FIGURA 33 – MARCAÇÃO INICIAL E REFINAMENTO DOS CONTORNOS NA BANDEJA DE GRANITO",
+      "titleFromList": "MARCAÇÃO INICIAL E REFINAMENTO DOS CONTORNOS NA BANDEJA DE GRANITO",
+      "pdfPage": 69,
+      "printedPage": 68,
+      "printedPageFromList": 68,
+      "source": "fotografia de Daniel Treml de Lima em Silva et al. (2026, p. 13), com marcações elaboradas pelo autor.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        531.5,
+        555.3,
+        640.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 522,
+          "pixelWidth": 1166,
+          "pixelHeight": 286,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            101.8,
+            534.0,
+            521.8,
+            637.2
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0018,
+          "file": "assets/figures/original/fig-033.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-033.jpg",
+      "width": 1166,
+      "height": 286,
+      "optimized": "assets/figures/optimized/fig-033.webp",
+      "bytesOriginal": 35930,
+      "bytesOptimized": 39628,
+      "detectedPanels": [
+        [
+          61,
+          28,
+          514,
+          286
+        ],
+        [
+          604,
+          28,
+          1153,
+          286
+        ]
+      ]
+    },
+    {
+      "number": 34,
+      "id": "fig-034",
+      "caption": "FIGURA 34 – CONFERÊNCIA DAS MÁSCARAS DE AMOSTRAS DE ROCHAS SEDIMENTARES",
+      "titleFromList": "CONFERÊNCIA DAS MÁSCARAS DE AMOSTRAS DE ROCHAS SEDIMENTARES",
+      "pdfPage": 70,
+      "printedPage": 69,
+      "printedPageFromList": 69,
+      "source": "fotografia de Daniel Treml de Lima em Silva et al. (2026, p. 13), com contornos elaborados pelo autor.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        369.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 525,
+          "pixelWidth": 1166,
+          "pixelHeight": 598,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            101.8,
+            150.9,
+            521.7,
+            366.3
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-034.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-034.jpg",
+      "width": 1166,
+      "height": 598,
+      "optimized": "assets/figures/optimized/fig-034.webp",
+      "bytesOriginal": 67299,
+      "bytesOptimized": 74262,
+      "detectedPanels": [
+        [
+          13,
+          0,
+          1153,
+          598
+        ]
+      ]
+    },
+    {
+      "number": 35,
+      "id": "fig-035",
+      "caption": "FIGURA 35 – DA SILHUETA FOTOGRÁFICA AO MODELO DA CAIXA 1",
+      "titleFromList": "DA SILHUETA FOTOGRÁFICA AO MODELO DA CAIXA",
+      "pdfPage": 71,
+      "printedPage": 70,
+      "printedPageFromList": 70,
+      "source": "(a) fotografia de Daniel Treml de Lima em Silva et al. (2026, p. 10), com contorno elaborado pelo autor; (b–d) elaborado pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        356.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 528,
+          "pixelWidth": 1180,
+          "pixelHeight": 704,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            99.3,
+            99.5,
+            524.3,
+            353.3
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0009,
+          "file": "assets/figures/original/fig-035.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-035.jpg",
+      "width": 1180,
+      "height": 704,
+      "optimized": "assets/figures/optimized/fig-035.webp",
+      "bytesOriginal": 54470,
+      "bytesOptimized": 47542,
+      "detectedPanels": [
+        [
+          106,
+          28,
+          476,
+          325
+        ],
+        [
+          764,
+          28,
+          1013,
+          325
+        ],
+        [
+          36,
+          364,
+          547,
+          704
+        ],
+        [
+          691,
+          364,
+          1086,
+          704
+        ]
+      ]
+    },
+    {
+      "number": 36,
+      "id": "fig-036",
+      "caption": "FIGURA 36 – PROJEÇÃO E MAPAS DE MATERIAL DA ROCHA DA CAIXA 1",
+      "titleFromList": "PROJEÇÃO E MAPAS DE MATERIAL DA ROCHA DA CAIXA",
+      "pdfPage": 71,
+      "printedPage": 70,
+      "printedPageFromList": 70,
+      "source": "elaborado pelo autor (2026), com cor derivada de fotografia de Daniel Treml de Lima em Silva et al. (2026, p. 10).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        575.9,
+        555.3,
+        697.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 529,
+          "pixelWidth": 1216,
+          "pixelHeight": 321,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            92.8,
+            578.4,
+            530.7,
+            694.2
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0018,
+          "file": "assets/figures/original/fig-036.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-036.jpg",
+      "width": 1216,
+      "height": 321,
+      "optimized": "assets/figures/optimized/fig-036.webp",
+      "bytesOriginal": 43209,
+      "bytesOptimized": 46086,
+      "detectedPanels": [
+        [
+          0,
+          29,
+          293,
+          321
+        ],
+        [
+          307,
+          29,
+          601,
+          321
+        ],
+        [
+          615,
+          29,
+          908,
+          321
+        ],
+        [
+          923,
+          29,
+          1216,
+          321
+        ]
+      ]
+    },
+    {
+      "number": 37,
+      "id": "fig-037",
+      "caption": "FIGURA 37 – AJUSTE DE CÂMERA, RETIFICAÇÃO E GERAÇÃO DE RELEVO NO HORIZONTE A",
+      "titleFromList": "AJUSTE DE CÂMERA, RETIFICAÇÃO E GERAÇÃO DE RELEVO NO HORIZONTE A",
+      "pdfPage": 72,
+      "printedPage": 71,
+      "printedPageFromList": 71,
+      "source": "(a) Silva et al. (2026, p. 16), com fotografia de Daniel Treml de Lima e sobreposição elaborada pelo autor; (b) fotografia do levantamento retificada; (c–d) elaborado pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        314.0,
+        555.3,
+        568.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 532,
+          "pixelWidth": 1166,
+          "pixelHeight": 690,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            101.8,
+            316.5,
+            521.8,
+            565.1
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-037.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-037.jpg",
+      "width": 1166,
+      "height": 690,
+      "optimized": "assets/figures/optimized/fig-037.webp",
+      "bytesOriginal": 81244,
+      "bytesOptimized": 89382,
+      "detectedPanels": [
+        [
+          69,
+          28,
+          506,
+          340
+        ],
+        [
+          715,
+          28,
+          1041,
+          340
+        ],
+        [
+          124,
+          378,
+          451,
+          690
+        ],
+        [
+          660,
+          378,
+          1096,
+          690
+        ]
+      ]
+    },
+    {
+      "number": 38,
+      "id": "fig-038",
+      "caption": "FIGURA 38 – AJUSTE DA PERSPECTIVA E MODELAGEM DO RELEVO DA MAQUETE DA VOÇOROCA",
+      "titleFromList": "AJUSTE DA PERSPECTIVA E MODELAGEM DO RELEVO DA MAQUETE DA VOÇOROCA",
+      "pdfPage": 73,
+      "printedPage": 72,
+      "printedPageFromList": 72,
+      "source": "perspectiva em (a) Silva et al. (2026, p. 60), fotografia de Daniel Treml de Lima, e (b) fotografia do levantamento. Relevo em (a) fotografia do levantamento e (b–d) elaboração própria. Marcações e sobreposições elaboradas para a pesquisa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        603.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 535,
+          "pixelWidth": 1161,
+          "pixelHeight": 1215,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            102.6,
+            162.4,
+            520.5,
+            600.1
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-038.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.5 Modelagem complementar dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-038.jpg",
+      "width": 1161,
+      "height": 1215,
+      "optimized": "assets/figures/optimized/fig-038.webp",
+      "bytesOriginal": 157862,
+      "bytesOptimized": 174940,
+      "detectedPanels": [
+        [
+          30,
+          72,
+          548,
+          465
+        ],
+        [
+          587,
+          72,
+          1156,
+          465
+        ],
+        [
+          5,
+          572,
+          380,
+          807
+        ],
+        [
+          474,
+          572,
+          686,
+          807
+        ],
+        [
+          782,
+          572,
+          1156,
+          807
+        ]
+      ]
+    },
+    {
+      "number": 39,
+      "id": "fig-039",
+      "caption": "FIGURA 39 – ARQUITETURA DO AMBIENTE WEB INTERATIVO",
+      "titleFromList": "ARQUITETURA DO AMBIENTE WEB INTERATIVO",
+      "pdfPage": 75,
+      "printedPage": 74,
+      "printedPageFromList": 74,
+      "source": "esquema elaborado com base na arquitetura do protótipo (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        270.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 541,
+          "pixelWidth": 1202,
+          "pixelHeight": 467,
+          "storedFormat": "png",
+          "bboxPt": [
+            95.1,
+            99.6,
+            528.1,
+            268.0
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0011,
+          "file": "assets/figures/original/fig-039.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-039.png",
+      "width": 1202,
+      "height": 467,
+      "optimized": "assets/figures/optimized/fig-039.webp",
+      "bytesOriginal": 79069,
+      "bytesOptimized": 44848,
+      "detectedPanels": [
+        [
+          76,
+          214,
+          403,
+          338
+        ],
+        [
+          438,
+          214,
+          765,
+          338
+        ]
+      ]
+    },
+    {
+      "number": 40,
+      "id": "fig-040",
+      "caption": "FIGURA 40 – INICIALIZAÇÃO E REFINAMENTO DA REPRESENTAÇÃO ESPACIAL EM STREAMED SOG",
+      "titleFromList": "INICIALIZAÇÃO E REFINAMENTO DA REPRESENTAÇÃO ESPACIAL EM STREAMED SOG",
+      "pdfPage": 76,
+      "printedPage": 75,
+      "printedPageFromList": 75,
+      "source": "elaborado com base no índice espacial e na configuração do carregamento publicado (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        298.8
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 544,
+          "pixelWidth": 1208,
+          "pixelHeight": 513,
+          "storedFormat": "png",
+          "bboxPt": [
+            94.3,
+            111.0,
+            529.3,
+            295.9
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-040.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-040.png",
+      "width": 1208,
+      "height": 513,
+      "optimized": "assets/figures/optimized/fig-040.webp",
+      "bytesOriginal": 81314,
+      "bytesOptimized": 44092,
+      "detectedPanels": [
+        [
+          441,
+          39,
+          766,
+          157
+        ],
+        [
+          841,
+          39,
+          1165,
+          157
+        ],
+        [
+          898,
+          405,
+          1167,
+          485
+        ]
+      ]
+    },
+    {
+      "number": 41,
+      "id": "fig-041",
+      "caption": "FIGURA 41 – COLISÃO VOXELIZADA E CONFERÊNCIA DA SOBREPOSIÇÃO NO CICLO DO NITROGÊNIO",
+      "titleFromList": "COLISÃO VOXELIZADA E CONFERÊNCIA DA SOBREPOSIÇÃO NO CICLO DO NITROGÊNIO",
+      "pdfPage": 78,
+      "printedPage": 77,
+      "printedPageFromList": 77,
+      "source": "seção elaborada a partir da colisão publicada, com cápsula esquemática, e capturas locais da calibração da câmera, na mesma pose em modo de caminhada (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        534.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 549,
+          "pixelWidth": 1222,
+          "pixelHeight": 1024,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            91.8,
+            162.4,
+            531.8,
+            531.3
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-041.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-041.jpg",
+      "width": 1222,
+      "height": 1024,
+      "optimized": "assets/figures/optimized/fig-041.webp",
+      "bytesOriginal": 115740,
+      "bytesOptimized": 111812,
+      "detectedPanels": [
+        [
+          103,
+          381,
+          1035,
+          490
+        ],
+        [
+          5,
+          659,
+          606,
+          1019
+        ],
+        [
+          616,
+          659,
+          1217,
+          1019
+        ]
+      ]
+    },
+    {
+      "number": 42,
+      "id": "fig-042",
+      "caption": "FIGURA 42 – SELEÇÃO DE UM VOLUME ORIENTADO E PROJEÇÃO DO CONTORNO DE DESTAQUE",
+      "titleFromList": "SELEÇÃO DE UM VOLUME ORIENTADO E PROJEÇÃO DO CONTORNO DE DESTAQUE",
+      "pdfPage": 79,
+      "printedPage": 78,
+      "printedPageFromList": 78,
+      "source": "elaborado a partir das dimensões de um volume do Ciclo do Nitrogênio, com posição de observação ilustrativa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        348.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 552,
+          "pixelWidth": 1194,
+          "pixelHeight": 507,
+          "storedFormat": "png",
+          "bboxPt": [
+            96.6,
+            162.4,
+            526.5,
+            345.3
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0016,
+          "file": "assets/figures/original/fig-042.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-042.png",
+      "width": 1194,
+      "height": 507,
+      "optimized": "assets/figures/optimized/fig-042.webp",
+      "bytesOriginal": 55429,
+      "bytesOptimized": 34730,
+      "detectedPanels": [
+        [
+          641,
+          83,
+          1145,
+          390
+        ]
+      ]
+    },
+    {
+      "number": 43,
+      "id": "fig-043",
+      "caption": "FIGURA 43 – VOLUME DE INTERAÇÃO E DESTAQUE VISUAL DO CICLO DO NITROGÊNIO",
+      "titleFromList": "VOLUME DE INTERAÇÃO E DESTAQUE VISUAL DO CICLO DO NITROGÊNIO",
+      "pdfPage": 79,
+      "printedPage": 78,
+      "printedPageFromList": 78,
+      "source": "capturas locais da interface de visita e da ferramenta de calibração de interações (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        505.9,
+        555.3,
+        627.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 553,
+          "pixelWidth": 1246,
+          "pixelHeight": 322,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            508.4,
+            536.2,
+            624.4
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-043.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-043.jpg",
+      "width": 1246,
+      "height": 322,
+      "optimized": "assets/figures/optimized/fig-043.webp",
+      "bytesOriginal": 57949,
+      "bytesOptimized": 67462,
+      "detectedPanels": [
+        [
+          0,
+          39,
+          407,
+          322
+        ],
+        [
+          419,
+          39,
+          827,
+          322
+        ],
+        [
+          839,
+          39,
+          1246,
+          322
+        ]
+      ]
+    },
+    {
+      "number": 44,
+      "id": "fig-044",
+      "caption": "FIGURA 44 – CONTORNOS DA PLANTA E GRADE CAMINHÁVEL DERIVADA DA COLISÃO",
+      "titleFromList": "CONTORNOS DA PLANTA E GRADE CAMINHÁVEL DERIVADA DA COLISÃO",
+      "pdfPage": 80,
+      "printedPage": 79,
+      "printedPageFromList": 79,
+      "source": "visualização posterior dos dados da planta e da grade caminhável do protótipo (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        381.0
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 557,
+          "pixelWidth": 1199,
+          "pixelHeight": 630,
+          "storedFormat": "png",
+          "bboxPt": [
+            95.8,
+            150.9,
+            527.8,
+            378.1
+          ],
+          "effectivePpi": 199.8,
+          "aspectMismatch": 0.0008,
+          "file": "assets/figures/original/fig-044.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-044.png",
+      "width": 1199,
+      "height": 630,
+      "optimized": "assets/figures/optimized/fig-044.webp",
+      "bytesOriginal": 58139,
+      "bytesOptimized": 30840,
+      "detectedPanels": [
+        [
+          52,
+          68,
+          531,
+          493
+        ],
+        [
+          650,
+          68,
+          1129,
+          493
+        ]
+      ]
+    },
+    {
+      "number": 45,
+      "id": "fig-045",
+      "caption": "FIGURA 45 – PERCURSO CALCULADO DA ENTRADA AO MÓDULO CICLO DO NITROGÊNIO",
+      "titleFromList": "PERCURSO CALCULADO DA ENTRADA AO MÓDULO CICLO DO NITROGÊNIO",
+      "pdfPage": 81,
+      "printedPage": 80,
+      "printedPageFromList": 80,
+      "source": "visualização posterior calculada com a grade e o algoritmo de navegação do protótipo (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        334.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 560,
+          "pixelWidth": 1208,
+          "pixelHeight": 645,
+          "storedFormat": "png",
+          "bboxPt": [
+            94.3,
+            99.5,
+            529.3,
+            332.0
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/original/fig-045.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-045.png",
+      "width": 1208,
+      "height": 645,
+      "optimized": "assets/figures/optimized/fig-045.webp",
+      "bytesOriginal": 81299,
+      "bytesOptimized": 43944,
+      "detectedPanels": [
+        [
+          84,
+          63,
+          588,
+          283
+        ],
+        [
+          645,
+          63,
+          1160,
+          283
+        ],
+        [
+          62,
+          287,
+          593,
+          518
+        ]
+      ]
+    },
+    {
+      "number": 46,
+      "id": "fig-046",
+      "caption": "FIGURA 46 – ENCADEAMENTO DA SELEÇÃO ESPACIAL, DA INSPEÇÃO E DO CONTEÚDO EDUCATIVO",
+      "titleFromList": "ENCADEAMENTO DA SELEÇÃO ESPACIAL, DA INSPEÇÃO E DO CONTEÚDO EDUCATIVO",
+      "pdfPage": 82,
+      "printedPage": 81,
+      "printedPageFromList": 81,
+      "source": "esquema elaborado com base na implementação do modo de inspeção (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        269.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 563,
+          "pixelWidth": 1194,
+          "pixelHeight": 431,
+          "storedFormat": "png",
+          "bboxPt": [
+            96.6,
+            111.0,
+            526.5,
+            266.3
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-046.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-046.png",
+      "width": 1194,
+      "height": 431,
+      "optimized": "assets/figures/optimized/fig-046.webp",
+      "bytesOriginal": 80675,
+      "bytesOptimized": 45700,
+      "detectedPanels": [
+        [
+          34,
+          65,
+          365,
+          172
+        ],
+        [
+          431,
+          65,
+          764,
+          172
+        ]
+      ]
+    },
+    {
+      "number": 47,
+      "id": "fig-047",
+      "caption": "FIGURA 47 – SINCRONIZAÇÃO DA NARRAÇÃO, DO TEXTO E DO CLIPE NO AQUÁRIO COM COBERTURA VEGETAL",
+      "titleFromList": "SINCRONIZAÇÃO DA NARRAÇÃO, DO TEXTO E DO CLIPE NO AQUÁRIO COM COBERTURA VEGETAL",
+      "pdfPage": 83,
+      "printedPage": 82,
+      "printedPageFromList": 82,
+      "source": "visualização posterior, elaborada a partir dos pares temporais e das marcações do módulo Erosão Eólica do Solo (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        242.7,
+        555.3,
+        456.6
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 567,
+          "pixelWidth": 1222,
+          "pixelHeight": 578,
+          "storedFormat": "png",
+          "bboxPt": [
+            91.8,
+            245.2,
+            531.7,
+            453.5
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0008,
+          "file": "assets/figures/original/fig-047.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-047.png",
+      "width": 1222,
+      "height": 578,
+      "optimized": "assets/figures/optimized/fig-047.webp",
+      "bytesOriginal": 70080,
+      "bytesOptimized": 41416,
+      "detectedPanels": []
+    },
+    {
+      "number": 48,
+      "id": "fig-048",
+      "caption": "FIGURA 48 – CRITÉRIOS DO CONTROLE AUTOMÁTICO DE QUALIDADE GRÁFICA",
+      "titleFromList": "CRITÉRIOS DO CONTROLE AUTOMÁTICO DE QUALIDADE GRÁFICA",
+      "pdfPage": 84,
+      "printedPage": 83,
+      "printedPageFromList": 83,
+      "source": "esquema elaborado a partir dos parâmetros do controlador de qualidade do protótipo (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        251.9,
+        555.3,
+        507.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 570,
+          "pixelWidth": 1191,
+          "pixelHeight": 694,
+          "storedFormat": "png",
+          "bboxPt": [
+            97.3,
+            254.4,
+            526.3,
+            504.6
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/original/fig-048.png"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.3 ETAPA 3: DESIGN E DESENVOLVIMENTO DO ARTEFATO",
+      "subsection": "3.3.6 Desenvolvimento do ambiente web interativo",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-048.png",
+      "width": 1191,
+      "height": 694,
+      "optimized": "assets/figures/optimized/fig-048.webp",
+      "bytesOriginal": 109797,
+      "bytesOptimized": 53240,
+      "detectedPanels": [
+        [
+          286,
+          23,
+          906,
+          115
+        ],
+        [
+          798,
+          407,
+          1167,
+          541
+        ]
+      ]
+    },
+    {
+      "number": 49,
+      "id": "fig-049",
+      "caption": "FIGURA 49 – COMPARAÇÃO VISUAL ENTRE A FOTOGRAFIA DE REFERÊNCIA E A RECONSTRUÇÃO",
+      "titleFromList": "COMPARAÇÃO VISUAL ENTRE A FOTOGRAFIA DE REFERÊNCIA E A RECONSTRUÇÃO",
+      "pdfPage": 87,
+      "printedPage": 86,
+      "printedPageFromList": 86,
+      "source": "fotografia do levantamento de 28 out. 2026 e captura da aplicação publicada em 16 nov. 2026, com marcação e ampliação da região de interesse.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        201.3,
+        555.3,
+        457.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 578,
+          "pixelWidth": 1247,
+          "pixelHeight": 693,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            203.8,
+            536.3,
+            453.6
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/original/fig-049.jpg"
+        }
+      ],
+      "chapter": "3 MÉTODO",
+      "section": "3.5 ETAPA 5: AVALIAÇÃO DO ARTEFATO",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-049.jpg",
+      "width": 1247,
+      "height": 693,
+      "optimized": "assets/figures/optimized/fig-049.webp",
+      "bytesOriginal": 84698,
+      "bytesOptimized": 78450,
+      "detectedPanels": [
+        [
+          5,
+          39,
+          617,
+          403
+        ],
+        [
+          630,
+          39,
+          1242,
+          403
+        ],
+        [
+          5,
+          436,
+          617,
+          693
+        ],
+        [
+          630,
+          436,
+          1242,
+          693
+        ]
+      ]
+    },
+    {
+      "number": 50,
+      "id": "fig-050",
+      "caption": "FIGURA 50 – SETORES DA EXPOSIÇÃO DIDÁTICA DE SOLOS REGISTRADOS NO LEVANTAMENTO",
+      "titleFromList": "SETORES DA EXPOSIÇÃO DIDÁTICA DE SOLOS REGISTRADOS NO LEVANTAMENTO",
+      "pdfPage": 94,
+      "printedPage": 93,
+      "printedPageFromList": 93,
+      "source": "fotografias do autor de 28 de outubro de 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        255.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 590,
+          "pixelWidth": 1352,
+          "pixelHeight": 432,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            111.1,
+            532.5,
+            252.5
+          ],
+          "effectivePpi": 220.3,
+          "aspectMismatch": 0.0015,
+          "file": "assets/figures/original/fig-050.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.1 CARACTERIZAÇÃO DA EXPOSIÇÃO DOCUMENTADA",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-050.jpg",
+      "width": 1352,
+      "height": 432,
+      "optimized": "assets/figures/optimized/fig-050.webp",
+      "bytesOriginal": 96916,
+      "bytesOptimized": 127620,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          667,
+          375
+        ],
+        [
+          685,
+          0,
+          1352,
+          375
+        ]
+      ]
+    },
+    {
+      "number": 51,
+      "id": "fig-051",
+      "caption": "FIGURA 51 – PERDA DE DEFINIÇÃO E IRREGULARIDADES DE CONTORNO EM UM ENSAIO PRELIMINAR COM CAPTURA AUTOMÁTICA",
+      "titleFromList": "PERDA DE DEFINIÇÃO E IRREGULARIDADES DE CONTORNO EM UM ENSAIO PRELIMINAR COM CAPTURA AUTOMÁTICA",
+      "pdfPage": 95,
+      "printedPage": 94,
+      "printedPageFromList": 94,
+      "source": "acervo do autor.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        201.3,
+        555.3,
+        478.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 594,
+          "pixelWidth": 557,
+          "pixelHeight": 945,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            231.6,
+            203.8,
+            391.5,
+            475.2
+          ],
+          "effectivePpi": 250.7,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-051.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.2 RESULTADOS DA AQUISIÇÃO E PREPARAÇÃO DOS DADOS",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-051.jpg",
+      "width": 557,
+      "height": 945,
+      "optimized": "assets/figures/optimized/fig-051.webp",
+      "bytesOriginal": 21365,
+      "bytesOptimized": 15702,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          557,
+          945
+        ]
+      ]
+    },
+    {
+      "number": 52,
+      "id": "fig-052",
+      "caption": "FIGURA 52 – IMAGENS FISHEYE DE UMA MESMA TOMADA DO LEVANTAMENTO 360°",
+      "titleFromList": "IMAGENS FISHEYE DE UMA MESMA TOMADA DO LEVANTAMENTO 360°",
+      "pdfPage": 96,
+      "printedPage": 95,
+      "printedPageFromList": 95,
+      "source": "imagens do levantamento de 28 de outubro de 2026, separadas por lente no Spirula Studio. Composição do autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        344.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 599,
+          "pixelWidth": 1238,
+          "pixelHeight": 582,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            109.3,
+            150.9,
+            514.3,
+            341.3
+          ],
+          "effectivePpi": 220.1,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-052.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.2 RESULTADOS DA AQUISIÇÃO E PREPARAÇÃO DOS DADOS",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-052.jpg",
+      "width": 1238,
+      "height": 582,
+      "optimized": "assets/figures/optimized/fig-052.webp",
+      "bytesOriginal": 97084,
+      "bytesOptimized": 117420,
+      "detectedPanels": [
+        [
+          40,
+          0,
+          570,
+          530
+        ],
+        [
+          668,
+          0,
+          1198,
+          530
+        ]
+      ]
+    },
+    {
+      "number": 53,
+      "id": "fig-053",
+      "caption": "FIGURA 53 – POSIÇÕES ESTIMADAS NO ALINHAMENTO E PONTOS DA RECONSTRUÇÃO ESPARSA",
+      "titleFromList": "POSIÇÕES ESTIMADAS NO ALINHAMENTO E PONTOS DA RECONSTRUÇÃO ESPARSA",
+      "pdfPage": 97,
+      "printedPage": 96,
+      "printedPageFromList": 96,
+      "source": "elaborado pelo autor a partir das posições estimadas das câmeras e da nuvem de pontos esparsa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        353.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 603,
+          "pixelWidth": 999,
+          "pixelHeight": 522,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            131.8,
+            162.4,
+            491.8,
+            350.4
+          ],
+          "effectivePpi": 199.8,
+          "aspectMismatch": 0.0006,
+          "file": "assets/figures/original/fig-053.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.2 RESULTADOS DA AQUISIÇÃO E PREPARAÇÃO DOS DADOS",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-053.jpg",
+      "width": 999,
+      "height": 522,
+      "optimized": "assets/figures/optimized/fig-053.webp",
+      "bytesOriginal": 57075,
+      "bytesOptimized": 71444,
+      "detectedPanels": []
+    },
+    {
+      "number": 54,
+      "id": "fig-054",
+      "caption": "FIGURA 54 – NUVEM ESPARSA E POSIÇÕES ESTIMADAS DAS CÂMERAS",
+      "titleFromList": "NUVEM ESPARSA E POSIÇÕES ESTIMADAS DAS CÂMERAS",
+      "pdfPage": 97,
+      "printedPage": 96,
+      "printedPageFromList": 96,
+      "source": "captura de tela no Spirula Studio em 29 de outubro de 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        490.2,
+        555.3,
+        707.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 604,
+          "pixelWidth": 1235,
+          "pixelHeight": 586,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            89.1,
+            492.7,
+            534.0,
+            703.7
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-054.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.2 RESULTADOS DA AQUISIÇÃO E PREPARAÇÃO DOS DADOS",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-054.jpg",
+      "width": 1235,
+      "height": 586,
+      "optimized": "assets/figures/optimized/fig-054.webp",
+      "bytesOriginal": 201861,
+      "bytesOptimized": 310920,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1235,
+          586
+        ]
+      ]
+    },
+    {
+      "number": 55,
+      "id": "fig-055",
+      "caption": "FIGURA 55 – NUVEM DENSA INTERMEDIÁRIA E POSIÇÕES DAS IMAGENS NO SPIRULA STUDIO",
+      "titleFromList": "NUVEM DENSA INTERMEDIÁRIA E POSIÇÕES DAS IMAGENS NO SPIRULA STUDIO",
+      "pdfPage": 98,
+      "printedPage": 97,
+      "printedPageFromList": 97,
+      "source": "captura do autor no Spirula Studio, 29 de outubro de 2026.",
+      "note": "Placed cameras indica as câmeras posicionadas no alinhamento. Points indica o número de pontos da nuvem. Dataset preview é a pré-visualização do conjunto de dados.",
+      "regionPt": [
+        40.0,
+        159.9,
+        555.3,
+        424.8
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 608,
+          "pixelWidth": 1041,
+          "pixelHeight": 611,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            162.4,
+            532.5,
+            421.8
+          ],
+          "effectivePpi": 169.6,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-055.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.2 RESULTADOS DA AQUISIÇÃO E PREPARAÇÃO DOS DADOS",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-055.jpg",
+      "width": 1041,
+      "height": 611,
+      "optimized": "assets/figures/optimized/fig-055.webp",
+      "bytesOriginal": 156651,
+      "bytesOptimized": 231038,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1041,
+          611
+        ]
+      ]
+    },
+    {
+      "number": 56,
+      "id": "fig-056",
+      "caption": "FIGURA 56 – VISTA COMUM DOS CHECKPOINTS DE 6.000, 12.000 E 30.000 ITERAÇÕES",
+      "titleFromList": "VISTA COMUM DOS CHECKPOINTS DE 6.000, 12.000 E 30.000 ITERAÇÕES",
+      "pdfPage": 99,
+      "printedPage": 98,
+      "printedPageFromList": 98,
+      "source": "renderizações dos checkpoints preservados, com posição, orientação, campo de visão e resolução fixos (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        629.5,
+        555.3,
+        726.8
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 612,
+          "pixelWidth": 1216,
+          "pixelHeight": 255,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            92.8,
+            632.0,
+            530.7,
+            723.9
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0009,
+          "file": "assets/figures/original/fig-056.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-056.jpg",
+      "width": 1216,
+      "height": 255,
+      "optimized": "assets/figures/optimized/fig-056.webp",
+      "bytesOriginal": 45305,
+      "bytesOptimized": 57058,
+      "detectedPanels": [
+        [
+          0,
+          31,
+          399,
+          255
+        ],
+        [
+          408,
+          31,
+          808,
+          255
+        ],
+        [
+          817,
+          31,
+          1216,
+          255
+        ]
+      ]
+    },
+    {
+      "number": 57,
+      "id": "fig-057",
+      "caption": "FIGURA 57 – QUANTIDADES DE GAUSSIANAS OBSERVADAS DURANTE O ENSAIO PRELIMINAR",
+      "titleFromList": "QUANTIDADES DE GAUSSIANAS OBSERVADAS DURANTE O ENSAIO PRELIMINAR",
+      "pdfPage": 100,
+      "printedPage": 99,
+      "printedPageFromList": 99,
+      "source": "nuvem esparsa inicial e leituras da interface de treinamento, com valores arredondados (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        180.6,
+        555.3,
+        364.8
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 619,
+          "pixelWidth": 1330,
+          "pixelHeight": 610,
+          "storedFormat": "png",
+          "bboxPt": [
+            116.8,
+            183.1,
+            506.8,
+            362.0
+          ],
+          "effectivePpi": 245.5,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-057.png"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-057.png",
+      "width": 1330,
+      "height": 610,
+      "optimized": "assets/figures/optimized/fig-057.webp",
+      "bytesOriginal": 21957,
+      "bytesOptimized": 8206,
+      "detectedPanels": []
+    },
+    {
+      "number": 58,
+      "id": "fig-058",
+      "caption": "FIGURA 58 – COMPARAÇÃO DA APARÊNCIA GERAL ENTRE TRÊS TREINAMENTOS E A FOTOGRAFIA DE REFERÊNCIA",
+      "titleFromList": "COMPARAÇÃO DA APARÊNCIA GERAL ENTRE TRÊS TREINAMENTOS E A FOTOGRAFIA DE REFERÊNCIA",
+      "pdfPage": 101,
+      "printedPage": 100,
+      "printedPageFromList": 100,
+      "source": "fotografia e renderizações comparativas da pesquisa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        385.7
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 621,
+          "pixelWidth": 1508,
+          "pixelHeight": 940,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            93.6,
+            111.0,
+            529.6,
+            382.8
+          ],
+          "effectivePpi": 249.0,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-058.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-058.jpg",
+      "width": 1508,
+      "height": 940,
+      "optimized": "assets/figures/optimized/fig-058.webp",
+      "bytesOriginal": 177757,
+      "bytesOptimized": 200782,
+      "detectedPanels": [
+        [
+          0,
+          63,
+          745,
+          446
+        ],
+        [
+          763,
+          63,
+          1508,
+          446
+        ],
+        [
+          0,
+          542,
+          745,
+          925
+        ],
+        [
+          763,
+          542,
+          1508,
+          925
+        ]
+      ]
+    },
+    {
+      "number": 59,
+      "id": "fig-059",
+      "caption": "FIGURA 59 – COMPARAÇÃO DE UM DETALHE EXPOSITIVO NAS TRÊS RECONSTRUÇÕES",
+      "titleFromList": "COMPARAÇÃO DE UM DETALHE EXPOSITIVO NAS TRÊS RECONSTRUÇÕES",
+      "pdfPage": 102,
+      "printedPage": 101,
+      "printedPageFromList": 101,
+      "source": "fotografia e renderizações comparativas da pesquisa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        370.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 624,
+          "pixelWidth": 1508,
+          "pixelHeight": 940,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            96.6,
+            99.5,
+            526.5,
+            367.5
+          ],
+          "effectivePpi": 252.5,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-059.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-059.jpg",
+      "width": 1508,
+      "height": 940,
+      "optimized": "assets/figures/optimized/fig-059.webp",
+      "bytesOriginal": 120124,
+      "bytesOptimized": 130210,
+      "detectedPanels": [
+        [
+          0,
+          63,
+          745,
+          446
+        ],
+        [
+          763,
+          63,
+          1508,
+          446
+        ],
+        [
+          0,
+          542,
+          745,
+          925
+        ],
+        [
+          763,
+          542,
+          1508,
+          925
+        ]
+      ]
+    },
+    {
+      "number": 60,
+      "id": "fig-060",
+      "caption": "FIGURA 60 – REPRESENTAÇÃO DOS TEXTOS E CONTORNOS DE UM PAINEL NOS TRÊS TREINAMENTOS",
+      "titleFromList": "REPRESENTAÇÃO DOS TEXTOS E CONTORNOS DE UM PAINEL NOS TRÊS TREINAMENTOS",
+      "pdfPage": 102,
+      "printedPage": 101,
+      "printedPageFromList": 101,
+      "source": "fotografia e renderizações comparativas da pesquisa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        416.0,
+        555.3,
+        689.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 625,
+          "pixelWidth": 1508,
+          "pixelHeight": 940,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            96.6,
+            418.5,
+            526.5,
+            686.5
+          ],
+          "effectivePpi": 252.5,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-060.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-060.jpg",
+      "width": 1508,
+      "height": 940,
+      "optimized": "assets/figures/optimized/fig-060.webp",
+      "bytesOriginal": 120719,
+      "bytesOptimized": 126224,
+      "detectedPanels": [
+        [
+          0,
+          63,
+          745,
+          446
+        ],
+        [
+          763,
+          63,
+          1508,
+          446
+        ],
+        [
+          0,
+          542,
+          745,
+          925
+        ],
+        [
+          763,
+          542,
+          1508,
+          925
+        ]
+      ]
+    },
+    {
+      "number": 61,
+      "id": "fig-061",
+      "caption": "FIGURA 61 – IRREGULARIDADES LOCALIZADAS NAS RECONSTRUÇÕES DE 60.000 E 120.000 ITERAÇÕES",
+      "titleFromList": "IRREGULARIDADES LOCALIZADAS NAS RECONSTRUÇÕES DE 60.000 E 120.000 ITERAÇÕES",
+      "pdfPage": 103,
+      "printedPage": 102,
+      "printedPageFromList": 102,
+      "source": "recortes correspondentes das renderizações comparativas da pesquisa (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        263.4,
+        555.3,
+        622.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 627,
+          "pixelWidth": 594,
+          "pixelHeight": 622,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            142.8,
+            265.9,
+            480.8,
+            619.8
+          ],
+          "effectivePpi": 126.5,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-061.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-061.jpg",
+      "width": 594,
+      "height": 622,
+      "optimized": "assets/figures/optimized/fig-061.webp",
+      "bytesOriginal": 28211,
+      "bytesOptimized": 20140,
+      "detectedPanels": [
+        [
+          19,
+          63,
+          269,
+          287
+        ],
+        [
+          325,
+          63,
+          575,
+          287
+        ],
+        [
+          19,
+          377,
+          269,
+          613
+        ],
+        [
+          325,
+          377,
+          575,
+          613
+        ]
+      ]
+    },
+    {
+      "number": 62,
+      "id": "fig-062",
+      "caption": "FIGURA 62 – MODELO DE 60.000 ITERAÇÕES DURANTE O TRATAMENTO NO SUPERSPLAT",
+      "titleFromList": "MODELO DE 60.000 ITERAÇÕES DURANTE O TRATAMENTO NO SUPERSPLAT",
+      "pdfPage": 104,
+      "printedPage": 103,
+      "printedPageFromList": 103,
+      "source": "captura do autor no SuperSplat, 3 de novembro de 2026. A faixa de contagem foi ampliada.",
+      "note": "Splats indica a contagem de gaussianas da cena no SuperSplat.",
+      "regionPt": [
+        40.0,
+        334.7,
+        555.3,
+        590.8
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 631,
+          "pixelWidth": 1352,
+          "pixelHeight": 767,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            337.2,
+            532.6,
+            587.9
+          ],
+          "effectivePpi": 220.2,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-062.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-062.jpg",
+      "width": 1352,
+      "height": 767,
+      "optimized": "assets/figures/optimized/fig-062.webp",
+      "bytesOriginal": 138065,
+      "bytesOptimized": 164436,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1352,
+          667
+        ],
+        [
+          139,
+          677,
+          1213,
+          763
+        ]
+      ]
+    },
+    {
+      "number": 63,
+      "id": "fig-063",
+      "caption": "FIGURA 63 – COMPARAÇÃO VISUAL APROXIMADA NA REGIÃO DA COLEÇÃO DE PERFIS DE SOLO",
+      "titleFromList": "COMPARAÇÃO VISUAL APROXIMADA NA REGIÃO DA COLEÇÃO DE PERFIS DE SOLO",
+      "pdfPage": 105,
+      "printedPage": 104,
+      "printedPageFromList": 104,
+      "source": "fotografia de 28 de outubro de 2026 e renderização da base tratada, produzidas no âmbito da pesquisa. Composição do autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        247.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 636,
+          "pixelWidth": 1257,
+          "pixelHeight": 405,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            105.6,
+            111.0,
+            517.5,
+            243.8
+          ],
+          "effectivePpi": 219.7,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-063.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.3 RESULTADOS DA RECONSTRUÇÃO TRIDIMENSIONAL POR GAUSSIAN SPLATTING",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-063.jpg",
+      "width": 1257,
+      "height": 405,
+      "optimized": "assets/figures/optimized/fig-063.webp",
+      "bytesOriginal": 57980,
+      "bytesOptimized": 66622,
+      "detectedPanels": [
+        [
+          0,
+          1,
+          620,
+          351
+        ],
+        [
+          637,
+          1,
+          1257,
+          351
+        ]
+      ]
+    },
+    {
+      "number": 64,
+      "id": "fig-064",
+      "caption": "FIGURA 64 – QUATRO NÍVEIS DE DETALHE NA VISTA GERAL DA EXPOSIÇÃO",
+      "titleFromList": "QUATRO NÍVEIS DE DETALHE NA VISTA GERAL DA EXPOSIÇÃO",
+      "pdfPage": 106,
+      "printedPage": 105,
+      "printedPageFromList": 105,
+      "source": "renderizações do ensaio de simplificação, elaboradas pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        409.6,
+        555.3,
+        684.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 641,
+          "pixelWidth": 1349,
+          "pixelHeight": 821,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            412.1,
+            532.5,
+            681.1
+          ],
+          "effectivePpi": 219.8,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-064.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.4 RESULTADOS DA OTIMIZAÇÃO E PUBLICAÇÃO WEB",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-064.jpg",
+      "width": 1349,
+      "height": 821,
+      "optimized": "assets/figures/optimized/fig-064.webp",
+      "bytesOriginal": 133385,
+      "bytesOptimized": 167554,
+      "detectedPanels": [
+        [
+          0,
+          25,
+          671,
+          402
+        ],
+        [
+          678,
+          25,
+          1349,
+          402
+        ],
+        [
+          0,
+          440,
+          671,
+          817
+        ],
+        [
+          678,
+          440,
+          1349,
+          817
+        ]
+      ]
+    },
+    {
+      "number": 65,
+      "id": "fig-065",
+      "caption": "FIGURA 65 – RECORTE EQUIVALENTE DA VISTA GERAL NOS QUATRO NÍVEIS PUBLICADOS",
+      "titleFromList": "RECORTE EQUIVALENTE DA VISTA GERAL NOS QUATRO NÍVEIS PUBLICADOS",
+      "pdfPage": 107,
+      "printedPage": 106,
+      "printedPageFromList": 106,
+      "source": "recortes das renderizações de 960 × 540 pixels do ensaio de redução uniforme (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        461.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 645,
+          "pixelWidth": 1258,
+          "pixelHeight": 1020,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            121.8,
+            150.9,
+            501.8,
+            459.0
+          ],
+          "effectivePpi": 238.4,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-065.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.4 RESULTADOS DA OTIMIZAÇÃO E PUBLICAÇÃO WEB",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-065.jpg",
+      "width": 1258,
+      "height": 1020,
+      "optimized": "assets/figures/optimized/fig-065.webp",
+      "bytesOriginal": 87993,
+      "bytesOptimized": 87594,
+      "detectedPanels": [
+        [
+          87,
+          113,
+          532,
+          437
+        ],
+        [
+          725,
+          113,
+          1170,
+          437
+        ],
+        [
+          87,
+          632,
+          532,
+          956
+        ],
+        [
+          725,
+          632,
+          1170,
+          956
+        ]
+      ]
+    },
+    {
+      "number": 66,
+      "id": "fig-066",
+      "caption": "FIGURA 66 – COMPARAÇÃO ENTRE ESTRATÉGIAS DE REDUÇÃO NO LOD 3",
+      "titleFromList": "COMPARAÇÃO ENTRE ESTRATÉGIAS DE REDUÇÃO NO LOD",
+      "pdfPage": 108,
+      "printedPage": 107,
+      "printedPageFromList": 107,
+      "source": "recortes equivalentes das renderizações do ensaio, elaborados pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        271.6,
+        555.3,
+        367.0
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 647,
+          "pixelWidth": 1352,
+          "pixelHeight": 276,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            274.0,
+            532.4,
+            364.1
+          ],
+          "effectivePpi": 220.3,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/original/fig-066.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.4 RESULTADOS DA OTIMIZAÇÃO E PUBLICAÇÃO WEB",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-066.jpg",
+      "width": 1352,
+      "height": 276,
+      "optimized": "assets/figures/optimized/fig-066.webp",
+      "bytesOriginal": 40468,
+      "bytesOptimized": 41350,
+      "detectedPanels": [
+        [
+          0,
+          34,
+          671,
+          271
+        ],
+        [
+          681,
+          34,
+          1352,
+          271
+        ]
+      ]
+    },
+    {
+      "number": 67,
+      "id": "fig-067",
+      "caption": "FIGURA 67 – REGISTROS DA MODELAGEM COMPLEMENTAR DA MAQUETE DA VOÇOROCA",
+      "titleFromList": "REGISTROS DA MODELAGEM COMPLEMENTAR DA MAQUETE DA VOÇOROCA",
+      "pdfPage": 110,
+      "printedPage": 109,
+      "printedPageFromList": 109,
+      "source": "(a) fotografia do levantamento e (b–c) sobreposição e renderização elaboradas pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        259.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 655,
+          "pixelWidth": 1352,
+          "pixelHeight": 323,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            150.9,
+            532.4,
+            256.5
+          ],
+          "effectivePpi": 220.3,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-067.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.1 Modelos complementares dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-067.jpg",
+      "width": 1352,
+      "height": 323,
+      "optimized": "assets/figures/optimized/fig-067.webp",
+      "bytesOriginal": 72917,
+      "bytesOptimized": 88666,
+      "detectedPanels": [
+        [
+          0,
+          3,
+          442,
+          252
+        ],
+        [
+          455,
+          3,
+          897,
+          252
+        ],
+        [
+          910,
+          3,
+          1352,
+          252
+        ]
+      ]
+    },
+    {
+      "number": 68,
+      "id": "fig-068",
+      "caption": "FIGURA 68 – ESTADOS DAS ANIMAÇÕES DE DESLIZAMENTO E INUNDAÇÃO",
+      "titleFromList": "ESTADOS DAS ANIMAÇÕES DE DESLIZAMENTO E INUNDAÇÃO",
+      "pdfPage": 110,
+      "printedPage": 109,
+      "printedPageFromList": 109,
+      "source": "capturas dos modelos animados em visualizador de teste, elaboradas pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        437.6,
+        555.3,
+        680.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 656,
+          "pixelWidth": 1211,
+          "pixelHeight": 658,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            93.6,
+            440.2,
+            529.6,
+            677.3
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0009,
+          "file": "assets/figures/original/fig-068.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.1 Modelos complementares dos objetos expositivos",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-068.jpg",
+      "width": 1211,
+      "height": 658,
+      "optimized": "assets/figures/optimized/fig-068.webp",
+      "bytesOriginal": 83998,
+      "bytesOptimized": 92986,
+      "detectedPanels": [
+        [
+          0,
+          29,
+          393,
+          324
+        ],
+        [
+          408,
+          29,
+          802,
+          324
+        ],
+        [
+          817,
+          29,
+          1211,
+          324
+        ],
+        [
+          0,
+          364,
+          393,
+          658
+        ],
+        [
+          408,
+          364,
+          802,
+          658
+        ],
+        [
+          817,
+          364,
+          1211,
+          658
+        ]
+      ]
+    },
+    {
+      "number": 69,
+      "id": "fig-069",
+      "caption": "FIGURA 69 – TELA INICIAL DA EXPOSIÇÃO COM A VISITA DISPONÍVEL",
+      "titleFromList": "TELA INICIAL DA EXPOSIÇÃO COM A VISITA DISPONÍVEL",
+      "pdfPage": 111,
+      "printedPage": 110,
+      "printedPageFromList": 110,
+      "source": "captura da aplicação publicada, realizada pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        210.5,
+        555.3,
+        476.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 660,
+          "pixelWidth": 1113,
+          "pixelHeight": 795,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            129.3,
+            213.0,
+            494.3,
+            473.5
+          ],
+          "effectivePpi": 219.6,
+          "aspectMismatch": 0.0008,
+          "file": "assets/figures/original/fig-069.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.2 Interface de visita, navegação e orientação",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-069.jpg",
+      "width": 1113,
+      "height": 795,
+      "optimized": "assets/figures/optimized/fig-069.webp",
+      "bytesOriginal": 55965,
+      "bytesOptimized": 53662,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1113,
+          795
+        ]
+      ]
+    },
+    {
+      "number": 70,
+      "id": "fig-070",
+      "caption": "FIGURA 70 – ESTADOS DA INTERFACE DURANTE A PREPARAÇÃO INICIAL DA VISITA",
+      "titleFromList": "ESTADOS DA INTERFACE DURANTE A PREPARAÇÃO INICIAL DA VISITA",
+      "pdfPage": 112,
+      "printedPage": 111,
+      "printedPageFromList": 111,
+      "source": "capturas da aplicação publicada em sessão sem cache, com ampliação do indicador (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        382.0
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 664,
+          "pixelWidth": 1247,
+          "pixelHeight": 776,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            99.5,
+            536.2,
+            379.1
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-070.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.2 Interface de visita, navegação e orientação",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-070.jpg",
+      "width": 1247,
+      "height": 776,
+      "optimized": "assets/figures/optimized/fig-070.webp",
+      "bytesOriginal": 82274,
+      "bytesOptimized": 69932,
+      "detectedPanels": [
+        [
+          0,
+          40,
+          618,
+          671
+        ],
+        [
+          629,
+          40,
+          1247,
+          671
+        ],
+        [
+          0,
+          676,
+          618,
+          776
+        ],
+        [
+          629,
+          676,
+          1247,
+          776
+        ]
+      ]
+    },
+    {
+      "number": 71,
+      "id": "fig-071",
+      "caption": "FIGURA 71 – VISTA DA ENTRADA COM MINIMAPA E INDICAÇÃO DA PRIMEIRA ETAPA GUIADA",
+      "titleFromList": "VISTA DA ENTRADA COM MINIMAPA E INDICAÇÃO DA PRIMEIRA ETAPA GUIADA",
+      "pdfPage": 112,
+      "printedPage": 111,
+      "printedPageFromList": 111,
+      "source": "captura da aplicação publicada em 26 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        486.6,
+        555.3,
+        723.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 665,
+          "pixelWidth": 1138,
+          "pixelHeight": 640,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            106.8,
+            489.2,
+            516.8,
+            719.8
+          ],
+          "effectivePpi": 199.8,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-071.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.2 Interface de visita, navegação e orientação",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-071.jpg",
+      "width": 1138,
+      "height": 640,
+      "optimized": "assets/figures/optimized/fig-071.webp",
+      "bytesOriginal": 93398,
+      "bytesOptimized": 119594,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          1138,
+          640
+        ]
+      ]
+    },
+    {
+      "number": 72,
+      "id": "fig-072",
+      "caption": "FIGURA 72 – MAPA EXPANDIDO E CATÁLOGO DE MÓDULOS",
+      "titleFromList": "MAPA EXPANDIDO E CATÁLOGO DE MÓDULOS",
+      "pdfPage": 113,
+      "printedPage": 112,
+      "printedPageFromList": 112,
+      "source": "captura da aplicação publicada em 26 nov. 2026, com recorte do painel de visita.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        545.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 668,
+          "pixelWidth": 848,
+          "pixelHeight": 1080,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            158.1,
+            150.9,
+            465.1,
+            541.9
+          ],
+          "effectivePpi": 198.9,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-072.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.2 Interface de visita, navegação e orientação",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-072.jpg",
+      "width": 848,
+      "height": 1080,
+      "optimized": "assets/figures/optimized/fig-072.webp",
+      "bytesOriginal": 100331,
+      "bytesOptimized": 120000,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          848,
+          1080
+        ]
+      ]
+    },
+    {
+      "number": 73,
+      "id": "fig-073",
+      "caption": "FIGURA 73 – MINIMAPA E INDICAÇÃO DO PERCURSO ATÉ O CICLO DO NITROGÊNIO",
+      "titleFromList": "MINIMAPA E INDICAÇÃO DO PERCURSO ATÉ O CICLO DO NITROGÊNIO",
+      "pdfPage": 114,
+      "printedPage": 113,
+      "printedPageFromList": 113,
+      "source": "capturas locais da aplicação em três posições do percurso, com recortes ampliados do minimapa e da orientação (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        250.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 671,
+          "pixelWidth": 1247,
+          "pixelHeight": 412,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            99.6,
+            536.3,
+            248.0
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-073.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.2 Interface de visita, navegação e orientação",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-073.jpg",
+      "width": 1247,
+      "height": 412,
+      "optimized": "assets/figures/optimized/fig-073.webp",
+      "bytesOriginal": 72986,
+      "bytesOptimized": 82050,
+      "detectedPanels": [
+        [
+          0,
+          40,
+          408,
+          226
+        ],
+        [
+          419,
+          40,
+          828,
+          226
+        ],
+        [
+          839,
+          40,
+          1247,
+          226
+        ],
+        [
+          4,
+          232,
+          184,
+          412
+        ],
+        [
+          193,
+          232,
+          403,
+          412
+        ],
+        [
+          424,
+          232,
+          604,
+          412
+        ],
+        [
+          613,
+          232,
+          823,
+          412
+        ],
+        [
+          843,
+          232,
+          1024,
+          412
+        ],
+        [
+          1033,
+          232,
+          1243,
+          412
+        ]
+      ]
+    },
+    {
+      "number": 74,
+      "id": "fig-074",
+      "caption": "FIGURA 74 – ADAPTAÇÃO DOS CONTROLES DE VISITA ÀS DIMENSÕES E ORIENTAÇÕES DA TELA",
+      "titleFromList": "ADAPTAÇÃO DOS CONTROLES DE VISITA ÀS DIMENSÕES E ORIENTAÇÕES DA TELA",
+      "pdfPage": 114,
+      "printedPage": 113,
+      "printedPageFromList": 113,
+      "source": "capturas da aplicação publicada em computador e em emulação de smartphone no Chromium (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        399.4,
+        555.3,
+        748.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 672,
+          "pixelWidth": 1247,
+          "pixelHeight": 954,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            401.8,
+            536.3,
+            745.4
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-074.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.2 Interface de visita, navegação e orientação",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-074.jpg",
+      "width": 1247,
+      "height": 954,
+      "optimized": "assets/figures/optimized/fig-074.webp",
+      "bytesOriginal": 150764,
+      "bytesOptimized": 178292,
+      "detectedPanels": [
+        [
+          0,
+          41,
+          932,
+          954
+        ],
+        [
+          946,
+          41,
+          1247,
+          954
+        ]
+      ]
+    },
+    {
+      "number": 75,
+      "id": "fig-075",
+      "caption": "FIGURA 75 – DESTAQUE DA ESTANTE E ABERTURA DA INSPEÇÃO DE ROCHAS",
+      "titleFromList": "DESTAQUE DA ESTANTE E ABERTURA DA INSPEÇÃO DE ROCHAS",
+      "pdfPage": 115,
+      "printedPage": 114,
+      "printedPageFromList": 114,
+      "source": "captura da aplicação publicada, realizada pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        269.9,
+        555.3,
+        725.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 676,
+          "pixelWidth": 1138,
+          "pixelHeight": 1374,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            125.1,
+            272.4,
+            498.1,
+            722.5
+          ],
+          "effectivePpi": 219.7,
+          "aspectMismatch": 0.0006,
+          "file": "assets/figures/original/fig-075.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-075.jpg",
+      "width": 1138,
+      "height": 1374,
+      "optimized": "assets/figures/optimized/fig-075.webp",
+      "bytesOriginal": 155702,
+      "bytesOptimized": 167986,
+      "detectedPanels": [
+        [
+          0,
+          34,
+          1138,
+          676
+        ],
+        [
+          0,
+          727,
+          1138,
+          1369
+        ]
+      ]
+    },
+    {
+      "number": 76,
+      "id": "fig-076",
+      "caption": "FIGURA 76 – INSPEÇÃO DA AMOSTRA DE GRANITO ANTES E APÓS A MANIPULAÇÃO",
+      "titleFromList": "INSPEÇÃO DA AMOSTRA DE GRANITO ANTES E APÓS A MANIPULAÇÃO",
+      "pdfPage": 116,
+      "printedPage": 115,
+      "printedPageFromList": 115,
+      "source": "captura da aplicação publicada, realizada pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        429.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 679,
+          "pixelWidth": 1331,
+          "pixelHeight": 842,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            94.3,
+            150.9,
+            529.3,
+            426.2
+          ],
+          "effectivePpi": 220.3,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-076.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-076.jpg",
+      "width": 1331,
+      "height": 842,
+      "optimized": "assets/figures/optimized/fig-076.webp",
+      "bytesOriginal": 142563,
+      "bytesOptimized": 174772,
+      "detectedPanels": [
+        [
+          0,
+          31,
+          661,
+          837
+        ],
+        [
+          670,
+          31,
+          1331,
+          837
+        ]
+      ]
+    },
+    {
+      "number": 77,
+      "id": "fig-077",
+      "caption": "FIGURA 77 – ORGANIZAÇÃO DOS CONTEÚDOS EM QUATRO MÓDULOS DE INSPEÇÃO",
+      "titleFromList": "ORGANIZAÇÃO DOS CONTEÚDOS EM QUATRO MÓDULOS DE INSPEÇÃO",
+      "pdfPage": 118,
+      "printedPage": 117,
+      "printedPageFromList": 117,
+      "source": "capturas da aplicação publicada durante a auditoria das inspeções, 26 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        378.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 684,
+          "pixelWidth": 1247,
+          "pixelHeight": 767,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            99.5,
+            536.2,
+            375.9
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.001,
+          "file": "assets/figures/original/fig-077.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-077.jpg",
+      "width": 1247,
+      "height": 767,
+      "optimized": "assets/figures/optimized/fig-077.webp",
+      "bytesOriginal": 102233,
+      "bytesOptimized": 112114,
+      "detectedPanels": [
+        [
+          0,
+          29,
+          620,
+          378
+        ],
+        [
+          627,
+          29,
+          1247,
+          378
+        ],
+        [
+          0,
+          416,
+          620,
+          765
+        ],
+        [
+          627,
+          416,
+          1247,
+          765
+        ]
+      ]
+    },
+    {
+      "number": 78,
+      "id": "fig-078",
+      "caption": "FIGURA 78 – INSPEÇÃO BIDIMENSIONAL DAS AMOSTRAS DO MÓDULO SOLO AMPLIADO",
+      "titleFromList": "INSPEÇÃO BIDIMENSIONAL DAS AMOSTRAS DO MÓDULO SOLO AMPLIADO",
+      "pdfPage": 119,
+      "printedPage": 118,
+      "printedPageFromList": 118,
+      "source": "capturas locais da aplicação durante a inspeção do módulo Solo Ampliado (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        450.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 687,
+          "pixelWidth": 1247,
+          "pixelHeight": 964,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            87.3,
+            99.5,
+            536.3,
+            446.9
+          ],
+          "effectivePpi": 200.0,
+          "aspectMismatch": 0.0009,
+          "file": "assets/figures/original/fig-078.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-078.jpg",
+      "width": 1247,
+      "height": 964,
+      "optimized": "assets/figures/optimized/fig-078.webp",
+      "bytesOriginal": 206317,
+      "bytesOptimized": 251198,
+      "detectedPanels": [
+        [
+          0,
+          40,
+          559,
+          373
+        ],
+        [
+          576,
+          40,
+          1247,
+          373
+        ],
+        [
+          58,
+          425,
+          1189,
+          964
+        ]
+      ]
+    },
+    {
+      "number": 79,
+      "id": "fig-079",
+      "caption": "FIGURA 79 – NARRAÇÃO, TEXTO E MARCADORES NA MAQUETE DO SOLO NA PAISAGEM",
+      "titleFromList": "NARRAÇÃO, TEXTO E MARCADORES NA MAQUETE DO SOLO NA PAISAGEM",
+      "pdfPage": 120,
+      "printedPage": 119,
+      "printedPageFromList": 119,
+      "source": "capturas locais da aplicação durante a reprodução de trechos da narração, com recortes do modelo, do painel e da legenda (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        488.0
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 690,
+          "pixelWidth": 1281,
+          "pixelHeight": 1331,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            126.3,
+            99.5,
+            497.3,
+            485.0
+          ],
+          "effectivePpi": 248.6,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-079.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-079.jpg",
+      "width": 1281,
+      "height": 1331,
+      "optimized": "assets/figures/optimized/fig-079.webp",
+      "bytesOriginal": 201813,
+      "bytesOptimized": 213154,
+      "detectedPanels": [
+        [
+          0,
+          55,
+          622,
+          543
+        ],
+        [
+          634,
+          55,
+          1281,
+          543
+        ],
+        [
+          0,
+          609,
+          622,
+          1133
+        ],
+        [
+          634,
+          609,
+          1281,
+          1133
+        ],
+        [
+          114,
+          1200,
+          1166,
+          1331
+        ]
+      ]
+    },
+    {
+      "number": 80,
+      "id": "fig-080",
+      "caption": "FIGURA 80 – ESTADOS DA ANIMAÇÃO E DO TEXTO NO AQUÁRIO COM COBERTURA VEGETAL",
+      "titleFromList": "ESTADOS DA ANIMAÇÃO E DO TEXTO NO AQUÁRIO COM COBERTURA VEGETAL",
+      "pdfPage": 121,
+      "printedPage": 120,
+      "printedPageFromList": 120,
+      "source": "capturas locais da aplicação, com posicionamento do áudio nos instantes indicados pelo navegador (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        391.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 694,
+          "pixelWidth": 930,
+          "pixelHeight": 768,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            144.3,
+            111.0,
+            479.3,
+            387.8
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-080.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-080.jpg",
+      "width": 930,
+      "height": 768,
+      "optimized": "assets/figures/optimized/fig-080.webp",
+      "bytesOriginal": 96039,
+      "bytesOptimized": 92224,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          287,
+          238
+        ],
+        [
+          306,
+          0,
+          930,
+          238
+        ],
+        [
+          0,
+          265,
+          287,
+          521
+        ],
+        [
+          306,
+          265,
+          930,
+          521
+        ],
+        [
+          0,
+          530,
+          287,
+          768
+        ],
+        [
+          306,
+          530,
+          930,
+          768
+        ]
+      ]
+    },
+    {
+      "number": 81,
+      "id": "fig-081",
+      "caption": "FIGURA 81 – EXPERIMENTOS COM ANIMAÇÃO EM CICLO NA INSPEÇÃO",
+      "titleFromList": "EXPERIMENTOS COM ANIMAÇÃO EM CICLO NA INSPEÇÃO",
+      "pdfPage": 121,
+      "printedPage": 120,
+      "printedPageFromList": 120,
+      "source": "capturas da aplicação publicada durante a auditoria dos módulos, com recorte dos modelos, 26 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        507.6,
+        555.3,
+        606.8
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 695,
+          "pixelWidth": 1257,
+          "pixelHeight": 260,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            85.3,
+            510.1,
+            538.1,
+            603.8
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-081.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.3 Inspeção dos módulos e conteúdos associados",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-081.jpg",
+      "width": 1257,
+      "height": 260,
+      "optimized": "assets/figures/optimized/fig-081.webp",
+      "bytesOriginal": 41895,
+      "bytesOptimized": 45024,
+      "detectedPanels": [
+        [
+          0,
+          29,
+          414,
+          260
+        ],
+        [
+          421,
+          29,
+          836,
+          260
+        ],
+        [
+          843,
+          29,
+          1257,
+          260
+        ]
+      ]
+    },
+    {
+      "number": 82,
+      "id": "fig-082",
+      "caption": "FIGURA 82 – CONFIGURAÇÕES DE QUALIDADE GRÁFICA DA VISITA",
+      "titleFromList": "CONFIGURAÇÕES DE QUALIDADE GRÁFICA DA VISITA",
+      "pdfPage": 122,
+      "printedPage": 121,
+      "printedPageFromList": 121,
+      "source": "captura da aplicação publicada, realizada pelo autor (2026).",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        241.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 698,
+          "pixelWidth": 470,
+          "pixelHeight": 190,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            140.1,
+            99.6,
+            483.1,
+            238.2
+          ],
+          "effectivePpi": 98.7,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-082.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.4 Configurações e diagnóstico de qualidade gráfica",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-082.jpg",
+      "width": 470,
+      "height": 190,
+      "optimized": "assets/figures/optimized/fig-082.webp",
+      "bytesOriginal": 12534,
+      "bytesOptimized": 12786,
+      "detectedPanels": [
+        [
+          0,
+          0,
+          470,
+          190
+        ]
+      ]
+    },
+    {
+      "number": 83,
+      "id": "fig-083",
+      "caption": "FIGURA 83 – PERFIS GRÁFICOS NO MESMO ENQUADRAMENTO E PAINEL DE DIAGNÓSTICO",
+      "titleFromList": "PERFIS GRÁFICOS NO MESMO ENQUADRAMENTO E PAINEL DE DIAGNÓSTICO",
+      "pdfPage": 122,
+      "printedPage": 121,
+      "printedPageFromList": 121,
+      "source": "capturas locais da aplicação na mesma pose, com o diagnóstico gráfico habilitado (2026).",
+      "note": "FPS significa quadros por segundo. O termo tick indica um ciclo de atualização e heap JS, a memória dinâmica do JavaScript.",
+      "regionPt": [
+        40.0,
+        325.1,
+        555.3,
+        715.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 699,
+          "pixelWidth": 1191,
+          "pixelHeight": 1068,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            97.3,
+            327.6,
+            526.3,
+            712.3
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0,
+          "file": "assets/figures/original/fig-083.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.5 RESULTADOS DO DESENVOLVIMENTO DO AMBIENTE INTERATIVO",
+      "subsection": "4.5.4 Configurações e diagnóstico de qualidade gráfica",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-083.jpg",
+      "width": 1191,
+      "height": 1068,
+      "optimized": "assets/figures/optimized/fig-083.webp",
+      "bytesOriginal": 145318,
+      "bytesOptimized": 170742,
+      "detectedPanels": [
+        [
+          0,
+          39,
+          590,
+          317
+        ],
+        [
+          601,
+          39,
+          1191,
+          317
+        ],
+        [
+          0,
+          363,
+          590,
+          641
+        ],
+        [
+          601,
+          363,
+          1191,
+          641
+        ],
+        [
+          387,
+          687,
+          803,
+          1068
+        ]
+      ]
+    },
+    {
+      "number": 84,
+      "id": "fig-084",
+      "caption": "FIGURA 84 – CHEGADA AO PRIMEIRO MÓDULO E ATUALIZAÇÃO DO PERCURSO GUIADO",
+      "titleFromList": "CHEGADA AO PRIMEIRO MÓDULO E ATUALIZAÇÃO DO PERCURSO GUIADO",
+      "pdfPage": 123,
+      "printedPage": 122,
+      "printedPageFromList": 122,
+      "source": "capturas da aplicação publicada durante a demonstração, 26 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        373.4,
+        555.3,
+        472.2
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 703,
+          "pixelWidth": 1227,
+          "pixelHeight": 259,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            375.9,
+            532.5,
+            469.3
+          ],
+          "effectivePpi": 199.9,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-084.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.6 RESULTADOS DA DEMONSTRAÇÃO DO ARTEFATO",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-084.jpg",
+      "width": 1227,
+      "height": 259,
+      "optimized": "assets/figures/optimized/fig-084.webp",
+      "bytesOriginal": 53276,
+      "bytesOptimized": 64542,
+      "detectedPanels": [
+        [
+          0,
+          29,
+          404,
+          257
+        ],
+        [
+          411,
+          29,
+          816,
+          257
+        ],
+        [
+          823,
+          29,
+          1227,
+          257
+        ]
+      ]
+    },
+    {
+      "number": 85,
+      "id": "fig-085",
+      "caption": "FIGURA 85 – MANIPULAÇÃO DA ROCHA E MUDANÇA DE ETAPA EM FORMAÇÃO DO SOLO",
+      "titleFromList": "MANIPULAÇÃO DA ROCHA E MUDANÇA DE ETAPA EM FORMAÇÃO DO SOLO",
+      "pdfPage": 124,
+      "printedPage": 123,
+      "printedPageFromList": 123,
+      "source": "capturas da aplicação publicada, realizadas pelo autor em 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        564.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 705,
+          "pixelWidth": 1209,
+          "pixelHeight": 1415,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            114.3,
+            99.5,
+            509.3,
+            561.9
+          ],
+          "effectivePpi": 220.4,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-085.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.6 RESULTADOS DA DEMONSTRAÇÃO DO ARTEFATO",
+      "subsection": null,
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-085.jpg",
+      "width": 1209,
+      "height": 1415,
+      "optimized": "assets/figures/optimized/fig-085.webp",
+      "bytesOriginal": 110510,
+      "bytesOptimized": 102388,
+      "detectedPanels": [
+        [
+          148,
+          42,
+          1061,
+          702
+        ],
+        [
+          148,
+          756,
+          1061,
+          1415
+        ]
+      ]
+    },
+    {
+      "number": 86,
+      "id": "fig-086",
+      "caption": "FIGURA 86 – VISTA FRONTAL DO AMBIENTE FÍSICO E DA RECONSTRUÇÃO NAVEGÁVEL",
+      "titleFromList": "VISTA FRONTAL DO AMBIENTE FÍSICO E DA RECONSTRUÇÃO NAVEGÁVEL",
+      "pdfPage": 126,
+      "printedPage": 125,
+      "printedPageFromList": 125,
+      "source": "(a) fotografia de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9) e (b) captura do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        189.8,
+        555.3,
+        616.7
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 722,
+          "pixelWidth": 1126,
+          "pixelHeight": 1285,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            127.3,
+            192.3,
+            496.3,
+            613.6
+          ],
+          "effectivePpi": 219.7,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-086.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.1 Correspondência visual e espacial da exposição",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-086.jpg",
+      "width": 1126,
+      "height": 1285,
+      "optimized": "assets/figures/optimized/fig-086.webp",
+      "bytesOriginal": 146400,
+      "bytesOptimized": 167826,
+      "detectedPanels": [
+        [
+          165,
+          40,
+          960,
+          634
+        ],
+        [
+          117,
+          688,
+          1009,
+          1285
+        ]
+      ]
+    },
+    {
+      "number": 87,
+      "id": "fig-087",
+      "caption": "FIGURA 87 – CORREDOR DA COLEÇÃO DE PERFIS NO ROTEIRO E NA RECONSTRUÇÃO",
+      "titleFromList": "CORREDOR DA COLEÇÃO DE PERFIS NO ROTEIRO E NA RECONSTRUÇÃO",
+      "pdfPage": 127,
+      "printedPage": 126,
+      "printedPageFromList": 126,
+      "source": "(a) fotografia de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9) e (b) captura do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        148.4,
+        555.3,
+        326.3
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 725,
+          "pixelWidth": 1352,
+          "pixelHeight": 525,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            151.0,
+            532.5,
+            322.7
+          ],
+          "effectivePpi": 220.3,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-087.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.1 Correspondência visual e espacial da exposição",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-087.jpg",
+      "width": 1352,
+      "height": 525,
+      "optimized": "assets/figures/optimized/fig-087.webp",
+      "bytesOriginal": 98966,
+      "bytesOptimized": 119592,
+      "detectedPanels": [
+        [
+          12,
+          38,
+          658,
+          524
+        ],
+        [
+          683,
+          38,
+          1352,
+          524
+        ]
+      ]
+    },
+    {
+      "number": 88,
+      "id": "fig-088",
+      "caption": "FIGURA 88 – CAIXA 1 DE FORMAÇÃO DO SOLO NO ROTEIRO, NO GAUSSIAN E NA INSPEÇÃO",
+      "titleFromList": "CAIXA 1 DE FORMAÇÃO DO SOLO NO ROTEIRO, NO GAUSSIAN E NA INSPEÇÃO",
+      "pdfPage": 128,
+      "printedPage": 127,
+      "printedPageFromList": 127,
+      "source": "(a) fotografia de Daniel Treml de Lima (Silva et al., 2026, p. 10) e (b–c) capturas do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        389.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 728,
+          "pixelWidth": 1351,
+          "pixelHeight": 878,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            99.5,
+            532.5,
+            386.6
+          ],
+          "effectivePpi": 220.1,
+          "aspectMismatch": 0.0005,
+          "file": "assets/figures/original/fig-088.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.2 Preservação dos elementos expositivos e legibilidade",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-088.jpg",
+      "width": 1351,
+      "height": 878,
+      "optimized": "assets/figures/optimized/fig-088.webp",
+      "bytesOriginal": 62500,
+      "bytesOptimized": 49674,
+      "detectedPanels": [
+        [
+          39,
+          38,
+          629,
+          433
+        ],
+        [
+          683,
+          38,
+          1351,
+          433
+        ],
+        [
+          391,
+          482,
+          960,
+          878
+        ]
+      ]
+    },
+    {
+      "number": 89,
+      "id": "fig-089",
+      "caption": "FIGURA 89 – ROCHAS ÍGNEAS NO ROTEIRO, NA ESTANTE RECONSTRUÍDA E NA INSPEÇÃO DO GRANITO",
+      "titleFromList": "ROCHAS ÍGNEAS NO ROTEIRO, NA ESTANTE RECONSTRUÍDA E NA INSPEÇÃO DO GRANITO",
+      "pdfPage": 129,
+      "printedPage": 128,
+      "printedPageFromList": 128,
+      "source": "(a) fotografia de Daniel Treml de Lima (Silva et al., 2026, p. 13) e (b–c) capturas do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        395.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 731,
+          "pixelWidth": 1350,
+          "pixelHeight": 861,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            111.0,
+            532.5,
+            392.7
+          ],
+          "effectivePpi": 219.9,
+          "aspectMismatch": 0.0006,
+          "file": "assets/figures/original/fig-089.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.2 Preservação dos elementos expositivos e legibilidade",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-089.jpg",
+      "width": 1350,
+      "height": 861,
+      "optimized": "assets/figures/optimized/fig-089.webp",
+      "bytesOriginal": 80539,
+      "bytesOptimized": 76636,
+      "detectedPanels": [
+        [
+          73,
+          34,
+          595,
+          426
+        ],
+        [
+          681,
+          34,
+          1350,
+          426
+        ],
+        [
+          363,
+          469,
+          986,
+          861
+        ]
+      ]
+    },
+    {
+      "number": 90,
+      "id": "fig-090",
+      "caption": "FIGURA 90 – DETALHES DE IDENTIFICAÇÃO NA PRATELEIRA DE ROCHAS ÍGNEAS",
+      "titleFromList": "DETALHES DE IDENTIFICAÇÃO NA PRATELEIRA DE ROCHAS ÍGNEAS",
+      "pdfPage": 130,
+      "printedPage": 129,
+      "printedPageFromList": 129,
+      "source": "(a) fotografia do autor, 28 out. 2026, e (b) captura da aplicação publicada, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        452.1
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 734,
+          "pixelWidth": 1352,
+          "pixelHeight": 1069,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            99.5,
+            532.6,
+            449.1
+          ],
+          "effectivePpi": 220.2,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-090.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.2 Preservação dos elementos expositivos e legibilidade",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-090.jpg",
+      "width": 1352,
+      "height": 1069,
+      "optimized": "assets/figures/optimized/fig-090.webp",
+      "bytesOriginal": 130268,
+      "bytesOptimized": 136984,
+      "detectedPanels": [
+        [
+          31,
+          44,
+          1321,
+          529
+        ],
+        [
+          30,
+          584,
+          1321,
+          1069
+        ]
+      ]
+    },
+    {
+      "number": 91,
+      "id": "fig-091",
+      "caption": "FIGURA 91 – COLEÇÃO DE PERFIS DE SOLO NA DOCUMENTAÇÃO INSTITUCIONAL E NA RECONSTRUÇÃO",
+      "titleFromList": "COLEÇÃO DE PERFIS DE SOLO NA DOCUMENTAÇÃO INSTITUCIONAL E NA RECONSTRUÇÃO",
+      "pdfPage": 131,
+      "printedPage": 130,
+      "printedPageFromList": 130,
+      "source": "(a) Silva et al. (2026, p. 36), fotografia sem crédito individual junto à imagem, e (b) captura do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        590.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 737,
+          "pixelWidth": 1269,
+          "pixelHeight": 1454,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            103.8,
+            111.0,
+            519.8,
+            587.8
+          ],
+          "effectivePpi": 219.6,
+          "aspectMismatch": 0.0002,
+          "file": "assets/figures/original/fig-091.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.2 Preservação dos elementos expositivos e legibilidade",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-091.jpg",
+      "width": 1269,
+      "height": 1454,
+      "optimized": "assets/figures/optimized/fig-091.webp",
+      "bytesOriginal": 188500,
+      "bytesOptimized": 223666,
+      "detectedPanels": [
+        [
+          186,
+          47,
+          1084,
+          720
+        ],
+        [
+          38,
+          778,
+          1231,
+          1454
+        ]
+      ]
+    },
+    {
+      "number": 92,
+      "id": "fig-092",
+      "caption": "FIGURA 92 – LEGIBILIDADE DE TÍTULO, DIAGRAMA E TEXTO NO PAINEL SOBRE TEXTURA DO SOLO",
+      "titleFromList": "LEGIBILIDADE DE TÍTULO, DIAGRAMA E TEXTO NO PAINEL SOBRE TEXTURA DO SOLO",
+      "pdfPage": 132,
+      "printedPage": 131,
+      "printedPageFromList": 131,
+      "source": "(a) fotografia do autor, 28 out. 2026, e (b) captura da aplicação publicada, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        389.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 740,
+          "pixelWidth": 1312,
+          "pixelHeight": 843,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            97.3,
+            111.0,
+            526.3,
+            386.7
+          ],
+          "effectivePpi": 220.2,
+          "aspectMismatch": 0.0001,
+          "file": "assets/figures/original/fig-092.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.2 Preservação dos elementos expositivos e legibilidade",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-092.jpg",
+      "width": 1312,
+      "height": 843,
+      "optimized": "assets/figures/optimized/fig-092.webp",
+      "bytesOriginal": 120917,
+      "bytesOptimized": 139510,
+      "detectedPanels": [
+        [
+          0,
+          46,
+          647,
+          843
+        ],
+        [
+          733,
+          46,
+          1243,
+          843
+        ]
+      ]
+    },
+    {
+      "number": 93,
+      "id": "fig-093",
+      "caption": "FIGURA 93 – CAIXILHOS, MALHA E EXTERIOR NO SETOR DOS EXPERIMENTOS",
+      "titleFromList": "CAIXILHOS, MALHA E EXTERIOR NO SETOR DOS EXPERIMENTOS",
+      "pdfPage": 132,
+      "printedPage": 131,
+      "printedPageFromList": 131,
+      "source": "(a) fotografia do autor, 28 out. 2026, e (b) captura da aplicação publicada, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        618.9,
+        555.3,
+        768.4
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 741,
+          "pixelWidth": 1351,
+          "pixelHeight": 441,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            621.3,
+            532.5,
+            765.5
+          ],
+          "effectivePpi": 220.1,
+          "aspectMismatch": 0.0007,
+          "file": "assets/figures/original/fig-093.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.2 Preservação dos elementos expositivos e legibilidade",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-093.jpg",
+      "width": 1351,
+      "height": 441,
+      "optimized": "assets/figures/optimized/fig-093.webp",
+      "bytesOriginal": 78062,
+      "bytesOptimized": 94074,
+      "detectedPanels": [
+        [
+          0,
+          35,
+          669,
+          412
+        ],
+        [
+          682,
+          35,
+          1351,
+          412
+        ]
+      ]
+    },
+    {
+      "number": 94,
+      "id": "fig-094",
+      "caption": "FIGURA 94 – MAQUETE DA VOÇOROCA NA FOTOGRAFIA, NO AMBIENTE E NA INSPEÇÃO",
+      "titleFromList": "MAQUETE DA VOÇOROCA NA FOTOGRAFIA, NO AMBIENTE E NA INSPEÇÃO",
+      "pdfPage": 134,
+      "printedPage": 133,
+      "printedPageFromList": 133,
+      "source": "(a) fotografia de Daniel Treml de Lima (Silva et al., 2026, p. 60) e (b–c) capturas do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        399.9
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 748,
+          "pixelWidth": 1348,
+          "pixelHeight": 908,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            99.5,
+            532.5,
+            397.0
+          ],
+          "effectivePpi": 219.6,
+          "aspectMismatch": 0.0008,
+          "file": "assets/figures/original/fig-094.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.3 Contribuição dos recursos complementares",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-094.jpg",
+      "width": 1348,
+      "height": 908,
+      "optimized": "assets/figures/optimized/fig-094.webp",
+      "bytesOriginal": 100917,
+      "bytesOptimized": 108486,
+      "detectedPanels": [
+        [
+          47,
+          39,
+          619,
+          449
+        ],
+        [
+          720,
+          39,
+          1308,
+          449
+        ],
+        [
+          462,
+          498,
+          886,
+          908
+        ]
+      ]
+    },
+    {
+      "number": 95,
+      "id": "fig-095",
+      "caption": "FIGURA 95 – AQUÁRIOS DE EROSÃO EÓLICA DO ROTEIRO E SUA DISPOSIÇÃO NA RECONSTRUÇÃO",
+      "titleFromList": "AQUÁRIOS DE EROSÃO EÓLICA DO ROTEIRO E SUA DISPOSIÇÃO NA RECONSTRUÇÃO",
+      "pdfPage": 135,
+      "printedPage": 134,
+      "printedPageFromList": 134,
+      "source": "(a–b) fotografias de Daniel Treml de Lima (Silva et al., 2026, p. 54) e (c) captura do autor, 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        108.6,
+        555.3,
+        424.5
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 751,
+          "pixelWidth": 1352,
+          "pixelHeight": 948,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            90.6,
+            111.0,
+            532.5,
+            421.0
+          ],
+          "effectivePpi": 220.3,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-095.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.3 Contribuição dos recursos complementares",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-095.jpg",
+      "width": 1352,
+      "height": 948,
+      "optimized": "assets/figures/optimized/fig-095.webp",
+      "bytesOriginal": 106131,
+      "bytesOptimized": 102056,
+      "detectedPanels": [
+        [
+          11,
+          38,
+          658,
+          469
+        ],
+        [
+          688,
+          38,
+          1347,
+          469
+        ],
+        [
+          341,
+          517,
+          1011,
+          828
+        ]
+      ]
+    },
+    {
+      "number": 96,
+      "id": "fig-096",
+      "caption": "FIGURA 96 – QUADROS DA ANIMAÇÃO NO AQUÁRIO SEM COBERTURA VEGETAL",
+      "titleFromList": "QUADROS DA ANIMAÇÃO NO AQUÁRIO SEM COBERTURA VEGETAL",
+      "pdfPage": 136,
+      "printedPage": 135,
+      "printedPageFromList": 135,
+      "source": "capturas da aplicação publicada, realizadas pelo autor em 16 nov. 2026.",
+      "note": null,
+      "regionPt": [
+        40.0,
+        96.9,
+        555.3,
+        509.0
+      ],
+      "embeddedObjects": [
+        {
+          "xref": 755,
+          "pixelWidth": 1283,
+          "pixelHeight": 1242,
+          "storedFormat": "jpeg",
+          "bboxPt": [
+            101.8,
+            99.5,
+            521.8,
+            505.9
+          ],
+          "effectivePpi": 220.0,
+          "aspectMismatch": 0.0004,
+          "file": "assets/figures/original/fig-096.jpg"
+        }
+      ],
+      "chapter": "4 RESULTADOS",
+      "section": "4.7 RESULTADOS DA AVALIAÇÃO DO ARTEFATO",
+      "subsection": "4.7.3 Contribuição dos recursos complementares",
+      "extraction": "embedded",
+      "file": "assets/figures/original/fig-096.jpg",
+      "width": 1283,
+      "height": 1242,
+      "optimized": "assets/figures/optimized/fig-096.webp",
+      "bytesOriginal": 115814,
+      "bytesOptimized": 112868,
+      "detectedPanels": [
+        [
+          150,
+          45,
+          1132,
+          615
+        ],
+        [
+          150,
+          672,
+          1132,
+          1242
+        ]
+      ]
+    }
+  ]
+}

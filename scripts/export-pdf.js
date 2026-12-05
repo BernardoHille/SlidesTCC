@@ -1,0 +1,78 @@
+/**
+ * Exporta PDFs (uma página 1920 × 1080 por slide/estado) a partir do modo de impressão.
+ *
+ *   node scripts/export-pdf.js                 todos os conjuntos abaixo, a partir de dist/ (file://)
+ *   node scripts/export-pdf.js preview plan    apenas os conjuntos indicados
+ *   node scripts/export-pdf.js --target dev    usa o servidor de desenvolvimento
+ *
+ * Conjuntos (saída em exports/):
+ *   apresentacao            slides principais prontos (pendentes excluídos)
+ *   planejamento            todos os 24 principais, inclusive pendentes (marcados)
+ *   apendice                apêndice pronto (pendentes excluídos; omitido se não houver)
+ *   apendice-planejamento   apêndice completo, inclusive pendentes
+ *   previa-etapa1           capa + três protótipos do laboratório visual
+ *
+ * Comparadores saem lado a lado; slides com estados exclusivos (p. ex., Protótipo B)
+ * geram uma página por estado. Pré-requisito: `npm run build`.
+ */
+import { mkdirSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { launch } from './lib/browser.js';
+import { openTarget, ROOT } from './lib/target.js';
+
+const SETS = {
+  apresentacao: 'main',
+  planejamento: 'plan',
+  apendice: 'appendix',
+  'apendice-planejamento': 'appendix&all=1',
+  'previa-etapa1': 'preview',
+};
+
+const args = process.argv.slice(2);
+const ti = args.indexOf('--target');
+const target = ti >= 0 ? args[ti + 1] : 'file';
+const wanted = args.filter((a, i) => !a.startsWith('--') && !(ti >= 0 && i === ti + 1));
+const names = wanted.length ? wanted.map((w) => Object.keys(SETS).find((k) => k === w || SETS[k] === w) || w) : Object.keys(SETS);
+
+const outDir = resolve(ROOT, 'exports');
+mkdirSync(outDir, { recursive: true });
+
+const t = await openTarget(target);
+const browser = await launch();
+const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+const page = await ctx.newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+
+let failed = 0;
+for (const name of names) {
+  const q = SETS[name];
+  if (!q) {
+    console.log(`  ? conjunto desconhecido: ${name}`);
+    failed++;
+    continue;
+  }
+  await page.goto('about:blank');
+  await page.goto(t.url(`?print=${q}`), { waitUntil: 'load' });
+  await page.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 60000 });
+  const ready = Number(await page.evaluate(() => document.documentElement.dataset.printReady));
+  const pages = await page.evaluate(() => document.querySelectorAll('.print__page:not(.print__empty)').length);
+  if (name === 'apendice' && ready === 0) {
+    console.log(`  – ${name}: nenhum slide pronto; PDF não gerado (use apendice-planejamento)`);
+    continue;
+  }
+  await page.emulateMedia({ media: 'print' });
+  const file = resolve(outDir, `${name}.pdf`);
+  await page.pdf({ path: file, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  await page.emulateMedia({ media: 'screen' });
+  console.log(`  ✓ ${name}.pdf — ${pages} página(s), ${(statSync(file).size / 1024 / 1024).toFixed(1)} MB`);
+}
+
+await browser.close();
+await t.close();
+if (errors.length) {
+  console.log(`Erros na página:\n  ${errors.join('\n  ')}`);
+  failed++;
+}
+process.exit(failed ? 1 : 0);
