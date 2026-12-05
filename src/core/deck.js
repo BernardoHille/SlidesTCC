@@ -314,7 +314,14 @@ export function createDeck(root) {
         if (gotoBuf) cancelGoto();
         else if (!blackout.hidden) toggleBlack(false);
         break;
-      default:
+      default: {
+        // teclas próprias do slide atual (ex.: E no slide 24 abre a experiência)
+        const fn = current && current.slide.keys && current.slide.keys[k.toLowerCase()];
+        if (fn && blackout.hidden) {
+          e.preventDefault();
+          fn(api);
+        }
+      }
     }
   }
   window.addEventListener('keydown', onKey);

@@ -31,6 +31,7 @@ import s20 from '../slides/s20-acessibilidade.js';
 import s21 from '../slides/s21-generalizacao.js';
 import s22 from '../slides/s22-objetivos.js';
 import s23 from '../slides/s23-conclusao.js';
+import s24 from '../slides/s24-demonstracao.js';
 import labA from '../lab/lab-a.js';
 import labB from '../lab/lab-b.js';
 import labC from '../lab/lab-c.js';
@@ -59,6 +60,7 @@ const IMPLEMENTED = {
   '21': s21,
   '22': s22,
   '23': s23,
+  '24': s24,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,

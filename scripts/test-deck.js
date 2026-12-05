@@ -511,7 +511,7 @@ async function runTarget(browser, kind) {
     for (const [kind2, expected] of [
       ['preview', 5],
       ['plan', 37], // 24 slides; o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
-      ['main', 36], // 01–23 prontos (24 pendente, fora); o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
+      ['main', 37], // 01–24 prontos; o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
       ['lab', 4],
     ]) {
       await p.goto('about:blank');

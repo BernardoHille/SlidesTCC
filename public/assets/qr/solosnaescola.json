@@ -1,0 +1,12 @@
+{
+  "url": "https://solosnaescola.vercel.app/",
+  "generator": "qrcode 1.5.4 (npm), executado localmente",
+  "errorCorrectionLevel": "M",
+  "version": 3,
+  "modules": 29,
+  "quietZoneModules": 4,
+  "colors": {
+    "dark": "#111111",
+    "light": "#ffffff"
+  }
+}

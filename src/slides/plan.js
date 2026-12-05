@@ -105,8 +105,8 @@ export const MAIN = [
     'Dois estados: pergunta → resposta (Resumo; p. 158) → representação, integração e aplicabilidade → trabalhos futuros com a comparação entre técnicas em destaque (p. 160) · eco da capa (Figura 91b) e a frase final sobre a memória institucional (p. 161), com passagem para a demonstração.',
     ['fig-091', 'rd:pesquisa.pergunta', 'rd:conclusao.resumo-base', 'rd:conclusao.alcance-parcial', 'rd:conclusao.associacao-ampliou', 'rd:conclusao.futuro-comparar', 'rd:conclusao.fecho-memoria'], { status: 'final' }),
   S('24', 'Explore a exposição', 'VII', 'dark', 240,
-    'Transição para a demonstração ao vivo do artefato publicado (com contingência offline).',
-    ['fig-069', 'rd:avaliacao.demonstracao']),
+    'Estado único: eco da capa com a Figura 71 (entrada real da visita no ambiente web) · Exposição Didática de Solos / Ambiente 3D interativo navegável · botão Explorar a exposição (janela separada, sem recarregar a apresentação; tecla E) · QR Code local com a URL escrita · identificação discreta e Obrigado! · roteiro da demonstração e contingência (tecla C) nas notas privadas.',
+    ['fig-071', 'rd:avaliacao.demonstracao'], { status: 'final' }),
 ];
 
 export const APPENDIX = [
