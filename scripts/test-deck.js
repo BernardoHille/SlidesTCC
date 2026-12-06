@@ -662,7 +662,10 @@ async function runTarget(browser, kind) {
       }
     }
     R('apresentador', `notas sem travessão (—) em ${24 + 11 + CNn} slides (${notesSeen} com notas)`, noteDashes.length === 0, noteDashes.slice(0, 4).join(' | '));
-    R('apresentador', `percurso em imagens: notas de cada registro citam a mesma figura do slide (${CNn})`, routeNotes.length === 0, routeNotes.slice(0, 4).join(' | '));
+    // sem private/notes (clone limpo, versão pública) o apresentador avisa que as notas não fazem parte da versão
+    const publicNotes = await pres.evaluate(() => !!document.querySelector('.pv__notes .pv__nonotes'));
+    if (publicNotes) R('apresentador', 'versão sem notas privadas: o apresentador avisa que as notas não fazem parte desta versão', notesSeen === 24 + 11 + CNn, 'conferência das notas do percurso pulada');
+    else R('apresentador', `percurso em imagens: notas de cada registro citam a mesma figura do slide (${CNn})`, routeNotes.length === 0, routeNotes.slice(0, 4).join(' | '));
     await deck.evaluate(() => window.__deck.go('main', 2, 0));
     await sleep(300);
     await pres.bringToFront(); // janelas em segundo plano têm temporizadores reduzidos
