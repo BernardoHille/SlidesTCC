@@ -43,7 +43,7 @@ const T2_PRELIM = T2.rows.find((r) => /preliminar/.test(r[0]));
 const T3_TRAT = T3.rows.find((r) => /SuperSplat/.test(r[0]));
 if (!T2_PRELIM || !T3_TRAT) throw new Error('Tabelas 2/3 sem as linhas esperadas');
 
-const SETS = [
+export const SETS = [
   {
     n: 58,
     id: 'geral',
@@ -66,7 +66,7 @@ const SETS = [
     pages: '100',
   },
 ];
-const VARS = [
+export const VARS = [
   {
     id: '30k',
     panel: 'b',

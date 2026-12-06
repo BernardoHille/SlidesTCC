@@ -32,6 +32,17 @@ import s21 from '../slides/s21-generalizacao.js';
 import s22 from '../slides/s22-objetivos.js';
 import s23 from '../slides/s23-conclusao.js';
 import s24 from '../slides/s24-demonstracao.js';
+import a01 from '../appendix/a01-referencias.js';
+import a02 from '../appendix/a02-insta360.js';
+import a03 from '../appendix/a03-preparacao.js';
+import a04 from '../appendix/a04-treinamentos.js';
+import a05 from '../appendix/a05-comparacoes.js';
+import a06 from '../appendix/a06-lod.js';
+import a07 from '../appendix/a07-psnr.js';
+import a08 from '../appendix/a08-requisitos.js';
+import a09 from '../appendix/a09-tempos.js';
+import a10 from '../appendix/a10-diretrizes.js';
+import a11 from '../appendix/a11-ia.js';
 import labA from '../lab/lab-a.js';
 import labB from '../lab/lab-b.js';
 import labC from '../lab/lab-c.js';
@@ -61,6 +72,17 @@ const IMPLEMENTED = {
   '22': s22,
   '23': s23,
   '24': s24,
+  a1: a01,
+  a2: a02,
+  a3: a03,
+  a4: a04,
+  a5: a05,
+  a6: a06,
+  a7: a07,
+  a8: a08,
+  a9: a09,
+  a10: a10,
+  a11: a11,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,

@@ -110,17 +110,17 @@ export const MAIN = [
 ];
 
 export const APPENDIX = [
-  S('a1', 'Referências principais', 'AP', 'light', 0, 'Referências citadas na apresentação (ABNT), geradas de data/references.json.', ['references']),
-  S('a2', 'Configurações da Insta360 X5', 'AP', 'light', 0, 'Parâmetros de captura documentados.', ['rd:aquisicao.insp', 'rd:aquisicao.exposicao-manual', 'rd:aquisicao.altura-1', 'rd:aquisicao.altura-2']),
-  S('a3', 'Configurações de preparação dos dados', 'AP', 'light', 0, 'Quadro 5 integral.', ['quadro-05', 'fig-024']),
-  S('a4', 'Parâmetros dos treinamentos', 'AP', 'light', 0, 'Quadros 6 e 7.', ['quadro-06', 'quadro-07', 'fig-029']),
-  S('a5', 'Comparações detalhadas das reconstruções', 'AP', 'light', 0, 'Figuras 58–61 em resolução de extração.', ['fig-058', 'fig-059', 'fig-060', 'fig-061']),
-  S('a6', 'Gaussianas por LOD', 'AP', 'light', 0, 'Tabela 4 e Figuras 64–65.', ['tabela-04', 'fig-064', 'fig-065']),
-  S('a7', 'Resultados de PSNR', 'AP', 'light', 0, 'PSNR dos treinamentos e Tabela 5 (LODs).', ['tabela-05', 'rd:reconstrucao.psnr-treino', 'rd:reconstrucao.psnr-detalhe']),
-  S('a8', 'Matriz completa de requisitos', 'AP', 'light', 0, 'Quadros 4 e 14.', ['quadro-04', 'quadro-14']),
-  S('a9', 'Tempos de desenvolvimento', 'AP', 'light', 0, 'Tabela 7.', ['tabela-07']),
-  S('a10', 'Diretrizes da DSR', 'AP', 'light', 0, 'Quadro 17 integral.', ['quadro-17']),
-  S('a11', 'Uso da IA e contribuição autoral', 'AP', 'light', 0, 'Declaração do uso de IA (§3.6) e responsabilidade autoral.', ['rd:artefato.ia-responsabilidade', 'rd:artefato.narracao-ia', 'rd:artefato.agentes']),
+  S('a1', 'Referências principais', 'AP', 'light', 0, 'Seis estados por eixo temático: as 50 referências citadas na apresentação, com o texto ABNT integral do TCC (p. 162–173); o último estado reúne as fontes das figuras de terceiros.', ['references'], { status: 'final' }),
+  S('a2', 'Configurações da Insta360 X5', 'AP', 'light', 0, 'Dois estados: configuração e cobertura (Figura 22, parâmetros documentados, esquema das duas passagens sem escala) · por que padronizar exposição, ISO e balanço de branco, com o ensaio preliminar em modo automático (Figura 51) como observação de desenvolvimento.', ['fig-022', 'fig-051', 'rd:aquisicao.insp', 'rd:aquisicao.exposicao-manual', 'rd:aquisicao.altura-1', 'rd:aquisicao.altura-2'], { status: 'final' }),
+  S('a3', 'Configurações de preparação dos dados', 'AP', 'light', 0, 'Dois estados: as nove etapas do Spirula Studio e o papel de SIFT, RoMa v2, MoGe-2 e SAM 3 (usado, ensaiado ou apenas disponível) · Quadro 5 integral e Tabela 1; pontos de nuvem não são gaussianas.', ['quadro-05', 'tabela-01'], { status: 'final' }),
+  S('a4', 'Parâmetros dos treinamentos', 'AP', 'light', 0, 'Dois estados: Quadro 6 integral e Tabela 2 ("não determinada" como no TCC) · Quadro 7 como matriz, com as células que diferem marcadas; diferenças não atribuíveis só às iterações.', ['quadro-06', 'quadro-07', 'tabela-02'], { status: 'final' }),
+  S('a5', 'Comparações detalhadas das reconstruções', 'AP', 'light', 0, 'Quatro estados: comparador das Figuras 58–60 em tamanho nativo · detalhe sincronizado nas quatro vistas · Figura 61 sem ampliação · Figuras 56 e 63 (comparação aproximada, sem cortina).', ['fig-058', 'fig-059', 'fig-060', 'fig-061', 'fig-056', 'fig-063'], { status: 'final' }),
+  S('a6', 'Gaussianas por LOD', 'AP', 'light', 0, 'Cinco estados: Tabela 4 e Figura 64 · Figura 65 · organização regional do Streamed SOG · transferência e fluidez (Tabela 3) · funções distintas de compactação, LOD, carregamento progressivo e controle gráfico.', ['tabela-03', 'tabela-04', 'fig-064', 'fig-065'], { status: 'final' }),
+  S('a7', 'Resultados de PSNR', 'AP', 'light', 0, 'Três estados: definição e limites do indicador · as duas séries dos treinamentos, cada uma com sua referência · Tabela 5 integral com a diferença por linha e Figura 66.', ['tabela-05', 'fig-066', 'rd:reconstrucao.psnr-treino', 'rd:reconstrucao.psnr-detalhe'], { status: 'final' }),
+  S('a8', 'Matriz completa de requisitos', 'AP', 'light', 0, 'Dois estados de seis linhas: os 12 requisitos do Quadro 14 com o resultado e a evidência integrais; 10 atendidos e 2 parcialmente atendidos, sem nota global nem porcentagem.', ['quadro-14'], { status: 'final' }),
+  S('a9', 'Tempos de desenvolvimento', 'AP', 'light', 0, 'Dois estados: linha do tempo de 28 out. a 26 nov. de 2026 com períodos, marcos e durações distinguidos · Tabela 7 integral; horas efetivas não estimadas.', ['tabela-07'], { status: 'final' }),
+  S('a10', 'Diretrizes da DSR', 'AP', 'light', 0, 'Dois estados de quatro linhas: as oito diretrizes do Quadro 17 com evidência no caso estudado e aplicação em outra exposição, ainda não validada.', ['quadro-17'], { status: 'final' }),
+  S('a11', 'Uso da IA e contribuição autoral', 'AP', 'light', 0, 'Três estados: ferramentas no fluxo e seus limites · cadeia das narrações · assistência e responsabilidade do pesquisador, sem percentuais de contribuição.', ['rd:artefato.ia-responsabilidade', 'rd:artefato.narracao-ia', 'rd:artefato.agentes'], { status: 'final' }),
 ];
 
 export const LAB = [

@@ -243,7 +243,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
 
 **18 · Fotorrealismo como valor documental** — pronto · tema escuro · 1 min 00 s (acumulado 16 min 00 s → 17 min 00 s) · prévia em `lab-c`
 
-- Propósito: Dois estados: aparência — Figura 91 lado a lado (pontos de vista diferentes) com detalhe na resolução da figura e a interpretação literal "valor documental" (p. 142) · organização — Figura 87 com marcadores de correspondência e "cada registro responde a uma pergunta" (complementa, não substitui); aparência ≠ aferição.
+- Propósito: Dois estados: aparência, Figura 91 lado a lado (pontos de vista diferentes) com detalhe na resolução da figura e a interpretação literal "valor documental" (p. 142) · organização, Figura 87 com marcadores de correspondência e "cada registro responde a uma pergunta" (complementa, não substitui); aparência ≠ aferição.
 - Evidências previstas:
   - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
   - Fig. 87 — Corredor da coleção de perfis no roteiro e na reconstrução (p. 126)
@@ -272,7 +272,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
 
 **20 · Acessibilidade tecnológica e evolução da IA** — pronto · tema claro · 1 min 00 s (acumulado 18 min 00 s → 19 min 00 s)
 
-- Propósito: Estado único: quatro dimensões que convergem para o artefato — equipamentos de consumo (Figura 22; ≈ 100 m² sem laser terrestre nem luz estruturada), ferramentas abertas com a condição de acesso de cada recurso (Figura 62; Quadro 15, Vercel como serviço comercial), modelos de IA no Spirula Studio (Figura 55; SAM 3 em ensaios, MoGe-2, RoMa v2) e agentes de programação (Figura 75a; atividades da p. 151) · decisões do pesquisador e reprodução como investigação futura.
+- Propósito: Estado único: quatro dimensões que convergem para o artefato: equipamentos de consumo (Figura 22; ≈ 100 m² sem laser terrestre nem luz estruturada), ferramentas abertas com a condição de acesso de cada recurso (Figura 62; Quadro 15, Vercel como serviço comercial), modelos de IA no Spirula Studio (Figura 55; SAM 3 em ensaios, MoGe-2, RoMa v2) e agentes de programação (Figura 75a; atividades da p. 151) · decisões do pesquisador e reprodução como investigação futura.
 - Evidências previstas:
   - Quadro 15 — Recursos empregados e condições de acesso no estudo (p. 148)
   - Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54)
@@ -332,94 +332,99 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
 
 ### VII · Demonstração
 
-**24 · Explore a exposição** — pendente · tema escuro · 4 min 00 s (acumulado 21 min 00 s → 25 min 00 s)
+**24 · Explore a exposição** — pronto · tema escuro · 4 min 00 s (acumulado 21 min 00 s → 25 min 00 s)
 
-- Propósito: Transição para a demonstração ao vivo do artefato publicado (com contingência offline).
+- Propósito: Estado único: eco da capa com a Figura 71 (entrada real da visita no ambiente web) · Exposição Didática de Solos / Ambiente 3D interativo navegável · botão Explorar a exposição (janela separada, sem recarregar a apresentação; tecla E) · QR Code local com a URL escrita · identificação discreta e Obrigado! · roteiro da demonstração e contingência (tecla C) nas notas privadas.
 - Evidências previstas:
-  - Fig. 69 — Tela inicial da exposição com a visita disponível (p. 110)
+  - Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111)
   - Dado: Ambiente da demonstração (p. 84)
 
 ## Apêndice (fora do tempo principal; tecla A)
 
-**A1 · Referências principais** — pendente
+**A1 · Referências principais** — pronto
 
-- Propósito: Referências citadas na apresentação (ABNT), geradas de data/references.json.
+- Propósito: Seis estados por eixo temático: as 50 referências citadas na apresentação, com o texto ABNT integral do TCC (p. 162–173); o último estado reúne as fontes das figuras de terceiros.
   - Lista de referências (data/references.json)
 
-**A2 · Configurações da Insta360 X5** — pendente
+**A2 · Configurações da Insta360 X5** — pronto
 
-- Propósito: Parâmetros de captura documentados.
+- Propósito: Dois estados: configuração e cobertura (Figura 22, parâmetros documentados, esquema das duas passagens sem escala) · por que padronizar exposição, ISO e balanço de branco, com o ensaio preliminar em modo automático (Figura 51) como observação de desenvolvimento.
+  - Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54)
+  - Fig. 51 — Perda de definição e irregularidades de contorno em um ensaio preliminar com captura automática (p. 94)
   - Dado: Formato e dimensões (p. 53)
   - Dado: Configurações manuais (p. 53)
   - Dado: Primeira passagem (p. 53)
   - Dado: Segunda passagem (p. 53)
 
-**A3 · Configurações de preparação dos dados** — pendente
+**A3 · Configurações de preparação dos dados** — pronto
 
-- Propósito: Quadro 5 integral.
+- Propósito: Dois estados: as nove etapas do Spirula Studio e o papel de SIFT, RoMa v2, MoGe-2 e SAM 3 (usado, ensaiado ou apenas disponível) · Quadro 5 integral e Tabela 1; pontos de nuvem não são gaussianas.
   - Quadro 5 — Parâmetros adotados na preparação do conjunto de referência (p. 57)
-  - Fig. 24 — Configuração da câmera e da estimativa geométrica no Spirula Studio (p. 57)
+  - Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95)
 
-**A4 · Parâmetros dos treinamentos** — pendente
+**A4 · Parâmetros dos treinamentos** — pronto
 
-- Propósito: Quadros 6 e 7.
+- Propósito: Dois estados: Quadro 6 integral e Tabela 2 ("não determinada" como no TCC) · Quadro 7 como matriz, com as células que diferem marcadas; diferenças não atribuíveis só às iterações.
   - Quadro 6 — Parâmetros do treinamento selecionado de 60.000 iterações (p. 62)
   - Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64)
-  - Fig. 29 — Exemplo ilustrativo dos controles de treinamento disponíveis no Spirula Studio (p. 63)
+  - Tabela 2 — Duração e contagem das reconstruções de treinamento (p. 98)
 
-**A5 · Comparações detalhadas das reconstruções** — pendente
+**A5 · Comparações detalhadas das reconstruções** — pronto
 
-- Propósito: Figuras 58–61 em resolução de extração.
+- Propósito: Quatro estados: comparador das Figuras 58–60 em tamanho nativo · detalhe sincronizado nas quatro vistas · Figura 61 sem ampliação · Figuras 56 e 63 (comparação aproximada, sem cortina).
   - Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100)
   - Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101)
   - Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101)
   - Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102)
+  - Fig. 56 — Vista comum dos checkpoints de 6.000, 12.000 e 30.000 iterações (p. 98)
+  - Fig. 63 — Comparação visual aproximada na região da coleção de perfis de solo (p. 104)
 
-**A6 · Gaussianas por LOD** — pendente
+**A6 · Gaussianas por LOD** — pronto
 
-- Propósito: Tabela 4 e Figuras 64–65.
+- Propósito: Cinco estados: Tabela 4 e Figura 64 · Figura 65 · organização regional do Streamed SOG · transferência e fluidez (Tabela 3) · funções distintas de compactação, LOD, carregamento progressivo e controle gráfico.
+  - Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104)
   - Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105)
   - Fig. 64 — Quatro níveis de detalhe na vista geral da exposição (p. 105)
   - Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106)
 
-**A7 · Resultados de PSNR** — pendente
+**A7 · Resultados de PSNR** — pronto
 
-- Propósito: PSNR dos treinamentos e Tabela 5 (LODs).
+- Propósito: Três estados: definição e limites do indicador · as duas séries dos treinamentos, cada uma com sua referência · Tabela 5 integral com a diferença por linha e Figura 66.
   - Tabela 5 — Psnr em relação ao LOD 0 por vista e estratégia (p. 107)
+  - Fig. 66 — Comparação entre estratégias de redução no LOD 3 (p. 107)
   - Dado: PSNR — 68 recortes das fotografias 360° de treinamento (p. 102)
   - Dado: PSNR — 165 enquadramentos de detalhe externos ao treinamento (p. 102)
 
-**A8 · Matriz completa de requisitos** — pendente
+**A8 · Matriz completa de requisitos** — pronto
 
-- Propósito: Quadros 4 e 14.
-  - Quadro 4 — Matriz de requisitos e estratégias do artefato (p. 51)
+- Propósito: Dois estados de seis linhas: os 12 requisitos do Quadro 14 com o resultado e a evidência integrais; 10 atendidos e 2 parcialmente atendidos, sem nota global nem porcentagem.
   - Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136)
 
-**A9 · Tempos de desenvolvimento** — pendente
+**A9 · Tempos de desenvolvimento** — pronto
 
-- Propósito: Tabela 7.
+- Propósito: Dois estados: linha do tempo de 28 out. a 26 nov. de 2026 com períodos, marcos e durações distinguidos · Tabela 7 integral; horas efetivas não estimadas.
   - Tabela 7 — Tempos de aquisição, processamento e desenvolvimento do artefato (p. 140)
 
-**A10 · Diretrizes da DSR** — pendente
+**A10 · Diretrizes da DSR** — pronto
 
-- Propósito: Quadro 17 integral.
+- Propósito: Dois estados de quatro linhas: as oito diretrizes do Quadro 17 com evidência no caso estudado e aplicação em outra exposição, ainda não validada.
   - Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156)
 
-**A11 · Uso da IA e contribuição autoral** — pendente
+**A11 · Uso da IA e contribuição autoral** — pronto
 
-- Propósito: Declaração do uso de IA (§3.6) e responsabilidade autoral.
+- Propósito: Três estados: ferramentas no fluxo e seus limites · cadeia das narrações · assistência e responsabilidade do pesquisador, sem percentuais de contribuição.
   - Dado: Uso de IA e responsabilidade (p. 91)
   - Dado: Geração das narrações (p. 81)
   - Dado: Agentes de programação (p. 83)
 
 ## Laboratório visual (tecla L)
 
-**lab-a · Protótipo A — conceitual** — prévia do slide 05
+**lab-a · Protótipo A · conceitual** — prévia do slide 05
 
 - Prévia de design do futuro slide 05 (Figura 12 redesenhada em SVG).
   - Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39)
 
-**lab-b · Protótipo B — técnico** — prévia do slide 11
+**lab-b · Protótipo B · técnico** — prévia do slide 11
 
 - Prévia de design do futuro slide 11 (Figuras 58–61, alternância 30k/60k/120k).
   - Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100)
@@ -427,7 +432,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101)
   - Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102)
 
-**lab-c · Protótipo C — impacto** — prévia do slide 18
+**lab-c · Protótipo C · impacto** — prévia do slide 18
 
 - Prévia de design do futuro slide 18 (Figura 91, lado a lado).
   - Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130)
