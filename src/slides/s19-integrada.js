@@ -145,7 +145,7 @@ export default {
       h(
         'figure',
         { class: 's19__node' },
-        figCrop({ n: 94, rect, scale: K94, alt: `Figura 94 — ${title}` }),
+        figCrop({ n: 94, rect, scale: K94, alt: `Figura 94, ${title}` }),
         h('figcaption', {}, h('span', { class: `s19__kind s19__kind--${kind}` }, title), body.map((t) => h('p', {}, t))),
       );
 

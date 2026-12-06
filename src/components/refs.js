@@ -23,16 +23,16 @@ export function refsLine(keys, { label = 'Referências', className = '', extra }
  */
 export function speakerNotes({ mensagem, operacao, pontos = [], cuidados = [], referencias, transicao, tempo, fontes }) {
   return [
-    `MENSAGEM — ${mensagem}`,
-    operacao ? `OPERAÇÃO — ${operacao}` : null,
+    `MENSAGEM: ${mensagem}`,
+    operacao ? `OPERAÇÃO: ${operacao}` : null,
     'PONTOS',
     ...pontos.map((p) => `• ${p}`),
     cuidados.length ? 'CUIDADOS' : null,
     ...cuidados.map((p) => `• ${p}`),
-    referencias ? `REFERÊNCIAS — ${referencias}` : null,
-    fontes ? `FONTES DO SLIDE — ${fontes}` : null,
-    transicao ? `TRANSIÇÃO — ${transicao}` : null,
-    tempo ? `TEMPO — ${tempo}` : null,
+    referencias ? `REFERÊNCIAS: ${referencias}` : null,
+    fontes ? `FONTES DO SLIDE: ${fontes}` : null,
+    transicao ? `TRANSIÇÃO: ${transicao}` : null,
+    tempo ? `TEMPO: ${tempo}` : null,
   ]
     .filter(Boolean)
     .join('\n');

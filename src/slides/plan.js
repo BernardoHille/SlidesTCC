@@ -87,13 +87,13 @@ export const MAIN = [
     'Dois estados: quatro dimensões (Quadro 11), oito unidades (Quadro 13) e exemplo U8 (Figura 95) com alcance e limite · 12 requisitos em segmentos rotulados (10 atendidos, 2 parciais: 2 e 8; sem porcentagem), 27 módulos e 79 testes (não é avaliação com visitantes), o que não foi demonstrado e transição para a Discussão.',
     ['quadro-11', 'quadro-13', 'quadro-14', 'fig-095', 'rd:avaliacao.req-sintese', 'rd:resultados.dez-dois', 'rd:resultados.testes-79', 'rd:resultados.sem-visitantes', 'rd:resultados.fora-avaliacao'], { status: 'final' }),
   S('18', 'Fotorrealismo como valor documental', 'V', 'dark', 60,
-    'Dois estados: aparência — Figura 91 lado a lado (pontos de vista diferentes) com detalhe na resolução da figura e a interpretação literal "valor documental" (p. 142) · organização — Figura 87 com marcadores de correspondência e "cada registro responde a uma pergunta" (complementa, não substitui); aparência ≠ aferição.',
+    'Dois estados: aparência, Figura 91 lado a lado (pontos de vista diferentes) com detalhe na resolução da figura e a interpretação literal "valor documental" (p. 142) · organização, Figura 87 com marcadores de correspondência e "cada registro responde a uma pergunta" (complementa, não substitui); aparência ≠ aferição.',
     ['fig-091', 'fig-087', 'rd:interpretacao.reconhecer-montagem', 'rd:interpretacao.valor-documental', 'rd:interpretacao.apos-reorganizacao', 'rd:interpretacao.perguntas-diferentes', 'rd:interpretacao.aferir-cor'], { status: 'final', lab: 'lab-c' }),
   S('19', 'Limitações e documentação integrada', 'V', 'light', 60,
     'Dois estados: configuração espacial como base e quatro finalidades do Quadro 16 com evidência na cena × registro complementar (Figuras 92, 89, 95–96, 93) · exemplo integrado da Maquete da Voçoroca (roteiro p. 60 → Figura 94b → 94c) e o roteiro institucional como decisivo, com créditos.',
     ['quadro-16', 'fig-092', 'fig-089', 'fig-095', 'fig-096', 'fig-093', 'fig-094', 'roteiro-p60', 'rd:interpretacao.reconhecer-recuperar', 'rd:interpretacao.etapa-propria', 'rd:interpretacao.roteiro-decisivo', 'rd:interpretacao.vocoroca-marcadores'], { status: 'final' }),
   S('20', 'Acessibilidade tecnológica e evolução da IA', 'V', 'light', 60,
-    'Estado único: quatro dimensões que convergem para o artefato — equipamentos de consumo (Figura 22; ≈ 100 m² sem laser terrestre nem luz estruturada), ferramentas abertas com a condição de acesso de cada recurso (Figura 62; Quadro 15, Vercel como serviço comercial), modelos de IA no Spirula Studio (Figura 55; SAM 3 em ensaios, MoGe-2, RoMa v2) e agentes de programação (Figura 75a; atividades da p. 151) · decisões do pesquisador e reprodução como investigação futura.',
+    'Estado único: quatro dimensões que convergem para o artefato: equipamentos de consumo (Figura 22; ≈ 100 m² sem laser terrestre nem luz estruturada), ferramentas abertas com a condição de acesso de cada recurso (Figura 62; Quadro 15, Vercel como serviço comercial), modelos de IA no Spirula Studio (Figura 55; SAM 3 em ensaios, MoGe-2, RoMa v2) e agentes de programação (Figura 75a; atividades da p. 151) · decisões do pesquisador e reprodução como investigação futura.',
     ['quadro-15', 'fig-022', 'fig-062', 'fig-055', 'fig-075', 'rd:interpretacao.consumo-dispensou', 'rd:interpretacao.pilha-condicoes', 'rd:preparacao.modelos-integrados', 'rd:interpretacao.mascaras-indeterminada', 'rd:interpretacao.agentes-web', 'rd:interpretacao.pesquisador-definiu', 'rd:interpretacao.reproducao-futura', 'rd:interpretacao.opcao-concreta'], { status: 'final' }),
   S('21', 'Generalização conforme a DSR', 'V', 'light', 60,
     'Diagrama progressivo (PDF: estado completo): problema geral (p. 154) → caso (Figura 50a) e artefato (Figura 69) → oito diretrizes com a formulação exata do Quadro 17 em quatro agrupamentos gráficos → contextos propostos (p. 155), não realizados · níveis de rigor (derivado do caso, transferência proposta, validação futura) e condições de adaptação.',
@@ -124,7 +124,7 @@ export const APPENDIX = [
 ];
 
 export const LAB = [
-  S('lab-a', 'Protótipo A — conceitual', 'LAB', 'light', 0, 'Prévia de design do futuro slide 05 (Figura 12 redesenhada em SVG).', ['fig-012'], { status: 'prototype', target: '05' }),
-  S('lab-b', 'Protótipo B — técnico', 'LAB', 'light', 0, 'Prévia de design do futuro slide 11 (Figuras 58–61, alternância 30k/60k/120k).', ['fig-058', 'fig-059', 'fig-060', 'fig-061'], { status: 'prototype', target: '11' }),
-  S('lab-c', 'Protótipo C — impacto', 'LAB', 'dark', 0, 'Prévia de design do futuro slide 18 (Figura 91, lado a lado).', ['fig-091', 'fig-086', 'fig-087'], { status: 'prototype', target: '18' }),
+  S('lab-a', 'Protótipo A · conceitual', 'LAB', 'light', 0, 'Prévia de design do futuro slide 05 (Figura 12 redesenhada em SVG).', ['fig-012'], { status: 'prototype', target: '05' }),
+  S('lab-b', 'Protótipo B · técnico', 'LAB', 'light', 0, 'Prévia de design do futuro slide 11 (Figuras 58–61, alternância 30k/60k/120k).', ['fig-058', 'fig-059', 'fig-060', 'fig-061'], { status: 'prototype', target: '11' }),
+  S('lab-c', 'Protótipo C · impacto', 'LAB', 'dark', 0, 'Prévia de design do futuro slide 18 (Figura 91, lado a lado).', ['fig-091', 'fig-086', 'fig-087'], { status: 'prototype', target: '18' }),
 ];

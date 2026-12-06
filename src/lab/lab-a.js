@@ -161,7 +161,7 @@ export default {
       h(
         'p',
         { class: 'labA__source' },
-        `Redesenho esquemático da Figura ${F12.number} do TCC (p. ${F12.printedPage}) — ${F12.source.replace(/\.$/, '')}. As etapas e seus nomes seguem a figura original; as ilustrações são esquemáticas e não representam dados da pesquisa.`,
+        `Redesenho esquemático da Figura ${F12.number} do TCC (p. ${F12.printedPage}). ${F12.source.replace(/\.$/, '')}. As etapas e seus nomes seguem a figura original; as ilustrações são esquemáticas e não representam dados da pesquisa.`,
       ),
     );
   },

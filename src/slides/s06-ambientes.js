@@ -49,7 +49,7 @@ export default {
     const examples = h(
       'section',
       { class: 's06__examples', 'aria-label': 'Exemplos externos' },
-      h('p', { class: 's06__flag' }, 'Exemplos externos citados no TCC — não são o artefato desta pesquisa'),
+      h('p', { class: 's06__flag' }, 'Exemplos externos citados no TCC: não são o artefato desta pesquisa'),
       h(
         'ol',
         { class: 's06__grid' },

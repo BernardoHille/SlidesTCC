@@ -49,7 +49,7 @@ export function createPrint(root, kind, all) {
   }
   if (!list.length) wrap.append(h('div', { class: 'print__page print__empty' }, h('p', {}, 'Nenhum slide pronto nesta seleção.')));
   root.append(wrap);
-  document.title = `PDF ${kind} — Defesa TCC`;
+  document.title = `PDF ${kind} · Defesa TCC`;
   // sinaliza prontidão (imagens e fontes carregadas) para o script de exportação
   const imgs = [...wrap.querySelectorAll('img')];
   // imagens "lazy" fora da área visível nunca carregariam na página longa de impressão

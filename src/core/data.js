@@ -57,7 +57,7 @@ export function ref(key) {
 /** Legenda acadêmica curta: "Figura 58 — Título (TCC, p. 100)". */
 export function figureCaption(f, { page = true } = {}) {
   const title = sentenceCase(f.title);
-  return `Figura ${f.number} — ${title}${page ? ` (TCC, p. ${f.printedPage})` : ''}`;
+  return `Figura ${f.number} – ${title}${page ? ` (TCC, p. ${f.printedPage})` : ''}`;
 }
 
 export function sourceLine(f) {

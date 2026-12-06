@@ -117,7 +117,7 @@ export default {
         h('h2', { class: 't-h1 labB__title' }, 'Reconstrução: três treinamentos diante da mesma fotografia'),
         countEl,
         h('p', { class: 'labB__warn' }, h('b', {}, 'Configurações distintas. '), 'Além das iterações, os ensaios diferiram em escala inicial, acumulação no refinamento, supervisão de profundidade e grau das harmônicas esféricas (Quadro 7, TCC p. 64).'),
-        h('blockquote', { class: 'labB__quote', 'data-step': '3' }, `“${CRITERIO.value.charAt(0).toUpperCase() + CRITERIO.value.slice(1)}.”`, h('cite', {}, `Critério de escolha do 60k — TCC, p. ${CRITERIO.src.printedPage}`)),
+        h('blockquote', { class: 'labB__quote', 'data-step': '3' }, `“${CRITERIO.value.charAt(0).toUpperCase() + CRITERIO.value.slice(1)}.”`, h('cite', {}, `Critério de escolha do 60k (TCC, p. ${CRITERIO.src.printedPage})`)),
       ),
       h('div', { class: 'labB__main' }, setTabs, holder, caption),
       irregular,

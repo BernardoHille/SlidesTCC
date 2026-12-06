@@ -1743,7 +1743,7 @@
   line-height: 1.32;
 }
 .s08__rt-uses li::before {
-  content: '— ';
+  content: '– ';
   color: var(--c-yellow);
 }
 .s08__rt-src {

@@ -14,7 +14,7 @@ const TIMER_KEY = 'tcc-defesa-deck:timer';
 
 export function createPresenter(root) {
   document.documentElement.classList.add('presenter-mode');
-  document.title = 'Apresentador — Defesa TCC';
+  document.title = 'Apresentador · Defesa TCC';
   const state = { track: 'main', index: 0, step: 0, total: 0, connected: false };
 
   // cronômetro manual persistido (sobrevive a recarregar a janela)
@@ -112,7 +112,7 @@ export function createPresenter(root) {
         nextMeta.textContent = '';
       }
       if (slide.notes === null) notes.replaceChildren(h('p', { class: 'pv__nonotes' }, 'As notas do apresentador não fazem parte desta versão: são mantidas apenas na cópia local de defesa.'));
-      else notes.replaceChildren(...String(slide.notes || '—').split('\n').map((l) => h('p', {}, l)));
+      else notes.replaceChildren(...String(slide.notes || 'Sem notas para este slide.').split('\n').map((l) => h('p', {}, l)));
       section.replaceChildren(
         h('span', { class: 'pv__track' }, TRACK_LABEL[state.track]),
         state.track === 'main' ? h('span', {}, `${slide.part} · ${slide.partTitle}`) : null,

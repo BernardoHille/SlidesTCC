@@ -93,7 +93,7 @@ export function createPairViewer(o = {}) {
     top.style.clipPath = mode === 'slider' ? `inset(0 0 0 ${pct}%)` : '';
     handle.style.left = `${pct}%`;
     handle.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
-    if (cur) handle.setAttribute('aria-valuetext', `${Math.round(pos * 100)}% — à esquerda ${cur.a.label}, à direita ${cur.b.label}`);
+    if (cur) handle.setAttribute('aria-valuetext', `${Math.round(pos * 100)}%; à esquerda ${cur.a.label}, à direita ${cur.b.label}`);
   }
 
   // ponteiro: cortina (arrastar) ou ampliação (clique) conforme o modo

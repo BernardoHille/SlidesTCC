@@ -54,7 +54,7 @@ export function barChart(o) {
       // retângulo com cantos arredondados apenas na extremidade do dado
       const d = `M${labelW},${y} h${w - r4} a${r4},${r4} 0 0 1 ${r4},${r4} v${barH - 2 * r4} a${r4},${r4} 0 0 1 -${r4},${r4} h-${w - r4} z`;
       const bar = s('path', { d, class: `bars__bar bars__bar--${j + 1}` });
-      bar.append(s('title', {}, `${r.label}${o.series ? ` — ${o.series[j]}` : ''}: ${v.text}`));
+      bar.append(s('title', {}, `${r.label}${o.series ? ` · ${o.series[j]}` : ''}: ${v.text}`));
       g.append(bar);
       g.append(s('text', { x: labelW + w + 12, y: y + barH / 2, class: 'bars__value t-num', 'dominant-baseline': 'middle' }, v.text));
     });

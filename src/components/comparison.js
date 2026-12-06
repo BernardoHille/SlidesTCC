@@ -74,7 +74,7 @@ export function createComparison(o) {
     top.style.clipPath = `inset(0 0 0 ${pct}%)`;
     handle.style.left = `${pct}%`;
     handle.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
-    handle.setAttribute('aria-valuetext', `${Math.round(pos * 100)}% — à esquerda ${o.a.label}, à direita ${o.b.label}`);
+    handle.setAttribute('aria-valuetext', `${Math.round(pos * 100)}%; à esquerda ${o.a.label}, à direita ${o.b.label}`);
   }
 
   // ponteiro (mouse, toque, caneta) — sem tomar o foco
@@ -115,7 +115,7 @@ export function createComparison(o) {
     root.append(toolbar);
   } else if (!sliderAllowed && !o.print) {
     root.append(
-      h('p', { class: 'cmp__note' }, o.alignment === 'approximate' ? 'Enquadramentos aproximados — comparação lado a lado' : 'Pontos de vista diferentes — comparação lado a lado'),
+      h('p', { class: 'cmp__note' }, o.alignment === 'approximate' ? 'Enquadramentos aproximados: comparação lado a lado' : 'Pontos de vista diferentes: comparação lado a lado'),
     );
   }
 

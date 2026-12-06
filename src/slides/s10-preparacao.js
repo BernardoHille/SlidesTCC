@@ -162,7 +162,7 @@ export default {
         ['fotografia', [0, 33, 403, 404]],
         ['profundidade relativa', [414, 33, 404, 404]],
         ['normais', [829, 33, 404, 404]],
-      ].map(([lbl, rect]) => h('figure', {}, figCrop({ n: 28, rect, scale: 0.56, alt: `Figura 28 — ${lbl}` }), h('figcaption', {}, lbl))),
+      ].map(([lbl, rect]) => h('figure', {}, figCrop({ n: 28, rect, scale: 0.56, alt: `Figura 28, ${lbl}` }), h('figcaption', {}, lbl))),
     );
     const moge = model({
       name: 'MoGe-2',
@@ -202,7 +202,7 @@ export default {
         h('div', {}, h('dt', {}, 'pontos esparsos'), h('dd', { class: 't-num' }, tv('Pontos da reconstrução esparsa'))),
         h('div', {}, h('dt', {}, 'erro de reprojeção médio · mediano'), h('dd', { class: 't-num' }, `${ERR_MEAN} · ${ERR_MED}`)),
       ),
-      h('p', { class: 's10__caveat' }, 'Erro: concordância entre projeções e observações, em pixels, no plano das imagens — não é precisão dimensional da sala.'),
+      h('p', { class: 's10__caveat' }, 'Erro: concordância entre projeções e observações, em pixels, no plano das imagens; não é precisão dimensional da sala.'),
       h('p', { class: 's10__use' }, 'No treinamento adotado, as posições iniciais das gaussianas vieram da nuvem esparsa.'),
       h('p', { class: 's10__msrc' }, `Figura 54 (TCC, p. ${F[54].printedPage}). Captura de tela no Spirula Studio, 29 out. 2026.`),
     );
@@ -224,7 +224,7 @@ export default {
       'div',
       { class: 's10__state s10__state--1', 'data-step': '1', 'data-step-until': '1', 'data-step-fx': 'fade' },
       h('div', { class: 's10__results' }, sparse, dense),
-      h('p', { class: 's10__foot' }, `Indicadores da execução de referência de 29 out. 2026 — Tabela 1 (TCC, p. ${T1.printedPage}). ${P['execucoes-distintas'].value} (p. ${P['execucoes-distintas'].src.printedPage}).`),
+      h('p', { class: 's10__foot' }, `Indicadores da execução de referência de 29 out. 2026: Tabela 1 (TCC, p. ${T1.printedPage}). ${P['execucoes-distintas'].value} (p. ${P['execucoes-distintas'].src.printedPage}).`),
     );
 
     return h('div', { class: 's10', 'data-state': '0' }, head, h('div', { class: 's10__stage' }, pipeline(), st0, st1));

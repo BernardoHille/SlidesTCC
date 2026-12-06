@@ -114,7 +114,7 @@ export default {
           ),
         ),
       ),
-      h('p', { class: 's07__src' }, `Atividades: Quadro 3 — ${sentenceCase(Q3.title)} (TCC, p. ${Q3.printedPage}); texto sob cada atividade: síntese da coluna "${Q3.columns[1]}". Fonte: ${Q3.source.replace(/^e/, 'E')}`),
+      h('p', { class: 's07__src' }, `Atividades: Quadro 3 – ${sentenceCase(Q3.title)} (TCC, p. ${Q3.printedPage}); texto sob cada atividade: síntese da coluna "${Q3.columns[1]}". Fonte: ${Q3.source.replace(/^e/, 'E')}`),
     );
 
     // passo 1 — desdobramento de Design e desenvolvimento

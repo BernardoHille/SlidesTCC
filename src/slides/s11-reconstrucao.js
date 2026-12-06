@@ -74,7 +74,7 @@ const VARS = [
     count: RC('gaussianas-30k').value,
     read: 'Contornos e texturas menos definidos que no 60.000.',
     readSrc: `TCC, p. ${pg(R('obs-30-60'))}`,
-    note: 'Série comparativa — não é o ensaio preliminar de 30.000.',
+    note: 'Série comparativa: não é o ensaio preliminar de 30.000.',
   },
   {
     id: '60k',
@@ -158,7 +158,7 @@ function irregularities() {
           return h(
             'div',
             { class: `s11__rcell ${is120 ? 's11__rcell--120' : ''}` },
-            h('img', { src: c.file, alt: `Figura 61 — ${c.label}`, width: Math.round(c.width * F61_SCALE), height: Math.round(c.height * F61_SCALE), decoding: 'async' }),
+            h('img', { src: c.file, alt: `Figura 61, ${c.label}`, width: Math.round(c.width * F61_SCALE), height: Math.round(c.height * F61_SCALE), decoding: 'async' }),
             h('span', { class: 't-num' }, `${c.label.split(' | ')[0]} iterações`),
           );
         }),

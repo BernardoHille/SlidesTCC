@@ -50,7 +50,7 @@ const P95 = [
 const panel95 = (p) => h('figure', { class: 's17__panel' }, h('figcaption', {}, p.label), figCrop({ n: 95, rect: p.rect, scale: p.k, alt: `Figura 95 ${p.label}` }));
 
 const NOT_SHOWN = [
-  'estudos com visitantes — entrevistas, questionários, aprendizagem ou satisfação',
+  'estudos com visitantes (entrevistas, questionários, aprendizagem ou satisfação)',
   'aferições dimensionais e colorimétricas',
   'comparação experimental controlada com outras técnicas',
   'comparação padronizada entre dispositivos físicos',
@@ -64,7 +64,7 @@ export default {
   printSteps: [0, 1],
   preload: [figure(95).file],
   render() {
-    const head = h('header', { class: 's17__head srail-head' }, h('h2', { class: 's17__title' }, 'O que a avaliação verificou — e o que não'), stateRail(STATES));
+    const head = h('header', { class: 's17__head srail-head' }, h('h2', { class: 's17__title' }, 'O que a avaliação verificou e o que não verificou'), stateRail(STATES));
     const f95 = figure(95);
     const st0 = h(
       'div',
@@ -128,7 +128,7 @@ export default {
         h('p', {}, h('b', { class: 't-num' }, String(N_OK)), h('span', {}, 'atendidos')),
         h('p', {}, h('b', { class: 't-num' }, String(N_PART)), h('span', {}, 'parcialmente atendidos')),
         h('p', {}, h('b', { class: 't-num' }, '0'), h('span', {}, 'não atendidos')),
-        h('p', { class: 's17__cond' }, 'nas condições da inspeção; cada requisito tem evidência própria — a contagem não é uma nota global'),
+        h('p', { class: 's17__cond' }, 'nas condições da inspeção; cada requisito tem evidência própria; a contagem não é uma nota global'),
       ),
       h(
         'div',
@@ -147,7 +147,7 @@ export default {
             'dl',
             { class: 's17__fun' },
             h('div', {}, h('dt', { class: 't-num' }, '27'), h('dd', {}, 'módulos: destino, chegada e abertura da inspeção conferidos em todos')),
-            h('div', {}, h('dt', { class: 't-num' }, '79'), h('dd', {}, 'testes automatizados aprovados: comparam o resultado de comandos do código com o comportamento esperado — não são avaliação com visitantes')),
+            h('div', {}, h('dt', { class: 't-num' }, '79'), h('dd', {}, 'testes automatizados aprovados: comparam o resultado de comandos do código com o comportamento esperado; não são avaliação com visitantes')),
           ),
           h('p', { class: 's17__src' }, `Estado navegável em ${A('navegavel-1-2').value} (Quadro 14, req. 4). Testes: p. ${pg(R('testes-def'))} e ${pg(R('testes-79'))}.`),
         ),

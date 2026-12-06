@@ -115,7 +115,7 @@ export default {
     const head = h('header', { class: 's16__head' }, h('h2', { class: 's16__title' }, 'O tamanho da produção'), h('p', { class: 's16__lede' }, R('sintese-referencia').value));
     const pub = h(
       'section',
-      { class: 's16__pub', 'aria-label': 'Tabela 6 — produtos publicados' },
+      { class: 's16__pub', 'aria-label': 'Tabela 6: produtos publicados' },
       h('p', { class: 's16__k' }, `O que foi publicado · Tabela 6 (TCC, p. ${T6.printedPage})`),
       h(
         'div',
@@ -162,7 +162,7 @@ export default {
     );
     const time = h(
       'section',
-      { class: 's16__time', 'aria-label': 'Tabela 7 — tempos e marcos' },
+      { class: 's16__time', 'aria-label': 'Tabela 7: tempos e marcos' },
       h('p', { class: 's16__k' }, `O que foi registrado no tempo · Tabela 7 (TCC, p. ${T7.printedPage})`),
       h(
         'div',
@@ -182,6 +182,6 @@ export default {
         ),
       ),
     );
-    return h('div', { class: 's16' }, head, h('div', { class: 's16__stage' }, pub, time, h('p', { class: 's16__src' }, 'Fonte: Tabela 6 — levantamento, resultados de processamento e inspeção da aplicação publicada; Tabela 7 — metadados das fotografias e registros de execução, desenvolvimento e avaliação (elaboradas pelo autor, 2026).')));
+    return h('div', { class: 's16' }, head, h('div', { class: 's16__stage' }, pub, time, h('p', { class: 's16__src' }, 'Fonte: Tabela 6, levantamento, resultados de processamento e inspeção da aplicação publicada; Tabela 7, metadados das fotografias e registros de execução, desenvolvimento e avaliação (elaboradas pelo autor, 2026).')));
   },
 };

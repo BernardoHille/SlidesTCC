@@ -129,9 +129,9 @@ function state0(refs) {
     h(
       'ul',
       { class: 's13__list' },
-      h('li', {}, h('b', {}, 'Roteiro institucional'), ' — identificação das peças, sequência dos módulos e interpretação dos experimentos (Silva et al., 2026)'),
-      h('li', {}, h('b', {}, 'Fotografias do Galaxy S25'), ' (4.000 × 2.252 pixels) — vistas superiores e laterais para reconhecimento, proporções ou cor'),
-      h('li', {}, h('b', {}, 'Explicações da equipe'), ' — etapas dos experimentos'),
+      h('li', {}, h('b', {}, 'Roteiro institucional'), ': identificação das peças, sequência dos módulos e interpretação dos experimentos (Silva et al., 2026)'),
+      h('li', {}, h('b', {}, 'Fotografias do Galaxy S25'), ' (4.000 × 2.252 pixels): vistas superiores e laterais para reconhecimento, proporções ou cor'),
+      h('li', {}, h('b', {}, 'Explicações da equipe'), ': etapas dos experimentos'),
     ),
     h('p', { class: 's13__note' }, 'A reconstrução por Gaussian Splatting usou o levantamento com a Insta360 X5; os modelos não derivam só dela.'),
   );
@@ -141,7 +141,7 @@ function state0(refs) {
     { class: 's13__flow' },
     h('p', { class: 's13__k' }, 'Procedimento · síntese da Figura 32'),
     h('ol', { class: 's13__fl' }, FLOW.map((t, i) => h('li', {}, h('span', { class: 't-num' }, String(i + 1)), t))),
-    h('p', { class: 's13__note' }, `Blender 5.1 e scripts em Python; ${low(R('agentes-scripts').value)} Etapas aplicadas conforme o objeto — não um procedimento único para todos os modelos.`),
+    h('p', { class: 's13__note' }, `Blender 5.1 e scripts em Python; ${low(R('agentes-scripts').value)} Etapas aplicadas conforme o objeto, não um procedimento único para todos os modelos.`),
   );
   return h(
     'div',
@@ -160,7 +160,7 @@ function state1(ctx, refs) {
       h(
         'li',
         { class: `s13__cell ${s.off ? 's13__cell--off' : ''}`, 'data-stage-step': String(s.step) },
-        h('div', { class: 's13__cimg' }, crop(s.n, s.rect, STRIP_H, null, `Figura ${s.n} (${s.p}) — ${s.t}`)),
+        h('div', { class: 's13__cimg' }, crop(s.n, s.rect, STRIP_H, null, `Figura ${s.n} (${s.p}), ${s.t}`)),
         h('p', { class: 's13__ct' }, h('span', { class: 't-num' }, String(i + 1)), s.t),
         h('p', { class: 's13__cd' }, s.d),
         h('p', { class: 's13__ck' }, s.kinds.map((k) => h('span', { class: `s13__kind s13__kind--${k}` }, KIND[k]))),
@@ -204,7 +204,7 @@ function state1(ctx, refs) {
   return h(
     'div',
     { class: `s13__state s13__state--1 ${ctx.print ? 'is-all' : ''}`, 'data-step': '1', 'data-step-fx': 'fade' },
-    h('p', { class: 's13__k s13__seqk' }, 'Caixa 1 de Formação do Solo — exemplo completo'),
+    h('p', { class: 's13__k s13__seqk' }, 'Caixa 1 de Formação do Solo: exemplo completo'),
     strip,
     examples,
     ind,

@@ -15,11 +15,11 @@ function describeSource(id) {
     }
     if (id.startsWith('tabela-')) {
       const t = table(id);
-      return { kind: 'Tabela', text: `Tabela ${t.number} — ${cap(t.title)} (TCC, p. ${t.printedPage})` };
+      return { kind: 'Tabela', text: `Tabela ${t.number} – ${cap(t.title)} (TCC, p. ${t.printedPage})` };
     }
     if (id.startsWith('quadro-')) {
       const q = frame(id);
-      return { kind: 'Quadro', text: `Quadro ${q.number} — ${cap(q.title)} (TCC, p. ${q.printedPage})` };
+      return { kind: 'Quadro', text: `Quadro ${q.number} – ${cap(q.title)} (TCC, p. ${q.printedPage})` };
     }
     if (id.startsWith('rd:')) {
       const it = rd(id.slice(3));
@@ -28,7 +28,7 @@ function describeSource(id) {
     if (id === 'references') return { kind: 'Dados', text: 'Lista de referências (data/references.json)' };
     if (id === 'logos') return { kind: 'Marca', text: 'UFPR e Programa Solo na Escola' };
   } catch (e) {
-    return { kind: '?', text: `${id} — não encontrado` };
+    return { kind: '?', text: `${id}: não encontrado` };
   }
   return { kind: '', text: id };
 }
@@ -36,7 +36,7 @@ function describeSource(id) {
 const cap = sentenceCase;
 
 export function pendingSlide(slide) {
-  const stage = slide.track === 'appendix' ? 'Apêndice — etapa posterior' : 'Produção nas Etapas 2–7';
+  const stage = slide.track === 'appendix' ? 'Apêndice: etapa posterior' : 'Produção nas Etapas 2–7';
   return {
     status: 'pending',
     steps: 0,

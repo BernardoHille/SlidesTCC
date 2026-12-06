@@ -39,11 +39,11 @@ export default {
         h(
           'figure',
           { class: `labC__pane labC__pane--${which}`, 'data-step': step },
-          h('div', { class: 'labC__img' }, h('img', { src: c.file, alt: `${label} — ${c.label}`, width: c.width, height: c.height })),
+          h('div', { class: 'labC__img' }, h('img', { src: c.file, alt: `${label} · ${c.label}`, width: c.width, height: c.height })),
           h('figcaption', {}, h('b', {}, label), h('span', {}, cap(c.provenance))),
         );
       pairEl.replaceChildren(pane(A, p.a, '0', 'a'), pane(B, p.b, '1', 'b'));
-      credit.textContent = `${figureCaption(f)} · pontos de vista diferentes — comparação lado a lado, sem sobreposição.`;
+      credit.textContent = `${figureCaption(f)} · pontos de vista diferentes: comparação lado a lado, sem sobreposição.`;
       root.dataset.pair = String(p.n);
       // reaplica o passo atual às novas imagens
       const st = Number(root.closest('.slide')?.dataset.step || 0);

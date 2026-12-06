@@ -79,13 +79,13 @@ export default {
       h(
         'figure',
         { class: 's21__fig' },
-        figCrop({ n: C50.n, rect: C50.rect, scale: C50.k, alt: 'Figura 50a — painéis e maquetes da Exposição Didática de Solos' }),
+        figCrop({ n: C50.n, rect: C50.rect, scale: C50.k, alt: 'Figura 50a: painéis e maquetes da Exposição Didática de Solos' }),
         h('figcaption', {}, h('b', {}, 'Caso investigado'), ' Exposição Didática de Solos (UFPR) · Fig. 50a'),
       ),
       h(
         'figure',
         { class: 's21__fig' },
-        figCrop({ n: C69.n, rect: C69.rect, scale: C69.k, alt: 'Figura 69 — tela inicial da exposição no ambiente web' }),
+        figCrop({ n: C69.n, rect: C69.rect, scale: C69.k, alt: 'Figura 69: tela inicial da exposição no ambiente web' }),
         h('figcaption', {}, h('b', {}, 'Artefato'), ' ambiente 3D navegável com inspeção e conteúdos · Fig. 69'),
       ),
       h('p', { class: 's21__note' }, `${D('caso-problema').value} (p. ${pg(D('caso-problema'))})`),

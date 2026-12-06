@@ -65,7 +65,7 @@ export default {
     const caption = h(
       'p',
       { class: 's04__caption' },
-      `Exposição Didática de Solos — coleção de perfis de solo (Figura 91a, TCC, p. ${IMG.figure.printedPage}). Fonte: ${IMG.provenance}. Numeração: elaborada para esta apresentação.`,
+      `Exposição Didática de Solos: coleção de perfis de solo (Figura 91a, TCC, p. ${IMG.figure.printedPage}). Fonte: ${IMG.provenance}. Numeração: elaborada para esta apresentação.`,
     );
 
     const head = h(
@@ -88,7 +88,7 @@ export default {
       { class: 's04__types', 'data-step': '2' },
       h('p', { class: 't-label' }, 'Cada tipo, uma necessidade de registro'),
       h('dl', {}, TYPES.map((t) => h('div', { class: 's04__type' }, h('dt', {}, t.type), h('dd', {}, t.implication)))),
-      h('p', { class: 's04__src' }, `Quadro 1 — ${sentenceCase(Q1.title)} (TCC, p. ${Q1.printedPage}), coluna "${Q1.columns[2]}"; 3 de ${Q1.rows.length} tipos. Fonte: ${Q1.source.replace(/^e/, 'E')}`),
+      h('p', { class: 's04__src' }, `Quadro 1 – ${sentenceCase(Q1.title)} (TCC, p. ${Q1.printedPage}), coluna "${Q1.columns[2]}"; 3 de ${Q1.rows.length} tipos. Fonte: ${Q1.source.replace(/^e/, 'E')}`),
     );
 
     return h('div', { class: 's04' }, head, photo, caption, legend, types);

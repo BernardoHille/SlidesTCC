@@ -117,7 +117,7 @@ function concepts() {
   return h(
     'section',
     { class: 's12__concepts', 'aria-label': 'Quatro conceitos distintos' },
-    h('p', { class: 's12__k' }, 'Quatro recursos, quatro funções — não são sinônimos'),
+    h('p', { class: 's12__k' }, 'Quatro recursos, quatro funções: não são sinônimos'),
     h(
       'ol',
       { class: 's12__clist' },
@@ -207,7 +207,7 @@ export default {
             return h(
               'figure',
               { class: 's12__pcell' },
-              h('img', { src: c.file, alt: `Figura 65 — ${l.name}`, width: Math.round(c.width * k), height: Math.round(c.height * k) }),
+              h('img', { src: c.file, alt: `Figura 65, ${l.name}`, width: Math.round(c.width * k), height: Math.round(c.height * k) }),
               h('figcaption', {}, h('b', {}, l.name), h('span', { class: 't-num' }, `${l.g} gaussianas · ${l.redTxt} · ${l.blocks} ${l.blocks === '1' ? 'bloco' : 'blocos'} · ${l.mb} MB`)),
             );
           }),

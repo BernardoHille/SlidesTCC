@@ -82,7 +82,7 @@ export default {
     );
 
     // ---------- estado 1: quatro etapas (Figura 12) ----------
-    const fig12 = academicFigure({ n: 12, showCaption: false, className: 's05__f12', alt: `${figureCaption(F12)} — figura original` });
+    const fig12 = academicFigure({ n: 12, showCaption: false, className: 's05__f12', alt: `${figureCaption(F12)}, figura original` });
     const st1 = h(
       'section',
       { class: 's05__state s05__state--steps', 'data-step': '1', 'data-step-until': '1', 'data-step-fx': 'fade' },
@@ -105,12 +105,12 @@ export default {
         { class: 's05__schema' },
         h('p', { class: 's05__kicker' }, 'Cada gaussiana é uma primitiva tridimensional'),
         gaussianSvg({ width: 700, height: 400 }),
-        h('p', { class: 's05__schema-note' }, h('b', {}, 'Esquema ilustrativo'), ' — atributos conforme o TCC (p. 37–38); sem dados da pesquisa. Não é pixel nem malha de vértices e faces.'),
+        h('p', { class: 's05__schema-note' }, h('b', {}, 'Esquema ilustrativo'), ': atributos conforme o TCC (p. 37–38); sem dados da pesquisa. Não é pixel nem malha de vértices e faces.'),
       ),
       h(
         'div',
         { class: 's05__f13' },
-        academicFigure({ n: 13, caption: `Figura 13 — Cena renderizada (à esquerda) e sua nuvem de pontos e gaussianas (à direita) (TCC, p. ${F13.printedPage})`, alt: figureCaption(F13) }),
+        academicFigure({ n: 13, caption: `Figura 13 – Cena renderizada (à esquerda) e sua nuvem de pontos e gaussianas (à direita) (TCC, p. ${F13.printedPage})`, alt: figureCaption(F13) }),
         h('p', { class: 's05__caveat' }, 'Ilustra a representação; não constitui comparação controlada nem comprova precisão geométrica ', h('span', { class: 's05__nw' }, `(TCC, p. ${Q['fig13-ressalva'].src.printedPage}).`)),
       ),
       h(

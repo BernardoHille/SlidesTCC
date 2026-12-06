@@ -128,7 +128,7 @@ export default {
           { class: 's09__cover-txt' },
           h('p', {}, h('span', { class: 's09__dot', style: { background: '#1163b5' } }), 'posições estimadas das imagens registradas'),
           h('p', {}, h('span', { class: 's09__dot', style: { background: '#adb1b4' } }), 'pontos da nuvem esparsa'),
-          h('p', { class: 's09__src' }, `Vista superior do alinhamento — recorte da Figura 53 (TCC, p. ${F[53].printedPage}). Centros sobrepostos: lentes próximas e passagens em alturas distintas no mesmo plano.`),
+          h('p', { class: 's09__src' }, `Vista superior do alinhamento: recorte da Figura 53 (TCC, p. ${F[53].printedPage}). Centros sobrepostos: lentes próximas e passagens em alturas distintas no mesmo plano.`),
         ),
       ),
     );

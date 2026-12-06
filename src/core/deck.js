@@ -90,7 +90,7 @@ export function createDeck(root) {
       const target = slide.hash;
       if (location.hash !== target) history.replaceState(null, '', target);
     }
-    document.title = `${slide.label} · ${slide.title} — Defesa TCC`;
+    document.title = `${slide.label} · ${slide.title} · Defesa TCC`;
     preloadNext();
     broadcast();
   }

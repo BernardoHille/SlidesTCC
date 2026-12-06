@@ -71,7 +71,7 @@ export default {
       'div',
       { class: 'cover__partner' },
       h('span', {}, 'Exposição documentada'),
-      h('img', { src: 'assets/logos/solo-na-escola.png', alt: 'Marca do Programa Solo na Escola — UFPR', width: 950, height: 504 }),
+      h('img', { src: 'assets/logos/solo-na-escola.png', alt: 'Marca do Programa Solo na Escola, UFPR', width: 950, height: 504 }),
     );
 
     root.append(splats, photo, credit, inst, title, meta, partner);

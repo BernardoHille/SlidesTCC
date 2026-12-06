@@ -21,7 +21,7 @@ export function academicFigure(o) {
   const f = figure(o.n);
   const c = o.panel ? crop(o.n, o.panel) : null;
   const src = c ? c.file : f.file;
-  const caption = o.caption || (c ? `${figureCaption(f)} — ${c.label}` : figureCaption(f));
+  const caption = o.caption || (c ? `${figureCaption(f)} · ${c.label}` : figureCaption(f));
   const source = o.source || (c && c.provenance ? `Fonte: ${capitalize(c.provenance)}.` : sourceLine(f));
   const img = h('img', {
     src,

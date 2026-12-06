@@ -57,7 +57,7 @@ function architecture() {
     { k: 'Interface', t: 'Next.js · React', d: 'com TypeScript e Tailwind CSS: painéis, mapa, textos e controles' },
     { k: 'Motor gráfico', t: 'PlayCanvas', d: 'desenha a cena no navegador, via WebGL 2 ou WebGPU' },
     { k: 'Exibição das gaussianas', t: 'SuperSplat Viewer', d: 'usa o PlayCanvas para exibir a sala e atualizar a vista; o editor SuperSplat serviu ao tratamento (slide 11)' },
-    { k: 'Hospedagem', t: 'Vercel', d: 'publica a aplicação e os arquivos; não renderiza — a cena é desenhada no navegador de quem visita' },
+    { k: 'Hospedagem', t: 'Vercel', d: 'publica a aplicação e os arquivos; não renderiza; a cena é desenhada no navegador de quem visita' },
   ];
   return h(
     'section',
@@ -91,7 +91,7 @@ export default {
         h(
           'figure',
           { class: 's14__f74' },
-          figCrop({ n: 74, rect: [98, 614, 734, 340], scale: 0.54, alt: 'Figura 74 (c) — vista em smartphone deitado, com joystick virtual, minimapa e orientação' }),
+          figCrop({ n: 74, rect: [98, 614, 734, 340], scale: 0.54, alt: 'Figura 74 (c): vista em smartphone deitado, com joystick virtual, minimapa e orientação' }),
           h('figcaption', {}, h('b', {}, 'Controles adaptados à tela'), h('span', {}, ` · Figura 74 (c), smartphone deitado em emulação no Chromium (p. ${figure(74).printedPage})`)),
         ),
       ),
@@ -102,8 +102,8 @@ export default {
       h(
         'div',
         { class: 's14__pair' },
-        h('figure', {}, marked(75, [0, 35, 1138, 640], K75, MARK75, 'Estante com contorno amarelo nas rochas ígneas e comando Inspecionar (Figura 75a)'), h('figcaption', { class: 's14__src' }, `${figureCaption(figure(75))} — (a) destaque na exposição`)),
-        h('figure', {}, marked(76, [670, 32, 661, 804], K76, MARK76, 'Granito retirado da caixa e aproximado na inspeção (Figura 76b)'), h('figcaption', { class: 's14__src' }, `${figureCaption(figure(76))} — (b) após a manipulação`)),
+        h('figure', {}, marked(75, [0, 35, 1138, 640], K75, MARK75, 'Estante com contorno amarelo nas rochas ígneas e comando Inspecionar (Figura 75a)'), h('figcaption', { class: 's14__src' }, `${figureCaption(figure(75))}: (a) destaque na exposição`)),
+        h('figure', {}, marked(76, [670, 32, 661, 804], K76, MARK76, 'Granito retirado da caixa e aproximado na inspeção (Figura 76b)'), h('figcaption', { class: 's14__src' }, `${figureCaption(figure(76))}: (b) após a manipulação`)),
       ),
       h('aside', { class: 's14__side s14__side--1' }, legend([...MARK75, ...MARK76]), h('p', { class: 's14__ret' }, `${R('selecao-suspende').value} ${R('retoma-visita').value}`), h('p', { class: 's14__src' }, `${sourceLine(figure(75))} Marcadores adicionados para esta apresentação.`)),
     );

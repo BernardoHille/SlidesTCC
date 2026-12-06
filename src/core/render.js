@@ -27,7 +27,7 @@ export function renderSlide(slide, opts = {}) {
     'data-slide': slide.id,
     'data-status': slide.status,
     'aria-roledescription': 'slide',
-    'aria-label': `${slide.label} — ${slide.title}`,
+    'aria-label': `${slide.label} · ${slide.title}`,
   });
   const body = h('div', { class: 'slide__body' });
   const content = slide.render(ctx);

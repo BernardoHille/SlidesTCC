@@ -167,7 +167,7 @@ export default {
           h('p', {}, `${R('demonstracoes-completo').value} ${R('tempos-explicacao').value} (p. ${pg(R('tempos-explicacao'))})`),
           h('p', {}, `Não houve calibração da dinâmica em relação ao experimento físico (p. ${pg(R('sem-calibracao'))}).`),
         ),
-        h('p', { class: 's15__src' }, `Figura 81 — ${sourceLine(f81)} ${CROPNOTE} Sem vídeo local nesta apresentação: os clipes aparecem pelos quadros documentados no TCC.`),
+        h('p', { class: 's15__src' }, `Figura 81. ${sourceLine(f81)} ${CROPNOTE} Sem vídeo local nesta apresentação: os clipes aparecem pelos quadros documentados no TCC.`),
       ),
     );
     return h('div', { class: 's15', 'data-state': '0' }, head, h('div', { class: 's15__stage' }, h('div', { class: 's15__states' }, st0, st1), refsLine(['silva2026', 'openaisd'], { className: 's15__refs' })));
