@@ -6,7 +6,8 @@
  *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
  *
  * Saída: exports/screenshots/<largura>/<slide>[-passoN].png
- * Slides com passos: captura cada passo (estado inicial → final).
+ * Slides com passos: captura cada passo (estado inicial → final). Inclui o percurso em imagens
+ * (slide-c1…) e o índice do material suplementar (tecla A) aberto a partir do slide 24 e dentro do A5.
  */
 import { mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -41,7 +42,8 @@ for (const [w, hgt] of VIEWPORTS) {
   // lista de slides a capturar, lida do próprio registro
   const list = await p.evaluate((all) => {
     const st = window.__deck;
-    const tracks = { main: 24, appendix: 11, lab: 3 };
+    st.go('contingency', 999, 0);
+    const tracks = { main: 24, appendix: 11, lab: 3, contingency: st.state.index + 1 };
     const res = [];
     for (const [track, count] of Object.entries(tracks)) {
       for (let i = 0; i < count; i++) {
@@ -61,6 +63,18 @@ for (const [w, hgt] of VIEWPORTS) {
       await p.screenshot({ path: resolve(dir, `${s.hash}${s.total ? `-passo${step}` : ''}.png`) });
       n++;
     }
+  }
+  // índice do material suplementar (tecla A)
+  for (const [track, index, name] of [
+    ['main', 23, 'indice-a-partir-do-24'],
+    ['appendix', 4, 'indice-dentro-do-a5'],
+  ]) {
+    await p.evaluate(([tr, i]) => window.__deck.go(tr, i, 0), [track, index]);
+    await p.keyboard.press('a');
+    await p.waitForTimeout(250);
+    await p.screenshot({ path: resolve(dir, `${name}.png`) });
+    await p.keyboard.press('Escape');
+    n++;
   }
   await ctx.close();
 }

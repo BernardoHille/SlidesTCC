@@ -10,8 +10,10 @@
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import jsQR from 'jsqr';
+import { PNG } from 'pngjs';
 import { launch } from './lib/browser.js';
 import { openTarget, ROOT } from './lib/target.js';
 
@@ -32,6 +34,8 @@ const RD = JSON.parse(readFileSync(resolve(ROOT, 'data/research-data.json'), 'ut
 const rdv = (sec, id) => RD.sections[sec].items.find((i) => i.id === id).value;
 const OFFICIAL = { q: rdv('pesquisa', 'pergunta'), g: rdv('pesquisa', 'objetivo-geral') };
 const state = (p) => p.evaluate(() => window.__deck.state);
+// estados exclusivos de A1–A11 (trilho de estados; cada um impresso em uma página)
+const APX_STATES = [6, 2, 2, 2, 4, 5, 3, 2, 2, 2, 3];
 const hash = (p) => p.evaluate(() => location.hash);
 
 /** Página nova com coleta de erros e bloqueio de rede externa. */
@@ -131,16 +135,115 @@ async function runTarget(browser, kind) {
     const sa = await state(p);
     R('navegação', 'carga direta por hash do apêndice (#slide-a3)', sa.track === 'appendix' && sa.index === 2);
 
-    // ---------- apêndice ----------
+    // ---------- Etapa 5: índice do material suplementar (tecla A) ----------
     await load(p, t.url('#slide-05'));
     await p.keyboard.press('a');
-    R('apêndice', 'A entra no apêndice (A1)', (await hash(p)) === '#slide-a1');
+    const idx1 = await p.evaluate(() => ({ open: !document.querySelector('.apxi').hidden, items: document.querySelectorAll('.apxi__item').length, hash: location.hash, focus: document.activeElement?.textContent || '' }));
+    R('apêndice', 'A abre o índice (A1–A11 e percurso em imagens) sem sair do slide 05', idx1.open && idx1.items === 12 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
+    await p.keyboard.press('Enter');
+    R('apêndice', 'Enter abre A1', (await hash(p)) === '#slide-a1');
     await p.keyboard.press('ArrowRight');
     await p.keyboard.press('a');
-    R('apêndice', 'A volta ao ponto de saída (05)', (await hash(p)) === '#slide-05');
+    const idx2 = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, focus: document.activeElement?.textContent || '' }));
+    await p.keyboard.press('Enter');
+    const back05 = await state(p);
+    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 13 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
+    await load(p, t.url('#slide-24'));
+    for (const k of ['a', '1', '1', 'Enter']) await p.keyboard.press(k);
+    const a11 = await hash(p);
+    await p.keyboard.press('a');
+    await p.keyboard.press('Escape');
+    const escKeeps = (await hash(p)) === '#slide-a11' && (await p.evaluate(() => document.querySelector('.apxi').hidden));
+    await p.keyboard.press('a');
+    await p.keyboard.press('Enter');
+    R('apêndice', 'seleção direta (A, 1, 1, Enter → A11); Esc fecha o índice; A + Enter volta ao 24', a11 === '#slide-a11' && escKeeps && (await hash(p)) === '#slide-24', a11);
+    await load(p, t.url('#slide-a3'));
+    await p.keyboard.press('a');
+    await p.keyboard.press('Enter');
+    R('apêndice', 'aberto direto num endereço do apêndice, o retorno vai ao slide 24', (await hash(p)) === '#slide-24');
+
+    // ---------- Etapa 5: fim da trilha principal ----------
+    await load(p, t.url('#slide-24'));
+    for (const k of ['ArrowRight', 'PageDown', ' ']) await p.keyboard.press(k);
+    const endMain = await p.evaluate(() => ({ hash: location.hash, toast: !document.querySelector('.toast').hidden }));
+    R('navegação', '→, PgDn e Espaço no slide 24 não entram no apêndice nem mostram aviso', endMain.hash === '#slide-24' && !endMain.toast, JSON.stringify(endMain));
+
+    // ---------- Etapa 5: percurso em imagens (tecla C) ----------
+    await p.keyboard.press('c');
+    const c1 = await state(p);
+    const ROUTE = [69, 70, 71, 72, 73, 84, 85, 75, 76, 77, 79, 68, 80, 96, 81, 78, 74, 82, 83];
+    const routeItems = [];
+    for (let i = 0; i < 30; i++) {
+      await p.evaluate((k) => window.__deck.go('contingency', k, 0), i);
+      await p.waitForFunction(() => [...document.querySelectorAll('.stage .cr__frame img')].every((im) => im.complete));
+      const r = await p.evaluate(() => {
+        const img = document.querySelector('.stage .cr__frame img');
+        const cap = document.querySelector('.stage .cr__cap')?.textContent || '';
+        return {
+          index: window.__deck.state.index,
+          video: !!document.querySelector('.stage .cr--video'),
+          n: Number((cap.match(/^Figura (\d+) –/) || [])[1]),
+          source: /^Fonte:/.test(document.querySelector('.stage .cr__src')?.textContent || ''),
+          noZoom: img ? parseFloat(img.style.width) <= img.naturalWidth && img.getBoundingClientRect().width <= img.naturalWidth + 0.5 : true,
+          loaded: img ? img.naturalWidth > 0 : true,
+        };
+      });
+      if (r.index !== i) break; // go() limita ao último registro
+      routeItems.push(r);
+    }
+    const routeFigs = routeItems.filter((x) => !x.video).map((x) => x.n);
+    R('percurso', `C abre o percurso: ${routeFigs.length} registros do TCC na ordem do roteiro, com legenda e fonte, sem ampliação`, c1.track === 'contingency' && c1.index === 0 && routeFigs.join() === ROUTE.join() && routeItems.every((x) => x.video || (x.source && x.noZoom && x.loaded)), routeFigs.join(','));
+    await p.keyboard.press('End');
+    await p.keyboard.press('ArrowRight');
+    const cEnd = await p.evaluate(() => ({ track: window.__deck.state.track, toast: !document.querySelector('.toast').hidden }));
+    await p.keyboard.press('Escape');
+    const cBack = await hash(p);
+    await load(p, t.url('#slide-a5'));
+    await p.keyboard.press('c');
+    const fromA5 = (await state(p)).track;
+    await p.keyboard.press('c');
+    R('percurso', 'último registro sem aviso; Esc volta ao 24; C a partir do A5 volta ao A5', cEnd.track === 'contingency' && !cEnd.toast && cBack === '#slide-24' && fromA5 === 'contingency' && (await hash(p)) === '#slide-a5', JSON.stringify({ cEnd, cBack, fromA5 }));
+    await load(p, t.url('#slide-24'));
+    await p.keyboard.press('a');
+    await p.keyboard.press('c');
+    const viaIndex = (await state(p)).track;
+    await p.keyboard.press('c');
+    R('percurso', 'o índice (A) dá acesso ao percurso; C volta ao 24', viaIndex === 'contingency' && (await hash(p)) === '#slide-24');
+
+    // ---------- Etapa 5: laboratório fora da versão de defesa ----------
+    await p.keyboard.press('l');
+    const noLab = (await state(p)).track === 'main';
+    const helpLab = await p.evaluate(() => /Laboratório/.test(document.querySelector('.help').textContent));
+    await load(p, t.url('#lab-a'));
+    const labHash = await state(p);
+    await p.keyboard.press('g');
+    const ovTabs = await p.evaluate(() => [...document.querySelectorAll('.overview__tabs button')].map((b) => b.dataset.track));
+    await p.keyboard.press('Escape');
+    R('laboratório', 'versão de defesa: L, #lab-a, aba da visão geral e linha de ajuda desativados', noLab && !helpLab && labHash.track === 'main' && labHash.index === 0 && ovTabs.join() === 'main,appendix', JSON.stringify({ noLab, helpLab, labHash, ovTabs }));
+    await load(p, t.url('?lab#lab-a'));
+    R('laboratório', 'com ?lab, o laboratório continua acessível para conferência', (await state(p)).track === 'lab');
+
+    // ---------- Etapa 5: detalhe sincronizado do A5 a 1366 × 768 ----------
+    await p.setViewportSize({ width: 1366, height: 768 });
+    await load(p, t.url('#slide-a5'));
+    await p.keyboard.press('ArrowRight');
+    await sleep(400);
+    const w0 = await p.evaluate(() => document.querySelector('.stage .a5').dataset.win);
+    const ov4 = (await p.$$('.stage .a5__ov'))[3];
+    const bx = await ov4.boundingBox();
+    await p.mouse.move(bx.x + bx.width * 0.75, bx.y + bx.height * 0.6);
+    await p.mouse.down();
+    await p.mouse.move(bx.x + bx.width * 0.8, bx.y + bx.height * 0.7);
+    await p.mouse.up();
+    const syn = await p.evaluate(() => ({ win: document.querySelector('.stage .a5').dataset.win, t: [...document.querySelectorAll('.stage .a5__det img')].map((i) => i.style.transform), l: [...document.querySelectorAll('.stage .a5__win')].map((w) => w.style.left) }));
+    await p.keyboard.press('ArrowRight');
+    await sleep(300);
+    const synStep = (await state(p)).step;
+    await p.setViewportSize({ width: 1920, height: 1080 });
+    R('apêndice', 'A5 a 1366 × 768: arrastar move a janela de detalhe igualmente nas quatro vistas; as setas seguem navegando', syn.win !== w0 && syn.t.length === 4 && new Set(syn.t).size === 1 && new Set(syn.l).size === 1 && synStep === 2, JSON.stringify({ w0, win: syn.win, t: syn.t[0], step: synStep }));
 
     // ---------- passos ----------
-    await load(p, t.url('#lab-b'));
+    await load(p, t.url('?lab#lab-b'));
     let s = await state(p);
     R('passos', 'Protótipo B começa no passo 0 de 3', s.step === 0 && s.total === 3, `${s.step}/${s.total}`);
     await p.keyboard.press('ArrowRight');
@@ -200,7 +303,7 @@ async function runTarget(browser, kind) {
     R('conteúdo', 'pergunta e objetivo geral idênticos ao TCC; quatro objetivos a–d na ordem', txt.q === OFFICIAL.q && txt.g === OFFICIAL.g && txt.objs === 'abcd', txt.objs);
 
     // posição de elementos SVG ainda ocultos (atenuados) = posição quando revelados
-    await load(p, t.url('#lab-a'));
+    await load(p, t.url('?lab#lab-a'));
     await p.evaluate(() => window.__deck.go('lab', 0, 1));
     const hiddenBox = await p.evaluate(() => {
       const r = document.querySelector('.labA__svg > g[data-step="3"]').getBoundingClientRect();
@@ -231,11 +334,9 @@ async function runTarget(browser, kind) {
     await p.keyboard.press('Escape');
     const hOff = await p.evaluate(() => document.querySelector('.help').hidden);
     R('sobreposições', '? abre atalhos; Esc fecha', hOn && hOff);
-    await p.keyboard.press('l');
-    R('sobreposições', 'L abre o laboratório visual', (await state(p)).track === 'lab');
 
     // ---------- interatividade dos componentes ----------
-    await load(p, t.url('#lab-b'));
+    await load(p, t.url('?lab#lab-b'));
     await p.focus('.cmp__handle');
     const before = await p.evaluate(() => Number(document.querySelector('.cmp__handle').getAttribute('aria-valuenow')));
     await p.keyboard.press('ArrowRight');
@@ -260,7 +361,7 @@ async function runTarget(browser, kind) {
     await p.click('.labB__sets button:nth-child(2)');
     const fig59 = await p.evaluate(() => document.querySelector('.labB__caption').textContent.startsWith('Figura 59'));
     R('componentes', 'troca de figura (Fig. 59)', fig59);
-    await load(p, t.url('#lab-c'));
+    await load(p, t.url('?lab#lab-c'));
     const sideOnly = await p.evaluate(() => !document.querySelector('.labC .cmp__handle') && !!document.querySelector('.labC__pair'));
     R('componentes', 'Protótipo C sem cortina (pontos de vista diferentes)', sideOnly);
 
@@ -375,16 +476,22 @@ async function runTarget(browser, kind) {
 
     // ---------- cobertura de todos os slides: sem barras de rolagem internas / transbordo ----------
     const overflow = [];
+    const CN = await p.evaluate(() => {
+      window.__deck.go('contingency', 999, 0);
+      return window.__deck.state.index + 1;
+    });
     for (const [track, count] of [
       ['main', 24],
       ['appendix', 11],
       ['lab', 3],
+      ['contingency', CN],
     ]) {
       const runs = [];
       for (let i = 0; i < count; i++) {
         runs.push([i, null]);
         if (track === 'main' && i === 4) runs.push([i, 0], [i, 1]); // estados exclusivos do slide 05
         if (track === 'main' && [8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 20, 22].includes(i)) runs.push([i, 0]); // estado 1 dos slides 09–15, 17–19, 21 e 23
+        if (track === 'appendix') for (let sp = 0; sp < APX_STATES[i]; sp++) runs.push([i, sp]); // todos os estados de A1–A11
       }
       for (const [i, stp] of runs) {
         if (stp == null) await p.evaluate(([tr, idx]) => window.__deck.go(tr, idx, 0, { final: true }), [track, i]);
@@ -402,9 +509,16 @@ async function runTarget(browser, kind) {
             const r = el.getBoundingClientRect();
             if (!r.width || !r.height) continue;
             if (r.right > sr.right + 2 || r.bottom > sr.bottom + 2 || r.left < sr.left - 2 || r.top < sr.top - 2) {
-              // a imagem de um recorte (figcrop.js) é recortada pela janela .fcrop (overflow oculto); a janela é verificada
-              const clippedCrop = el.parentElement && el.parentElement.classList.contains('fcrop');
-              if (!el.closest('.slide__bleed, canvas') && !clippedCrop) out.push(`fora do palco: ${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`);
+              // recortada por uma janela com overflow oculto (recorte .fcrop, detalhe sincronizado do A5) que está
+              // inteira dentro do palco: o que excede a janela não aparece; a própria janela é verificada
+              let clipped = false;
+              for (let a = el.parentElement; a && a !== slide && !clipped; a = a.parentElement) {
+                const ac = getComputedStyle(a);
+                if (!/(hidden|clip)/.test(ac.overflowX + ac.overflowY)) continue;
+                const ar = a.getBoundingClientRect();
+                clipped = ar.right <= sr.right + 2 && ar.bottom <= sr.bottom + 2 && ar.left >= sr.left - 2 && ar.top >= sr.top - 2;
+              }
+              if (!el.closest('.slide__bleed, canvas') && !clipped) out.push(`fora do palco: ${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`);
             }
           }
           return [...new Set(out)].slice(0, 4);
@@ -413,7 +527,48 @@ async function runTarget(browser, kind) {
         if (issues.length) overflow.push(`${st.track}:${st.index + 1}${stp != null ? `@${stp}` : ''} ${issues.join('; ')}`);
       }
     }
-    R('layout', 'todos os 38 slides (estado final) + estados iniciais dos slides 05, 09–15, 17–19, 21 e 23: sem rolagem interna nem transbordo do palco', overflow.length === 0, overflow.join(' | '));
+    R('layout', `todos os 38 slides (estado final) + estados iniciais dos slides 05, 09–15, 17–19, 21 e 23 + os ${APX_STATES.reduce((x, y) => x + y, 0)} estados de A1–A11 + ${CN} registros do percurso: sem rolagem interna nem transbordo do palco`, overflow.length === 0, overflow.join(' | '));
+
+    // ---------- material suplementar: trilho de estados e referências ----------
+    const rails = [];
+    for (let i = 0; i < 11; i++) {
+      await p.evaluate((idx) => window.__deck.go('appendix', idx, 0), i);
+      await sleep(30);
+      rails.push(await p.evaluate(() => document.querySelectorAll('.stage .slide .srail li').length));
+    }
+    R('apêndice', 'A1–A11: trilho de estados com a quantidade esperada de estados', rails.join() === APX_STATES.join(), rails.join());
+    // toda referência citada nos slides 01–24 e em A2–A11 (texto visível, incluindo fontes de figuras) está em A1, e vice-versa
+    const REFS = JSON.parse(readFileSync(resolve(ROOT, 'data/references.json'), 'utf8')).references;
+    const texts = [];
+    const dashes = [];
+    for (const [track, count] of [
+      ['main', 24],
+      ['appendix', 11],
+    ]) {
+      for (let i = 0; i < count; i++) {
+        await p.evaluate(([tr, idx]) => window.__deck.go(tr, idx, 0, { final: true }), [track, i]);
+        await sleep(20);
+        const r = await p.evaluate(() => {
+          const root = document.querySelector('.stage .slide');
+          const attrs = [...root.querySelectorAll('[alt],[title],[aria-label],[aria-valuetext]')].flatMap((e) => ['alt', 'title', 'aria-label', 'aria-valuetext'].map((a) => e.getAttribute(a) || ''));
+          return { txt: root.textContent, dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).map((x) => x.slice(Math.max(0, x.indexOf('—') - 40), x.indexOf('—') + 20)) };
+        });
+        if (r.dash.length) dashes.push(`${track}:${i + 1} «${r.dash[0]}»`);
+        if (!(track === 'appendix' && i === 0)) texts.push(r.txt); // A1 é a própria lista
+      }
+    }
+    R('conteúdo', 'slides 01–24 e A1–A11: sem travessão (—) no texto visível nem em alt, title e aria', dashes.length === 0, dashes.slice(0, 4).join(' | '));
+    await p.evaluate(() => window.__deck.go('appendix', 0, 0));
+    await sleep(30);
+    const a1Keys = await p.evaluate(() => [...document.querySelectorAll('.stage .a1 [data-ref]')].map((e) => e.dataset.ref));
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const cited = REFS.filter((r) => {
+      const re = new RegExp(`${esc(r.authorsShort.split(/[ ;,]/)[0])}[^()\\d]{0,40}?\\(?${esc(r.yearLabel)}`, 'u');
+      return texts.some((t) => t.includes(r.cite) || re.test(t));
+    }).map((r) => r.key);
+    const notInA1 = cited.filter((k) => !a1Keys.includes(k));
+    const notCited = a1Keys.filter((k) => !cited.includes(k));
+    R('apêndice', `A1 lista exatamente as referências citadas na apresentação (${cited.length})`, notInA1.length === 0 && notCited.length === 0 && new Set(a1Keys).size === a1Keys.length, `fora do A1: ${notInA1.join(', ') || 'nenhuma'}; sem citação: ${notCited.join(', ') || 'nenhuma'}`);
 
     // ---------- resoluções ----------
     const sizes = [
@@ -426,7 +581,7 @@ async function runTarget(browser, kind) {
     ];
     for (const [w, hgt] of sizes) {
       await p.setViewportSize({ width: w, height: hgt });
-      await load(p, t.url('#lab-b'));
+      await load(p, t.url('?lab#lab-b'));
       const m = await p.evaluate(() => {
         const r = document.querySelector('.stage').getBoundingClientRect();
         const d = document.documentElement;
@@ -450,7 +605,7 @@ async function runTarget(browser, kind) {
     // ---------- movimento reduzido ----------
     const rctx = await newContext(browser, external, { reducedMotion: 'reduce' });
     const rp = await newPage(rctx, errs);
-    await load(rp, t.url('#lab-a'));
+    await load(rp, t.url('?lab#lab-a'));
     await rp.keyboard.press('ArrowRight');
     const dur = await rp.evaluate(() => getComputedStyle(document.querySelector('.labA [data-step="2"]')).transitionDuration);
     R('acessibilidade', 'prefers-reduced-motion: transições de passo instantâneas', dur.split(',').every((d) => parseFloat(d) === 0), dur);
@@ -480,6 +635,36 @@ async function runTarget(browser, kind) {
     R('apresentador', 'apresentador acompanha a apresentação (atual e próximo)', meta.startsWith('03') && nextMeta.startsWith('04'), `${meta} | próximo: ${nextMeta}`);
     const notesOk = await pres.evaluate(() => document.querySelector('.pv__notes')?.textContent.length > 0);
     R('apresentador', 'notas exibidas', notesOk);
+    // notas de todos os slides (versão local): sem travessão (—)
+    const noteDashes = [];
+    const routeNotes = [];
+    let notesSeen = 0;
+    const CNn = await deck.evaluate(() => {
+      window.__deck.go('contingency', 999, 0);
+      return window.__deck.state.index + 1;
+    });
+    for (const [track, count] of [
+      ['main', 24],
+      ['appendix', 11],
+      ['contingency', CNn],
+    ]) {
+      for (let i = 0; i < count; i++) {
+        await deck.evaluate(([tr, idx]) => window.__deck.go(tr, idx, 0), [track, i]);
+        await sleep(250);
+        const txt = await pres.evaluate(() => document.querySelector('.pv__notes')?.textContent || '');
+        if (txt.length > 40) notesSeen++;
+        if (txt.includes('—')) noteDashes.push(`${track}:${i + 1} «${txt.slice(Math.max(0, txt.indexOf('—') - 40), txt.indexOf('—') + 20)}»`);
+        if (track === 'contingency') {
+          const n = await deck.evaluate(() => (document.querySelector('.stage .cr__cap')?.textContent.match(/^Figura (\d+)/) || [])[1]);
+          if (n && !txt.includes(`Figura ${n} (TCC`)) routeNotes.push(`C${i + 1}: Figura ${n}`);
+          if (txt.length <= 40) routeNotes.push(`C${i + 1}: sem notas`);
+        }
+      }
+    }
+    R('apresentador', `notas sem travessão (—) em ${24 + 11 + CNn} slides (${notesSeen} com notas)`, noteDashes.length === 0, noteDashes.slice(0, 4).join(' | '));
+    R('apresentador', `percurso em imagens: notas de cada registro citam a mesma figura do slide (${CNn})`, routeNotes.length === 0, routeNotes.slice(0, 4).join(' | '));
+    await deck.evaluate(() => window.__deck.go('main', 2, 0));
+    await sleep(300);
     await pres.bringToFront(); // janelas em segundo plano têm temporizadores reduzidos
     await pres.keyboard.press('t');
     await sleep(2200);
@@ -507,11 +692,60 @@ async function runTarget(browser, kind) {
     await popup.close();
     await deck.close();
 
+    // ---------- Etapa 5: slide 24, experiência em janela separada (site simulado), cronômetro e QR ----------
+    {
+      const dctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+      const demoReqs = [];
+      await dctx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (/^(file:|data:|blob:|about:)/.test(u) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(u)) return route.continue();
+        demoReqs.push(u);
+        return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>experiência (simulada no teste)</title>' });
+      });
+      const dk = await newPage(dctx, errs);
+      await load(dk, t.url('#slide-24'));
+      const qrBuf = await dk.locator('.s24__qr-tile img').screenshot();
+      const png = PNG.sync.read(qrBuf);
+      const code = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+      R('demonstração', 'QR Code do slide 24 decodifica para a URL da experiência', !!code && code.data === 'https://solosnaescola.vercel.app/', code ? code.data : 'não decodificado');
+      const [dpres] = await Promise.all([dctx.waitForEvent('page', { timeout: 6000 }), dk.keyboard.press('n')]);
+      await dpres.waitForFunction(() => document.querySelector('.pv__status')?.classList.contains('is-ok'), null, { timeout: 6000 });
+      await dpres.bringToFront();
+      await dpres.keyboard.press('t');
+      await sleep(1200);
+      await dk.bringToFront();
+      const before = await state(dk);
+      const [demo] = await Promise.all([dctx.waitForEvent('page', { timeout: 6000 }), dk.click('.s24__go')]);
+      await demo.waitForURL(/solosnaescola\.vercel\.app/, { timeout: 6000 });
+      const demoUrl = demo.url();
+      const openerNull = await demo.evaluate(() => window.opener === null);
+      const nPages = dctx.pages().length;
+      await dk.bringToFront();
+      await dk.keyboard.press('e');
+      await sleep(600);
+      const reused = dctx.pages().length === nPages;
+      await demo.close();
+      await dk.bringToFront();
+      const after = await state(dk);
+      await dpres.bringToFront();
+      const clk1 = await dpres.evaluate(() => document.querySelector('.pv__clock').textContent);
+      await sleep(2200);
+      const clk2 = await dpres.evaluate(() => document.querySelector('.pv__clock').textContent);
+      await dk.bringToFront();
+      await dk.keyboard.press('a');
+      const idxAfter = await dk.evaluate(() => !document.querySelector('.apxi').hidden);
+      await dk.keyboard.press('Escape');
+      R('demonstração', 'Explorar a exposição abre a experiência em janela separada (sem vínculo com a apresentação); E reaproveita a mesma janela', /solosnaescola\.vercel\.app/.test(demoUrl) && openerNull && reused, JSON.stringify({ demoUrl, openerNull, reused, pedidos: [...new Set(demoReqs)].length }));
+      R('demonstração', 'depois da experiência: slide 24 intacto, cronômetro do apresentador seguindo (não zera), índice do apêndice acessível', before.index === 23 && after.track === 'main' && after.index === 23 && clk1 !== '00:00' && clk2 > clk1 && idxAfter, JSON.stringify({ clk1, clk2, after: after.index }));
+      await dctx.close();
+    }
+
     // ---------- impressão ----------
     for (const [kind2, expected] of [
       ['preview', 5],
       ['plan', 37], // 24 slides; o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
       ['main', 37], // 01–24 prontos; o 05 imprime 3 estados; 09–15, 17–19 e 23, 2 estados cada
+      ['appendix', APX_STATES.reduce((x, y) => x + y, 0)], // A1–A11, um estado por página
       ['lab', 4],
     ]) {
       await p.goto('about:blank');
@@ -542,6 +776,48 @@ async function runTarget(browser, kind) {
   }
 }
 
+/** Build público (npm run build:public → dist-public): sem notas privadas, gravação local nem caminhos da máquina. */
+function publicBuildChecks() {
+  const pubFile = resolve(ROOT, 'dist-public', 'index.html');
+  if (!existsSync(pubFile)) {
+    console.log('\n== Build público: dist-public ausente, verificações puladas (rode npm run build:public) ==');
+    return;
+  }
+  console.log('\n== Build público (dist-public) ==');
+  const R = (g, n, ok, d) => record('público', g, n, ok, d);
+  const pub = readFileSync(pubFile, 'utf8');
+  const loc = existsSync(resolve(ROOT, 'dist', 'index.html')) ? readFileSync(resolve(ROOT, 'dist', 'index.html'), 'utf8') : '';
+  // amostras lidas das próprias notas privadas (private/notes, fora do Git): nenhum trecho fica escrito aqui
+  const NOTES = resolve(ROOT, 'private', 'notes');
+  const probes = [];
+  if (existsSync(NOTES)) {
+    // texto público (slides e dados) que as notas às vezes repetem: não serve de amostra
+    let shared = '';
+    const walk = (dir) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        const f = resolve(dir, e.name);
+        if (e.isDirectory()) walk(f);
+        else if (/\.(js|json)$/.test(e.name)) shared += readFileSync(f, 'utf8');
+      }
+    };
+    walk(resolve(ROOT, 'src'));
+    walk(resolve(ROOT, 'data'));
+    for (const f of readdirSync(NOTES).filter((x) => /^(s\d\d|a\d+|c\d+)-.*\.js$/.test(x))) {
+      const src = readFileSync(resolve(NOTES, f), 'utf8');
+      for (const [, txt] of src.matchAll(/'([^'\\$`\n]{40,})'/g)) if (!shared.includes(txt)) probes.push(txt);
+    }
+  }
+  if (probes.length) {
+    const inPub = probes.filter((x) => pub.includes(x));
+    const inLoc = probes.filter((x) => loc.includes(x));
+    R('publicação', 'notas privadas ausentes do build público (e presentes no build local de defesa)', inPub.length === 0 && (!loc || inLoc.length >= probes.length * 0.9), `trechos das notas no público: ${inPub.length}/${probes.length}; no local: ${loc ? `${inLoc.length}/${probes.length}` : 'dist ausente'}`);
+  } else R('publicação', 'notas privadas: private/notes ausente nesta cópia, conferência pulada', true, 'sem notas para comparar');
+  const paths = [/\b[A-Za-z]:(\\\\|\\|\/)+(Users|TCC)\b/i, /AppData/i].filter((re) => re.test(pub));
+  R('publicação', 'sem caminhos absolutos da máquina no build público', paths.length === 0, paths.join(', '));
+  R('publicação', 'sem gravação local da demonstração no build público', !existsSync(resolve(ROOT, 'dist-public', 'assets', 'videos', 'demonstracao.mp4')) && !pub.includes('demonstracao.mp4'));
+}
+
+publicBuildChecks();
 const browser = await launch();
 for (const kind of targets) await runTarget(browser, kind);
 await browser.close();
