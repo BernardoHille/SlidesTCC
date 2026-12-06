@@ -46,6 +46,8 @@ import a11 from '../appendix/a11-ia.js';
 import labA from '../lab/lab-a.js';
 import labB from '../lab/lab-b.js';
 import labC from '../lab/lab-c.js';
+import { CONTINGENCY } from '../contingency/route.js';
+import { LAB_ENABLED } from './flags.js';
 
 const IMPLEMENTED = {
   '01': cover,
@@ -109,15 +111,34 @@ export const TRACKS = {
   main: MAIN.map((p, i) => build(p, 'main', i, MAIN)),
   appendix: APPENDIX.map((p, i) => build(p, 'appendix', i, APPENDIX)),
   lab: LAB.map((p, i) => build(p, 'lab', i, LAB)),
+  // percurso em imagens (contingência da demonstração): fora da navegação principal, tecla C
+  contingency: CONTINGENCY.map((m, i, list) => ({
+    part: 'C',
+    theme: 'light',
+    duration: 0,
+    purpose: 'Contingência da demonstração: registros do TCC na ordem do roteiro.',
+    sources: [],
+    ...m,
+    track: 'contingency',
+    index: i,
+    count: list.length,
+    partTitle: 'Percurso em imagens',
+    id: `slide-${m.key}`,
+    hash: `#slide-${m.key}`,
+    label: m.key.toUpperCase(),
+    chrome: true,
+    notes: PRIVATE_NOTES ? PRIVATE_NOTES[m.key] || '' : null,
+  })),
 };
 
 export const HAS_PRIVATE_NOTES = !!PRIVATE_NOTES;
 
-export const TRACK_LABEL = { main: 'Apresentação', appendix: 'Apêndice', lab: 'Laboratório visual' };
+export const TRACK_LABEL = { main: 'Apresentação', appendix: 'Apêndice', lab: 'Laboratório visual', contingency: 'Percurso em imagens' };
 
 export function findByHash(hash) {
   const h = (hash || '').toLowerCase();
   for (const [track, list] of Object.entries(TRACKS)) {
+    if (track === 'lab' && !LAB_ENABLED) continue; // laboratório fora da versão de defesa (flags.js)
     const i = list.findIndex((s) => s.hash === h);
     if (i >= 0) return { track, index: i };
   }

@@ -44,6 +44,7 @@ function renderChrome(slide) {
   let num;
   if (slide.track === 'main') num = h('span', { class: 'chrome__number' }, h('b', {}, pad2(slide.index + 1)), ` / ${pad2(list.length)}`);
   else if (slide.track === 'appendix') num = h('span', { class: 'chrome__number' }, h('b', {}, slide.label), ` · Apêndice`);
+  else if (slide.track === 'contingency') num = h('span', { class: 'chrome__number' }, h('b', {}, pad2(slide.index + 1)), ` / ${pad2(list.length)}`);
   else num = h('span', { class: 'chrome__number' }, h('b', {}, `Prévia ${slide.label}`), ` · não final`);
 
   const chrome = h(
@@ -52,8 +53,8 @@ function renderChrome(slide) {
     h(
       'span',
       { class: 'chrome__section' },
-      slide.track === 'main' ? h('span', { class: 'chrome__part' }, slide.part) : h('span', { class: 'chrome__track' }, slide.track === 'lab' ? 'Laboratório visual' : 'Apêndice'),
-      h('span', {}, slide.track === 'main' ? slide.partTitle : slide.title),
+      slide.track === 'main' ? h('span', { class: 'chrome__part' }, slide.part) : h('span', { class: 'chrome__track' }, { lab: 'Laboratório visual', contingency: 'Percurso em imagens' }[slide.track] || 'Apêndice'),
+      h('span', {}, slide.track === 'main' ? slide.partTitle : slide.track === 'contingency' ? 'Registros da experiência documentados no TCC' : slide.title),
     ),
     num,
   );

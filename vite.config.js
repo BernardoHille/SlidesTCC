@@ -79,6 +79,29 @@ function privateNotes() {
   };
 }
 
+/**
+ * Gravação local da demonstração (contingência, opcional): public/assets/videos/demonstracao.mp4,
+ * fora do Git (*.mp4 no .gitignore). `virtual:contingency-video` exporta o caminho relativo quando o
+ * arquivo existe no build local; exporta `null` sem o arquivo, no build público e no arquivo único.
+ */
+function contingencyVideo(standalone) {
+  const ID = 'virtual:contingency-video';
+  const RID = '\0' + ID;
+  const REL = 'assets/videos/demonstracao.mp4';
+  const file = resolve(__dirname, 'public', REL);
+  return {
+    name: 'contingency-video',
+    resolveId(id) {
+      return id === ID ? RID : null;
+    },
+    load(id) {
+      if (id !== RID) return null;
+      const include = !standalone && process.env.PUBLIC_BUILD !== '1' && existsSync(file);
+      return `export default ${include ? JSON.stringify(REL) : 'null'};`;
+    },
+  };
+}
+
 function inlineBundle(standalone) {
   return {
     name: 'inline-bundle',
@@ -136,7 +159,7 @@ export default defineConfig(({ mode }) => ({
       output: { format: 'iife', inlineDynamicImports: true, name: 'Deck' },
     },
   },
-  plugins: [privateNotes(), inlineBundle(mode === 'standalone')],
+  plugins: [privateNotes(), contingencyVideo(mode === 'standalone'), inlineBundle(mode === 'standalone')],
   define: {
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
     __PKG_VERSION__: JSON.stringify(JSON.parse(readFileSync('./package.json', 'utf8')).version),

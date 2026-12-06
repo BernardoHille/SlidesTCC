@@ -11,6 +11,7 @@ import './styles/deck.css';
 import './styles/components.css';
 import './styles/slides.css';
 import './styles/appendix.css';
+import './styles/contingency.css';
 import './styles/lab.css';
 import './styles/presenter.css';
 import './styles/print.css';

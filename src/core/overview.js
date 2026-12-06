@@ -2,6 +2,7 @@
 import { h } from './dom.js';
 import { TRACKS, TRACK_LABEL } from './registry.js';
 import { renderSlide, applyStep } from './render.js';
+import { LAB_ENABLED } from './flags.js';
 
 const COLS = 6;
 
@@ -12,7 +13,8 @@ export function createOverview({ onPick }) {
   let items = [];
 
   const tabs = h('div', { class: 'overview__tabs' });
-  for (const t of Object.keys(TRACKS)) {
+  // abas: apresentação e apêndice (laboratório só com flags.js); o percurso em imagens aparece só quando aberto nele
+  for (const t of Object.keys(TRACKS).filter((x) => x === 'main' || x === 'appendix' || (x === 'lab' && LAB_ENABLED))) {
     const b = h('button', { type: 'button', 'data-track': t }, TRACK_LABEL[t]);
     b.addEventListener('click', () => {
       build(t, 0);

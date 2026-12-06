@@ -9,6 +9,8 @@ import { mountStage } from './stage.js';
 import { createSync } from './sync.js';
 import { createOverview } from './overview.js';
 import { icons } from './icons.js';
+import { createAppendixIndex } from './appendix-index.js';
+import { LAB_ENABLED } from './flags.js';
 
 export function createDeck(root) {
   const viewport = h('div', { class: 'viewport' });
@@ -18,9 +20,10 @@ export function createDeck(root) {
   mountStage(viewport, stage);
 
   const state = { track: 'main', index: 0, step: 0, total: 0 };
-  const memory = { main: 0, appendix: 0, lab: 0 };
+  const memory = { main: 0, appendix: 0, lab: 0, contingency: 0 };
   let current = null; // { slide, el, cleanup }
-  let returnTo = null; // posição na trilha principal ao entrar no apêndice
+  let apxReturn = null; // de onde se entrou no material suplementar (slide da trilha principal)
+  let routeReturn = null; // de onde se entrou no percurso em imagens (tecla C)
 
   // ---------- sobreposições ----------
   const blackout = h('div', { class: 'overlay blackout', hidden: true, 'aria-hidden': 'true' });
@@ -35,7 +38,8 @@ export function createDeck(root) {
       go(track, index, 0);
     },
   });
-  stage.append(controls, overview.el, helpEl, gotoEl, toastEl, lightbox, blackout);
+  const apxIndex = createAppendixIndex({ onSelect: indexSelect });
+  stage.append(controls, overview.el, apxIndex.el, helpEl, gotoEl, toastEl, lightbox, blackout);
 
   lightbox.addEventListener('click', () => closeLightbox());
 
@@ -106,8 +110,8 @@ export function createDeck(root) {
       if (state.step < state.total) return setStep(state.total, true);
     } else if (state.step < state.total) return setStep(state.step + 1);
     const list = TRACKS[state.track];
+    // no último slide de cada trilha, → não faz nada (a trilha principal não entra no apêndice)
     if (state.index < list.length - 1) go(state.track, state.index + 1, 0);
-    else toast(state.track === 'main' ? 'Último slide da apresentação (apêndice: tecla A)' : 'Último slide desta trilha');
   }
 
   function prev(shift = false) {
@@ -117,15 +121,41 @@ export function createDeck(root) {
     if (state.index > 0) go(state.track, state.index - 1, 0, { final: true });
   }
 
-  function toggleAppendix() {
-    if (state.track === 'appendix') {
-      const back = returnTo || { track: 'main', index: memory.main };
-      go(back.track, back.index, 0, { final: true });
-      returnTo = null;
-    } else {
-      returnTo = { track: state.track, index: state.index };
-      go('appendix', memory.appendix || 0, 0);
+  // ---------- material suplementar (índice, tecla A) e percurso em imagens (tecla C) ----------
+  const lastMain = () => ({ track: 'main', index: TRACKS.main.length - 1 });
+  /** Slide de retorno do material suplementar: o slide de saída ou, sem ele, o slide 24. */
+  function apxOrigin() {
+    if (state.track === 'main' || state.track === 'lab') return { track: state.track, index: state.index };
+    return apxReturn || (state.track === 'contingency' && routeReturn && routeReturn.track !== 'appendix' ? routeReturn : null) || lastMain();
+  }
+  function openIndex() {
+    cancelGoto();
+    apxIndex.open({ track: state.track, index: state.index, origin: apxOrigin(), last: memory.appendix });
+  }
+  function indexSelect(action) {
+    const origin = apxOrigin();
+    apxIndex.close();
+    if (action.type === 'appendix') {
+      if (state.track !== 'appendix') apxReturn = origin;
+      go('appendix', action.index, 0);
+    } else if (action.type === 'back') {
+      apxReturn = null;
+      routeReturn = null;
+      go(origin.track, origin.index, 0, { final: true });
+    } else if (action.type === 'route') {
+      if (state.track !== 'appendix') apxReturn = state.track === 'contingency' ? apxReturn : null;
+      enterRoute();
     }
+  }
+  function enterRoute() {
+    if (state.track === 'contingency') return;
+    routeReturn = { track: state.track, index: state.index };
+    go('contingency', 0, 0);
+  }
+  function exitRoute() {
+    const back = routeReturn || lastMain();
+    routeReturn = null;
+    go(back.track, back.index, 0, { final: true });
   }
 
   function preloadNext() {
@@ -178,7 +208,7 @@ export function createDeck(root) {
   let gotoTimer = 0;
   function gotoDigit(d) {
     gotoBuf = (gotoBuf + d).slice(-2);
-    gotoEl.textContent = `Ir para ${state.track === 'appendix' ? 'A' : ''}${gotoBuf}  ↵`;
+    gotoEl.textContent = `Ir para ${{ appendix: 'A', contingency: 'C' }[state.track] || ''}${gotoBuf}  ↵`;
     gotoEl.hidden = false;
     clearTimeout(gotoTimer);
     gotoTimer = setTimeout(cancelGoto, 2500);
@@ -218,6 +248,14 @@ export function createDeck(root) {
       if (k === 'Escape' || k === 'Enter' || k === ' ') {
         e.preventDefault();
         closeLightbox();
+      }
+      return;
+    }
+    if (apxIndex.isOpen()) {
+      if (apxIndex.handleKey(e)) return;
+      if (k === 'Escape' || k === 'a' || k === 'A') {
+        e.preventDefault();
+        apxIndex.close();
       }
       return;
     }
@@ -297,10 +335,17 @@ export function createDeck(root) {
       case 'a':
       case 'A':
         e.preventDefault();
-        toggleAppendix();
+        openIndex();
+        break;
+      case 'c':
+      case 'C':
+        e.preventDefault();
+        if (state.track === 'contingency') exitRoute();
+        else enterRoute();
         break;
       case 'l':
       case 'L':
+        if (!LAB_ENABLED) break; // laboratório visual fora da versão de defesa (flags.js)
         e.preventDefault();
         go(state.track === 'lab' ? 'main' : 'lab', state.track === 'lab' ? memory.main : memory.lab, 0);
         break;
@@ -313,6 +358,7 @@ export function createDeck(root) {
       case 'Escape':
         if (gotoBuf) cancelGoto();
         else if (!blackout.hidden) toggleBlack(false);
+        else if (state.track === 'contingency') exitRoute();
         break;
       default: {
         // teclas próprias do slide atual (ex.: E no slide 24 abre a experiência)
@@ -328,7 +374,9 @@ export function createDeck(root) {
 
   window.addEventListener('hashchange', () => {
     const pos = findByHash(location.hash);
-    if (pos && (pos.track !== state.track || pos.index !== state.index)) go(pos.track, pos.index, 0, { push: false });
+    // endereço desconhecido (ou laboratório sem ?lab): permanece no slide atual e restaura o endereço dele
+    if (!pos) history.replaceState(null, '', TRACKS[state.track][state.index].hash);
+    else if (pos.track !== state.track || pos.index !== state.index) go(pos.track, pos.index, 0, { push: false });
   });
 
   // ---------- ponteiro: controles e cursor auto-ocultos, gesto de deslizar ----------
@@ -391,8 +439,9 @@ export function createDeck(root) {
       ['F', 'Tela cheia'],
       ['B  .', 'Tela preta'],
       ['N', 'Janela do apresentador'],
-      ['A', 'Apêndice (entrar / voltar)'],
-      ['L', 'Laboratório visual (prévias)'],
+      ['A', 'Material suplementar (índice e retorno)'],
+      ['C', 'Percurso em imagens (C ou Esc volta)'],
+      ...(LAB_ENABLED ? [['L', 'Laboratório visual (prévias)']] : []),
       ['Esc', 'Fechar sobreposição'],
       ['Tab', 'Focar componentes interativos'],
     ];

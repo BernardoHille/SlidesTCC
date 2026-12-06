@@ -380,3 +380,124 @@ kbd {
 .toast[hidden] {
   display: none;
 }
+
+/* índice do material suplementar (tecla A) */
+.apxi {
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 19, 0.92);
+  color: #eeebe2;
+}
+.apxi__card {
+  position: relative;
+  width: 1360px;
+  padding: 52px 60px 40px;
+  border: 1px solid rgba(232, 229, 220, 0.18);
+  background: var(--c-forest);
+}
+.apxi__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 26px;
+}
+.apxi__k {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 46px;
+  line-height: 1.05;
+}
+.apxi__hint {
+  margin: 0;
+  font-size: 18px;
+  color: #aeb6aa;
+  letter-spacing: 0.02em;
+}
+.apxi__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+}
+.apxi__col {
+  display: flex;
+  flex-direction: column;
+}
+.apxi__item {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  padding: 11px 16px 11px 14px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 23px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.apxi__item:hover,
+.apxi__item:focus {
+  outline: none;
+  border-left-color: var(--c-yellow);
+  background: rgba(232, 229, 220, 0.08);
+}
+.apxi__n {
+  min-width: 52px;
+  color: var(--c-yellow);
+  font-weight: 650;
+}
+/* item aberto: barra e fundo em terra (o foco usa amarelo) */
+.apxi__item.is-current {
+  border-left-color: var(--c-earth);
+  background: rgba(180, 154, 117, 0.14);
+}
+.apxi__item.is-current:focus {
+  border-left-color: var(--c-yellow);
+}
+.apxi__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(232, 229, 220, 0.18);
+}
+.apxi__back {
+  width: auto;
+  font-size: 23px;
+}
+.apxi__arrow {
+  color: var(--c-yellow);
+}
+.apxi__sub {
+  color: #aeb6aa;
+  font-size: 19px;
+}
+.apxi__route {
+  width: auto;
+  margin-left: auto;
+  font-size: 18px;
+  color: #aeb6aa;
+}
+.apxi__stay {
+  margin: 0;
+  font-size: 18px;
+  color: #aeb6aa;
+}
+.apxi__digits {
+  position: absolute;
+  right: 60px;
+  top: 108px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--c-yellow);
+  font-size: 22px;
+}
+.apxi__digits[hidden] {
+  display: none;
+}
