@@ -1,1 +1,210 @@
 /* Defesa · slide 17 (d17-generalizacao). Classes com prefixo .d17__ */
+.d17 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.d17__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.d17__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.d17__hk {
+  margin: 0 0 6px;
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.d17__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 196px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* diagrama: caso → conhecimento → contextos */
+.d17__flow {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 360px 44px 1fr 44px 340px;
+  align-items: stretch;
+}
+.d17__node {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.d17__k {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-earth-deep);
+}
+.d17__arrow {
+  align-self: center;
+  text-align: center;
+  font-size: 40px;
+  color: var(--c-earth-deep);
+}
+.d17__sub {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+/* caso */
+.d17__node--case,
+.d17__node--ctx {
+  align-self: center;
+}
+.d17__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d17__fig figcaption {
+  font-size: 15px;
+  color: var(--fg-faint);
+}
+.d17__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.12;
+  color: var(--fg);
+}
+
+/* conhecimento produzido: protagonista */
+.d17__node--know {
+  justify-content: center;
+  padding: 28px 36px 30px;
+  background: var(--surface);
+  border-top: 4px solid var(--c-green);
+  border-radius: 2px;
+  gap: 18px;
+}
+.d17__kh {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.d17__kh .d17__k {
+  color: var(--c-green);
+}
+.d17__kh h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: 38px;
+  line-height: 1.1;
+}
+.d17__dir {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.d17__dir li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 31px;
+  line-height: 1.18;
+  color: var(--fg);
+}
+.d17__n {
+  font-family: var(--font-text);
+  font-size: 22px;
+  font-weight: 650;
+  color: var(--c-green);
+}
+
+/* contextos propostos */
+.d17__ctx {
+  margin: 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+  border-left: 2px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.d17__ctx li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.d17__ctx b {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.d17__ctx span {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.d17__note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+
+/* ressalva */
+.d17__caveat {
+  margin: 0;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  border-left: 4px solid var(--c-earth-deep);
+  background: rgba(111, 90, 63, 0.08);
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--fg);
+}
+.d17__rk {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-earth-deep);
+}
+.d17__a10 {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--fg-muted);
+}
+.d17__refs {
+  flex: 0 0 auto;
+}

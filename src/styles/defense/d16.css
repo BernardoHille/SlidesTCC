@@ -1,1 +1,170 @@
 /* Defesa · slide 16 (d16-acessibilidade). Classes com prefixo .d16__ */
+.d16 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.d16 p {
+  margin: 0;
+}
+.d16__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.d16__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.d16__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 196px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* quatro dimensões */
+.d16__dims {
+  display: grid;
+  grid-template-columns: repeat(4, 396px);
+  justify-content: space-between;
+  align-items: start;
+}
+.d16__dim {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.d16__dh {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--c-earth-deep);
+}
+.d16__dn {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--c-earth-deep);
+}
+.d16__dh h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.d16__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d16__fig figcaption {
+  min-height: 2.6em;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--fg-faint);
+}
+.d16__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.d16__items li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.d16__items li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.d16__items b {
+  flex: none;
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--fg);
+}
+.d16__items span {
+  font-size: 17px;
+  line-height: 1.25;
+  text-align: right;
+  color: var(--fg-muted);
+}
+.d16__fine {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+
+/* convergência */
+.d16__conv {
+  display: block;
+  width: 100%;
+  height: 34px;
+  flex: none;
+  margin-top: auto;
+}
+.d16__conv path {
+  fill: none;
+  stroke: var(--c-earth-deep);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.d16__art {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 620px;
+  column-gap: 36px;
+  padding: 16px 26px 18px;
+  background: var(--c-forest);
+  color: #eeebe2;
+  border-radius: 4px;
+}
+.d16__rk {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+}
+.d16 .d16__rk {
+  margin-bottom: 8px;
+}
+.d16__big {
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1.2;
+}
+.d16 .d16__cite {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #a9b2a6;
+}
+.d16__art-cell {
+  padding-left: 30px;
+  border-left: 1px solid rgba(238, 235, 226, 0.22);
+}
+.d16__art-cell p:last-child {
+  font-size: 18px;
+  line-height: 1.38;
+  color: #d9d6cc;
+}
+.d16 .d16__refs {
+  flex: none;
+  margin-top: 14px;
+}
