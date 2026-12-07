@@ -1,1 +1,172 @@
 /* Defesa · slide 12 (d12-modelagem). Classes com prefixo .d12__ */
+.d12 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.d12__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 184px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+}
+.d12__seqk {
+  margin-bottom: 12px;
+}
+
+/* ---------- sequência da Caixa 1 (duas linhas, leitura em Z) ---------- */
+.d12__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.d12__cell {
+  position: relative;
+  flex: none;
+}
+.d12__cell figure {
+  margin: 0;
+}
+/* seta entre etapas da mesma linha */
+.d12__cell:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -46px;
+  top: 104px;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--c-earth-deep);
+}
+.d12__img {
+  height: 244px;
+  display: flex;
+  align-items: flex-end;
+}
+.d12__cap {
+  margin-top: 10px;
+}
+.d12__ct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.d12__ct b {
+  font-weight: 600;
+}
+.d12__num {
+  font-weight: 650;
+  color: var(--c-earth-deep);
+}
+.d12__cd {
+  font-size: 18px;
+  color: var(--fg-muted);
+}
+.d12__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  margin-top: 6px;
+}
+.d12__tag {
+  padding: 1px 7px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid currentColor;
+}
+.d12__tag--foto {
+  color: var(--c-green);
+}
+.d12__tag--est {
+  color: var(--c-earth-deep);
+}
+.d12__tag--apar {
+  color: #6b5d8a;
+}
+.d12__sub {
+  margin-top: 6px;
+  font-size: 18px;
+  color: var(--fg-muted);
+}
+
+/* ---------- linhas: sequência + bloco lateral (ferramentas | fecho) ---------- */
+.d12__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+}
+.d12__line--2 {
+  margin-top: 22px;
+}
+.d12__proc,
+.d12__panel {
+  flex: 1;
+  min-width: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--line-strong);
+}
+.d12__proc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.d12__tools {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.d12__caveat {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 20px;
+  line-height: 1.35;
+}
+.d12__msg {
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1.28;
+  font-variation-settings: 'opsz' 48;
+  text-wrap: pretty;
+}
+.d12__scene {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin: 18px 0 0;
+}
+.d12__scap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.d12__scap b {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* ---------- rodapé: fontes das figuras e referências ---------- */
+.d12__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d12__refs {
+  font-size: 17px;
+}
+.d12__refs .refs__label {
+  font-size: 15px;
+}

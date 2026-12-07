@@ -1,1 +1,179 @@
 /* Defesa · slide 11 (d11-otimizacao). Classes com prefixo .d11__ */
+.d11 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.d11__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 188px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- faixa superior: armazenamento (Tabela 3) e quatro recursos ---------- */
+.d11__top {
+  display: grid;
+  grid-template-columns: 840px 1fr;
+  column-gap: 64px;
+}
+
+/* barras em escala, linha de base comum (zero à esquerda) */
+.d11__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.d11__bn {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.d11__bn b {
+  font-weight: 600;
+}
+.d11__bn .t-num {
+  color: var(--fg-muted);
+}
+.d11__bline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.d11__bar {
+  display: block;
+  flex: none;
+  height: 34px;
+  background: var(--c-earth);
+}
+.is-sog .d11__bar {
+  background: var(--c-green);
+}
+.d11__bv {
+  font-size: 30px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.d11__red {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  margin-top: 16px;
+}
+.d11__redv {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 380;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.d11__redt {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+/* quatro recursos em forma curta */
+.d11__clist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 32px;
+  margin: 14px 0 0;
+}
+.d11__clist div {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.d11__clist dt {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.d11__clist dd {
+  margin: 4px 0 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.d11__caveat {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 19px;
+  line-height: 1.38;
+}
+.d11__caveat b {
+  font-weight: 600;
+}
+
+/* ---------- níveis de detalhe: Figura 65 (recortes reais, 0,84×) ---------- */
+.d11__lods {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.d11__lrow {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* larguras e alturas definidas no módulo (recorte × escala) */
+.d11__limg {
+  cursor: zoom-in;
+  background: #0b100d;
+}
+.d11__limg img {
+  display: block;
+}
+.d11__lcap {
+  margin-top: 8px;
+}
+.d11__lname {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 30px;
+  font-size: 22px;
+  line-height: 30px;
+}
+.d11__lname b {
+  font-weight: 600;
+}
+.d11__lpct {
+  font-weight: 600;
+  color: var(--c-earth-deep);
+}
+.d11__lbar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--line);
+}
+.d11__lbar i {
+  display: block;
+  height: 100%;
+  background: var(--c-green);
+}
+.d11__lg {
+  margin-top: 6px;
+  font-size: 18px;
+  color: var(--fg-muted);
+}
+.d11__source {
+  margin-top: 10px;
+}
+.d11__refs {
+  margin-top: auto;
+  font-size: 17px;
+}
+.d11__refs .refs__label {
+  font-size: 15px;
+}

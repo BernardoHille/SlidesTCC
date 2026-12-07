@@ -1,1 +1,240 @@
 /* Defesa · slide 08 (d08-exposicao-aquisicao). Classes com prefixo .d08__ */
+.d08 {
+  position: absolute;
+  inset: 0;
+  padding: 62px var(--pad-x) 0;
+}
+.d08 dd {
+  margin: 0;
+}
+.d08__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d08__kicker {
+  color: var(--c-yellow);
+  font-size: 16px;
+}
+.d08__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'opsz' 72;
+}
+.d08__program {
+  font-size: 25px;
+  color: var(--fg-muted);
+}
+.d08__program strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.d08__sep {
+  margin: 0 12px;
+  color: var(--fg-faint);
+}
+.d08__k {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.d08__k--on {
+  color: var(--c-yellow);
+}
+.d08__cap,
+.d08__src {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.d08__cap {
+  margin-top: 8px;
+}
+
+/* faixa superior: exposição (Figura 19), câmera (Figura 22) e contagens */
+.d08__top {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 216px;
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+.d08__photo {
+  flex: none;
+}
+.d08__camera {
+  flex: none;
+}
+.d08__fig19 .afig__frame,
+.d08__fig22 .afig__frame {
+  background: #0b100d;
+}
+.d08__counts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.d08__counts .d08__k {
+  margin-bottom: 8px;
+}
+.d08__row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.d08__big {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 92px;
+  line-height: 0.98;
+}
+.d08__mid {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 58px;
+  line-height: 1;
+}
+.d08__lbl {
+  font-size: 22px;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.d08__x {
+  margin: 2px 0;
+  font-size: 19px;
+  color: var(--fg-muted);
+}
+.d08__note {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.36;
+  color: var(--fg-muted);
+}
+.d08__s25 {
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--c-earth);
+}
+.d08__counts > .d08__src {
+  margin-top: 10px;
+}
+
+/* faixa inferior: duas alturas, ajustes e fotografias de detalhe, roteiro */
+.d08__bottom {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 684px;
+  display: grid;
+  grid-template-columns: 600px 520px 1fr;
+  column-gap: 48px;
+  align-items: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.d08__passes-box .d08__k,
+.d08__mid-col .d08__k,
+.d08__rt .d08__k {
+  margin-bottom: 10px;
+}
+.d08__passes {
+  display: block;
+  overflow: visible;
+}
+.d08__floor {
+  stroke: var(--fg-muted);
+  stroke-width: 2;
+}
+.d08__tripod line,
+.d08__tripod path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.d08__cam {
+  fill: var(--c-sand);
+}
+.d08__tripod--2 .d08__cam {
+  fill: var(--c-earth);
+}
+.d08__lens {
+  fill: var(--c-yellow);
+}
+.d08__dim line {
+  stroke: var(--fg-muted);
+  stroke-width: 1.4;
+}
+.d08__dim text {
+  font-family: var(--font-text);
+  font-size: 19px;
+  fill: var(--fg);
+}
+.d08__pass {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 18px;
+  fill: var(--fg-muted);
+}
+.d08__passes-box .d08__src {
+  margin-top: 6px;
+}
+.d08__vals {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 40px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.d08__mid-col .d08__s25 {
+  margin-top: 26px;
+}
+.d08__mid-col > .d08__src {
+  margin-top: 10px;
+}
+.d08__roteiro {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  column-gap: 22px;
+  align-items: start;
+}
+.d08__cover {
+  margin: 0;
+  width: 116px;
+}
+.d08__cover img {
+  display: block;
+  width: 116px;
+  height: auto;
+  outline: 1px solid var(--line);
+}
+.d08__rt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.d08__rt-txt {
+  margin-bottom: 6px;
+  font-size: 20px;
+  line-height: 1.36;
+}
+.d08__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 972px;
+  font-size: 17px;
+}
+.d08__refs .refs__label {
+  font-size: 15px;
+}
+.d08__nw {
+  white-space: nowrap;
+}

@@ -1,1 +1,180 @@
 /* Defesa · slide 07 (d07-dsr). Classes com prefixo .d07__ */
+.d07 {
+  position: absolute;
+  inset: 0;
+  padding: 74px var(--pad-x) 0;
+}
+.d07__head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.d07__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 60px;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.d07__char {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  font-size: 27px;
+  color: var(--fg-muted);
+}
+.d07__char strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.d07__sep {
+  color: var(--fg-faint);
+}
+.d07__pg {
+  margin-left: 6px;
+  font-size: 17px;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+/* fluxograma das seis atividades */
+.d07__flow {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 240px;
+}
+.d07__arc {
+  display: block;
+  overflow: visible;
+}
+.d07__arc-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+.d07__arc-bg {
+  fill: var(--bg);
+}
+.d07__arc-label {
+  font-family: var(--font-text);
+  font-size: 18px;
+  fill: var(--fg-muted);
+  letter-spacing: 0.02em;
+}
+.d07__acts {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+}
+/* subgrid: número, nome e síntese alinhados entre as seis colunas */
+.d07__act {
+  position: relative;
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+  padding: 16px 16px 22px;
+  border-top: 2px solid var(--line-strong);
+}
+.d07__act::after {
+  content: '→';
+  position: absolute;
+  right: -24px;
+  top: 16px;
+  font-size: 22px;
+  color: var(--fg-faint);
+}
+.d07__act:last-child::after {
+  content: none;
+}
+.d07__act--on {
+  background: rgba(228, 191, 56, 0.09);
+  border-top: 4px solid var(--c-yellow);
+  padding-top: 14px;
+}
+.d07__num {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--fg-faint);
+}
+.d07__act--on .d07__num {
+  color: var(--c-yellow);
+}
+.d07__name {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: 31px;
+  line-height: 1.12;
+}
+.d07__act--on .d07__name {
+  font-weight: 480;
+}
+.d07__short {
+  font-size: 23px;
+  line-height: 1.36;
+  color: var(--fg-muted);
+}
+.d07__fronts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.d07__fronts li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 23px;
+  font-weight: 520;
+  line-height: 1.25;
+}
+.d07__fronts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-yellow);
+}
+.d07__src {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+
+/* mensagem (frase do TCC) */
+.d07__msg {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 790px;
+  padding-left: 24px;
+  border-left: 4px solid var(--c-yellow);
+}
+.d07__quote {
+  max-width: 1500px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.22;
+  font-variation-settings: 'opsz' 48;
+}
+.d07__qsrc {
+  margin-left: 16px;
+  font-family: var(--font-text);
+  font-size: 17px;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+.d07__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 930px;
+}
+.d07__refs .refs__label {
+  font-size: 15px;
+}

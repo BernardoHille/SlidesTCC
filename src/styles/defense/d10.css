@@ -1,1 +1,131 @@
 /* Defesa · slide 10 (d10-reconstrucao). Classes com prefixo .d10__ */
+.d10 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.d10__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 190px;
+  bottom: 92px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 52px;
+}
+
+/* ---------- grade 2 × 2: fotografia, 30k / 60k, 120k (Figura 58, 0,8×) ---------- */
+.d10__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 596px);
+  column-gap: 26px;
+  row-gap: 22px;
+  align-content: start;
+}
+.d10__cell {
+  margin: 0;
+}
+.d10__img {
+  position: relative;
+  width: 596px;
+  height: 306px;
+  cursor: zoom-in;
+  background: #0b100d;
+}
+.d10__img img {
+  display: block;
+  width: 596px;
+  height: 306px;
+  /* sem filtros: evidência da pesquisa */
+}
+.d10__cell.is-selected .d10__img {
+  outline: 4px solid var(--c-yellow);
+  outline-offset: 3px;
+}
+.d10__cap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 10px;
+}
+.d10__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.d10__label b {
+  font-weight: 600;
+}
+.d10__label .pair__badge {
+  font-size: 15px;
+}
+.d10__read {
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.d10__read--ref {
+  color: var(--fg-muted);
+}
+
+/* ---------- coluna lateral: contagem discreta, ressalva, fonte, referências ---------- */
+.d10__side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.d10__big {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 32px;
+  line-height: 1.15;
+  font-variation-settings: 'opsz' 72;
+}
+.d10__dl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.d10__dl div {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.d10__dl dt {
+  font-weight: 600;
+}
+.d10__dl dd {
+  margin: 0;
+  color: var(--fg-muted);
+}
+.d10__caveat {
+  padding-left: 16px;
+  border-left: 3px solid var(--c-yellow);
+}
+.d10__caveat > p:first-child {
+  font-size: 22px;
+  line-height: 1.32;
+}
+.d10__cnote {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.d10__source {
+  margin-top: auto;
+}
+.d10__refs {
+  font-size: 17px;
+}
+.d10__refs .refs__label {
+  font-size: 15px;
+}
