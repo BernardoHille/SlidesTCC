@@ -11,23 +11,27 @@ Apresentação própria em HTML/CSS/JS (Vite), palco 16:9 de 1920 × 1080 escala
 tela, totalmente offline (fontes, imagens e código locais; nenhuma CDN ou serviço externo). Só a
 demonstração (último slide) usa a internet, em janela separada.
 
-> **Estado: Etapa 6.1 de 7.** A versão padrão é a defesa de 20 minutos: 19 slides, um estado por
-> slide (16 min de exposição e 4 min de demonstração). A versão completa da Etapa 6 (24 slides,
-> 37 telas no PDF) continua acessível em `?version=complete` e preservada na tag
-> `v1.0-apresentacao-completa`. Material suplementar A1–A11 (tecla A) e contingência da demonstração
-> (tecla C) valem para as duas versões. Resta a preparação da fala (Etapa 7).
+> **Estado: versão de 15 minutos.** A versão padrão é a defesa de 15 minutos: 19 slides, um estado
+> por slide, 14 min 05 s planejados (12 min 35 s de exposição e 1 min 30 s de demonstração, com
+> cerca de 55 s de margem), e 23 slides suplementares para a arguição (A01–A23, tecla A). A defesa
+> de 20 minutos continua em `?version=20min` (tag `v2.0-defesa-20min`) e a versão completa de 24
+> slides em `?version=complete` (tag `v1.0-apresentacao-completa`). Roteiro oral cronometrado nas
+> notas do apresentador (local).
 
 ## Versões da apresentação
 
 | Versão | Endereço | Slides | Tempo planejado |
 |---|---|---|---|
-| **Defesa (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> | 19, um estado cada: do 01 ao 19 em 18 avanços | 20 min (meta), máximo 30 min |
-| Completa | `dist/index.html?version=complete#slide-01` · <https://slides-tcc-nine.vercel.app/?version=complete> | 24, com estados internos | 25 min (meta), máximo 30 min |
+| **Defesa de 15 min (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> | 19, um estado cada; suplementares A01–A23 | 14 min 05 s (meta 15 min), máximo 30 min |
+| Defesa de 20 min | `dist/index.html?version=20min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=20min> | 19, um estado cada; apêndice A1–A11 | 20 min (meta), máximo 30 min |
+| Completa | `dist/index.html?version=complete#slide-01` · <https://slides-tcc-nine.vercel.app/?version=complete> | 24, com estados internos; apêndice A1–A11 | 25 min (meta), máximo 30 min |
 
-A troca também pode ser feita pelo índice do material suplementar (tecla **A** → "Versão completa" ou
-"Versão de defesa"), que recarrega a página no slide 01 da outra versão. A versão de defesa condensa
-slides da completa (08 = 08 + 09; 13 = 14 + 15 + 16; 15 = 18 + 19; 18 = 22 + 23; ver
-`documentation/presentation-plan.md`); nada foi removido da versão completa nem do apêndice.
+A troca também pode ser feita pelo índice do material suplementar (tecla **A** → o rodapé mostra as
+outras duas versões), que recarrega a página no slide 01 da versão escolhida. A versão de 15 min
+reaproveita os slides da de 20 min (01–03, 05, 11, 12, 14, 16, 17, 19 e a DSR, que passa a 06), revê
+04, 07, 13, 15 e 18, traz um slide novo de parâmetros de treinamento (09) e uma comparação nova entre
+treinamentos (10), e leva o antigo slide 06 (exemplos externos) ao suplementar A01. Nada foi removido
+das versões de 20 min e completa (ver `documentation/presentation-plan.md`).
 
 ## Abrir a apresentação
 
@@ -49,7 +53,7 @@ simulação (`DRYRUN=1`); a abertura da janela em si não foi automatizada.
 
 | Tecla | Ação |
 |---|---|
-| → · PgDn · Espaço | avançar (passo ou slide); no último slide (19; 24 na versão completa), não avança mais |
+| → · PgDn · Espaço | avançar (passo ou slide); no último slide (19 nas defesas; 24 na versão completa), não avança mais |
 | ← · PgUp | voltar (ao voltar de slide, ele aparece no estado final) |
 | Shift + → / Shift + ← | ir ao estado final do slide / reiniciar os passos |
 | Home · End | primeiro / último slide da trilha |
@@ -64,8 +68,10 @@ simulação (`DRYRUN=1`); a abertura da janela em si não foi automatizada.
 | ? ou H | ajuda |
 | Esc | fechar sobreposição |
 
-Endereços diretos: `#slide-01` … `#slide-19` (defesa; `?version=complete#slide-01` … `#slide-24` na
-versão completa), `#slide-a1` … `#slide-a11`, `#slide-c1` …
+Endereços diretos: `#slide-01` … `#slide-19` (defesas; `?version=complete#slide-01` … `#slide-24` na
+versão completa), `#slide-a01` … `#slide-a23` (suplementares da versão de 15 min), `#slide-a1` …
+`#slide-a11` (apêndice das versões de 20 min e completa, com `?version=20min` ou `?version=complete`),
+`#slide-c1` …
 Componentes focados com Tab (cortina, alternador de variantes) usam as setas; PgUp/PgDn sempre
 navegam. Clicar em botões não "prende" o foco: → continua avançando.
 
@@ -76,15 +82,45 @@ existem nesse modo e no servidor de desenvolvimento.
 ### Janela do apresentador (N)
 
 Slide atual e próximo, notas, cronômetro manual (T inicia/pausa, R zera) e, na trilha principal:
-tempo neste slide × previsto, previsto acumulado (início → fim do slide, de 20:00), diferença entre o
-real e o previsto (zero enquanto o tempo decorrido estiver dentro da janela prevista do slide) e tempo
-restante até 20 min. Um fio amarelo sob a miniatura indica slide acima do tempo previsto; alertas aos
-20 min (meta; 25 na versão completa) e 30 min (máximo). Nada avança nem para automaticamente. O cronômetro só zera com R:
+tempo neste slide × previsto, previsto acumulado (início → fim do slide, do total planejado: 14:05 na
+versão de 15 min, 20:00 na de 20 min), diferença entre o real e o previsto (zero enquanto o tempo
+decorrido estiver dentro da janela prevista do slide) e tempo restante até a meta (15, 20 ou 25 min).
+Um fio amarelo sob a miniatura indica slide acima do tempo previsto; alertas na meta e aos 30 min
+(máximo). Nada avança nem para automaticamente. O cronômetro só zera com R:
 mudar de slide, abrir o material suplementar, a demonstração ou o percurso em imagens, ou recarregar
 a janela, não o altera. As setas na janela do apresentador comandam a apresentação. A sincronização
 usa BroadcastChannel e localStorage, sem rede; funciona também em `file://`.
 
-## Material suplementar (A1–A11)
+Na versão de 15 min, as notas de cada slide começam pelo roteiro oral (TEMPO com o acumulado, FALA
+SUGERIDA, INDICAR, TRANSIÇÃO e SE ESTIVER ATRASADO) e seguem com o apoio para a arguição. O mesmo
+roteiro, reunido, fica em `private/roteiro-15min.md` (gerado das notas por
+`node private/tools/build-roteiro.mjs`) e a versão com palavras-chave em
+`private/roteiro-15min-resumo.md`; nada disso entra no repositório público.
+
+## Material suplementar da versão de 15 min (A01–A23)
+
+Vinte e três slides de consulta para a arguição, fora do tempo e da sequência principal (→ no último
+slide não entra neles). Os novos ficam em `src/short/` (x03–x07, x09, x11, x14–x17, x19); os demais
+reaproveitam o antigo slide 06 e o apêndice A1–A11.
+
+| | Conteúdo | | Conteúdo |
+|---|---|---|---|
+| A01 | Exemplos de ambientes interativos (antigo slide 06) | A13 | Redução uniforme e adaptativa (PSNR) |
+| A02 | Configurações de captura | A14 | Arquitetura da aplicação web |
+| A03 | Configuração completa da preparação (Quadro 5 e interface) | A15 | Colisão, interação e navegação guiada |
+| A04 | Segmentação e máscaras (SAM 3) | A16 | Controle automático da qualidade gráfica |
+| A05 | Correspondências e alinhamento | A17 | Modelagem complementar: outros exemplos |
+| A06 | Reconstrução densa e mapas geométricos | A18 | Matriz de requisitos |
+| A07 | Configuração completa do treinamento (Quadro 6, config.json) | A19 | Inspeção documental (oito unidades) |
+| A08 | Diferenças entre os ensaios de treinamento | A20 | Tempos de produção e processamento |
+| A09 | Evolução das reconstruções | A21 | Diretrizes e generalização |
+| A10 | Comparações detalhadas entre os treinamentos | A22 | Uso da IA e contribuição autoral |
+| A11 | Tratamento no SuperSplat | A23 | Referências (as 60 citadas nesta versão) |
+| A12 | Otimização e níveis de detalhe | | |
+
+O índice (tecla A) mostra os 23 em três colunas; número + Enter abre direto (A, 0, 7, Enter → A07).
+
+## Apêndice das versões de 20 min e completa (A1–A11)
 
 Onze slides de consulta para a arguição, fora da sequência principal (→ no último slide não entra neles).
 
@@ -112,6 +148,10 @@ Onze slides de consulta para a arguição, fora da sequência principal (→ no 
 
 ## Demonstração e contingência
 
+Na versão de 15 min, a demonstração tem 1 min 30 s e fica num único módulo (entrada, minimapa, seleção
+e inspeção da Caixa 1 em Formação do Solo, mudança de etapa, encerramento); o roteiro está nas notas
+do slide 19.
+
 O botão "Explorar a exposição" do último slide (19; 24 na versão completa) ou a tecla E abre a experiência publicada numa
 janela separada, com nome fixo: um novo acionamento traz a mesma janela de volta, sem recarregar a
 cena. A apresentação não é recarregada; volta-se a ela com Alt+Tab (ou fechando a janela da
@@ -123,15 +163,15 @@ Se a internet ou a aplicação falharem:
 | | Alternativa | Como |
 |---|---|---|
 | A | Gravação local da experiência | Gravar manualmente a experiência e salvar em `public/assets/videos/demonstracao.mp4` (não versionado; `*.mp4` está no `.gitignore`), depois `npm run build`. Ela aparece como primeiro item do percurso em imagens, com controles e sem reprodução automática. **Ainda não gravada.** |
-| B | Aplicação servida localmente | Numa cópia local do repositório da experiência que já tenha `node_modules` e o build de produção (`.next/`): `npx --no-install next start -p 3107` e abrir http://localhost:3107/. Sem build e sem alterações no repositório; o Next.js grava apenas cache em `.next/` (ignorado pelo Git dele). Conferido com a rede externa bloqueada: a cena e a visita carregam. |
+| B | Aplicação servida localmente | Numa cópia local do repositório da experiência que já tenha `node_modules` e o build de produção (`.next/`): `npx --no-install next start -p 3107` e abrir http://localhost:3107/. Sem build e sem alterações no repositório; o Next.js grava apenas cache em `.next/` (ignorado pelo Git dele). Conferido com a rede externa bloqueada (5 e 7 dez. 2026, na máquina do autor): servidor pronto em cerca de 2 s, a cena e a visita carregam, nenhuma requisição externa. Atalho local: `private/contingencia-b-solosnaescola.bat`. |
 | C | Percurso em imagens (tecla **C**) | 19 registros da aplicação documentados no TCC (Figuras 68 a 85 e 96), na ordem do roteiro da demonstração, cada um com a legenda e a fonte do TCC e a indicação "Registro documentado no TCC". São registros, não execução ao vivo. C ou Esc volta ao slide de onde se saiu; o índice (A) também dá acesso. |
 
 ## Versão local de defesa × versão pública
 
 | | Local (máquina da defesa) | Pública (repositório e hospedagem estática) |
 |---|---|---|
-| Versão de defesa (01–19), versão completa (01–24), A1–A11, percurso em imagens | sim | sim |
-| Notas do apresentador | sim (`private/notes/`, fora do Git) | não: a janela do apresentador avisa que as notas não fazem parte da versão |
+| Defesas de 15 e 20 min (01–19), versão completa (01–24), A01–A23, A1–A11, percurso em imagens | sim | sim |
+| Notas do apresentador e roteiro oral de 15 min | sim (`private/`, fora do Git) | não: a janela do apresentador avisa que as notas não fazem parte da versão |
 | Gravação local da demonstração | se existir em `public/assets/videos/` | não |
 | Roteiro da demonstração e atalhos de contingência pessoais | `private/` | não |
 
@@ -168,10 +208,10 @@ npm run build               # gera dist/ (index.html com código, estilos e font
 npm run build:public        # gera dist-public/ sem notas privadas nem gravação local
 npm run build:standalone    # gera dist-standalone/defesa-tcc.html (arquivo único)
 npm run preview             # serve dist/ em http://localhost:4173
-npm test                    # testes automatizados (file://, preview e arquivo único; versões completa e de defesa) → logs/test-report.json
+npm test                    # testes automatizados (file://, preview e arquivo único; versões completa, de 15 e de 20 min) → logs/test-report.json
 npm run validate            # integridade de manifestos, arquivos, dimensões, licenças e ausência de URLs externas
 npm run export:pdf          # PDFs em exports/ (ver abaixo)
-npm run screenshots         # capturas 1920×1080, 1366×768 e 2560×1440 em exports/screenshots/ (defesa) e exports/screenshots/completa/
+npm run screenshots         # capturas 1920×1080, 1366×768 e 2560×1440 em exports/screenshots/ (15 min), exports/screenshots/20min/ e exports/screenshots/completa/
 npm run docs                # regenera documentation/presentation-plan.md e source-inventory.md
 npm run data                # regenera data/figures.json a partir da extração e da curadoria
 ```
@@ -183,14 +223,16 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 
 | Arquivo | Conteúdo |
 |---|---|
-| `exports/apresentacao-defesa-20min.pdf` | versão de defesa: 19 páginas, uma por slide (QR Code e URL no slide 19) |
+| `exports/apresentacao-defesa-15min.pdf` | versão de 15 min: 19 páginas, uma por slide (QR Code e URL no slide 19) |
+| `exports/apresentacao-defesa-15min-com-suplementares.pdf` | versão de 15 min com o material suplementar: 68 páginas (19 slides + A01–A23, uma página por estado) |
+| `exports/apresentacao-defesa-20min.pdf` | versão de 20 min: 19 páginas, uma por slide (QR Code e URL no slide 19) |
 | `exports/apresentacao-completa.pdf` | versão completa: 24 slides em 37 páginas (estados exclusivos em páginas próprias) |
 | `exports/apresentacao-suplementares.pdf` | material suplementar A1–A11 (33 páginas, uma por estado) |
 | `exports/planejamento.pdf`, `exports/apendice-planejamento.pdf` | versão completa e apêndice com a marcação de status (de etapas anteriores) |
 | `exports/previa-etapa1.pdf` | capa + Protótipos A, B (2 páginas) e C |
 
-Também pelo navegador: `dist/index.html?print=main|appendix|plan|lab|preview` (acrescentar
-`&version=complete` para a versão completa) e Ctrl+P
+Também pelo navegador: `dist/index.html?print=main|appendix|full|plan|lab|preview` (`full` = principais
++ suplementares; acrescentar `&version=20min` ou `&version=complete` para as outras versões) e Ctrl+P
 (tamanho de página definido pelo CSS, margens nulas, gráficos de fundo ativados). Esse caminho
 manual não foi testado; o caminho verificado é o script.
 
@@ -202,7 +244,8 @@ public/assets/      figuras (original, optimized, crops, panels), marcas e pági
 src/core/           palco, navegação, índice do material suplementar, apresentador, impressão, acesso a dados
 src/components/     figura acadêmica, comparador, alternador, métrica, gráfico, vídeo, demonstração, referências/notas
 src/slides/         plano (plan.js: fonte única da estrutura e dos tempos das duas versões) e slides 01–24 da versão completa
-src/defense/        slides condensados da versão de defesa (01 e 19 reutilizam a capa e a demonstração)
+src/defense/        slides condensados da versão de 20 min (01 e 19 reutilizam a capa e a demonstração)
+src/short/          slides novos ou revistos da versão de 15 min (fNN) e seus suplementares novos (xNN)
 src/appendix/       material suplementar A1–A11
 src/contingency/    percurso em imagens (contingência da demonstração)
 src/lab/            protótipos A (conceitual), B (técnico), C (impacto); só com ?lab
@@ -217,7 +260,11 @@ private/            (local, fora do Git) notas do apresentador e anotações de 
 - Texto, dados, quadros, tabelas e figuras: TCC do autor (UFPR, 2026). Cada figura é exibida com o
   número, o título, a página e a fonte do TCC. As figuras de terceiros (museus, instituições, autores
   citados e o roteiro da exposição) mantêm a atribuição do TCC, e as respectivas referências estão
-  no A1; os direitos sobre essas imagens permanecem com seus titulares. Uso acadêmico.
+  no A1 (A23 na versão de 15 min); os direitos sobre essas imagens permanecem com seus titulares. Uso
+  acadêmico.
+- Capturas de tela do Spirula Studio e do SuperSplat (`public/assets/figures/screens/`): recortes de
+  capturas originais do autor, sem edição de pixels; os contornos e números sobre elas são desenhados
+  pela apresentação e identificados como anotação. Caminhos locais de pastas foram deixados fora dos recortes.
 - Marcas da UFPR e do Programa Solo na Escola: procedência em `public/assets/logos/PROVENANCE.md`.
 - Páginas do roteiro da exposição: procedência em `public/assets/roteiro/PROVENANCE.md`.
 - Fontes Geist e Newsreader: SIL Open Font License 1.1 (`src/assets/fonts/LICENSE-*.txt`).
