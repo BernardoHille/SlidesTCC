@@ -52,34 +52,57 @@ out.push('# Plano da apresentação');
 out.push('');
 out.push('> Gerado por `node scripts/build-plan-doc.js` a partir de `src/slides/plan.js`. Não editar à mão.');
 out.push('');
-// versão de defesa (padrão, Etapa 6.1)
-const dTotal = plan.DEFENSE.reduce((a, s) => a + s.duration, 0);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-out.push('## Versão de defesa (padrão)');
-out.push('');
-out.push(`Endereço padrão (\`/#slide-01\`). Meta: **${plan.DEFENSE_TARGET_MIN} min** (máximo ${plan.MAX_MIN} min). Soma planejada dos ${plan.DEFENSE.length} slides: **${fmt(dTotal)}**, incluindo a demonstração de ${fmt(plan.DEFENSE.at(-1).duration)} no slide ${plan.DEFENSE.at(-1).num}. Um estado por slide: do 01 ao ${plan.DEFENSE.at(-1).num} em ${plan.DEFENSE.length - 1} avanços.`);
-out.push('');
-out.push('| Slide | Origem (versão completa) | Título | Tema | Tempo | Acumulado |');
-out.push('|---|---|---|---|---|---|');
-let dAcc = 0;
-for (const s of plan.DEFENSE) {
-  dAcc += s.duration;
-  out.push(`| ${s.num} | ${s.from.join(' + ')} | ${s.title} | ${THEME[s.theme] || s.theme} | ${s.duration} s | ${mmss(dAcc)} |`);
+
+/** Seção de uma versão de um estado por slide (15 min ou 20 min). */
+function condensed(list, { heading, address, target, originLabel }) {
+  const sum = list.reduce((a, s) => a + s.duration, 0);
+  out.push(`## ${heading}`);
+  out.push('');
+  out.push(`${address} Meta: **${target} min** (máximo ${plan.MAX_MIN} min). Soma planejada dos ${list.length} slides: **${fmt(sum)}**, incluindo a demonstração de ${fmt(list.at(-1).duration)} no slide ${list.at(-1).num}. Um estado por slide: do 01 ao ${list.at(-1).num} em ${list.length - 1} avanços.`);
+  out.push('');
+  out.push(`| Slide | ${originLabel} | Título | Tema | Tempo | Acumulado |`);
+  out.push('|---|---|---|---|---|---|');
+  let acc = 0;
+  for (const s of list) {
+    acc += s.duration;
+    out.push(`| ${s.num} | ${s.from.join(' + ')} | ${s.title} | ${THEME[s.theme] || s.theme} | ${s.duration} s | ${mmss(acc)} |`);
+  }
+  out.push(`| **Total** | | | | **${sum} s** | **${mmss(sum)}** |`);
+  out.push('');
+  out.push('| Parte | Slides | Tempo |');
+  out.push('|---|---|---|');
+  for (const [k, name] of Object.entries(plan.PARTS)) {
+    const part = list.filter((s) => s.part === k);
+    if (!part.length) continue;
+    out.push(`| ${k} · ${name} | ${part.map((s) => s.num).join(', ')} | ${fmt(part.reduce((a, s) => a + s.duration, 0))} |`);
+  }
+  out.push('');
+  for (const s of list) {
+    out.push(`- **${s.num} · ${s.title}**: ${s.purpose}${s.sources.length ? ` Evidências: ${s.sources.map(describe).join('; ')}.` : ''}`);
+  }
+  out.push('');
 }
-out.push(`| **Total** | | | | **${dTotal} s** | **${mmss(dTotal)}** |`);
+
+// versão de 15 min (padrão) e versão de 20 min (?version=20min)
+condensed(plan.SHORT, {
+  heading: 'Versão de defesa de 15 min (padrão)',
+  address: 'Endereço padrão (`/#slide-01`). Origem: slide da versão de 20 min reaproveitado (dNN) ou novo (fNN).',
+  target: plan.SHORT_TARGET_MIN,
+  originLabel: 'Origem',
+});
+out.push('### Material suplementar da versão de 15 min (tecla A; fora do tempo)');
 out.push('');
-out.push('| Parte | Slides | Tempo |');
-out.push('|---|---|---|');
-for (const [k, name] of Object.entries(plan.PARTS)) {
-  const list = plan.DEFENSE.filter((s) => s.part === k);
-  if (!list.length) continue;
-  out.push(`| ${k} · ${name} | ${list.map((s) => s.num).join(', ')} | ${fmt(list.reduce((a, s) => a + s.duration, 0))} |`);
-}
+out.push('| Slide | Reaproveita | Título | Conteúdo |');
+out.push('|---|---|---|---|');
+for (const s of plan.SUPPLEMENT) out.push(`| ${s.num.toUpperCase()} | ${s.alias || 'novo'} | ${s.title} | ${s.purpose} |`);
 out.push('');
-for (const s of plan.DEFENSE) {
-  out.push(`- **${s.num} · ${s.title}**: ${s.purpose}${s.sources.length ? ` Evidências: ${s.sources.map(describe).join('; ')}.` : ''}`);
-}
-out.push('');
+condensed(plan.DEFENSE, {
+  heading: 'Versão de defesa de 20 min (`?version=20min`)',
+  address: 'Endereço `?version=20min#slide-01`; preservada na tag `v2.0-defesa-20min`.',
+  target: plan.DEFENSE_TARGET_MIN,
+  originLabel: 'Origem (versão completa)',
+});
 out.push('## Versão completa (`?version=complete`)');
 out.push('');
 out.push('Preservada sem alterações de conteúdo (tag `v1.0-apresentacao-completa`). Acessível pelo endereço `?version=complete#slide-01` ou pelo índice do material suplementar (tecla A).');
@@ -119,7 +142,7 @@ for (const s of plan.MAIN) {
   for (const id of s.sources) out.push(`  - ${describe(id)}`);
 }
 out.push('');
-out.push('## Apêndice (fora do tempo principal; tecla A)');
+out.push('## Apêndice das versões de 20 min e completa (fora do tempo principal; tecla A)');
 for (const s of plan.APPENDIX) {
   out.push('');
   out.push(`**${s.key.toUpperCase()} · ${s.title}** — ${STATUS[s.status] || s.status}`);
@@ -139,7 +162,7 @@ for (const s of plan.LAB) {
 out.push('');
 
 writeFileSync(resolve(ROOT, 'documentation/presentation-plan.md'), out.join('\n'));
-console.log(`documentation/presentation-plan.md — ${plan.MAIN.length} + ${plan.APPENDIX.length} + ${plan.LAB.length} slides, ${fmt(total)}`);
+console.log(`documentation/presentation-plan.md: 15 min ${plan.SHORT.length} + ${plan.SUPPLEMENT.length}; 20 min ${plan.DEFENSE.length}; completa ${plan.MAIN.length} + ${plan.APPENDIX.length}; lab ${plan.LAB.length}`);
 if (missing.length) {
   console.error(`Evidências não encontradas: ${missing.join(', ')}`);
   process.exit(1);

@@ -5,7 +5,8 @@
  *   node scripts/screenshots.js --target dev    servidor de desenvolvimento
  *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
  *
- * Saída: exports/screenshots/<largura>/<slide>.png (versão de defesa, 19 slides) e
+ * Saída: exports/screenshots/<largura>/<slide>.png (defesa de 15 minutos, 19 slides e suplementares A01–A23),
+ *        exports/screenshots/20min/<largura>/<slide>.png (defesa de 20 minutos, ?version=20min) e
  *        exports/screenshots/completa/<largura>/<slide>[-passoN].png (versão completa, ?version=complete)
  * Slides com passos: captura cada passo (estado inicial → final). Inclui o percurso em imagens
  * (slide-c1…) e o índice do material suplementar (tecla A) aberto a partir do último slide e dentro do A5.
@@ -35,6 +36,7 @@ const errors = [];
 
 const VERSIONS = [
   ['', ''],
+  ['?version=20min', '20min'],
   ['?version=complete', 'completa'],
 ];
 
@@ -52,8 +54,10 @@ for (const [w, hgt] of VIEWPORTS) {
     const st = window.__deck;
     st.go('contingency', 999, 0);
     const cn = st.state.index + 1;
+    st.go('appendix', 999, 0);
+    const an = st.state.index + 1;
     st.go('main', 999, 0);
-    const tracks = { main: st.state.index + 1, appendix: 11, lab: 3, contingency: cn };
+    const tracks = { main: st.state.index + 1, appendix: an, lab: 3, contingency: cn };
     const res = [];
     for (const [track, count] of Object.entries(tracks)) {
       for (let i = 0; i < count; i++) {

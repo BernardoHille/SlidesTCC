@@ -6,9 +6,11 @@
  *   node scripts/export-pdf.js --target dev    usa o servidor de desenvolvimento
  *
  * Conjuntos (saída em exports/):
- *   apresentacao-defesa-20min   versão de defesa: 19 slides, uma página por slide (padrão)
- *   apresentacao-completa       versão completa (?version=complete): 24 slides, 37 páginas
- *   apresentacao-suplementares  material suplementar A1–A11 (uma página por estado)
+ *   apresentacao-defesa-15min                     defesa de 15 minutos (padrão): 19 slides, uma página por slide
+ *   apresentacao-defesa-15min-com-suplementares   os 19 slides seguidos do material suplementar A01–A23
+ *   apresentacao-defesa-20min                     defesa de 20 minutos (?version=20min): 19 slides
+ *   apresentacao-completa                         versão completa (?version=complete): 24 slides, 37 páginas
+ *   apresentacao-suplementares                    apêndice A1–A11 das versões de 20 min e completa (uma página por estado)
  *   planejamento                os 24 principais da versão completa, com marcação de status
  *   apendice-planejamento       apêndice completo, inclusive pendentes
  *   previa-etapa1               capa + três protótipos do laboratório visual
@@ -22,9 +24,11 @@ import { launch } from './lib/browser.js';
 import { openTarget, ROOT } from './lib/target.js';
 
 const SETS = {
-  'apresentacao-defesa-20min': 'main',
+  'apresentacao-defesa-15min': 'main',
+  'apresentacao-defesa-15min-com-suplementares': 'full',
+  'apresentacao-defesa-20min': 'main&version=20min',
   'apresentacao-completa': 'main&version=complete',
-  'apresentacao-suplementares': 'appendix',
+  'apresentacao-suplementares': 'appendix&version=20min',
   planejamento: 'plan&version=complete',
   'apendice-planejamento': 'appendix&all=1',
   'previa-etapa1': 'preview',

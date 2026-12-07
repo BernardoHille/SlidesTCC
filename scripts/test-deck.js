@@ -7,8 +7,9 @@
  *   node scripts/test-deck.js --target preview
  *   node scripts/test-deck.js --target dev    servidor de desenvolvimento em :5173
  *
- * Dois conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
- * anteriores) e a versão de defesa (padrão, 19 slides; Etapa 6.1).
+ * Três conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
+ * anteriores), a defesa de 15 minutos (padrão, 19 slides e suplementares A01–A23) e a defesa de
+ * 20 minutos (?version=20min, 19 slides; Etapa 6.1).
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
  */
@@ -18,6 +19,24 @@ import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 import { launch } from './lib/browser.js';
 import { openTarget, ROOT } from './lib/target.js';
+
+/**
+ * Referências citadas em um conjunto de textos: pela forma exata da citação ou, na falta dela, por autor e
+ * ano próximos. O critério aproximado não vale para uma referência que divide autor e ano com outra citada
+ * de forma exata (ex.: "Wang, Y. et al., 2024" não conta como citação das outras duas Wang, 2024).
+ */
+function citedRefs(REFS, texts) {
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const sig = (r) => `${r.authorsShort.split(/[ ;,]/)[0]}|${r.yearLabel}`;
+  const exact = new Set(REFS.filter((r) => texts.some((x) => x.includes(r.cite))).map((r) => r.key));
+  const exactSigs = new Set(REFS.filter((r) => exact.has(r.key)).map(sig));
+  return REFS.filter((r) => {
+    if (exact.has(r.key)) return true;
+    if (exactSigs.has(sig(r))) return false;
+    const re = new RegExp(`${esc(r.authorsShort.split(/[ ;,]/)[0])}[^()\\d]{0,40}?\\(?${esc(r.yearLabel)}`, 'u');
+    return texts.some((x) => re.test(x));
+  }).map((r) => r.key);
+}
 
 const args = process.argv.slice(2);
 const ti = args.indexOf('--target');
@@ -72,9 +91,14 @@ async function load(p, url) {
   await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
 }
 
+/** Alvo apontando para uma versão: acrescenta version=<v> a todo endereço (sem v, endereço padrão). */
+function withVersion(t0, v) {
+  if (!v) return t0;
+  return { ...t0, url: (suffix = '') => t0.url(suffix.startsWith('?') ? `?version=${v}&${suffix.slice(1)}` : `?version=${v}${suffix}`) };
+}
 /** Alvo apontando para a versão completa: acrescenta version=complete a todo endereço. */
 function completeVersion(t0) {
-  return { ...t0, url: (suffix = '') => t0.url(suffix.startsWith('?') ? `?version=complete&${suffix.slice(1)}` : `?version=complete${suffix}`) };
+  return withVersion(t0, 'complete');
 }
 
 async function runTarget(browser, kind) {
@@ -146,7 +170,7 @@ async function runTarget(browser, kind) {
     await load(p, t.url('#slide-05'));
     await p.keyboard.press('a');
     const idx1 = await p.evaluate(() => ({ open: !document.querySelector('.apxi').hidden, items: document.querySelectorAll('.apxi__item').length, hash: location.hash, focus: document.activeElement?.textContent || '' }));
-    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e versão de defesa) sem sair do slide 05', idx1.open && idx1.items === 13 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
+    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e as versões de 15 e 20 min) sem sair do slide 05', idx1.open && idx1.items === 14 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
     await p.keyboard.press('Enter');
     R('apêndice', 'Enter abre A1', (await hash(p)) === '#slide-a1');
     await p.keyboard.press('ArrowRight');
@@ -154,7 +178,7 @@ async function runTarget(browser, kind) {
     const idx2 = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, focus: document.activeElement?.textContent || '' }));
     await p.keyboard.press('Enter');
     const back05 = await state(p);
-    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 14 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
+    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 15 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
     await load(p, t.url('#slide-24'));
     for (const k of ['a', '1', '1', 'Enter']) await p.keyboard.press(k);
     const a11 = await hash(p);
@@ -568,11 +592,7 @@ async function runTarget(browser, kind) {
     await p.evaluate(() => window.__deck.go('appendix', 0, 0));
     await sleep(30);
     const a1Keys = await p.evaluate(() => [...document.querySelectorAll('.stage .a1 [data-ref]')].map((e) => e.dataset.ref));
-    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const cited = REFS.filter((r) => {
-      const re = new RegExp(`${esc(r.authorsShort.split(/[ ;,]/)[0])}[^()\\d]{0,40}?\\(?${esc(r.yearLabel)}`, 'u');
-      return texts.some((t) => t.includes(r.cite) || re.test(t));
-    }).map((r) => r.key);
+    const cited = citedRefs(REFS, texts);
     const notInA1 = cited.filter((k) => !a1Keys.includes(k));
     const notCited = a1Keys.filter((k) => !cited.includes(k));
     R('apêndice', `A1 lista exatamente as referências citadas na apresentação (${cited.length})`, notInA1.length === 0 && notCited.length === 0 && new Set(a1Keys).size === a1Keys.length, `fora do A1: ${notInA1.join(', ') || 'nenhuma'}; sem citação: ${notCited.join(', ') || 'nenhuma'}`);
@@ -801,21 +821,33 @@ async function runTarget(browser, kind) {
   }
 }
 
-/** Plano da versão de defesa (src/slides/plan.js): 19 slides, 1200 s, distribuição por parte. */
+/** Planos das versões de defesa (src/slides/plan.js): 15 min (845 s) e 20 min (1200 s), distribuição por bloco. */
 async function defensePlanChecksAsync() {
   const plan = await import(new URL('../src/slides/plan.js', import.meta.url));
-  const D = plan.DEFENSE;
   const R = (n, ok, d) => record('plano', 'tempo', n, ok, d);
-  const total = D.reduce((a, s) => a + s.duration, 0);
-  R('versão de defesa: 19 slides numerados de 01 a 19', D.length === 19 && D.every((s, i) => s.num === String(i + 1).padStart(2, '0')), D.map((s) => s.num).join(','));
-  R('versão de defesa: soma dos tempos = 1200 s (20 min)', total === 1200, `${total} s`);
+  const numbered = (list) => list.length === 19 && list.every((s, i) => s.num === String(i + 1).padStart(2, '0'));
+  const sum = (list) => list.reduce((a, s) => a + s.duration, 0);
+  // 15 minutos (padrão)
+  const F = plan.SHORT;
+  R('versão de 15 min: 19 slides numerados de 01 a 19', numbered(F), F.map((s) => s.num).join(','));
+  R('versão de 15 min: soma dos tempos = 845 s (14 min 05 s, margem de 55 s até 15 min)', sum(F) === 845, `${sum(F)} s`);
+  const blocks = { intro: sum(F.slice(0, 5)), metodo: sum(F.slice(5, 6)), resultados: sum(F.slice(6, 13)), discussao: sum(F.slice(13, 18)), demo: sum(F.slice(18)) };
+  R('versão de 15 min: blocos 2:30 / 0:40 / 6:30 / 2:55 / 1:30', JSON.stringify(blocks) === JSON.stringify({ intro: 150, metodo: 40, resultados: 390, discussao: 175, demo: 90 }), JSON.stringify(blocks));
+  const perF = [15, 35, 30, 25, 45, 40, 45, 55, 50, 60, 55, 55, 70, 50, 45, 20, 30, 30, 90];
+  R('versão de 15 min: tempo de cada slide conforme o planejamento da revisão', F.every((s, i) => s.duration === perF[i]), F.map((s) => s.duration).join(','));
+  R('versão de 15 min: material suplementar A01–A23 fora da contagem de tempo', plan.SUPPLEMENT.length === 23 && plan.SUPPLEMENT.every((s, i) => s.num === `a${String(i + 1).padStart(2, '0')}` && s.duration === 0), plan.SUPPLEMENT.map((s) => s.num).join(','));
+  R('versão de 15 min: meta de 15 min', plan.SHORT_TARGET_MIN === 15);
+  // 20 minutos (preservada)
+  const D = plan.DEFENSE;
+  R('versão de 20 min: 19 slides numerados de 01 a 19', numbered(D), D.map((s) => s.num).join(','));
+  R('versão de 20 min: soma dos tempos = 1200 s (20 min)', sum(D) === 1200, `${sum(D)} s`);
   const byPart = {};
   for (const s of D) byPart[s.part] = (byPart[s.part] || 0) + s.duration;
   const want = { 'I+II': 220, III: 45, IV: 465, V: 180, VI: 50, VII: 240 };
   const got = { 'I+II': (byPart.I || 0) + (byPart.II || 0), III: byPart.III, IV: byPart.IV, V: byPart.V, VI: byPart.VI, VII: byPart.VII };
-  R('versão de defesa: partes 3:40 / 0:45 / 7:45 / 3:00 / 0:50 / 4:00', JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
+  R('versão de 20 min: partes 3:40 / 0:45 / 7:45 / 3:00 / 0:50 / 4:00', JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
   const perSlide = [15, 40, 45, 30, 60, 30, 45, 70, 65, 65, 70, 70, 60, 65, 70, 50, 60, 50, 240];
-  R('versão de defesa: tempo de cada slide conforme o plano da Etapa 6.1', D.every((s, i) => s.duration === perSlide[i]), D.map((s) => s.duration).join(','));
+  R('versão de 20 min: tempo de cada slide conforme o plano da Etapa 6.1', D.every((s, i) => s.duration === perSlide[i]), D.map((s) => s.duration).join(','));
   R('versão completa preservada: 24 slides no plano', plan.MAIN.length === 24);
 }
 let defensePlanPromise = null;
@@ -849,15 +881,49 @@ function stageIssues() {
   return [...new Set(out)].slice(0, 4);
 }
 
-/** Versão de defesa (padrão): 19 slides, um estado cada, 18 avanços, apresentador de 20 min. */
-async function runDefense(browser, kind) {
-  console.log(`\n== Alvo: ${kind} · versão de defesa ==`);
+/**
+ * Versões de defesa: 19 slides, um estado cada, 18 avanços.
+ *   15 min (padrão, sem parâmetro): material suplementar A01–A23, apresentador com meta de 15 min.
+ *   20 min (?version=20min): apêndice A1–A11, apresentador com meta de 20 min.
+ */
+const SHORT_VERSIONS = {
+  '15min': {
+    label: 'versão de 15 min',
+    param: null,
+    progress: '3,2,1,8,3,1,1',
+    apx: 23,
+    apxLabels: 'A01–A23',
+    probe: '#slide-a05',
+    refsIndex: 22,
+    otherLabel: /Versão completa/,
+    selfLabel: /Versão de 15 min/,
+    selfSearch: '',
+    presenter: { slide: '00:00 de 00:45', window: '01:45 → 02:30 de 14:05', diff: '+07:30 atrasado', remaining: 'Restante até 15 min\\s*05:00', goal: 'Meta 15 min' },
+  },
+  '20min': {
+    label: 'versão de 20 min',
+    param: '20min',
+    progress: '3,3,1,7,3,1,1',
+    apx: 11,
+    apxLabels: 'A1–A11',
+    probe: '#slide-a3',
+    refsIndex: 0,
+    otherLabel: /Versão completa/,
+    selfLabel: /Versão de 20 min/,
+    selfSearch: '?version=20min',
+    presenter: { slide: '00:00 de 01:00', window: '02:10 → 03:10 de 20:00', diff: '+06:50 atrasado', remaining: 'Restante até 20 min\\s*10:00', goal: 'Meta 20 min' },
+  },
+};
+
+async function runDefense(browser, kind, which = '15min') {
+  const V = SHORT_VERSIONS[which];
+  console.log(`\n== Alvo: ${kind} · ${V.label} ==`);
   if (defensePlanPromise) {
     await defensePlanPromise;
     defensePlanPromise = null;
   }
-  const t = await openTarget(kind);
-  const R = (g, n, ok, d) => record(kind, `defesa · ${g}`, n, ok, d);
+  const t = withVersion(await openTarget(kind), V.param);
+  const R = (g, n, ok, d) => record(kind, `${V.label} · ${g}`, n, ok, d);
   const external = [];
   const errs = [];
   const ctx = await newContext(browser, external);
@@ -876,10 +942,24 @@ async function runDefense(browser, kind) {
       }
       return (read() || []).join('/');
     });
+  /** Abre o índice (A) e aciona o item de versão cujo texto corresponde a `re`; devolve o endereço resultante. */
+  const switchVersion = async (re) => {
+    await p.keyboard.press('a');
+    await sleep(120);
+    const ok = await p.evaluate((src) => {
+      const b = [...document.querySelectorAll('.apxi__version')].find((x) => new RegExp(src).test(x.textContent));
+      if (b) b.focus();
+      return !!b;
+    }, re.source);
+    if (!ok) return { search: 'item ausente', hash: '' };
+    await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
+    await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
+    return p.evaluate(() => ({ search: location.search, hash: location.hash }));
+  };
   try {
     await load(p, t.url('#slide-01'));
     const st0 = await state(p);
-    R('navegação', 'endereço padrão abre a versão de defesa na capa (01 / 19)', st0.track === 'main' && st0.index === 0 && (await chromeNum()) === '01/19', await chromeNum());
+    R('navegação', `${V.param ? `?version=${V.param}` : 'endereço padrão'} abre a ${V.label} na capa (01 / 19)`, st0.track === 'main' && st0.index === 0 && (await chromeNum()) === '01/19', await chromeNum());
     // 01 → 19 em exatamente 18 avanços, sem passos internos
     const seq = [];
     const totals = [];
@@ -918,11 +998,10 @@ async function runDefense(browser, kind) {
     await sleep(150);
     const ov = await p.evaluate(() => ({ open: !document.querySelector('.overview').hidden, items: document.querySelectorAll('.overview__item').length, cur: document.querySelector('.overview__item.is-current .overview__meta b')?.textContent }));
     await p.keyboard.press('Escape');
-    R('visão geral', 'G mostra os 19 slides da versão de defesa, com o atual marcado', ov.open && ov.items === 19 && ov.cur === '15', JSON.stringify(ov));
-    // progresso: barra com 19 marcas
+    R('visão geral', `G mostra os 19 slides da ${V.label}, com o atual marcado`, ov.open && ov.items === 19 && ov.cur === '15', JSON.stringify(ov));
     const prog = await p.evaluate(() => [...document.querySelectorAll('.stage .slide .progress__part')].map((e) => Number(e.style.flexGrow || e.style.flex.split(' ')[0])));
-    R('visão geral', 'barra de progresso: 7 partes somando 19 slides (3+3+1+7+3+1+1)', prog.join() === '3,3,1,7,3,1,1', prog.join(','));
-    // cobertura de layout e texto dos 19 slides
+    R('visão geral', `barra de progresso: 7 partes somando 19 slides (${V.progress.replace(/,/g, '+')})`, prog.join() === V.progress, prog.join(','));
+    // cobertura de layout e texto dos 19 slides e do material suplementar
     const overflow = [];
     const dashes = [];
     const texts = [];
@@ -941,31 +1020,51 @@ async function runDefense(browser, kind) {
     }
     R('layout', '19 slides sem rolagem interna nem transbordo do palco (1920 × 1080)', overflow.length === 0, overflow.join(' | '));
     R('conteúdo', '19 slides sem travessão (—) no texto visível nem em alt, title e aria', dashes.length === 0, dashes.join(','));
-    // referências citadas na versão de defesa estão todas no A1
+    const apxIssues = [];
+    const apxDashes = [];
+    const pending = [];
+    for (let i = 0; i < V.apx; i++) {
+      const total = await p.evaluate((idx) => {
+        window.__deck.go('appendix', idx, 0);
+        return window.__deck.state.total;
+      }, i);
+      for (let st = 0; st <= total; st++) {
+        await p.evaluate(([idx, k]) => window.__deck.go('appendix', idx, k), [i, st]);
+        await sleep(40);
+        const issues = await p.evaluate(stageIssues);
+        if (issues.length) apxIssues.push(`A${i + 1}.${st} ${issues.join('; ')}`);
+      }
+      const r = await p.evaluate(() => {
+        const root = document.querySelector('.stage .slide');
+        const attrs = [...root.querySelectorAll('[alt],[title],[aria-label],[aria-valuetext]')].flatMap((e) => ['alt', 'title', 'aria-label', 'aria-valuetext'].map((a) => e.getAttribute(a) || ''));
+        return { dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).length, pending: !!root.querySelector('.pending, .slide--pending, [data-status="pending"]') };
+      });
+      if (r.dash) apxDashes.push(i + 1);
+      if (r.pending) pending.push(i + 1);
+    }
+    R('suplementar', `${V.apxLabels}: todos os estados sem rolagem interna nem transbordo do palco`, apxIssues.length === 0, apxIssues.slice(0, 4).join(' | '));
+    R('suplementar', `${V.apxLabels}: sem travessão (—) e sem slide pendente`, apxDashes.length === 0 && pending.length === 0, `travessão: ${apxDashes.join(',')} · pendentes: ${pending.join(',')}`);
+    // referências citadas na versão estão todas no slide de referências
     const REFS = JSON.parse(readFileSync(resolve(ROOT, 'data/references.json'), 'utf8')).references;
-    await p.evaluate(() => window.__deck.go('appendix', 0, 0));
+    await p.evaluate((idx) => window.__deck.go('appendix', idx, 0), V.refsIndex);
     await sleep(40);
     const a1Keys = await p.evaluate(() => [...document.querySelectorAll('.stage .a1 [data-ref]')].map((e) => e.dataset.ref));
-    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const cited = REFS.filter((r) => {
-      const re = new RegExp(`${esc(r.authorsShort.split(/[ ;,]/)[0])}[^()\\d]{0,40}?\\(?${esc(r.yearLabel)}`, 'u');
-      return texts.some((x) => x.includes(r.cite) || re.test(x));
-    }).map((r) => r.key);
+    const cited = citedRefs(REFS, texts);
     const missing = cited.filter((k) => !a1Keys.includes(k));
-    R('apêndice', `referências citadas na versão de defesa (${cited.length}) constam do A1`, missing.length === 0, missing.join(', ') || '');
-    // material suplementar e troca de versão
+    R('suplementar', `referências citadas nos slides principais (${cited.length}) constam do slide de referências`, a1Keys.length > 0 && missing.length === 0, missing.join(', ') || '');
+    // índice do material suplementar
     await load(p, t.url('#slide-05'));
     await p.keyboard.press('a');
     await sleep(150);
-    const idx = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, version: document.querySelector('.apxi__version')?.textContent || '', hash: location.hash }));
-    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e versão completa) sem sair do slide 05', idx.items === 13 && /Versão completa/.test(idx.version) && idx.hash === '#slide-05', JSON.stringify(idx));
+    const idx = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, versions: [...document.querySelectorAll('.apxi__version')].map((e) => e.textContent).join(' | '), hash: location.hash }));
+    R('suplementar', `A abre o índice (${V.apxLabels}, percurso em imagens e as outras duas versões) sem sair do slide 05`, idx.items === V.apx + 3 && V.otherLabel.test(idx.versions) && !V.selfLabel.test(idx.versions) && idx.hash === '#slide-05', JSON.stringify(idx));
     await p.keyboard.press('Escape');
-    await load(p, t.url('#slide-a3'));
+    await load(p, t.url(V.probe));
     await p.keyboard.press('a');
     await sleep(120);
     await p.keyboard.press('Enter');
     await sleep(150);
-    R('apêndice', 'aberto direto num endereço do apêndice, o retorno vai ao slide 19', (await hash(p)) === '#slide-19');
+    R('suplementar', 'aberto direto num endereço do material suplementar, o retorno vai ao slide 19', (await hash(p)) === '#slide-19');
     await p.keyboard.press('c');
     await sleep(150);
     const inRoute = (await state(p)).track;
@@ -980,23 +1079,13 @@ async function runDefense(browser, kind) {
       return { button: [...root.querySelectorAll('button, a')].some((b) => /Explorar a exposição/.test(b.textContent)), qr: imgs.some((i) => /qr/i.test(i.getAttribute('src') || '') && i.naturalWidth > 0), url: /solosnaescola\.vercel\.app/.test(root.textContent) };
     });
     R('demonstração', 'slide 19: botão "Explorar a exposição", QR Code carregado e URL escrita', demo.button && demo.qr && demo.url, JSON.stringify(demo));
-    // troca de versão pelo índice: defesa → completa → defesa
+    // troca de versão pelo índice: esta → completa → esta
     await load(p, t.url('#slide-02'));
-    await p.keyboard.press('a');
-    await sleep(120);
-    await p.evaluate(() => document.querySelector('.apxi__version').focus());
-    await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
-    await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
-    const toComplete = await p.evaluate(() => ({ search: location.search, hash: location.hash }));
+    const toComplete = await switchVersion(/Versão completa/);
     const cn = await chromeNum();
-    await p.keyboard.press('a');
-    await sleep(120);
-    await p.evaluate(() => document.querySelector('.apxi__version').focus());
-    await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
-    await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
-    const back = await p.evaluate(() => ({ search: location.search, hash: location.hash }));
-    R('versões', 'índice → "Versão completa" abre ?version=complete no slide 01 / 24 e "Versão de defesa" volta ao padrão', toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === '' && back.hash === '#slide-01' && (await chromeNum()) === '01/19', JSON.stringify({ toComplete, cn, back }));
-    // apresentador: tempos da defesa (20 min)
+    const back = await switchVersion(V.selfLabel);
+    R('versões', `índice → "Versão completa" abre ?version=complete no slide 01 / 24 e o retorno abre a ${V.label}`, toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === V.selfSearch && back.hash === '#slide-01' && (await chromeNum()) === '01/19', JSON.stringify({ toComplete, cn, back }));
+    // apresentador: tempos da versão
     await p.evaluate(() => localStorage.setItem('tcc-defesa-deck:timer', JSON.stringify({ acc: 600000, startedAt: null })));
     await load(p, t.url('#slide-05'));
     const pres = await newPage(ctx, errs);
@@ -1009,8 +1098,11 @@ async function runDefense(browser, kind) {
       synced = false;
     }
     const pv = await pres.evaluate(() => document.querySelector('.pv__planned')?.textContent || '');
-    R('apresentador', 'conecta à versão de defesa e mostra o slide 05', synced);
-    R('apresentador', 'tempo do slide (01:00), previsto acumulado (02:10 → 03:10 de 20:00), diferença e restante até 20 min', /Neste slide\s*00:00 de 01:00/.test(pv) && /02:10 → 03:10 de 20:00/.test(pv) && /\+06:50 atrasado/.test(pv) && /Restante até 20 min\s*10:00/.test(pv) && /Meta 20 min/.test(pv), pv);
+    const notesTxt = await pres.evaluate(() => document.querySelector('.pv__notes')?.textContent || '');
+    R('apresentador', `conecta à ${V.label} e mostra o slide 05`, synced);
+    const P = V.presenter;
+    R('apresentador', `tempo do slide, previsto acumulado (${P.window}), diferença e restante`, new RegExp(`Neste slide\\s*${P.slide}`).test(pv) && pv.includes(P.window) && pv.includes(P.diff) && new RegExp(P.remaining).test(pv) && pv.includes(P.goal), pv);
+    R('apresentador', 'notas do slide 05 presentes na janela do apresentador', notesTxt.trim().length > 40, notesTxt.slice(0, 60));
     await pres.keyboard.press('ArrowRight');
     await sleep(400);
     R('apresentador', '→ no apresentador avança um slide inteiro (06)', (await hash(p)) === '#slide-06');
@@ -1020,7 +1112,7 @@ async function runDefense(browser, kind) {
     // impressão: uma página por slide
     await p.goto('about:blank');
     await p.goto(t.url('?print=main'), { waitUntil: 'load' });
-    await p.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 20000 });
+    await p.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 30000 });
     const pages = await p.evaluate(() => document.querySelectorAll('.print__page').length);
     const brokenImgs = await p.evaluate(() => [...document.querySelectorAll('.print img')].filter((i) => !i.naturalWidth).length);
     R('impressão', '?print=main: 19 páginas (uma por slide), imagens carregadas', pages === 19 && brokenImgs === 0, `${pages} páginas, ${brokenImgs} imagens com falha`);
@@ -1060,7 +1152,7 @@ function publicBuildChecks() {
     };
     walk(resolve(ROOT, 'src'));
     walk(resolve(ROOT, 'data'));
-    for (const f of readdirSync(NOTES).filter((x) => /^(s\d\d|d\d\d|a\d+|c\d+)-.*\.js$/.test(x))) {
+    for (const f of readdirSync(NOTES).filter((x) => /^(s\d\d|d\d\d|f\d\d|x\d\d|a\d+|c\d+)-.*\.js$/.test(x))) {
       const src = readFileSync(resolve(NOTES, f), 'utf8');
       for (const [, txt] of src.matchAll(/'([^'\\$`\n]{40,})'/g)) if (!shared.includes(txt)) probes.push(txt);
     }
@@ -1080,7 +1172,8 @@ defensePlanChecks();
 const browser = await launch();
 for (const kind of targets) {
   await runTarget(browser, kind);
-  await runDefense(browser, kind);
+  await runDefense(browser, kind, '15min');
+  await runDefense(browser, kind, '20min');
 }
 await browser.close();
 
