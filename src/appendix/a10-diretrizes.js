@@ -53,8 +53,8 @@ export default {
     const foot = h(
       'div',
       { class: 'a10__foot' },
-      h('p', { class: 'a10__fn is-case' }, h('b', {}, 'Produzido no caso. '), 'As evidências vêm do Capítulo 4: uma exposição, nas condições de observação registradas (p. 89).'),
       h('p', { class: 'a10__fn is-transfer' }, h('b', {}, 'Transferível. '), `${cut(I('contribuicao-transferivel').value.replace(/^Nesta pesquisa, a/, 'A'))} (p. ${pg(I('contribuicao-transferivel'))}).`),
+      h('p', { class: 'a10__fn is-case' }, h('b', {}, 'Produzido no caso. '), 'As evidências vêm do Capítulo 4: uma exposição, nas condições de observação registradas (p. 89).'),
       h('p', { class: 'a10__fn is-future' }, h('b', {}, 'A validar. '), `${cut(I('diretrizes-testar').value)} (p. ${pg(I('diretrizes-testar'))}). ${cut(C('diretrizes-investigar').value)} (p. ${pg(C('diretrizes-investigar'))}).`),
     );
     return h(

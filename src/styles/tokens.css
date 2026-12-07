@@ -23,11 +23,11 @@
   --surface: var(--c-sand);
   --fg: var(--c-graphite);
   --fg-muted: #586155;
-  --fg-faint: #7d8579;
+  --fg-faint: #626a5f;   /* 5,05:1 sobre paper, 4,45:1 sobre sand (Etapa 6) */
   --line: rgba(32, 39, 32, 0.16);
   --line-strong: rgba(32, 39, 32, 0.42);
   --accent: var(--c-yellow);
-  --accent-ink: var(--c-yellow-deep);
+  --accent-ink: #7a6007;   /* 5,40:1 sobre paper (Etapa 6) */
   /* Séries de dados — validadas (dataviz/validate_palette.js) sobre #f5f3ed:
      faixa de luminosidade, croma ≥ 0,10, separação CVD ΔE 11,1, visão normal ΔE 22,3.
      --data-2 tem contraste 2,86:1 → gráficos sempre com rótulos de valor visíveis. */

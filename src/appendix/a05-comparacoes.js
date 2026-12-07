@@ -89,7 +89,7 @@ function comparator(root) {
     obsK.textContent = `${set.label} · observado no TCC (p. ${set.pages})`;
     obsList.replaceChildren(...set.obs.map((t) => h('li', {}, t)));
     readEl.replaceChildren(...[h('p', { class: 'apx__k' }, `Leitura · ${vv.label}`), h('p', { class: 'a5__rt' }, vv.read), h('p', { class: 'a5__rs' }, vv.readSrc), vv.note ? h('p', { class: 'a5__rs' }, vv.note) : null].filter(Boolean));
-    srcEl.textContent = `${figureCaption(f)}. Painéis de ${a.width} × ${a.height} pixels em tamanho nativo (1:1), sem ampliação nem filtro. ${sourceLine(f)}`;
+    srcEl.textContent = `${figureCaption(f)}. Painéis de ${a.width} × ${a.height} pixels em tamanho nativo (1:1 no palco de 1920 × 1080), sem ampliação nem filtro. ${sourceLine(f)}`;
     root.dataset.set = s;
     root.dataset.variant = v;
   }
@@ -167,7 +167,7 @@ function syncDetail(root) {
     whyEl.textContent = `Região inicial: ${START[id].why}`;
     obsK.textContent = `${set.label} · observado no TCC (p. ${set.pages})`;
     obsList.replaceChildren(...set.obs.map((t) => h('li', {}, t)));
-    srcEl.textContent = `${figureCaption(figure(set.n))}. Miniaturas a ${OS.toFixed(2).replace('.', ',')}×; janela de ${WIN.w} × ${WIN.h} pixels em tamanho nativo (1:1), na mesma posição nas quatro vistas, sem ampliação nem filtro. ${sourceLine(figure(set.n))}`;
+    srcEl.textContent = `${figureCaption(figure(set.n))}. Miniaturas a ${OS.toFixed(2).replace('.', ',')}×; janela de ${WIN.w} × ${WIN.h} pixels em tamanho nativo (1:1 no palco de 1920 × 1080), na mesma posição nas quatro vistas, sem ampliação nem filtro. ${sourceLine(figure(set.n))}`;
     root.dataset.syncSet = id;
     place(START[id].x, START[id].y);
   }

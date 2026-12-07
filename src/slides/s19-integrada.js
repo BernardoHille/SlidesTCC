@@ -134,7 +134,7 @@ export default {
     const page = h(
       'figure',
       { class: 's19__page' },
-      h('img', { src: PAGE60.src, width: PAGE60.w, height: PAGE60.h, alt: 'Página 60 do roteiro da visita autoguiada: Maquete da voçoroca, com texto, descrição da maquete e duas fotografias', style: { width: `${Math.round(PAGE60.w * PAGE60.k)}px`, height: `${Math.round(PAGE60.h * PAGE60.k)}px` } }),
+      h('img', { src: PAGE60.src, width: PAGE60.w, height: PAGE60.h, alt: 'Página 60 do roteiro da visita autoguiada: Maquete da voçoroca, com texto, descrição da maquete e duas fotografias', style: { width: `${Math.round(PAGE60.w * PAGE60.k)}px` } }),
       h('figcaption', {}, h('b', {}, 'Roteiro, p. 60'), h('span', {}, 'registro institucional: fotografia e descrição (Silva et al., 2026)')),
     );
     page.addEventListener('click', () =>

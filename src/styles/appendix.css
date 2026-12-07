@@ -173,7 +173,7 @@
   border-radius: 2px;
   background: var(--c-yellow);
   color: #2a2205;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1753,7 +1753,7 @@
   color: var(--fg-muted);
 }
 .a11__ml span {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
