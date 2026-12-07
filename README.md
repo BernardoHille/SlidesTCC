@@ -26,6 +26,7 @@ demonstração (último slide) usa a internet, em janela separada.
 | **Defesa de 15 min (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> | 18, um estado cada; suplementares A01–A28 | 12 min 30 s (meta 15 min), máximo 30 min |
 | Defesa de 20 min | `dist/index.html?version=20min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=20min> | 19, um estado cada; apêndice A1–A11 | 20 min (meta), máximo 30 min |
 | Completa | `dist/index.html?version=complete#slide-01` · <https://slides-tcc-nine.vercel.app/?version=complete> | 24, com estados internos; apêndice A1–A11 | 25 min (meta), máximo 30 min |
+| Consolidada | `dist/index.html?version=consolidada#slide-01` (local; ainda não publicada) | 18, um estado cada; suplementares A01–A28 e conteúdos a definir P1–P6 | 12 min 50 s provisórios (meta 15 min), máximo 30 min |
 
 A troca também pode ser feita pelo índice do material suplementar (tecla **A** → o rodapé mostra as
 outras duas versões), que recarrega a página no slide 01 da versão escolhida. Na revisão de síntese
@@ -47,11 +48,50 @@ tecnológicas) passou a A24. Nada foi removido das versões de 20 min e completa
 O tempo planejado é uma estimativa; só fica validado depois de um ensaio oral cronometrado. Comparação
 lado a lado, slide a slide, em `exports/comparacao-sintese/` (local).
 
+### Versão consolidada (`?version=consolidada`)
+
+Seleção dos slides das três versões anteriores, na ordem definida pelo autor, sem alterar as versões
+de origem. Cada slide é um arquivo próprio em `src/final/` (kNN), com estilos próprios em
+`src/styles/final/kNN.css` quando o slide foi recomposto: mudar um slide da versão consolidada não
+muda nenhum outro, nem os slides das outras versões. Os slides preservados "como estão" reexportam o
+módulo de origem; os que tinham estados internos são fixados no estado impresso no PDF de origem
+(`src/core/static.js`), sem passos ocultos. Origem por página física do PDF: A =
+`exports/apresentacao-completa.pdf`, B = `exports/apresentacao-defesa-15min.pdf`, C =
+`exports/apresentacao-defesa-20min.pdf`.
+
+| Slide | Título | Origem |
+|---|---|---|
+| 01 | Capa | A p. 1 |
+| 02 | Introdução e problematização | A p. 2 |
+| 03 | Pergunta de pesquisa e objetivos | A p. 3 |
+| 04 | Documentar uma exposição | A p. 4 |
+| 05 | Digitalização 3D e Gaussian Splatting | B p. 5 + A p. 7 (Figura 13) |
+| 06 | Uma reconstrução ainda não é um ambiente de consulta | A p. 8 |
+| 07 | Design Science Research | B p. 6 |
+| 08 | Exposição Didática de Solos | B p. 7 + A p. 10 |
+| 09 | 270 tomadas 360° em duas passagens | A p. 11 + A p. 12 + B p. 7 |
+| 10 | Preparação dos dados no Spirula Studio | A p. 13 + B p. 8 |
+| 11 | Preparação dos dados no Spirula Studio: resultados intermediários | A p. 14 + B p. 8 |
+| 12 | Três treinamentos, a mesma fotografia | B p. 10 (reúne A p. 15–16) |
+| 13 | Do arquivo de 742,8 MB ao navegador | B p. 11 + A p. 17–18 |
+| 14 | Modelagem complementar | B p. 12 (reúne A p. 19–20) |
+| 15 | Condições tecnológicas que viabilizaram o artefato | A p. 32 |
+| 16 | O artefato desenvolvido | B p. 13 + A p. 21–24 |
+| 17 | Potencialidades e limitações do Gaussian Splatting | C p. 15 |
+| 18 | O que a avaliação verificou e o que não verificou | B p. 14 + A p. 26–27 |
+
+Os conteúdos ainda não definidos ficam fora da sequência principal, no fim do material suplementar
+desta versão (tecla **A**, faixa "Conteúdos a definir"): P1 parâmetros de treinamento (B p. 9), P2 o
+tamanho da produção (A p. 25), P3 generalização e diretrizes (B p. 16), P4 retomada dos objetivos
+(A p. 34), P5 conclusão e trabalhos futuros (B p. 17) e P6 demonstração e agradecimentos (B p. 18).
+Os tempos do apresentador são provisórios até o ensaio cronometrado.
+
 ## Abrir a apresentação
 
 | Forma | Como | Testado |
 |---|---|---|
 | **Pasta `dist/` (recomendada)** | duplo clique em `abrir-apresentacao.bat`, ou abrir `dist/index.html` no Chrome/Edge | `file://` no Chrome e no Edge (headless): navegação, apresentador, fontes, imagens, impressão |
+| Versão consolidada | `abrir-apresentacao.bat consolidada`, ou `dist/index.html?version=consolidada#slide-01` no Chrome/Edge | `file://` no Chrome (headless); lançador em modo de simulação (`DRYRUN=1`) |
 | Servidor local | `abrir-apresentacao.bat servidor` ou `npm run preview` → http://localhost:4173 | Chrome (headless) |
 | Arquivo único | `abrir-apresentacao.bat unico` ou abrir `dist-standalone/defesa-tcc.html` (≈ 44 MB, imagens incorporadas) | `file://` no Chrome (headless) |
 
@@ -245,13 +285,15 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 | `exports/apresentacao-defesa-15min.pdf` | versão de 15 min: 18 páginas, uma por slide (QR Code e URL no slide 18) |
 | `exports/apresentacao-defesa-15min-com-suplementares.pdf` | versão de 15 min com o material suplementar: 72 páginas (18 slides + A01–A28, uma página por estado) |
 | `exports/apresentacao-defesa-20min.pdf` | versão de 20 min: 19 páginas, uma por slide (QR Code e URL no slide 19) |
+| `exports/apresentacao-consolidada.pdf` | versão consolidada: 18 páginas, uma por slide |
+| `exports/apresentacao-consolidada-com-suplementares.pdf` | versão consolidada seguida de A01–A28 e P1–P6 (uma página por estado) |
 | `exports/apresentacao-completa.pdf` | versão completa: 24 slides em 37 páginas (estados exclusivos em páginas próprias) |
 | `exports/apresentacao-suplementares.pdf` | material suplementar A1–A11 (33 páginas, uma por estado) |
 | `exports/planejamento.pdf`, `exports/apendice-planejamento.pdf` | versão completa e apêndice com a marcação de status (de etapas anteriores) |
 | `exports/previa-etapa1.pdf` | capa + Protótipos A, B (2 páginas) e C |
 
 Também pelo navegador: `dist/index.html?print=main|appendix|full|plan|lab|preview` (`full` = principais
-+ suplementares; acrescentar `&version=20min` ou `&version=complete` para as outras versões) e Ctrl+P
++ suplementares; acrescentar `&version=20min`, `&version=complete` ou `&version=consolidada` para as outras versões) e Ctrl+P
 (tamanho de página definido pelo CSS, margens nulas, gráficos de fundo ativados). Esse caminho
 manual não foi testado; o caminho verificado é o script.
 
@@ -265,6 +307,7 @@ src/components/     figura acadêmica, comparador, alternador, métrica, gráfic
 src/slides/         plano (plan.js: fonte única da estrutura e dos tempos das duas versões) e slides 01–24 da versão completa
 src/defense/        slides condensados da versão de 20 min (01 e 19 reutilizam a capa e a demonstração)
 src/short/          slides novos ou revistos da versão de 15 min (fNN) e seus suplementares novos (xNN)
+src/final/          versão consolidada (?version=consolidada): um arquivo por slide (kNN), estilos em src/styles/final/
 src/appendix/       material suplementar A1–A11
 src/contingency/    percurso em imagens (contingência da demonstração)
 src/lab/            protótipos A (conceitual), B (técnico), C (impacto); só com ?lab

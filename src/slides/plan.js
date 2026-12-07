@@ -215,6 +215,57 @@ export const SUPPLEMENT = [
   X('23', 'a1', 'Referências', 'light', 'Referências citadas na apresentação, com o texto ABNT do TCC (p. 162–173).', ['references']),
 ].map((s, i) => ({ ...s, num: `a${String(i + 1).padStart(2, '0')}` }));
 
+/**
+ * Versão consolidada (?version=consolidada): seleção dos melhores slides das três versões anteriores,
+ * na sequência definida pelo autor (consolidação de 7 dez. 2026). 18 slides de estado único; um arquivo
+ * por slide em src/final/ (kNN-*.js), para que a alteração de um slide não afete os demais nem as outras
+ * versões. `from` registra a origem nos PDFs de referência (página física): A = apresentacao-completa.pdf
+ * (24 slides, 37 páginas), B = apresentacao-defesa-15min.pdf (18 slides), C = apresentacao-defesa-20min.pdf
+ * (19 slides). `alias` indica as notas reaproveitadas. Durações provisórias (o roteiro oral e o
+ * encerramento ainda serão definidos). Material suplementar: SUPPLEMENT (A01–A28) e PENDING (P1–P6).
+ */
+const K = (num, alias, from, title, part, theme, duration, purpose, sources = []) =>
+  S(`k${num}`, title, part, theme, duration, purpose, sources, { num, alias, from, status: 'final' });
+
+export const FINAL_TARGET_MIN = 15;
+
+export const FINAL = [
+  K('01', '01', ['A p. 1'], 'Capa', 'I', 'dark', 15, 'Como na versão completa.', ['fig-091', 'logos']),
+  K('02', '02', ['A p. 2'], 'Introdução e problematização', 'I', 'dark', 45, 'Como na versão completa (estado final, sem passos).', ['fig-002']),
+  K('03', '03', ['A p. 3'], 'Pergunta de pesquisa e objetivos', 'I', 'light', 45, 'Como na versão completa (estado final, sem passos).', ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral']),
+  K('04', '04', ['A p. 4'], 'Documentar uma exposição', 'II', 'dark', 40, 'Como na versão completa (estado final, sem passos).', ['fig-091', 'quadro-01']),
+  K('05', 'f05', ['B p. 5', 'A p. 7'], 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 45, 'Composição da versão de 18 slides; o bloco "Aparência fotorrealista ≠ precisão dimensional" dá lugar à Figura 13 (Innoarea).', ['fig-012', 'fig-013']),
+  K('06', '06', ['A p. 8'], 'Uma reconstrução ainda não é um ambiente de consulta', 'II', 'dark', 40, 'Como na versão completa (estado final, sem passos).', ['fig-015', 'fig-018', 'fig-016']),
+  K('07', 'f06', ['B p. 6'], 'Design Science Research', 'III', 'earth', 35, 'Como na versão de 18 slides.', ['quadro-03']),
+  K('08', 'f07', ['B p. 7', 'A p. 10'], 'Exposição Didática de Solos', 'IV', 'dark', 35, 'A exposição-caso na linguagem da versão de 18 slides: fotografias, cerca de 100 m², 27 módulos e o roteiro institucional.', ['fig-019']),
+  K('09', '09', ['A p. 11', 'A p. 12', 'B p. 7'], '270 tomadas 360° em duas passagens', 'IV', 'light', 45, 'Equipamento e cobertura da versão completa com os ajustes manuais 1/160 s · ISO 100 · 5200 K.', ['fig-022', 'fig-053']),
+  K('10', 'f08', ['A p. 13', 'B p. 8'], 'Preparação dos dados no Spirula Studio', 'IV', 'light', 45, 'Fluxo de etapas e modelos (SAM 3, SIFT, RoMa v2, MoGe-2) com imagens reais.', ['fig-023', 'fig-026', 'fig-027', 'fig-028']),
+  K('11', 'f08', ['A p. 14', 'B p. 8'], 'Preparação dos dados no Spirula Studio: resultados intermediários', 'IV', 'light', 40, 'Nuvem esparsa e câmeras, nuvem densa e indicadores da execução de referência.', ['fig-054', 'fig-055', 'tabela-01']),
+  K('12', 'f10', ['A p. 15', 'A p. 16', 'B p. 10'], 'Três treinamentos, a mesma fotografia', 'IV', 'light', 50, 'Como na versão de 18 slides, que já reúne as páginas 15 e 16 da versão completa.', ['fig-058', 'fig-059', 'fig-060', 'fig-061']),
+  K('13', 'f11', ['A p. 17', 'A p. 18', 'B p. 11'], 'Do arquivo de 742,8 MB ao navegador', 'IV', 'light', 45, 'Composição da versão de 18 slides: PLY × SOG, funções dos recursos e os quatro níveis de detalhe.', ['tabela-03', 'tabela-04', 'fig-064']),
+  K('14', 'f12', ['A p. 19', 'A p. 20', 'B p. 12'], 'Modelagem complementar', 'IV', 'light', 40, 'Como na versão de 18 slides, que já reúne as páginas 19 e 20 da versão completa.', ['fig-035', 'fig-036', 'fig-088']),
+  K('15', '20', ['A p. 32'], 'Condições tecnológicas que viabilizaram o artefato', 'IV', 'light', 45, 'Como na versão completa.', ['quadro-15']),
+  K('16', 'f13', ['A p. 21–24', 'B p. 13'], 'O artefato desenvolvido', 'IV', 'dark', 50, 'Três colunas da versão de 18 slides: navegação espacial, inspeção individual, conteúdos e animações; indicadores da produção.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
+  K('17', 'd15', ['C p. 15'], 'Potencialidades e limitações do Gaussian Splatting', 'V', 'dark', 60, 'Como na versão de 19 slides.', ['fig-091', 'fig-094', 'quadro-16']),
+  K('18', 'f14', ['A p. 26', 'A p. 27', 'B p. 14'], 'O que a avaliação verificou e o que não verificou', 'V', 'light', 50, 'Composição da versão de 18 slides: indicadores, os 12 requisitos e as duas limitações; avaliação pelo pesquisador, sem visitantes.', ['quadro-13', 'quadro-14']),
+];
+
+/**
+ * Conteúdos ainda não definidos na versão consolidada (P1–P6): preservados fora da sequência principal,
+ * no material suplementar, até o autor decidir se entram depois do slide 18. As variantes das versões
+ * A e C continuam nas respectivas versões.
+ */
+const P = (n, alias, from, title, theme, purpose) => S(`p${n}`, title, 'AP', theme, 0, purpose, [], { num: `p${n}`, alias, from, status: 'final' });
+
+export const PENDING = [
+  P('1', 'f09', ['B p. 9'], 'A definir · Parâmetros de treinamento no Spirula Studio', 'dark', 'Slide 09 da versão de 18 slides.'),
+  P('2', '16', ['A p. 25'], 'A definir · O tamanho da produção', 'light', 'Slide 16 da versão completa.'),
+  P('3', 'f16', ['B p. 16'], 'A definir · Generalização e diretrizes da DSR', 'light', 'Slide 16 da versão de 18 slides (A p. 33 e C p. 17 nas respectivas versões).'),
+  P('4', '22', ['A p. 34'], 'A definir · Retomada dos objetivos', 'light', 'Slide 22 da versão completa.'),
+  P('5', 'f17', ['B p. 17'], 'A definir · Conclusão e trabalhos futuros', 'light', 'Slide 17 da versão de 18 slides (A p. 35–36 e C p. 18 nas respectivas versões).'),
+  P('6', 'f18', ['B p. 18'], 'A definir · Demonstração e agradecimentos', 'dark', 'Slide de demonstração, com QR Code, endereço e agradecimento.'),
+];
+
 export const APPENDIX = [
   S('a1', 'Referências principais', 'AP', 'light', 0, 'Seis estados por eixo temático: as 50 referências citadas na apresentação, com o texto ABNT integral do TCC (p. 162–173); o último estado reúne as fontes das figuras de terceiros.', ['references'], { status: 'final' }),
   S('a2', 'Configurações da Insta360 X5', 'AP', 'light', 0, 'Dois estados: configuração e cobertura (Figura 22, parâmetros documentados, esquema das duas passagens sem escala) · por que padronizar exposição, ISO e balanço de branco, com o ensaio preliminar em modo automático (Figura 51) como observação de desenvolvimento.', ['fig-022', 'fig-051', 'rd:aquisicao.insp', 'rd:aquisicao.exposicao-manual', 'rd:aquisicao.altura-1', 'rd:aquisicao.altura-2'], { status: 'final' }),

@@ -8,19 +8,23 @@
  * último item suplementar visitado e Esc mantém o slide atual. Aberto dentro do material suplementar
  * (ou do percurso), inclui "Voltar ao slide NN" (slide de onde se saiu; o último slide, a demonstração,
  * quando a página foi aberta direto num endereço do apêndice) e o foco começa nele: A, Enter volta.
- * O rodapé dá acesso às outras versões da apresentação (15 min, 20 min e completa).
+ * O rodapé dá acesso às outras versões da apresentação (15 min, 20 min, completa e consolidada).
  */
 import { h } from './dom.js';
 import { TRACKS } from './registry.js';
 import { VERSION } from './flags.js';
 
-// itens por coluna: A1–A6 | A7–A11 (duas colunas) ou A01–A10 | A11–A20 | A21–A28 (três colunas)
-const NCOLS = () => (TRACKS.appendix.length > 12 ? 3 : 2);
-const COL = () => Math.ceil(TRACKS.appendix.length / NCOLS());
+// itens por coluna: A1–A6 | A7–A11 (duas colunas) ou A01–A10 | A11–A20 | A21–A28 (três colunas); na versão
+// consolidada, os conteúdos a definir (P1–P6) ficam numa faixa própria abaixo das colunas
+const isPending = (s) => /^P/.test(s.label);
+const NSUP = () => TRACKS.appendix.filter((s) => !isPending(s)).length;
+const NCOLS = () => (NSUP() > 12 ? 3 : 2);
+const COL = () => Math.ceil(NSUP() / NCOLS());
 const VERSIONS = [
   { target: 'short', text: 'Versão de 15 min', sub: '18 slides' },
   { target: 'defense', text: 'Versão de 20 min', sub: '19 slides' },
   { target: 'complete', text: 'Versão completa', sub: '24 slides' },
+  { target: 'final', text: 'Versão consolidada', sub: '18 slides' },
 ];
 
 export function createAppendixIndex({ onSelect }) {
@@ -58,11 +62,17 @@ export function createAppendixIndex({ onSelect }) {
     const route = item({ type: 'route' }, `apxi__route ${o.track === 'contingency' ? 'is-current' : ''}`, h('span', {}, 'Percurso em imagens'));
     foot.append(route);
     // acesso às outras versões da apresentação (recarrega a página no slide 01 da versão escolhida)
-    for (const other of VERSIONS.filter((v) => v.target !== VERSION)) {
+    // a versão consolidada lista as outras três; as versões anteriores ficam como estavam (sem o atalho para ela)
+    for (const other of VERSIONS.filter((v) => v.target !== VERSION && (v.target !== 'final' || VERSION === 'final'))) {
       foot.append(item({ type: 'version', target: other.target }, 'apxi__route apxi__version', h('span', {}, other.text), h('span', { class: 'apxi__sub' }, other.sub)));
     }
     const col = COL();
-    const cols = Array.from({ length: NCOLS() }, (_, c) => h('div', { class: 'apxi__col' }, list.slice(c * col, (c + 1) * col)));
+    const nSup = NSUP();
+    const cols = Array.from({ length: NCOLS() }, (_, c) => h('div', { class: 'apxi__col' }, list.slice(c * col, Math.min(nSup, (c + 1) * col))));
+    const pending = list.slice(nSup);
+    const pend = pending.length
+      ? h('div', { class: 'apxi__pend' }, h('p', { class: 'apxi__pk' }, 'Conteúdos a definir · fora da sequência principal'), h('div', { class: `apxi__cols apxi__cols--${NCOLS()}` }, ...pending))
+      : null;
 
     el.replaceChildren(
       h(
@@ -70,6 +80,7 @@ export function createAppendixIndex({ onSelect }) {
         { class: 'apxi__card' },
         h('div', { class: 'apxi__head' }, h('p', { class: 'apxi__k' }, 'Material suplementar'), h('p', { class: 'apxi__hint' }, '↑ ↓ · número + Enter · Esc fecha')),
         h('div', { class: `apxi__cols apxi__cols--${NCOLS()}` }, ...cols),
+        pend,
         foot,
         h('p', { class: 'apxi__digits t-num', hidden: true }),
       ),
@@ -104,6 +115,7 @@ export function createAppendixIndex({ onSelect }) {
     const k = e.key;
     const cur = items.findIndex((x) => x.btn === document.activeElement);
     const nApx = TRACKS.appendix.length;
+    const nSup = NSUP(); // número + Enter escolhe só entre A01–A28 (P1–P6 pelas setas ou clique)
     if (k === 'ArrowDown' || k === 'ArrowUp') {
       e.preventDefault();
       focusAt((cur < 0 ? 0 : cur) + (k === 'ArrowDown' ? 1 : -1));
@@ -118,7 +130,7 @@ export function createAppendixIndex({ onSelect }) {
       e.preventDefault();
       digits = (digits + k).slice(-2);
       const n = parseInt(digits, 10);
-      if (n >= 1 && n <= nApx) focusAt(n - 1);
+      if (n >= 1 && n <= nSup) focusAt(n - 1);
       showDigits();
       clearTimeout(digitTimer);
       digitTimer = setTimeout(() => {
@@ -131,7 +143,7 @@ export function createAppendixIndex({ onSelect }) {
       e.preventDefault();
       const n = parseInt(digits, 10);
       digits = '';
-      if (n >= 1 && n <= nApx) onSelect({ type: 'appendix', index: n - 1 });
+      if (n >= 1 && n <= nSup) onSelect({ type: 'appendix', index: n - 1 });
       else if (cur >= 0) onSelect(items[cur].action);
       return true;
     }

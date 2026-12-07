@@ -8,7 +8,7 @@
  * As notas do apresentador não ficam nos módulos públicos: vêm de `virtual:private-notes` (vite.config.js).
  */
 
-import { MAIN, DEFENSE, SHORT, APPENDIX, SUPPLEMENT, LAB, PARTS, TARGET_MIN as COMPLETE_TARGET_MIN, DEFENSE_TARGET_MIN, SHORT_TARGET_MIN, MAX_MIN as PLAN_MAX_MIN } from '../slides/plan.js';
+import { MAIN, DEFENSE, SHORT, FINAL, PENDING, APPENDIX, SUPPLEMENT, LAB, PARTS, TARGET_MIN as COMPLETE_TARGET_MIN, DEFENSE_TARGET_MIN, SHORT_TARGET_MIN, FINAL_TARGET_MIN, MAX_MIN as PLAN_MAX_MIN } from '../slides/plan.js';
 import { pendingSlide } from '../slides/pending.js';
 // notas privadas do apresentador (private/notes, fora do repositório público); null quando ausentes
 import PRIVATE_NOTES from 'virtual:private-notes';
@@ -51,7 +51,7 @@ import labA from '../lab/lab-a.js';
 import labB from '../lab/lab-b.js';
 import labC from '../lab/lab-c.js';
 import { CONTINGENCY } from '../contingency/route.js';
-import { LAB_ENABLED, VERSION } from './flags.js';
+import { LAB_ENABLED, VERSION, USES_SUPPLEMENT } from './flags.js';
 import d02 from '../defense/d02-intro.js';
 import d03 from '../defense/d03-objetivos.js';
 import d04 from '../defense/d04-exposicoes.js';
@@ -101,6 +101,26 @@ import x24 from '../short/x24-treinamento-anotado.js';
 import x25 from '../short/x25-artefato-detalhado.js';
 import x26 from '../short/x26-potencialidades-detalhadas.js';
 import x28 from '../short/x28-objetivos-evidencias.js';
+
+// versão consolidada (?version=consolidada): um arquivo por slide em src/final/
+import k01 from '../final/k01-capa.js';
+import k02 from '../final/k02-problematizacao.js';
+import k03 from '../final/k03-objetivos.js';
+import k04 from '../final/k04-documentar.js';
+import k05 from '../final/k05-gaussian.js';
+import k06 from '../final/k06-ambientes.js';
+import k07 from '../final/k07-dsr.js';
+import k08 from '../final/k08-exposicao.js';
+import k09 from '../final/k09-aquisicao.js';
+import k10 from '../final/k10-preparacao.js';
+import k11 from '../final/k11-resultados.js';
+import k12 from '../final/k12-treinamentos.js';
+import k13 from '../final/k13-otimizacao.js';
+import k14 from '../final/k14-modelagem.js';
+import k15 from '../final/k15-condicoes.js';
+import k16 from '../final/k16-artefato.js';
+import k17 from '../final/k17-potencialidades.js';
+import k18 from '../final/k18-avaliacao.js';
 
 export { VERSION };
 
@@ -211,6 +231,32 @@ const IMPLEMENTED = {
   x26,
   x27: d16,
   x28,
+  // versão consolidada (?version=consolidada): k01–k18, um módulo por slide (src/final/); P1–P6 são os
+  // conteúdos ainda não definidos, preservados no material suplementar desta versão
+  k01,
+  k02,
+  k03,
+  k04,
+  k05,
+  k06,
+  k07,
+  k08,
+  k09,
+  k10,
+  k11,
+  k12,
+  k13,
+  k14,
+  k15,
+  k16,
+  k17,
+  k18,
+  p1: f09,
+  p2: s16,
+  p3: f16,
+  p4: s22,
+  p5: f17,
+  p6: s24,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,
@@ -235,8 +281,8 @@ function build(plan, track, i, list) {
   return impl ? { ...base, ...impl, status: impl.status || plan.status } : { ...base, ...pendingSlide(base) };
 }
 
-const MAIN_PLAN = VERSION === 'complete' ? MAIN : VERSION === 'defense' ? DEFENSE : SHORT;
-const APPENDIX_PLAN = VERSION === 'short' ? SUPPLEMENT : APPENDIX;
+const MAIN_PLAN = VERSION === 'complete' ? MAIN : VERSION === 'defense' ? DEFENSE : VERSION === 'final' ? FINAL : SHORT;
+const APPENDIX_PLAN = VERSION === 'final' ? [...SUPPLEMENT, ...PENDING] : USES_SUPPLEMENT ? SUPPLEMENT : APPENDIX;
 
 export const TRACKS = {
   main: MAIN_PLAN.map((p, i) => build(p, 'main', i, MAIN_PLAN)),
@@ -265,8 +311,8 @@ export const TRACKS = {
 export const HAS_PRIVATE_NOTES = !!PRIVATE_NOTES;
 
 export const TRACK_LABEL = {
-  main: VERSION === 'complete' ? 'Apresentação completa' : VERSION === 'defense' ? 'Apresentação de 20 min' : 'Apresentação',
-  appendix: VERSION === 'short' ? 'Material suplementar' : 'Apêndice',
+  main: VERSION === 'complete' ? 'Apresentação completa' : VERSION === 'defense' ? 'Apresentação de 20 min' : VERSION === 'final' ? 'Apresentação consolidada' : 'Apresentação',
+  appendix: USES_SUPPLEMENT ? 'Material suplementar' : 'Apêndice',
   lab: 'Laboratório visual',
   contingency: 'Percurso em imagens',
 };
@@ -288,5 +334,5 @@ export function plannedElapsed(index) {
 export const PLANNED_TOTAL = TRACKS.main.reduce((a, s) => a + (s.duration || 0), 0);
 
 /** Meta de duração da versão ativa (15 min; 20 min; completa: 25 min) e limite máximo. */
-export const TARGET_MIN = VERSION === 'complete' ? COMPLETE_TARGET_MIN : VERSION === 'defense' ? DEFENSE_TARGET_MIN : SHORT_TARGET_MIN;
+export const TARGET_MIN = VERSION === 'complete' ? COMPLETE_TARGET_MIN : VERSION === 'defense' ? DEFENSE_TARGET_MIN : VERSION === 'final' ? FINAL_TARGET_MIN : SHORT_TARGET_MIN;
 export const MAX_MIN = PLAN_MAX_MIN;

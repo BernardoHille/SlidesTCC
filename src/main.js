@@ -14,6 +14,7 @@ import './styles/components.css';
 import './styles/slides.css';
 import './styles/defense/index.css';
 import './styles/short/index.css';
+import './styles/final/index.css';
 import './styles/appendix.css';
 import './styles/contingency.css';
 import './styles/lab.css';

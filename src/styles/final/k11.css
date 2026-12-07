@@ -1,0 +1,165 @@
+/* Versão consolidada · k11 (src/final/k11-resultados.js). Classes com prefixo .k11__
+   Base: .s10 estado 1 (versão completa, p. 14) em src/styles/slides.css; indicadores e capturas como em .f08. */
+.k11 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.k11 p,
+.k11 dl,
+.k11 dd {
+  margin: 0;
+}
+.k11__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.k11__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+  white-space: nowrap;
+}
+.k11__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 184px;
+  bottom: 92px;
+}
+.k11__pg {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+/* identificação da execução */
+.k11__run {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.k11__run b {
+  font-weight: 640;
+  color: var(--fg);
+}
+.k11__run .k11__pg {
+  margin-left: auto;
+}
+
+/* duas colunas: nuvem esparsa × nuvem densa */
+.k11__results {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 22px;
+}
+.k11__res {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.k11__res--sparse {
+  width: 890px;
+}
+.k11__res--dense {
+  width: 727px;
+}
+.k11__rk {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.k11__rn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--c-yellow);
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--fg);
+}
+.k11__shot {
+  background: #0b100d;
+  outline: 1px solid rgba(32, 39, 32, 0.25);
+}
+
+/* indicadores (Tabela 1 e Tabela 7) */
+.k11__ind {
+  display: flex;
+  gap: 44px;
+  margin-top: 6px;
+}
+.k11__m {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.k11__mv {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.k11__ml {
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.k11__m--sec {
+  margin-left: auto;
+  padding-left: 32px;
+  border-left: 1px solid var(--line-strong);
+}
+.k11__m--sec .k11__mv {
+  font-size: 34px;
+}
+.k11__caveat {
+  padding-left: 14px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 18px;
+  line-height: 1.36;
+}
+.k11__src {
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--fg-faint);
+}
+
+/* leitura dos indicadores */
+.k11__keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 12px 0 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 19px;
+  line-height: 1.35;
+}
+.k11__keys li {
+  padding-left: 14px;
+  border-left: 3px solid var(--c-yellow);
+}

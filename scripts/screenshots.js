@@ -6,8 +6,9 @@
  *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
  *
  * Saída: exports/screenshots/<largura>/<slide>.png (defesa de 15 minutos, 18 slides e suplementares A01–A28),
- *        exports/screenshots/20min/<largura>/<slide>.png (defesa de 20 minutos, ?version=20min) e
- *        exports/screenshots/completa/<largura>/<slide>[-passoN].png (versão completa, ?version=complete)
+ *        exports/screenshots/20min/<largura>/<slide>.png (defesa de 20 minutos, ?version=20min),
+ *        exports/screenshots/completa/<largura>/<slide>[-passoN].png (versão completa, ?version=complete) e
+ *        exports/screenshots/consolidada/<largura>/<slide>.png (versão consolidada, ?version=consolidada)
  * Slides com passos: captura cada passo (estado inicial → final). Inclui o percurso em imagens
  * (slide-c1…) e o índice do material suplementar (tecla A) aberto a partir do último slide e dentro do A5.
  */
@@ -38,6 +39,7 @@ const VERSIONS = [
   ['', ''],
   ['?version=20min', '20min'],
   ['?version=complete', 'completa'],
+  ['?version=consolidada', 'consolidada'],
 ];
 
 for (const [query, sub] of VERSIONS)

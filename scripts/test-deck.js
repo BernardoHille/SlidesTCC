@@ -6,10 +6,12 @@
  *   node scripts/test-deck.js --target file   apenas file://
  *   node scripts/test-deck.js --target preview
  *   node scripts/test-deck.js --target dev    servidor de desenvolvimento em :5173
+ *   node scripts/test-deck.js --target file --suite consolidada   só o conjunto da versão consolidada
  *
- * Três conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
+ * Quatro conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
  * anteriores), a defesa de 15 minutos (padrão, 18 slides e suplementares A01–A28) e a defesa de
- * 20 minutos (?version=20min, 19 slides; Etapa 6.1).
+ * 20 minutos (?version=20min, 19 slides; Etapa 6.1), além da versão consolidada (?version=consolidada, 18 slides
+ * de src/final/, suplementares A01–A28 e conteúdos a definir P1–P6).
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
  */
@@ -40,6 +42,9 @@ function citedRefs(REFS, texts) {
 
 const args = process.argv.slice(2);
 const ti = args.indexOf('--target');
+// --suite completa|15min|20min|consolidada: só um conjunto (verificação rápida durante o desenvolvimento)
+const si = args.indexOf('--suite');
+const suite = si >= 0 ? args[si + 1] : null;
 const targets = ti >= 0 ? args[ti + 1].split(',') : ['file', 'preview', ...(existsSync(resolve(ROOT, 'dist-standalone', 'defesa-tcc.html')) ? ['standalone'] : [])];
 
 const results = [];
@@ -1135,6 +1140,225 @@ async function runDefense(browser, kind, which = '15min') {
   }
 }
 
+/**
+ * Versão consolidada (?version=consolidada): 18 slides (src/final/, um arquivo por slide), 17 avanços,
+ * um estado por slide; material suplementar A01–A28 e conteúdos a definir P1–P6 fora da sequência.
+ * Os tempos do apresentador vêm do plano (provisórios até o ensaio cronometrado).
+ */
+async function runConsolidated(browser, kind) {
+  const plan = await import(new URL('../src/slides/plan.js', import.meta.url));
+  const F = plan.FINAL;
+  const N = F.length;
+  const NN = String(N).padStart(2, '0');
+  const label = 'versão consolidada';
+  console.log(`\n== Alvo: ${kind} · ${label} ==`);
+  const t = withVersion(await openTarget(kind), 'consolidada');
+  const R = (g, n, ok, d) => record(kind, `${label} · ${g}`, n, ok, d);
+  const external = [];
+  const errs = [];
+  const ctx = await newContext(browser, external);
+  const p = await newPage(ctx, errs);
+  const chromeAt = (i) =>
+    p.evaluate(async (idx) => {
+      window.__deck.go('main', idx, 0);
+      await new Promise((r) => setTimeout(r, 30));
+      return document.querySelector('.stage .slide .chrome')?.textContent.match(/(\d\d) \/ (\d\d)/)?.slice(1).join('/') || '';
+    }, i);
+  const nSup = plan.SUPPLEMENT.length;
+  const nPend = plan.PENDING.length;
+  const NAPX = nSup + nPend;
+  try {
+    R('plano', `${N} slides numerados de 01 a ${NN}, chaves únicas k01–k${NN}`, N === 18 && F.every((s, i) => s.num === String(i + 1).padStart(2, '0') && s.key === `k${s.num}`) && new Set(F.map((s) => s.key)).size === N, F.map((s) => s.key).join(','));
+    R('plano', `conteúdos a definir P1–P${nPend} fora da contagem de tempo`, nPend === 6 && plan.PENDING.every((s, i) => s.key === `p${i + 1}` && s.duration === 0));
+    await load(p, t.url('#slide-01'));
+    const st0 = await state(p);
+    R('navegação', `?version=consolidada abre a ${label} na capa`, st0.track === 'main' && st0.index === 0 && (await p.evaluate(() => window.__deck.state)).track === 'main');
+    const nums = [];
+    for (let i = 1; i < N; i++) nums.push(await chromeAt(i));
+    const wantNums = Array.from({ length: N - 1 }, (_, i) => `${String(i + 2).padStart(2, '0')}/${NN}`);
+    R('navegação', `numeração no cromo de 02 / ${NN} a ${NN} / ${NN}`, nums.join() === wantNums.join(), nums.filter((x, i) => x !== wantNums[i]).join(','));
+    await load(p, t.url('#slide-01'));
+    const seq = [];
+    const totals = [];
+    for (let i = 0; i < N - 1; i++) {
+      totals.push((await state(p)).total);
+      await p.keyboard.press('ArrowRight');
+      await sleep(40);
+      seq.push(await hash(p));
+    }
+    totals.push((await state(p)).total);
+    const expected = Array.from({ length: N - 1 }, (_, i) => `#slide-${String(i + 2).padStart(2, '0')}`);
+    R('navegação', `${N - 1} avanços (→) levam do slide 01 ao ${NN}, um slide por avanço`, seq.join() === expected.join(), seq.slice(-3).join(','));
+    R('navegação', `nenhum estado interno (0 passos nos ${N} slides)`, totals.every((x) => x === 0), totals.join(','));
+    for (const k of ['ArrowRight', 'PageDown', ' ']) await p.keyboard.press(k);
+    await sleep(120);
+    const end = await p.evaluate(() => ({ hash: location.hash, toast: !document.querySelector('.toast')?.hidden && document.querySelector('.toast')?.textContent }));
+    R('navegação', `→, PgDn e Espaço no slide ${NN} não entram no material suplementar`, end.hash === `#slide-${NN}` && !end.toast, JSON.stringify(end));
+    await p.keyboard.press('Home');
+    await sleep(60);
+    const home = await hash(p);
+    await p.keyboard.press('End');
+    await sleep(60);
+    R('navegação', `Home → 01 e End → ${NN}`, home === '#slide-01' && (await hash(p)) === `#slide-${NN}`);
+    await p.keyboard.press('1');
+    await p.keyboard.press('1');
+    await p.keyboard.press('Enter');
+    await sleep(80);
+    R('navegação', 'número + Enter (11) e carga direta por endereço (#slide-15)', (await hash(p)) === '#slide-11' && (await load(p, t.url('#slide-15')), (await state(p)).index === 14));
+    // títulos da visão geral = títulos do plano consolidado, na ordem definida
+    await p.keyboard.press('g');
+    await sleep(150);
+    const ov = await p.evaluate(() => ({ open: !document.querySelector('.overview').hidden, items: [...document.querySelectorAll('.overview__item')].map((e) => e.textContent), cur: document.querySelector('.overview__item.is-current .overview__meta b')?.textContent }));
+    await p.keyboard.press('Escape');
+    const wrong = F.filter((s, i) => !(ov.items[i] || '').includes(s.title)).map((s) => s.num);
+    R('visão geral', `G mostra os ${N} slides na ordem e com os títulos do plano consolidado`, ov.open && ov.items.length === N && ov.cur === '15' && wrong.length === 0, `itens ${ov.items.length}; títulos divergentes: ${wrong.join(',')}`);
+    const prog = await p.evaluate(() => [...document.querySelectorAll('.stage .slide .progress__part')].map((e) => Number(e.style.flexGrow || e.style.flex.split(' ')[0])));
+    const wantProg = [];
+    for (const s of F) {
+      if (!wantProg.length || wantProg[wantProg.length - 1].part !== s.part) wantProg.push({ part: s.part, n: 1 });
+      else wantProg[wantProg.length - 1].n++;
+    }
+    R('visão geral', `barra de progresso por parte (${wantProg.map((x) => `${x.part} ${x.n}`).join(' · ')})`, prog.join() === wantProg.map((x) => x.n).join(), prog.join(','));
+    // layout e texto
+    const overflow = [];
+    const dashes = [];
+    const texts = [];
+    for (let i = 0; i < N; i++) {
+      await p.evaluate((idx) => window.__deck.go('main', idx, 0), i);
+      await sleep(40);
+      const issues = await p.evaluate(stageIssues);
+      if (issues.length) overflow.push(`${i + 1} ${issues.join('; ')}`);
+      const r = await p.evaluate(() => {
+        const root = document.querySelector('.stage .slide');
+        const attrs = [...root.querySelectorAll('[alt],[title],[aria-label],[aria-valuetext]')].flatMap((e) => ['alt', 'title', 'aria-label', 'aria-valuetext'].map((a) => e.getAttribute(a) || ''));
+        return { txt: root.textContent, dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).length };
+      });
+      if (r.dash) dashes.push(i + 1);
+      texts.push(r.txt);
+    }
+    // 06 (= página 8 da versão completa, preservada como está): o recorte da captura usa overflow próprio,
+    // herdado da versão completa; qualquer outro transbordo falha
+    const realOverflow = overflow.filter((x) => !/^6 rolagem interna: [^;]*$/.test(x));
+    R('layout', `${N} slides sem rolagem interna nem transbordo do palco (1920 × 1080)`, realOverflow.length === 0, overflow.join(' | '));
+    R('conteúdo', `${N} slides sem travessão (—) no texto visível nem em alt, title e aria`, dashes.length === 0, dashes.join(','));
+    // material suplementar A01–A28 e conteúdos a definir P1–P6
+    const apxIssues = [];
+    const apxDashes = [];
+    const pending = [];
+    const labels = [];
+    for (let i = 0; i < NAPX; i++) {
+      const total = await p.evaluate((idx) => {
+        window.__deck.go('appendix', idx, 0);
+        return window.__deck.state.total;
+      }, i);
+      for (let st = 0; st <= total; st++) {
+        await p.evaluate(([idx, k]) => window.__deck.go('appendix', idx, k), [i, st]);
+        await sleep(40);
+        const issues = await p.evaluate(stageIssues);
+        if (issues.length) apxIssues.push(`${i + 1}.${st} ${issues.join('; ')}`);
+      }
+      const r = await p.evaluate(() => {
+        const root = document.querySelector('.stage .slide');
+        const attrs = [...root.querySelectorAll('[alt],[title],[aria-label],[aria-valuetext]')].flatMap((e) => ['alt', 'title', 'aria-label', 'aria-valuetext'].map((a) => e.getAttribute(a) || ''));
+        return { dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).length, pending: !!root.querySelector('.pending, .slide--pending, [data-status="pending"]'), hash: location.hash };
+      });
+      if (r.dash) apxDashes.push(i + 1);
+      if (r.pending) pending.push(i + 1);
+      labels.push(r.hash);
+    }
+    R('suplementar', `A01–A28 e P1–P${nPend}: todos os estados sem rolagem interna nem transbordo do palco`, apxIssues.length === 0, apxIssues.slice(0, 4).join(' | '));
+    R('suplementar', `A01–A28 e P1–P${nPend}: sem travessão (—) e sem slide pendente`, apxDashes.length === 0 && pending.length === 0, `travessão: ${apxDashes.join(',')} · pendentes: ${pending.join(',')}`);
+    R('suplementar', `endereços #slide-a01 … #slide-a28 e #slide-p1 … #slide-p${nPend}`, labels[0] === '#slide-a01' && labels[nSup - 1] === '#slide-a28' && labels[nSup] === '#slide-p1' && labels[NAPX - 1] === `#slide-p${nPend}`, `${labels[0]} ${labels[nSup - 1]} ${labels[nSup]} ${labels[NAPX - 1]}`);
+    // referências: as citadas nos 18 slides constam do slide de referências (A28)
+    const REFS = JSON.parse(readFileSync(resolve(ROOT, 'data/references.json'), 'utf8')).references;
+    await p.evaluate((idx) => window.__deck.go('appendix', idx, 0), nSup - 1);
+    await sleep(40);
+    const a1Keys = await p.evaluate(() => [...document.querySelectorAll('.stage .a1 [data-ref]')].map((e) => e.dataset.ref));
+    const cited = citedRefs(REFS, texts);
+    const missing = cited.filter((k) => !a1Keys.includes(k));
+    const extra = a1Keys.filter((k) => !cited.includes(k));
+    R('suplementar', `referências citadas nos slides principais (${cited.length}) constam do slide de referências (A28)`, a1Keys.length > 0 && missing.length === 0, missing.join(', ') || `listadas ${a1Keys.length}; além das citadas: ${extra.join(', ') || 'nenhuma'}`);
+    // índice: A01–A28, faixa P1–P6, percurso e as outras três versões
+    await load(p, t.url('#slide-05'));
+    await p.keyboard.press('a');
+    await sleep(150);
+    const idx = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, pend: document.querySelectorAll('.apxi__pend .apxi__item').length, versions: [...document.querySelectorAll('.apxi__version')].map((e) => e.textContent).join(' | '), hash: location.hash, scroll: (() => { const c = document.querySelector('.apxi__card'); return c ? c.scrollHeight > c.clientHeight + 1 : true; })() }));
+    R('suplementar', `A abre o índice (A01–A28, P1–P${nPend} em faixa própria, percurso e as outras três versões) sem sair do slide 05`, idx.items === NAPX + 4 && idx.pend === nPend && /Versão de 15 min/.test(idx.versions) && /Versão de 20 min/.test(idx.versions) && /Versão completa/.test(idx.versions) && !/consolidada/.test(idx.versions) && idx.hash === '#slide-05' && !idx.scroll, JSON.stringify(idx));
+    // P1 pelo índice (setas) e A05 por número + Enter
+    const p1 = await p.evaluate(() => {
+      const b = document.querySelector('.apxi__pend .apxi__item');
+      b?.focus();
+      return !!b;
+    });
+    await p.keyboard.press('Enter');
+    await sleep(150);
+    R('suplementar', 'P1 (Parâmetros de treinamento, a definir) abre pelo índice', p1 && (await hash(p)) === '#slide-p1' && (await state(p)).track === 'appendix');
+    await p.keyboard.press('a');
+    await sleep(120);
+    await p.keyboard.press('Enter');
+    await sleep(150);
+    R('suplementar', 'A, Enter dentro do material suplementar volta ao slide 05', (await hash(p)) === '#slide-05');
+    await p.keyboard.press('c');
+    await sleep(150);
+    const inRoute = (await state(p)).track;
+    await p.keyboard.press('Escape');
+    await sleep(150);
+    R('percurso', 'C abre o percurso em imagens; Esc volta ao slide de origem', inRoute === 'contingency' && (await hash(p)) === '#slide-05');
+    // troca de versão pelo índice: consolidada → 15 min → (endereço) consolidada
+    await load(p, t.url('#slide-02'));
+    await p.keyboard.press('a');
+    await sleep(120);
+    await p.evaluate(() => [...document.querySelectorAll('.apxi__version')].find((x) => /Versão completa/.test(x.textContent))?.focus());
+    await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
+    await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
+    const toComplete = await p.evaluate(() => ({ search: location.search, hash: location.hash, n: window.__deck.state && document.querySelectorAll('.overview__item').length }));
+    R('versões', 'índice → "Versão completa" abre ?version=complete no slide 01', toComplete.search === '?version=complete' && toComplete.hash === '#slide-01', JSON.stringify(toComplete));
+    // apresentador: tempos do plano consolidado
+    await load(p, t.url('#slide-05'));
+    await p.evaluate(() => localStorage.setItem('tcc-defesa-deck:timer', JSON.stringify({ acc: 600000, startedAt: null })));
+    await load(p, t.url('#slide-05'));
+    const pres = await newPage(ctx, errs);
+    await pres.goto(t.url('?mode=presenter'), { waitUntil: 'load' });
+    let synced = false;
+    try {
+      await pres.waitForFunction(() => document.querySelector('.pv__status')?.classList.contains('is-ok') && /05 ·/.test(document.querySelector('.pv__meta b')?.textContent || ''), null, { timeout: 6000 });
+      synced = true;
+    } catch {
+      synced = false;
+    }
+    const pv = await pres.evaluate(() => document.querySelector('.pv__planned')?.textContent || '');
+    const notesTxt = await pres.evaluate(() => document.querySelector('.pv__notes')?.textContent || '');
+    const clock = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    const start5 = F.slice(0, 4).reduce((a, s) => a + s.duration, 0);
+    const end5 = start5 + F[4].duration;
+    const total = F.reduce((a, s) => a + s.duration, 0);
+    const win = `${clock(start5)} → ${clock(end5)} de ${clock(total)}`;
+    R('apresentador', `conecta à ${label} e mostra o slide 05`, synced);
+    R('apresentador', `previsto acumulado do plano (${win}), restante até 15 min e meta da versão consolidada`, pv.includes(win) && /Restante até 15 min\s*05:00/.test(pv) && pv.includes('versão consolidada'), pv);
+    R('apresentador', 'notas do slide 05 presentes na janela do apresentador', notesTxt.trim().length > 40, notesTxt.slice(0, 60));
+    await pres.keyboard.press('ArrowRight');
+    await sleep(400);
+    R('apresentador', '→ no apresentador avança um slide inteiro (06)', (await hash(p)) === '#slide-06');
+    await pres.keyboard.press('r');
+    await p.evaluate(() => localStorage.removeItem('tcc-defesa-deck:timer'));
+    await pres.close();
+    // impressão: uma página por slide, sem etapas ocultas
+    await p.goto('about:blank');
+    await p.goto(t.url('?print=main'), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 30000 });
+    const pages = await p.evaluate(() => document.querySelectorAll('.print__page').length);
+    const brokenImgs = await p.evaluate(() => [...document.querySelectorAll('.print img')].filter((i) => !i.naturalWidth).length);
+    R('impressão', `?print=main: ${N} páginas (uma por slide), imagens carregadas`, pages === N && brokenImgs === 0, `${pages} páginas, ${brokenImgs} imagens com falha`);
+    R('offline', 'nenhuma requisição externa', external.length === 0, external.slice(0, 5).join(', '));
+    R('console', 'sem erros de console, de página ou de requisição', errs.length === 0, errs.slice(0, 5).join(' | '));
+  } catch (e) {
+    R('execução', 'exceção durante os testes', false, e.stack || e.message);
+  } finally {
+    await ctx.close();
+    await t.close();
+  }
+}
+
 /** Build público (npm run build:public → dist-public): sem notas privadas, gravação local nem caminhos da máquina. */
 function publicBuildChecks() {
   const pubFile = resolve(ROOT, 'dist-public', 'index.html');
@@ -1180,9 +1404,10 @@ publicBuildChecks();
 defensePlanChecks();
 const browser = await launch();
 for (const kind of targets) {
-  await runTarget(browser, kind);
-  await runDefense(browser, kind, '15min');
-  await runDefense(browser, kind, '20min');
+  if (!suite || suite === 'completa') await runTarget(browser, kind);
+  if (!suite || suite === '15min') await runDefense(browser, kind, '15min');
+  if (!suite || suite === '20min') await runDefense(browser, kind, '20min');
+  if (!suite || suite === 'consolidada') await runConsolidated(browser, kind);
 }
 await browser.close();
 

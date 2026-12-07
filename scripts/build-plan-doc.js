@@ -54,12 +54,12 @@ out.push('> Gerado por `node scripts/build-plan-doc.js` a partir de `src/slides/
 out.push('');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-/** Seção de uma versão de um estado por slide (15 min ou 20 min). */
-function condensed(list, { heading, address, target, originLabel }) {
+/** Seção de uma versão de um estado por slide (15 min, 20 min ou consolidada). */
+function condensed(list, { heading, address, target, originLabel, demo = true }) {
   const sum = list.reduce((a, s) => a + s.duration, 0);
   out.push(`## ${heading}`);
   out.push('');
-  out.push(`${address} Meta: **${target} min** (máximo ${plan.MAX_MIN} min). Soma planejada dos ${list.length} slides: **${fmt(sum)}**, incluindo a demonstração de ${fmt(list.at(-1).duration)} no slide ${list.at(-1).num}. Um estado por slide: do 01 ao ${list.at(-1).num} em ${list.length - 1} avanços.`);
+  out.push(`${address} Meta: **${target} min** (máximo ${plan.MAX_MIN} min). Soma planejada dos ${list.length} slides: **${fmt(sum)}**${demo ? `, incluindo a demonstração de ${fmt(list.at(-1).duration)} no slide ${list.at(-1).num}` : ''}. Um estado por slide: do 01 ao ${list.at(-1).num} em ${list.length - 1} avanços.`);
   out.push('');
   out.push(`| Slide | ${originLabel} | Título | Tema | Tempo | Acumulado |`);
   out.push('|---|---|---|---|---|---|');
@@ -96,6 +96,19 @@ out.push('');
 out.push('| Slide | Chave | Reaproveita | Título | Conteúdo |');
 out.push('|---|---|---|---|---|');
 for (const s of plan.SUPPLEMENT) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.alias || 'módulo próprio'} | ${s.title} | ${s.purpose} |`);
+out.push('');
+condensed(plan.FINAL, {
+  heading: 'Versão consolidada (`?version=consolidada`)',
+  address: 'Endereço `?version=consolidada#slide-01`. Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos.',
+  target: plan.FINAL_TARGET_MIN,
+  originLabel: 'Origem (PDF · página)',
+  demo: false,
+});
+out.push('### Conteúdos a definir da versão consolidada (P1–P6; tecla A, fora da sequência principal)');
+out.push('');
+out.push('| Slide | Chave | Reaproveita | Origem | Título | Conteúdo |');
+out.push('|---|---|---|---|---|---|');
+for (const s of plan.PENDING) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.alias} | ${s.from.join(' + ')} | ${s.title} | ${s.purpose} |`);
 out.push('');
 condensed(plan.DEFENSE, {
   heading: 'Versão de defesa de 20 min (`?version=20min`)',
@@ -162,7 +175,7 @@ for (const s of plan.LAB) {
 out.push('');
 
 writeFileSync(resolve(ROOT, 'documentation/presentation-plan.md'), out.join('\n'));
-console.log(`documentation/presentation-plan.md: 15 min ${plan.SHORT.length} + ${plan.SUPPLEMENT.length}; 20 min ${plan.DEFENSE.length}; completa ${plan.MAIN.length} + ${plan.APPENDIX.length}; lab ${plan.LAB.length}`);
+console.log(`documentation/presentation-plan.md: 15 min ${plan.SHORT.length} + ${plan.SUPPLEMENT.length}; consolidada ${plan.FINAL.length} + ${plan.PENDING.length}; 20 min ${plan.DEFENSE.length}; completa ${plan.MAIN.length} + ${plan.APPENDIX.length}; lab ${plan.LAB.length}`);
 if (missing.length) {
   console.error(`Evidências não encontradas: ${missing.join(', ')}`);
   process.exit(1);

@@ -1,0 +1,235 @@
+/* Versão consolidada · slide 05 (src/final/k05-gaussian.js). Classes com prefixo .k05__
+   Cópia de src/styles/short/f05.css (B p. 5); muda só a faixa inferior, que recebe a Figura 13.
+   As ilustrações das etapas (.gs-steps, .illo-*) usam as regras globais de slides.css;
+   aqui só se definem as variáveis de cor que lá ficam no escopo .s05. */
+.k05 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+  --illo-g1: rgba(66, 107, 79, 0.55);
+  --illo-g2: rgba(180, 154, 117, 0.6);
+  --illo-g3: rgba(228, 191, 56, 0.5);
+  --gs-c1: #426b4f;
+  --gs-c1b: #8a6d09;
+}
+.k05__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.k05__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+
+/* faixa de contexto: só os nomes, sem tabela nem ranking */
+.k05__strip {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.k05__strip-k {
+  flex: none;
+}
+.k05__techs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+}
+.k05__tech {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  color: var(--fg-muted);
+}
+.k05__tech + .k05__tech::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: var(--fg-faint);
+}
+/* técnica adotada: só um marcador visual (sublinhado amarelo), sem etiqueta */
+.k05__tech.is-focus {
+  color: var(--fg);
+  font-weight: 620;
+}
+.k05__focus {
+  box-shadow: inset 0 -0.32em 0 rgba(228, 191, 56, 0.55);
+}
+
+/* protagonista: as quatro etapas da Figura 12 */
+.k05__steps {
+  margin-top: 14px;
+}
+.k05__steps .gs-steps {
+  width: 100%;
+  height: auto;
+}
+.k05__names {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2px;
+}
+.k05__names li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 16px 0 0;
+  margin-right: 28px;
+  border-top: 2px solid var(--fg);
+}
+.k05__snum {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 0.95;
+  margin-top: -4px;
+  font-weight: 340;
+  color: var(--c-green);
+}
+.k05__sname {
+  font-size: 27px;
+  line-height: 1.22;
+  font-weight: 560;
+  text-wrap: balance;
+}
+
+/* faixa inferior: uma gaussiana | Figura 13 inteira | legenda da Figura 13, crédito da Figura 12 */
+.k05__foot {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 604px;
+  display: grid;
+  grid-template-columns: 648px auto minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.k05__one {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 648px;
+}
+.k05__gauss {
+  display: block;
+  width: 648px; /* esquema vetorial 600 × 226 ampliado (rótulos ≈ 24 px), como no f05 */
+  height: auto;
+  overflow: visible;
+}
+.k05__gextent {
+  fill: none;
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.5;
+}
+.k05__gaxis {
+  stroke: var(--c-graphite);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.k05__gref {
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.k05__garc {
+  fill: none;
+  stroke: var(--c-yellow-deep);
+  stroke-width: 2.5;
+}
+.k05__gcenter {
+  fill: var(--c-yellow);
+  stroke: var(--c-graphite);
+  stroke-width: 2;
+}
+.k05__glead {
+  stroke: var(--fg-faint);
+  stroke-width: 1.2;
+}
+.k05__glabel {
+  font-family: var(--font-text);
+  font-size: 22px;
+  font-weight: 560;
+  fill: var(--fg);
+}
+.k05__gswatch {
+  stroke: var(--c-graphite);
+  stroke-width: 1;
+}
+.k05__credit {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.k05__credit > p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.k05__f12 {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  outline: 1px solid var(--line-strong);
+}
+.k05__f12 .afig__zoom {
+  width: 28px;
+  height: 28px;
+  right: 3px;
+  bottom: 3px;
+}
+.k05__f12 .afig__zoom svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Figura 13: arquivo inteiro, proporção original (as duas metades preservadas) */
+.k05__f13 {
+  flex: none;
+}
+.k05__f13 .afig__frame {
+  flex: none;
+  background: #0b100d;
+}
+.k05__side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.k05__cap13 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.k05__caption {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.k05__source {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.k05__refs {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+}
+.k05__refs .refs__label {
+  font-size: 15px;
+}
+.k05__nw {
+  white-space: nowrap;
+}

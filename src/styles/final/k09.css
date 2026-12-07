@@ -1,0 +1,235 @@
+/* Versão consolidada · slide 09 (src/final/k09-aquisicao.js). Classes com prefixo .k09__
+   Cópia das regras do slide 09 da versão completa (src/styles/slides.css, .s09, estado 0), sem o trilho de
+   estados; acrescenta a área de destaque dos ajustes manuais (.k09__set). */
+.k09 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.k09 dd {
+  margin: 0;
+}
+.k09__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.k09__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.k09__k {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.k09__k--gap {
+  margin-top: 18px;
+}
+.k09__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 166px; /* sem o trilho de estados, o conteúdo sobe 30 px em relação ao s09 */
+  bottom: 92px;
+}
+.k09__camera {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 340px;
+}
+.k09__fig22 .afig__frame {
+  background: #0b100d;
+}
+.k09__cap,
+.k09__src {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.k09__cap {
+  margin-top: 10px;
+}
+.k09__src {
+  margin-top: 6px;
+}
+.k09__main {
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: 390px;
+  right: 0;
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  column-gap: 48px;
+  align-items: start;
+}
+.k09__passes {
+  display: block;
+  overflow: visible;
+}
+.k09__floor {
+  stroke: var(--fg-muted);
+  stroke-width: 2;
+}
+.k09__tripod line,
+.k09__tripod path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.k09__cam {
+  fill: var(--c-graphite);
+}
+.k09__tripod--2 .k09__cam {
+  fill: var(--c-earth-deep);
+}
+.k09__lens {
+  fill: var(--c-yellow);
+}
+.k09__dim line {
+  stroke: var(--fg-muted);
+  stroke-width: 1.4;
+}
+.k09__dim text,
+.k09__pass {
+  font-family: var(--font-text);
+  font-size: 18px;
+  fill: var(--fg);
+}
+.k09__pass {
+  font-weight: 600;
+  font-size: 17px;
+  fill: var(--fg-muted);
+}
+.k09__note {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.36;
+}
+.k09__fig52 .afig__frame img {
+  height: auto;
+}
+.k09__cover {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.k09__cover .fcrop {
+  background: #fff;
+  outline: 1px solid var(--line);
+}
+.k09__cover-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.38;
+}
+.k09__dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.k09__eq {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 14px;
+}
+.k09__eq p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.k09__big {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 92px;
+  line-height: 0.95;
+}
+.k09__lbl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 22px;
+  font-weight: 560;
+}
+.k09__lbl small {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--fg-muted);
+}
+.k09__x {
+  font-size: 18px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+/* ajustes manuais fixos: os três parâmetros em fonte de exibição, com fio amarelo de destaque */
+.k09__set {
+  margin-top: 16px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--c-yellow);
+}
+.k09__set .k09__k {
+  margin-bottom: 6px;
+}
+.k09__vals {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+}
+.k09__vals div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.k09__vals dd {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.k09__vals dt {
+  font-size: 16px;
+  color: var(--fg-muted);
+}
+
+.k09__s25 {
+  margin-top: 16px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--c-earth);
+}
+.k09__s25 p {
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+.k09__s25 .k09__s25-h {
+  margin-bottom: 4px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--fg);
+}
+/* linha de referências no pé, como no B p. 7 (sob a câmera e a cobertura, fora do canto dos controles) */
+.k09__refs {
+  position: absolute;
+  left: var(--pad-x);
+  top: 964px;
+  font-size: 17px;
+}
+.k09__refs .refs__label {
+  font-size: 15px;
+}

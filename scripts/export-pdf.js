@@ -4,11 +4,14 @@
  *   node scripts/export-pdf.js                 todos os conjuntos abaixo, a partir de dist/ (file://)
  *   node scripts/export-pdf.js preview plan    apenas os conjuntos indicados
  *   node scripts/export-pdf.js --target dev    usa o servidor de desenvolvimento
+ *   node scripts/export-pdf.js --out <pasta>   grava os PDFs em outra pasta (padrão: exports/)
  *
  * Conjuntos (saída em exports/):
  *   apresentacao-defesa-15min                     defesa de 15 minutos (padrão): 18 slides, uma página por slide
  *   apresentacao-defesa-15min-com-suplementares   os 18 slides seguidos do material suplementar A01–A28
  *   apresentacao-defesa-20min                     defesa de 20 minutos (?version=20min): 19 slides
+ *   apresentacao-consolidada                      versão consolidada (?version=consolidada): 18 slides, uma página por slide
+ *   apresentacao-consolidada-com-suplementares    os 18 slides seguidos de A01–A28 e dos conteúdos a definir P1–P6
  *   apresentacao-completa                         versão completa (?version=complete): 24 slides, 37 páginas
  *   apresentacao-suplementares                    apêndice A1–A11 das versões de 20 min e completa (uma página por estado)
  *   planejamento                os 24 principais da versão completa, com marcação de status
@@ -27,6 +30,8 @@ const SETS = {
   'apresentacao-defesa-15min': 'main',
   'apresentacao-defesa-15min-com-suplementares': 'full',
   'apresentacao-defesa-20min': 'main&version=20min',
+  'apresentacao-consolidada': 'main&version=consolidada',
+  'apresentacao-consolidada-com-suplementares': 'full&version=consolidada',
   'apresentacao-completa': 'main&version=complete',
   'apresentacao-suplementares': 'appendix&version=20min',
   planejamento: 'plan&version=complete',
@@ -37,10 +42,12 @@ const SETS = {
 const args = process.argv.slice(2);
 const ti = args.indexOf('--target');
 const target = ti >= 0 ? args[ti + 1] : 'file';
-const wanted = args.filter((a, i) => !a.startsWith('--') && !(ti >= 0 && i === ti + 1));
+const oi = args.indexOf('--out');
+const wanted = args.filter((a, i) => !a.startsWith('--') && !(ti >= 0 && i === ti + 1) && !(oi >= 0 && i === oi + 1));
 const names = wanted.length ? wanted.map((w) => Object.keys(SETS).find((k) => k === w || SETS[k] === w) || w) : Object.keys(SETS);
 
-const outDir = resolve(ROOT, 'exports');
+// --out <pasta>: grava em outra pasta (p. ex., para comparar com os PDFs já exportados sem sobrescrevê-los)
+const outDir = oi >= 0 ? resolve(args[oi + 1]) : resolve(ROOT, 'exports');
 mkdirSync(outDir, { recursive: true });
 
 const t = await openTarget(target);

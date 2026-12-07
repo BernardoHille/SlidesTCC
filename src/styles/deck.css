@@ -524,3 +524,16 @@ kbd {
 .apxi--wide .apxi__head {
   margin-bottom: 18px;
 }
+/* versão consolidada: conteúdos a definir (P1–P6) abaixo das colunas do material suplementar */
+.apxi__pend {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(232, 229, 220, 0.18);
+}
+.apxi__pk {
+  margin: 0 0 6px 12px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d9b44a;
+}

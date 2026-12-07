@@ -1,0 +1,247 @@
+/* Versão consolidada · slide 13 (src/final/k13-otimizacao.js). Cópia de short/f11.css com prefixo .k13__,
+   mais as regras de título, rótulo e fonte de .s12__ (slides.css) e o fluxo do carregamento progressivo. */
+.k13__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.k13__k {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.k13__src {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.k13 dd {
+  margin: 0;
+}
+
+.k13 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.k13 p {
+  margin: 0;
+}
+.k13__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 184px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+}
+.k13__pg {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--fg-faint);
+}
+
+/* ---------- faixa superior: armazenamento (Tabela 3) e quatro recursos ---------- */
+.k13__top {
+  display: grid;
+  grid-template-columns: 900px 1fr;
+  column-gap: 96px;
+}
+
+/* barras em escala, linha de base comum (zero à esquerda) */
+.k13__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.k13__bn {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.k13__bline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+.k13__bar {
+  display: block;
+  flex: none;
+  height: 36px;
+  background: var(--c-earth);
+}
+.is-sog .k13__bar {
+  background: var(--c-green);
+}
+.k13__bv {
+  font-size: 34px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.k13__red {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+.k13__redv {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-weight: 380;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.k13__redt {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.k13__redn {
+  margin-top: 2px !important;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+
+/* quatro recursos: glosas de uma linha */
+.k13__clist {
+  margin: 14px 0 0;
+}
+.k13__clist div {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.k13__clist div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.k13__clist dt {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.k13__clist dd {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--fg-muted);
+}
+.k13__caveat {
+  margin-top: 20px !important;
+  padding-left: 14px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- níveis de detalhe: Figura 65 (recortes reais, 0,9×) ---------- */
+.k13__lods {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.k13__lrow {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* larguras e alturas definidas no módulo (recorte × escala) */
+.k13__limg {
+  cursor: zoom-in;
+  background: #0b100d;
+}
+.k13__limg img {
+  display: block;
+}
+.k13__lcap {
+  margin-top: 8px;
+}
+.k13__lname {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+  font-size: 24px;
+  line-height: 32px;
+}
+.k13__lname b {
+  font-weight: 600;
+}
+.k13__lpct {
+  font-weight: 600;
+  color: var(--c-earth-deep);
+}
+.k13__lbar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--line);
+}
+.k13__lbar i {
+  display: block;
+  height: 100%;
+  background: var(--c-green);
+}
+.k13__source {
+  margin-top: 12px !important;
+}
+.k13__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.k13__refs {
+  font-size: 17px;
+}
+.k13__refs .refs__label {
+  font-size: 15px;
+}
+.k13__apx {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+
+/* carregamento progressivo simplificado (Figura 40): índice → LOD 3 → blocos conforme a vista */
+.k13__flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--fg);
+}
+.k13__fnode {
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.k13__fnode.is-first {
+  border-color: var(--c-green);
+  box-shadow: inset 3px 0 0 var(--c-green);
+  font-weight: 600;
+}
+.k13__farrow {
+  color: var(--fg-faint);
+}

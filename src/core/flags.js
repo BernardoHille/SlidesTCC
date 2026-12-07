@@ -13,15 +13,21 @@ export const LAB_ENABLED = import.meta.env.DEV || params.has('lab');
  * Versão da apresentação principal.
  *   (padrão)             defesa de 15 minutos: 18 slides, um estado por slide (src/short/), material
  *                        suplementar próprio A01–A28 (biblioteca de evidências para a arguição)
+ *   ?version=consolidada versão consolidada (seleção dos melhores slides das três versões): 18 slides,
+ *                        um arquivo por slide em src/final/ (kNN), um estado por slide; material
+ *                        suplementar A01–A28 e conteúdos a definir P1–P6
  *   ?version=20min       defesa de 20 minutos (Etapa 6.1): 19 slides (src/defense/), apêndice A1–A11
  *   ?version=complete    versão completa da Etapa 6: 24 slides e 37 telas (src/slides/), apêndice A1–A11
  * O percurso em imagens é o mesmo nas três versões.
  */
 const V = params.get('version');
-export const VERSION = V === 'complete' ? 'complete' : V === '20min' ? 'defense' : 'short';
+export const VERSION = V === 'complete' ? 'complete' : V === '20min' ? 'defense' : V === 'consolidada' ? 'final' : 'short';
+
+/** Versões com o material suplementar A01–A28 (SUPPLEMENT) em vez do apêndice A1–A11. */
+export const USES_SUPPLEMENT = VERSION === 'short' || VERSION === 'final';
 
 /** Parâmetro de endereço de cada versão (a de 15 minutos é o padrão, sem parâmetro). */
-const VERSION_PARAM = { complete: 'complete', defense: '20min', short: null };
+const VERSION_PARAM = { complete: 'complete', defense: '20min', short: null, final: 'consolidada' };
 
 /** Endereço de outra versão, preservando os demais parâmetros (p. ex., ?lab). */
 export function versionHref(target, hash = '#slide-01') {
