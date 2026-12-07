@@ -1,12 +1,14 @@
 /**
  * Registro dos slides: combina o plano (plan.js) com os módulos implementados.
- * Trilha principal conforme a versão (flags.js): defesa de 19 slides (padrão, src/defense/) ou
- * versão completa de 24 slides (?version=complete, src/slides/).
+ * Trilha principal conforme a versão (flags.js): defesa de 15 minutos (padrão, src/short/ e módulos
+ * reaproveitados), defesa de 20 minutos (?version=20min, src/defense/) ou versão completa de 24 slides
+ * (?version=complete, src/slides/). O material suplementar também depende da versão: A01–A23
+ * (SUPPLEMENT) na de 15 minutos; A1–A11 (APPENDIX) nas outras duas.
  * Slides sem módulo próprio usam o modelo "pendente", que exibe apenas o planejamento.
  * As notas do apresentador não ficam nos módulos públicos: vêm de `virtual:private-notes` (vite.config.js).
  */
 
-import { MAIN, DEFENSE, APPENDIX, LAB, PARTS, TARGET_MIN as COMPLETE_TARGET_MIN, DEFENSE_TARGET_MIN, MAX_MIN as PLAN_MAX_MIN } from '../slides/plan.js';
+import { MAIN, DEFENSE, SHORT, APPENDIX, SUPPLEMENT, LAB, PARTS, TARGET_MIN as COMPLETE_TARGET_MIN, DEFENSE_TARGET_MIN, SHORT_TARGET_MIN, MAX_MIN as PLAN_MAX_MIN } from '../slides/plan.js';
 import { pendingSlide } from '../slides/pending.js';
 // notas privadas do apresentador (private/notes, fora do repositório público); null quando ausentes
 import PRIVATE_NOTES from 'virtual:private-notes';
@@ -67,6 +69,26 @@ import d15 from '../defense/d15-potencialidades.js';
 import d16 from '../defense/d16-acessibilidade.js';
 import d17 from '../defense/d17-generalizacao.js';
 import d18 from '../defense/d18-conclusao.js';
+import f04 from '../short/f04-documentacao.js';
+import f07 from '../short/f07-aquisicao.js';
+import f08 from '../short/f08-preparacao.js';
+import f09 from '../short/f09-treinamento.js';
+import f10 from '../short/f10-comparacao.js';
+import f13 from '../short/f13-artefato.js';
+import f15 from '../short/f15-potencialidades.js';
+import f18 from '../short/f18-conclusao.js';
+import x03 from '../short/x03-preparacao-completa.js';
+import x04 from '../short/x04-mascaras.js';
+import x05 from '../short/x05-alinhamento.js';
+import x06 from '../short/x06-densa-mapas.js';
+import x07 from '../short/x07-treinamento-completo.js';
+import x09 from '../short/x09-evolucao.js';
+import x11 from '../short/x11-supersplat.js';
+import x14 from '../short/x14-arquitetura.js';
+import x15 from '../short/x15-colisao-navegacao.js';
+import x16 from '../short/x16-qualidade-grafica.js';
+import x17 from '../short/x17-modelagem-exemplos.js';
+import x19 from '../short/x19-inspecao.js';
 
 export { VERSION };
 
@@ -126,6 +148,50 @@ const IMPLEMENTED = {
   d17,
   d18,
   d19: s24,
+  // versão de 15 minutos: módulos novos (src/short/) e reaproveitados da versão de 20 minutos
+  f01: cover,
+  f02: d02,
+  f03: d03,
+  f04,
+  f05: d05,
+  f06: d07,
+  f07,
+  f08,
+  f09,
+  f10,
+  f11: d11,
+  f12: d12,
+  f13,
+  f14: d14,
+  f15,
+  f16: d16,
+  f17: d17,
+  f18,
+  f19: s24,
+  // material suplementar da versão de 15 minutos (A01–A23)
+  x01: d06,
+  x02: a02,
+  x03,
+  x04,
+  x05,
+  x06,
+  x07,
+  x08: a04,
+  x09,
+  x10: a05,
+  x11,
+  x12: a06,
+  x13: a07,
+  x14,
+  x15,
+  x16,
+  x17,
+  x18: a08,
+  x19,
+  x20: a09,
+  x21: a10,
+  x22: a11,
+  x23: a01,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,
@@ -133,7 +199,7 @@ const IMPLEMENTED = {
 
 function build(plan, track, i, list) {
   const impl = IMPLEMENTED[plan.key];
-  const num = plan.num || plan.key; // defesa: chave d08 → número exibido e endereço 08
+  const num = plan.num || plan.key; // defesa: chave d08 → número exibido e endereço 08; suplementar x05 → a05
   const base = {
     ...plan,
     track,
@@ -142,18 +208,20 @@ function build(plan, track, i, list) {
     partTitle: PARTS[plan.part],
     id: track === 'lab' ? plan.key : `slide-${num}`,
     hash: track === 'lab' ? `#${plan.key}` : `#slide-${num}`,
-    label: track === 'main' ? num : track === 'appendix' ? plan.key.toUpperCase() : plan.key.replace('lab-', '').toUpperCase(),
+    label: track === 'main' ? num : track === 'appendix' ? num.toUpperCase() : plan.key.replace('lab-', '').toUpperCase(),
     chrome: true,
-    notes: PRIVATE_NOTES ? PRIVATE_NOTES[plan.key] || '' : null,
+    // notas próprias da chave ou, em módulo reaproveitado, as do original (alias)
+    notes: PRIVATE_NOTES ? PRIVATE_NOTES[plan.key] || (plan.alias && PRIVATE_NOTES[plan.alias]) || '' : null,
   };
   return impl ? { ...base, ...impl, status: impl.status || plan.status } : { ...base, ...pendingSlide(base) };
 }
 
-const MAIN_PLAN = VERSION === 'complete' ? MAIN : DEFENSE;
+const MAIN_PLAN = VERSION === 'complete' ? MAIN : VERSION === 'defense' ? DEFENSE : SHORT;
+const APPENDIX_PLAN = VERSION === 'short' ? SUPPLEMENT : APPENDIX;
 
 export const TRACKS = {
   main: MAIN_PLAN.map((p, i) => build(p, 'main', i, MAIN_PLAN)),
-  appendix: APPENDIX.map((p, i) => build(p, 'appendix', i, APPENDIX)),
+  appendix: APPENDIX_PLAN.map((p, i) => build(p, 'appendix', i, APPENDIX_PLAN)),
   lab: LAB.map((p, i) => build(p, 'lab', i, LAB)),
   // percurso em imagens (contingência da demonstração): fora da navegação principal, tecla C
   contingency: CONTINGENCY.map((m, i, list) => ({
@@ -177,7 +245,12 @@ export const TRACKS = {
 
 export const HAS_PRIVATE_NOTES = !!PRIVATE_NOTES;
 
-export const TRACK_LABEL = { main: VERSION === 'complete' ? 'Apresentação completa' : 'Apresentação', appendix: 'Apêndice', lab: 'Laboratório visual', contingency: 'Percurso em imagens' };
+export const TRACK_LABEL = {
+  main: VERSION === 'complete' ? 'Apresentação completa' : VERSION === 'defense' ? 'Apresentação de 20 min' : 'Apresentação',
+  appendix: VERSION === 'short' ? 'Material suplementar' : 'Apêndice',
+  lab: 'Laboratório visual',
+  contingency: 'Percurso em imagens',
+};
 
 export function findByHash(hash) {
   const h = (hash || '').toLowerCase();
@@ -195,6 +268,6 @@ export function plannedElapsed(index) {
 }
 export const PLANNED_TOTAL = TRACKS.main.reduce((a, s) => a + (s.duration || 0), 0);
 
-/** Meta de duração da versão ativa (defesa: 20 min; completa: 25 min) e limite máximo. */
-export const TARGET_MIN = VERSION === 'complete' ? COMPLETE_TARGET_MIN : DEFENSE_TARGET_MIN;
+/** Meta de duração da versão ativa (15 min; 20 min; completa: 25 min) e limite máximo. */
+export const TARGET_MIN = VERSION === 'complete' ? COMPLETE_TARGET_MIN : VERSION === 'defense' ? DEFENSE_TARGET_MIN : SHORT_TARGET_MIN;
 export const MAX_MIN = PLAN_MAX_MIN;

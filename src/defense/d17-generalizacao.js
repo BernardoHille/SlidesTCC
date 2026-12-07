@@ -9,6 +9,8 @@
  * O problema geral (p. 154), os níveis de rigor, as condições de adaptação e os sete contextos detalhados permanecem
  * na versão completa (slide 21) e nas notas.
  */
+import { apxLabel } from '../core/apx.js';
+import { VERSION } from '../core/flags.js';
 import { h } from '../core/dom.js';
 import { figure, frame, rd } from '../core/data.js';
 import { refsLine } from '../components/refs.js';
@@ -90,7 +92,7 @@ export default {
       { class: 'd17__caveat' },
       h('span', { class: 'd17__rk' }, 'Derivadas do caso'),
       h('span', {}, `${D('diretrizes-testar').value.replace(/\.$/, '')}: adaptar e avaliar em cada contexto (p. ${pg(D('diretrizes-testar'))}).`),
-      h('span', { class: 'd17__a10' }, 'Evidência e aplicação de cada diretriz: apêndice A10'),
+      h('span', { class: 'd17__a10' }, `Evidência e aplicação de cada diretriz: ${VERSION === 'short' ? 'material suplementar' : 'apêndice'} ${apxLabel('a10')}`),
     );
 
     return h(

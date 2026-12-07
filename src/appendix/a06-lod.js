@@ -13,6 +13,7 @@
  *       não são a mesma coisa (p. 66); perfis manuais e ensaio do controlador (p. 137).
  * FPS e tempos aparecem só com as condições em que foram registrados.
  */
+import { apxLabel } from '../core/apx.js';
 import { h } from '../core/dom.js';
 import { crop, figure, figureCaption, rd, sourceLine, table } from '../core/data.js';
 import { apxHead, apxState, apxSource } from '../components/appendix.js';
@@ -107,7 +108,7 @@ function equivalent() {
       'div',
       { class: 'a6__band' },
       h('section', {}, h('p', { class: 'apx__k' }, `Observado nos quatro níveis (p. ${pg(R('lod-evidentes'))}–${pg(R('lod-complementares'))})`), h('ul', { class: 'a6__ul' }, h('li', {}, R('lod-evidentes').value), h('li', {}, R('lod-substituicao').value), h('li', {}, R('lod-complementares').value))),
-      h('p', { class: 'apx__note' }, h('b', {}, 'Redução uniforme. '), `${R('uniforme-justificou').value.replace(/\.$/, '')} (p. ${pg(R('uniforme-justificou'))}). Os valores de PSNR por vista e estratégia estão em A7 (Tabela 5).`),
+      h('p', { class: 'apx__note' }, h('b', {}, 'Redução uniforme. '), `${R('uniforme-justificou').value.replace(/\.$/, '')} (p. ${pg(R('uniforme-justificou'))}). Os valores de PSNR por vista e estratégia estão em ${apxLabel('a7')} (Tabela 5).`),
     ),
   );
 }

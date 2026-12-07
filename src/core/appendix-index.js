@@ -1,19 +1,27 @@
 /**
- * Índice do material suplementar (tecla A). Sobreposição com A1–A11, seleção direta e retorno.
+ * Índice do material suplementar (tecla A). Sobreposição com o material suplementar da versão ativa
+ * (A01–A23 na de 15 minutos, em três colunas; A1–A11 nas de 20 minutos e completa), seleção direta e retorno.
  *
- *   ↑ ↓ (← → trocam de coluna) · número + Enter (1–11) · Enter abre · Esc ou A fecha sem navegar
+ *   ↑ ↓ (← → trocam de coluna) · número + Enter · Enter abre · Esc ou A fecha sem navegar
  *
  * Aberto a partir da apresentação principal, lista A1–A11 e o percurso em imagens; o foco começa no
  * último item suplementar visitado e Esc mantém o slide atual. Aberto dentro do material suplementar
  * (ou do percurso), inclui "Voltar ao slide NN" (slide de onde se saiu; o último slide, a demonstração,
  * quando a página foi aberta direto num endereço do apêndice) e o foco começa nele: A, Enter volta.
- * O rodapé dá acesso à outra versão da apresentação (defesa de 19 slides ↔ completa de 24).
+ * O rodapé dá acesso às outras versões da apresentação (15 min, 20 min e completa).
  */
 import { h } from './dom.js';
 import { TRACKS } from './registry.js';
 import { VERSION } from './flags.js';
 
-const COL = 6; // A1–A6 na primeira coluna, A7–A11 na segunda
+// itens por coluna: A1–A6 | A7–A11 (duas colunas) ou A01–A08 | A09–A16 | A17–A23 (três colunas)
+const NCOLS = () => (TRACKS.appendix.length > 12 ? 3 : 2);
+const COL = () => Math.ceil(TRACKS.appendix.length / NCOLS());
+const VERSIONS = [
+  { target: 'short', text: 'Versão de 15 min', sub: '19 slides' },
+  { target: 'defense', text: 'Versão de 20 min', sub: '19 slides' },
+  { target: 'complete', text: 'Versão completa', sub: '24 slides' },
+];
 
 export function createAppendixIndex({ onSelect }) {
   const el = h('div', { class: 'overlay apxi', hidden: true, role: 'dialog', 'aria-label': 'Material suplementar' });
@@ -49,20 +57,24 @@ export function createAppendixIndex({ onSelect }) {
     } else foot.append(h('p', { class: 'apxi__stay' }, `Esc fecha e mantém o slide ${originSlide.label}`));
     const route = item({ type: 'route' }, `apxi__route ${o.track === 'contingency' ? 'is-current' : ''}`, h('span', {}, 'Percurso em imagens'));
     foot.append(route);
-    // acesso à outra versão da apresentação (recarrega a página no slide 01 da outra versão)
-    const other = VERSION === 'complete' ? { target: 'defense', text: 'Versão de defesa', sub: '19 slides' } : { target: 'complete', text: 'Versão completa', sub: '24 slides' };
-    foot.append(item({ type: 'version', target: other.target }, 'apxi__route apxi__version', h('span', {}, other.text), h('span', { class: 'apxi__sub' }, other.sub)));
+    // acesso às outras versões da apresentação (recarrega a página no slide 01 da versão escolhida)
+    for (const other of VERSIONS.filter((v) => v.target !== VERSION)) {
+      foot.append(item({ type: 'version', target: other.target }, 'apxi__route apxi__version', h('span', {}, other.text), h('span', { class: 'apxi__sub' }, other.sub)));
+    }
+    const col = COL();
+    const cols = Array.from({ length: NCOLS() }, (_, c) => h('div', { class: 'apxi__col' }, list.slice(c * col, (c + 1) * col)));
 
     el.replaceChildren(
       h(
         'div',
         { class: 'apxi__card' },
         h('div', { class: 'apxi__head' }, h('p', { class: 'apxi__k' }, 'Material suplementar'), h('p', { class: 'apxi__hint' }, '↑ ↓ · número + Enter · Esc fecha')),
-        h('div', { class: 'apxi__cols' }, h('div', { class: 'apxi__col' }, list.slice(0, COL)), h('div', { class: 'apxi__col' }, list.slice(COL))),
+        h('div', { class: `apxi__cols apxi__cols--${NCOLS()}` }, ...cols),
         foot,
         h('p', { class: 'apxi__digits t-num', hidden: true }),
       ),
     );
+    el.classList.toggle('apxi--wide', NCOLS() > 2);
     el.hidden = false;
     const start = inside ? back : list[Math.max(0, Math.min(o.last || 0, list.length - 1))];
     start.focus({ preventScroll: true });
@@ -83,7 +95,7 @@ export function createAppendixIndex({ onSelect }) {
   function showDigits() {
     const d = el.querySelector('.apxi__digits');
     if (!d) return;
-    d.textContent = digits ? `A${digits}  ↵` : '';
+    d.textContent = digits ? `A${NCOLS() > 2 ? digits.padStart(2, '0') : digits}  ↵` : '';
     d.hidden = !digits;
   }
 
@@ -99,7 +111,7 @@ export function createAppendixIndex({ onSelect }) {
     }
     if (k === 'ArrowRight' || k === 'ArrowLeft') {
       e.preventDefault();
-      if (cur >= 0 && cur < nApx) focusAt(Math.min(nApx - 1, Math.max(0, cur + (k === 'ArrowRight' ? COL : -COL))));
+      if (cur >= 0 && cur < nApx) focusAt(Math.min(nApx - 1, Math.max(0, cur + (k === 'ArrowRight' ? COL() : -COL()))));
       return true;
     }
     if (/^[0-9]$/.test(k)) {

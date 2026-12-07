@@ -4,6 +4,7 @@
  * Comparadores aparecem lado a lado.
  *
  *   main      slides principais prontos (exclui pendentes)
+ *   full      principais seguidos do material suplementar (PDF completo da versão)
  *   plan      todos os principais, inclusive pendentes (PDF de planejamento)
  *   appendix  apêndice (exclui pendentes, salvo &all=1)
  *   lab       protótipos do laboratório visual
@@ -20,6 +21,8 @@ export function selection(kind, all = false) {
       return TRACKS.main;
     case 'appendix':
       return TRACKS.appendix.filter(ready);
+    case 'full':
+      return [...TRACKS.main.filter(ready), ...TRACKS.appendix.filter(ready)];
     case 'lab':
       return TRACKS.lab;
     case 'preview':

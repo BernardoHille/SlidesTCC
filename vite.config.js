@@ -17,7 +17,7 @@ import { resolve, sep } from 'node:path';
  * Os painéis embutidos (figures/panels) são apenas metadados de extração e não são incorporados.
  */
 const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml' };
-const ASSET_RE = /assets\/(?:figures\/(?:crops|optimized|original)|logos|generated|roteiro|qr)\/[A-Za-z0-9_\-./]+?\.(png|jpe?g|webp|svg)/g;
+const ASSET_RE = /assets\/(?:figures\/(?:crops|optimized|original|screens)|logos|generated|roteiro|qr)\/[A-Za-z0-9_\-./]+?\.(png|jpe?g|webp|svg)/g;
 
 /** Registra (uma vez) cada imagem citada; o código mantém os caminhos originais. */
 function collectAssets(code, stats) {

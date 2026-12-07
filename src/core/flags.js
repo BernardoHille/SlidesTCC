@@ -11,17 +11,24 @@ export const LAB_ENABLED = import.meta.env.DEV || params.has('lab');
 
 /**
  * Versão da apresentação principal.
- *   (padrão)             defesa de 20 minutos: 19 slides, um estado por slide (src/defense/)
- *   ?version=complete    versão completa da Etapa 6: 24 slides e 37 telas (src/slides/)
- * O apêndice (A1–A11) e o percurso em imagens são os mesmos nas duas versões.
+ *   (padrão)             defesa de 15 minutos: 19 slides, um estado por slide (src/short/), material
+ *                        suplementar próprio A01–A23 (biblioteca de evidências para a arguição)
+ *   ?version=20min       defesa de 20 minutos (Etapa 6.1): 19 slides (src/defense/), apêndice A1–A11
+ *   ?version=complete    versão completa da Etapa 6: 24 slides e 37 telas (src/slides/), apêndice A1–A11
+ * O percurso em imagens é o mesmo nas três versões.
  */
-export const VERSION = params.get('version') === 'complete' ? 'complete' : 'defense';
+const V = params.get('version');
+export const VERSION = V === 'complete' ? 'complete' : V === '20min' ? 'defense' : 'short';
 
-/** Endereço da outra versão, preservando os demais parâmetros (p. ex., ?lab). */
+/** Parâmetro de endereço de cada versão (a de 15 minutos é o padrão, sem parâmetro). */
+const VERSION_PARAM = { complete: 'complete', defense: '20min', short: null };
+
+/** Endereço de outra versão, preservando os demais parâmetros (p. ex., ?lab). */
 export function versionHref(target, hash = '#slide-01') {
   const url = new URL(location.href);
   url.searchParams.delete('mode');
-  if (target === 'complete') url.searchParams.set('version', 'complete');
+  const v = VERSION_PARAM[target];
+  if (v) url.searchParams.set('version', v);
   else url.searchParams.delete('version');
   url.hash = hash;
   return url.toString();

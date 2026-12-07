@@ -66,7 +66,8 @@ export const AXES = [
       ...(VERSION === 'complete'
         ? [['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd', 'innoareasd']]]
         : [['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd']], ['Slide 05 da versão completa · Figura 13', ['innoareasd']]]),
-      ['Slide 06 · ambientes digitais interativos', ['playcanvas2024', 'nmnhsd', 'topshammuseumsd']],
+      // versão de 15 minutos: os exemplos externos (antigo slide 06) passam ao suplementar A01
+      [VERSION === 'short' ? 'Suplementar A01 · exemplos de ambientes interativos' : 'Slide 06 · ambientes digitais interativos', ['playcanvas2024', 'nmnhsd', 'topshammuseumsd']],
     ],
   },
 ];
