@@ -11,25 +11,28 @@ Apresentação própria em HTML/CSS/JS (Vite), palco 16:9 de 1920 × 1080 escala
 tela, totalmente offline (fontes, imagens e código locais; nenhuma CDN ou serviço externo). Só a
 demonstração usa a internet, em janela separada.
 
-> **Estado: versão consolidada.** A versão padrão é a consolidada: 18 slides selecionados das três
-> versões anteriores, um estado por slide, 12 min 50 s planejados provisoriamente, com o material
-> suplementar A01–A28 e os conteúdos ainda a definir P1–P6 (tecla A). A defesa de 15 minutos
+> **Estado: apresentação definitiva de defesa.** A versão padrão é a definitiva: 14 slides, um estado
+> por slide, 12 min 45 s planejados (9 min 45 s de exposição + 3 min de demonstração), com o material
+> suplementar A01–A50 (tecla A), que guarda os slides completos da versão consolidada. Os tempos são
+> metas para um novo ensaio cronometrado, não durações validadas. A versão consolidada (18 slides)
+> passou a `?version=consolidada`, sem alterações. A defesa de 15 minutos
 > (revisão de síntese, 18 slides) passou a `?version=15min`; a revisão anterior dela, de 19 slides,
 > está na tag `v3.0-defesa-15min-19slides`. A defesa de 20 minutos continua em `?version=20min` (tag
 > `v2.0-defesa-20min`) e a versão completa de 24 slides em `?version=complete` (tag
-> `v1.0-apresentacao-completa`). Roteiro oral e ensaio cronometrado da versão consolidada: pendentes.
+> `v1.0-apresentacao-completa`). Ensaio cronometrado da apresentação definitiva: pendente.
 
 ## Versões da apresentação
 
 | Versão | Endereço | Slides | Tempo planejado |
 |---|---|---|---|
-| **Consolidada (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> (também `?version=consolidada`) | 18, um estado cada; suplementares A01–A28 e conteúdos a definir P1–P6 | 12 min 50 s provisórios (meta 15 min), máximo 30 min |
+| **Definitiva (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> (também `?version=definitiva`) | 14, um estado cada; suplementares A01–A50 | 12 min 45 s (meta para ensaio; limite 15 min) |
+| Consolidada | `dist/index.html?version=consolidada#slide-01` · <https://slides-tcc-nine.vercel.app/?version=consolidada> | 18, um estado cada; suplementares A01–A28 e conteúdos a definir P1–P6 | 12 min 50 s provisórios (meta 15 min), máximo 30 min |
 | Defesa de 15 min | `dist/index.html?version=15min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=15min> | 18, um estado cada; suplementares A01–A28 | 12 min 30 s (meta 15 min), máximo 30 min |
 | Defesa de 20 min | `dist/index.html?version=20min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=20min> | 19, um estado cada; apêndice A1–A11 | 20 min (meta), máximo 30 min |
 | Completa | `dist/index.html?version=complete#slide-01` · <https://slides-tcc-nine.vercel.app/?version=complete> | 24, com estados internos; apêndice A1–A11 | 25 min (meta), máximo 30 min |
 
 A troca também pode ser feita pelo índice do material suplementar (tecla **A** → o rodapé mostra as
-outras três versões), que recarrega a página no slide 01 da versão escolhida. Na revisão de síntese
+outras quatro versões), que recarrega a página no slide 01 da versão escolhida. Na revisão de síntese
 da versão de 15 min, os slides 02 a 17 são módulos próprios em `src/short/`, com menos texto
 expositivo e imagens maiores; a capa e a demonstração reaproveitam módulos existentes. O que saiu dos
 slides principais (configurações completas, capturas inteiras, tempos, contagens detalhadas, listas
@@ -48,7 +51,52 @@ tecnológicas) passou a A24. Nada foi removido das versões de 20 min e completa
 O tempo planejado é uma estimativa; só fica validado depois de um ensaio oral cronometrado. Comparação
 lado a lado, slide a slide, em `exports/comparacao-sintese/` (local).
 
-### Versão consolidada (padrão)
+### Apresentação definitiva de defesa (padrão)
+
+Revisão de objetividade, síntese visual e controle de tempo feita a partir da versão consolidada, sem
+alterá-la. São 14 slides, cada um num arquivo próprio em `src/definitive/` (gNN), com estilos em
+`src/styles/definitive/gNN.css`: mudar um slide da definitiva não muda nenhum slide das outras
+versões. A capa, a pergunta com os objetivos e a demonstração reaproveitam módulos existentes; os
+demais foram recompostos com menos texto e imagens maiores, na mesma linguagem visual.
+
+| Slide | Título | Origem na consolidada | Tempo máximo | Acumulado |
+|---|---|---|---|---|
+| 01 | Capa | 01 | 10 s | 0:10 |
+| 02 | Problematização | 02 e a ideia do 04 | 30 s | 0:40 |
+| 03 | Pergunta de pesquisa e objetivos | 03 | 30 s | 1:10 |
+| 04 | Digitalização 3D e Gaussian Splatting | 05 | 45 s | 1:55 |
+| 05 | Design Science Research | 07 | 35 s | **2:30** |
+| 06 | Exposição Didática de Solos e aquisição | 08 e 09 | 45 s | 3:15 |
+| 07 | Preparação dos dados no Spirula Studio | 10 e 11 | 60 s | 4:15 |
+| 08 | Reconstrução por Gaussian Splatting | 12 | 65 s | **5:20** |
+| 09 | Otimização para o navegador | 13 | 50 s | 6:10 |
+| 10 | Modelagem complementar | 14 | 50 s | 7:00 |
+| 11 | O artefato desenvolvido | 16 | 45 s | **7:45** |
+| 12 | Avaliação do artefato | 18 | 60 s | 8:45 |
+| 13 | Discussão, contribuição e conclusão | 17 e a conclusão | 60 s | **9:45** |
+| 14 | Demonstração e agradecimentos | demonstração | 180 s | **12:45** |
+
+Em negrito, os pontos de controle do ensaio. A janela do apresentador (N) mostra o previsto acumulado
+de cada slide e o restante até 15 min; nada disso aparece na tela projetada.
+
+| Comparação | Consolidada | Definitiva |
+|---|---|---|
+| Slides principais | 18 | 14 |
+| Palavras expositivas nos slides (sem créditos e referências) | 2.023 | 863 (redução de 57%) |
+| Palavras em créditos e referências | 1.215 | 528 |
+| Tempo planejado | 12 min 50 s provisórios | 12 min 45 s (9:45 de exposição + 3:00 de demonstração) |
+| Fala da parte expositiva (roteiro, com transições) | sem roteiro | 1.017 palavras |
+| Material suplementar | A01–A28 e P1–P6 | A01–A50 |
+
+Contagem feita no navegador, slide a slide, pelo texto visível do palco. Nenhum conteúdo saiu da
+apresentação: os slides 02 a 18 da consolidada estão inteiros em A29–A45 e os conteúdos P1 a P5 em
+A46–A50, depois dos suplementares A01–A28, que mantêm a numeração. Os slides 04 (documentar uma
+exposição), 06 (uma reconstrução ainda não é um ambiente de consulta) e 15 (condições tecnológicas)
+da consolidada estão em A31, A33 e A42. Os slides 03, 12 e 13 ficam acima de 50 palavras porque
+levam textos que precisam aparecer inteiros (pergunta e objetivo geral, matriz dos 12 requisitos,
+resposta e contribuição).
+
+### Versão consolidada (`?version=consolidada`)
 
 Seleção dos slides das três versões anteriores, na ordem definida pelo autor, sem alterar as versões
 de origem. Cada slide é um arquivo próprio em `src/final/` (kNN), com estilos próprios em
@@ -91,6 +139,7 @@ Os tempos do apresentador são provisórios até o ensaio cronometrado.
 | Forma | Como | Testado |
 |---|---|---|
 | **Pasta `dist/` (recomendada)** | duplo clique em `abrir-apresentacao.bat`, ou abrir `dist/index.html` no Chrome/Edge | `file://` no Chrome e no Edge (headless): navegação, apresentador, fontes, imagens, impressão |
+| Versão consolidada | `abrir-apresentacao.bat consolidada`, ou `dist/index.html?version=consolidada#slide-01` no Chrome/Edge | `file://` no Chrome (headless); lançador em modo de simulação (`DRYRUN=1`) |
 | Versão de 15 min | `abrir-apresentacao.bat 15min`, ou `dist/index.html?version=15min#slide-01` no Chrome/Edge | `file://` no Chrome (headless); lançador em modo de simulação (`DRYRUN=1`) |
 | Servidor local | `abrir-apresentacao.bat servidor` ou `npm run preview` → http://localhost:4173 | Chrome (headless) |
 | Arquivo único | `abrir-apresentacao.bat unico` ou abrir `dist-standalone/defesa-tcc.html` (≈ 44 MB, imagens incorporadas) | `file://` no Chrome (headless) |
@@ -123,7 +172,7 @@ simulação (`DRYRUN=1`); a abertura da janela em si não foi automatizada.
 | Esc | fechar sobreposição |
 
 Endereços diretos: `#slide-01` … `#slide-19` (defesas; `?version=complete#slide-01` … `#slide-24` na
-versão completa), `#slide-a01` … `#slide-a28` (suplementares das versões consolidada e de 15 min; `#slide-p1` … `#slide-p6` na consolidada), `#slide-a1` …
+versão completa; `#slide-01` … `#slide-14` na definitiva), `#slide-a01` … `#slide-a28` (suplementares das versões definitiva, consolidada e de 15 min; `#slide-a29` … `#slide-a50` na definitiva; `#slide-p1` … `#slide-p6` na consolidada), `#slide-a1` …
 `#slide-a11` (apêndice das versões de 20 min e completa, com `?version=20min` ou `?version=complete`),
 `#slide-c1` …
 Componentes focados com Tab (cortina, alternador de variantes) usam as setas; PgUp/PgDn sempre
@@ -207,6 +256,12 @@ Onze slides de consulta para a arguição, fora da sequência principal (→ no 
 
 ## Demonstração e contingência
 
+Na apresentação definitiva, a demonstração tem 3 min no slide 14: entrada (20 s), navegação e minimapa
+(30 s), seleção da estante de rochas (20 s), inspeção e manipulação de um modelo (40 s), animação e
+narração (50 s) e encerramento (20 s). A aplicação não tem endereço direto para um módulo: o acesso
+rápido é a tecla M (mapa e visita), o catálogo e "Ir para esta etapa", e convém deixar a experiência
+aberta e carregada antes da defesa. O roteiro fica nas notas do slide 14 e em `private/`.
+
 Na versão de 15 min, a demonstração tem 1 min 30 s e fica num único módulo (entrada, minimapa, seleção
 e inspeção da Caixa 1 em Formação do Solo, mudança de etapa, encerramento); o roteiro está nas notas
 do slide 19.
@@ -230,7 +285,7 @@ Se a internet ou a aplicação falharem:
 | | Local (máquina da defesa) | Pública (repositório e hospedagem estática) |
 |---|---|---|
 | Defesas de 15 e 20 min (01–19), versão completa (01–24), A01–A23, A1–A11, percurso em imagens | sim | sim |
-| Notas do apresentador e roteiro oral de 15 min | sim (`private/`, fora do Git) | não: a janela do apresentador avisa que as notas não fazem parte da versão |
+| Notas do apresentador e roteiros orais (definitiva e 15 min) | sim (`private/`, fora do Git) | não: a janela do apresentador avisa que as notas não fazem parte da versão |
 | Gravação local da demonstração | se existir em `public/assets/videos/` | não |
 | Roteiro da demonstração e atalhos de contingência pessoais | `private/` | não |
 
@@ -267,10 +322,10 @@ npm run build               # gera dist/ (index.html com código, estilos e font
 npm run build:public        # gera dist-public/ sem notas privadas nem gravação local
 npm run build:standalone    # gera dist-standalone/defesa-tcc.html (arquivo único)
 npm run preview             # serve dist/ em http://localhost:4173
-npm test                    # testes automatizados (file://, preview e arquivo único; versões completa, de 15 e de 20 min) → logs/test-report.json
+npm test                    # testes automatizados (file://, preview e arquivo único; versões completa, de 15 e de 20 min, consolidada e definitiva) → logs/test-report.json
 npm run validate            # integridade de manifestos, arquivos, dimensões, licenças e ausência de URLs externas
 npm run export:pdf          # PDFs em exports/ (ver abaixo)
-npm run screenshots         # capturas 1920×1080, 1366×768 e 2560×1440 em exports/screenshots/ (15 min), exports/screenshots/20min/, exports/screenshots/completa/ e exports/screenshots/consolidada/
+npm run screenshots         # capturas 1920×1080, 1366×768 e 2560×1440 em exports/screenshots/ (15 min), exports/screenshots/20min/, exports/screenshots/completa/, exports/screenshots/consolidada/ e exports/screenshots/definitiva/
 npm run docs                # regenera documentation/presentation-plan.md e source-inventory.md
 npm run data                # regenera data/figures.json a partir da extração e da curadoria
 ```
@@ -282,7 +337,9 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 
 | Arquivo | Conteúdo |
 |---|---|
-| `exports/apresentacao-consolidada.pdf` | versão consolidada (padrão): 18 páginas, uma por slide |
+| `exports/apresentacao-definitiva.pdf` | apresentação definitiva (padrão): 14 páginas, uma por slide |
+| `exports/apresentacao-definitiva-com-suplementares.pdf` | apresentação definitiva seguida de A01–A50 (uma página por estado) |
+| `exports/apresentacao-consolidada.pdf` | versão consolidada: 18 páginas, uma por slide |
 | `exports/apresentacao-consolidada-com-suplementares.pdf` | versão consolidada seguida de A01–A28 e P1–P6 (uma página por estado) |
 | `exports/apresentacao-defesa-15min.pdf` | versão de 15 min: 18 páginas, uma por slide (QR Code e URL no slide 18) |
 | `exports/apresentacao-defesa-15min-com-suplementares.pdf` | versão de 15 min com o material suplementar: 72 páginas (18 slides + A01–A28, uma página por estado) |
@@ -293,7 +350,7 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 | `exports/previa-etapa1.pdf` | capa + Protótipos A, B (2 páginas) e C |
 
 Também pelo navegador: `dist/index.html?print=main|appendix|full|plan|lab|preview` (`full` = principais
-+ suplementares; sem parâmetro, a versão consolidada; acrescentar `&version=15min`, `&version=20min` ou `&version=complete` para as outras versões) e Ctrl+P
++ suplementares; sem parâmetro, a apresentação definitiva; acrescentar `&version=consolidada`, `&version=15min`, `&version=20min` ou `&version=complete` para as outras versões) e Ctrl+P
 (tamanho de página definido pelo CSS, margens nulas, gráficos de fundo ativados). Esse caminho
 manual não foi testado; o caminho verificado é o script.
 
@@ -307,7 +364,8 @@ src/components/     figura acadêmica, comparador, alternador, métrica, gráfic
 src/slides/         plano (plan.js: fonte única da estrutura e dos tempos das duas versões) e slides 01–24 da versão completa
 src/defense/        slides condensados da versão de 20 min (01 e 19 reutilizam a capa e a demonstração)
 src/short/          slides novos ou revistos da versão de 15 min (fNN) e seus suplementares novos (xNN)
-src/final/          versão consolidada (padrão): um arquivo por slide (kNN), estilos em src/styles/final/
+src/definitive/     apresentação definitiva de defesa (padrão): um arquivo por slide (gNN), estilos em src/styles/definitive/
+src/final/          versão consolidada: um arquivo por slide (kNN), estilos em src/styles/final/
 src/appendix/       material suplementar A1–A11
 src/contingency/    percurso em imagens (contingência da demonstração)
 src/lab/            protótipos A (conceitual), B (técnico), C (impacto); só com ?lab

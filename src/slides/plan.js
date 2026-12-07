@@ -266,6 +266,48 @@ export const PENDING = [
   P('6', 'f18', ['B p. 18'], 'A definir · Demonstração e agradecimentos', 'dark', 'Slide de demonstração, com QR Code, endereço e agradecimento.'),
 ];
 
+/**
+ * Apresentação definitiva de defesa (padrão; também ?version=definitiva): revisão de 7 dez. 2026 depois do ensaio
+ * que passou de 30 minutos com a versão consolidada. 14 slides de estado único, um arquivo por slide em
+ * src/definitive/ (gNN-*.js), 765 s planejados (12 min 45 s: 9 min 45 s de exposição e 3 min de demonstração)
+ * e 2 min 15 s de margem até 15 min. Pontos de controle do tempo acumulado: 2:30 fim da fundamentação e do
+ * método (05) · 5:20 fim da reconstrução (08) · 7:45 artefato apresentado (11) · 9:45 fim da exposição oral
+ * (13) · 12:45 fim da demonstração (14). `from` indica o slide da versão consolidada (kNN) de origem.
+ * Tempos planejados, a validar em ensaio cronometrado. Material suplementar: SUPPLEMENT (A01–A28) seguido
+ * de ARCHIVE (A29–A50: slides completos da versão consolidada e conteúdos que ficaram fora da sequência).
+ */
+const G = (num, alias, from, title, part, theme, duration, purpose, sources = [], extra = {}) =>
+  S(`g${num}`, title, part, theme, duration, purpose, sources, { num, alias, from, status: 'final', ...extra });
+
+export const DEFINITIVE_TARGET_MIN = 15;
+
+export const DEFINITIVE = [
+  G('01', '01', ['k01'], 'Capa', 'I', 'dark', 10, 'Como na versão consolidada.', ['fig-091', 'logos']),
+  G('02', 'f02', ['k02', 'k04'], 'Problematização', 'I', 'dark', 30, 'Fotografia, pergunta e o contraste entre o que permanece e o que pode se perder; documentar uma exposição é registrar os objetos e as relações entre eles.', ['fig-002']),
+  G('03', 'f03', ['k03'], 'Pergunta de pesquisa e objetivos', 'I', 'light', 30, 'Pergunta e objetivo geral do TCC; objetivos específicos pelos verbos caracterizar, capturar, reconstruir e otimizar, desenvolver.', ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral']),
+  G('04', 'f05', ['k05'], 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 45, 'Tecnologias de digitalização, quatro etapas em rótulos curtos, atributos da gaussiana e a Figura 13 (Innoarea).', ['fig-012', 'fig-013']),
+  G('05', 'f06', ['k07'], 'Design Science Research', 'III', 'earth', 35, 'Pesquisa aplicada, exploratória e qualitativa; seis atividades da DSRM com o desenvolvimento em destaque.', ['quadro-03']),
+  G('06', 'f07', ['k08', 'k09'], 'Exposição Didática de Solos e aquisição', 'IV', 'dark', 45, 'Exposição-caso e captura em um slide: cerca de 100 m², 270 tomadas (540 imagens fisheye), 211 fotografias complementares e ajustes manuais fixos.', ['fig-019', 'fig-022', 'tabela-06']),
+  G('07', 'f08', ['k10', 'k11'], 'Preparação dos dados no Spirula Studio', 'IV', 'light', 60, 'Fluxo simplificado, capturas reais de correspondências, nuvem esparsa, nuvem densa e mapas geométricos; 540/540, 1,162 px e 15,43 milhões de pontos, com as ressalvas essenciais.', ['fig-027', 'fig-054', 'fig-055', 'fig-028', 'tabela-01']),
+  G('08', 'f10', ['k12'], 'Reconstrução por Gaussian Splatting', 'IV', 'light', 65, 'Fotografia de referência e 30.000, 60.000 e 120.000 iterações; 60.000 selecionada; os ensaios também diferiram em parâmetros de treinamento.', ['fig-058', 'fig-059', 'fig-061', 'quadro-06', 'quadro-07']),
+  G('09', 'f11', ['k13'], 'Otimização para o navegador', 'IV', 'light', 50, '742,8 MB → 45,7 MB (93,84% de redução de armazenamento) e quatro níveis de detalhe; armazenamento ≠ carga gráfica.', ['tabela-03', 'tabela-04', 'fig-065']),
+  G('10', 'f12', ['k14'], 'Modelagem complementar', 'IV', 'light', 50, 'Caixa 1 de Formação do Solo em cinco etapas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo.', ['fig-035', 'fig-036', 'fig-088']),
+  G('11', 'f13', ['k16'], 'O artefato desenvolvido', 'IV', 'dark', 45, 'Navegação, inspeção e conteúdos em três colunas; 27 módulos, 109 modelos 3D únicos, 14 clipes de animação e 125 faixas narradas.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
+  G('12', 'f14', ['k18'], 'Avaliação do artefato', 'IV', 'light', 60, 'Oito unidades, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem estudo com visitantes.', ['quadro-13', 'quadro-14']),
+  G('13', 'f17', ['k17', 'p5'], 'Discussão, contribuição e conclusão', 'V', 'dark', 60, 'Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em uma linha.', ['fig-091', 'quadro-17'], { partTitle: 'Discussão e considerações finais' }),
+  G('14', '24', ['p6'], 'Demonstração e agradecimentos', 'VII', 'dark', 180, 'Demonstração de 3 minutos, QR Code, endereço e agradecimento.', ['fig-071']),
+];
+
+/**
+ * Complemento do material suplementar da apresentação definitiva (A29–A50): os slides completos da versão
+ * consolidada que foram simplificados, unidos ou retirados da sequência principal (k02–k18) e os conteúdos
+ * que já estavam fora dela (P1–P5). Mesmos módulos, sem alteração; o número vem da posição depois de A28.
+ */
+export const ARCHIVE = [
+  ...FINAL.filter((s) => s.key !== 'k01').map((s) => ({ ...s, purpose: `Slide ${s.num} da versão consolidada (18 slides), completo.` })),
+  ...PENDING.filter((s) => s.key !== 'p6').map((s) => ({ ...s, title: s.title.replace('A definir · ', '') })),
+].map((s, i) => ({ ...s, part: 'AP', duration: 0, strip: true, num: `a${SUPPLEMENT.length + i + 1}` }));
+
 export const APPENDIX = [
   S('a1', 'Referências principais', 'AP', 'light', 0, 'Seis estados por eixo temático: as 50 referências citadas na apresentação, com o texto ABNT integral do TCC (p. 162–173); o último estado reúne as fontes das figuras de terceiros.', ['references'], { status: 'final' }),
   S('a2', 'Configurações da Insta360 X5', 'AP', 'light', 0, 'Dois estados: configuração e cobertura (Figura 22, parâmetros documentados, esquema das duas passagens sem escala) · por que padronizar exposição, ISO e balanço de branco, com o ensaio preliminar em modo automático (Figura 51) como observação de desenvolvimento.', ['fig-022', 'fig-051', 'rd:aquisicao.insp', 'rd:aquisicao.exposicao-manual', 'rd:aquisicao.altura-1', 'rd:aquisicao.altura-2'], { status: 'final' }),

@@ -7,7 +7,9 @@
  *   node scripts/export-pdf.js --out <pasta>   grava os PDFs em outra pasta (padrão: exports/)
  *
  * Conjuntos (saída em exports/):
- *   apresentacao-consolidada                      versão consolidada (padrão): 18 slides, uma página por slide
+ *   apresentacao-definitiva                       apresentação definitiva de defesa (padrão): 14 slides, uma página por slide
+ *   apresentacao-definitiva-com-suplementares     os 14 slides seguidos do material suplementar A01–A50
+ *   apresentacao-consolidada                      versão consolidada (?version=consolidada): 18 slides, uma página por slide
  *   apresentacao-consolidada-com-suplementares    os 18 slides seguidos de A01–A28 e dos conteúdos a definir P1–P6
  *   apresentacao-defesa-15min                     defesa de 15 minutos (?version=15min): 18 slides, uma página por slide
  *   apresentacao-defesa-15min-com-suplementares   os 18 slides seguidos do material suplementar A01–A28
@@ -27,8 +29,10 @@ import { launch } from './lib/browser.js';
 import { openTarget, ROOT } from './lib/target.js';
 
 const SETS = {
-  'apresentacao-consolidada': 'main',
-  'apresentacao-consolidada-com-suplementares': 'full',
+  'apresentacao-definitiva': 'main',
+  'apresentacao-definitiva-com-suplementares': 'full',
+  'apresentacao-consolidada': 'main&version=consolidada',
+  'apresentacao-consolidada-com-suplementares': 'full&version=consolidada',
   'apresentacao-defesa-15min': 'main&version=15min',
   'apresentacao-defesa-15min-com-suplementares': 'full&version=15min',
   'apresentacao-defesa-20min': 'main&version=20min',

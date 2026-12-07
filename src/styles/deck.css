@@ -504,6 +504,23 @@ kbd {
 .apxi__route + .apxi__version {
   margin-left: 0;
 }
+/* cinco versões no rodapé: botões de versão mais estreitos */
+.apxi__foot {
+  gap: 22px;
+}
+.apxi__foot .apxi__version {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+/* rótulo das outras versões (definitiva, consolidada, 15 min, 20 min e completa) */
+.apxi__vlabel {
+  margin: 0 -14px 0 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #8f978c;
+}
 .apxi__version + .apxi__version {
   margin-left: 0;
 }
@@ -559,4 +576,50 @@ kbd {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #d9b44a;
+}
+/* apresentação definitiva: A01–A28 e a faixa A29–A50 em quatro colunas */
+.apxi--dense .apxi__card {
+  width: 1800px;
+  padding: 36px 44px 28px;
+}
+.apxi__cols--4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 22px;
+}
+.apxi__cols--4 .apxi__item {
+  gap: 12px;
+  padding: 6px 10px;
+  font-size: 19px;
+  line-height: 1.22;
+}
+.apxi__cols--4 .apxi__n {
+  min-width: 44px;
+}
+.apxi--dense .apxi__head {
+  margin-bottom: 12px;
+}
+.apxi--dense .apxi__k {
+  font-size: 40px;
+}
+.apxi--dense .apxi__pend {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.apxi--dense .apxi__foot {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.apxi--dense .apxi__digits {
+  top: 84px;
+  right: 44px;
+}
+/* cinco versões: nome e número de slides em duas linhas também no cartão largo */
+.apxi--wide .apxi__version {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.apxi--wide .apxi__foot .apxi__item span,
+.apxi--wide .apxi__stay {
+  white-space: nowrap;
 }

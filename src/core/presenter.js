@@ -203,7 +203,7 @@ export function createPresenter(root) {
           h('div', { class: 'pv__row' }, h('dt', {}, 'Diferença'), h('dd', { class: !ms ? '' : diff > 30 ? 'is-late' : diff < -30 ? 'is-early' : '' }, ms ? (diff === 0 ? 'no previsto' : `${sign(diff)} ${diff > 0 ? 'atrasado' : 'adiantado'}`) : '·')),
           left,
         ),
-        h('p', { class: 'pv__goal' }, `Meta ${TARGET_MIN} min · máximo ${MAX_MIN} min${VERSION === 'complete' ? ' · versão completa' : VERSION === 'defense' ? ' · versão de 20 min' : VERSION === 'final' ? ' · versão consolidada' : ''}`),
+        h('p', { class: 'pv__goal' }, `Meta ${TARGET_MIN} min · máximo ${MAX_MIN} min${VERSION === 'complete' ? ' · versão completa' : VERSION === 'defense' ? ' · versão de 20 min' : VERSION === 'final' ? ' · versão consolidada' : VERSION === 'definitive' ? ' · apresentação definitiva' : ''}`),
       );
     } else {
       curBox.classList.remove('is-over');

@@ -1,0 +1,226 @@
+/* Apresentação definitiva · slide 06 (src/definitive/g06-*.js). Adapta short/f07.css. Classes com prefixo .g06__ */
+.g06 {
+  position: absolute;
+  inset: 0;
+  padding: 62px var(--pad-x) 0;
+}
+.g06__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.g06__kicker {
+  color: var(--c-yellow);
+  font-size: 16px;
+}
+.g06__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'opsz' 72;
+}
+.g06__program {
+  font-size: 25px;
+  color: var(--fg-muted);
+}
+.g06__sep {
+  margin: 0 12px;
+  color: var(--fg-faint);
+}
+.g06__k {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.g06__src {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.g06__nw {
+  white-space: nowrap;
+}
+
+/* faixa superior, só imagens: Figuras 19 e 22 (mesma altura, sem ampliação) e a capa do roteiro institucional */
+.g06__top {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 212px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.g06__photos {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.g06__row-ph {
+  display: flex;
+  gap: 30px;
+}
+.g06__fig19 .afig__frame,
+.g06__fig22 .afig__frame {
+  background: #0b100d;
+}
+.g06__roteiro {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+.g06__cover {
+  margin: 0 0 12px;
+}
+.g06__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid var(--line);
+}
+.g06__roteiro .g06__src {
+  margin-top: 4px;
+}
+
+/* faixa inferior: esquema das duas alturas e os indicadores */
+.g06__bottom {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 684px;
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.g06__passes-box {
+  flex: none;
+}
+.g06__passes-box .g06__k {
+  margin-bottom: 10px;
+}
+.g06__passes {
+  display: block;
+  overflow: visible;
+}
+.g06__floor {
+  stroke: var(--fg-muted);
+  stroke-width: 2;
+}
+.g06__tripod line,
+.g06__tripod path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.g06__cam {
+  fill: var(--c-sand);
+}
+.g06__tripod--2 .g06__cam {
+  fill: var(--c-earth);
+}
+.g06__lens {
+  fill: var(--c-yellow);
+}
+.g06__dim line {
+  stroke: var(--fg-muted);
+  stroke-width: 1.4;
+}
+.g06__dim text {
+  font-family: var(--font-text);
+  font-size: 19px;
+  fill: var(--fg);
+}
+.g06__pass {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 18px;
+  fill: var(--fg-muted);
+}
+
+.g06__inds {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 262px 472px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 34px;
+  row-gap: 14px;
+  align-items: start;
+}
+.g06__ind--area {
+  grid-area: 1 / 1;
+}
+.g06__ind--takes {
+  grid-area: 1 / 2;
+}
+.g06__ind--s25 {
+  grid-area: 1 / 3 / span 2;
+}
+.g06__ind--takes,
+.g06__ind--s25 {
+  align-self: stretch;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.g06__big {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 104px;
+  line-height: 0.94;
+  white-space: nowrap;
+}
+.g06__unit {
+  margin-left: 14px;
+  font-size: 52px;
+}
+.g06__arrow {
+  margin: 0 12px;
+  font-family: var(--font-text);
+  font-size: 52px;
+  font-weight: 400;
+  color: var(--c-yellow);
+  vertical-align: 0.2em;
+}
+.g06__lbl {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.g06__note {
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.32;
+  color: var(--fg-muted);
+}
+.g06__set {
+  grid-area: 2 / 1 / auto / span 2;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+}
+.g06__vals {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 40px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.g06__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 972px;
+  font-size: 17px;
+}
+.g06__refs .refs__label {
+  font-size: 15px;
+}

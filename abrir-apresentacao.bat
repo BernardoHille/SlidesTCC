@@ -3,10 +3,11 @@ setlocal
 rem ------------------------------------------------------------------
 rem  Defesa do TCC - abre a apresentacao no Chrome ou no Edge.
 rem
-rem    abrir-apresentacao.bat            abre dist\index.html (versao consolidada, offline, sem servidor)
+rem    abrir-apresentacao.bat            abre dist\index.html (apresentacao definitiva, 14 slides, offline, sem servidor)
 rem    abrir-apresentacao.bat servidor   inicia "vite preview" e abre http://localhost:4173
 rem    abrir-apresentacao.bat unico      abre dist-standalone\defesa-tcc.html (arquivo unico)
 rem    abrir-apresentacao.bat 15min      abre dist\index.html na versao de 15 min (?version=15min)
+rem    abrir-apresentacao.bat consolidada   abre a versao consolidada de 18 slides (?version=consolidada)
 rem
 rem  Se dist\ nao existir e o Node.js estiver instalado, a apresentacao e
 rem  gerada antes (npm run build).
@@ -43,6 +44,11 @@ if /i "%~1"=="15min" (
   set "U=%~dp0"
   call set "U=%%U:\=/%%"
   call set "TARGET=file:///%%U%%dist/index.html?version=15min#slide-01"
+)
+if /i "%~1"=="consolidada" (
+  set "U=%~dp0"
+  call set "U=%%U:\=/%%"
+  call set "TARGET=file:///%%U%%dist/index.html?version=consolidada#slide-01"
 )
 goto abrir
 

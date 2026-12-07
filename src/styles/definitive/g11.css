@@ -1,0 +1,172 @@
+/* Apresentação definitiva · slide 11 (src/definitive/g11-artefato.js). Cópia de final/k16.css com prefixo .g11__, simplificada. */
+
+.g11 {
+  position: absolute;
+  inset: 0;
+  padding: 70px var(--pad-x) 0;
+}
+.g11 p,
+.g11 ul {
+  margin: 0;
+}
+.g11__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 56px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.g11__title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.g11__origin {
+  padding-bottom: 4px;
+  font-size: 22px;
+  line-height: 1.32;
+  text-align: right;
+  color: var(--fg);
+}
+.g11__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 168px;
+  bottom: 86px;
+  display: flex;
+  flex-direction: column;
+}
+.g11__src {
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--fg-faint);
+}
+
+/* três colunas: mesma altura de captura, três palavras-chave em uma linha */
+.g11__cols {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.g11__col {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.g11__lab {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent-ink);
+}
+.g11__feats {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  font-size: 21px;
+  font-weight: 560;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.g11__feats li {
+  position: relative;
+  padding-left: 14px;
+  white-space: nowrap;
+}
+.g11__feats li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: var(--c-yellow);
+}
+.g11__col .g11__src {
+  margin-top: 8px;
+}
+
+/* faixa de números (Tabela 6) e intervalo (Tabela 7) */
+.g11__nums {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, auto) minmax(0, 1fr);
+  column-gap: 56px;
+  align-items: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+}
+.g11__n {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 78px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.g11__t {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg);
+}
+/* ressalva curta junto do número correspondente */
+.g11__note {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.g11__note span {
+  display: block;
+  white-space: nowrap;
+}
+.g11__span {
+  align-self: stretch;
+  padding-left: 30px;
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.g11__sn {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--fg-muted);
+}
+.g11__sd {
+  margin-top: 4px;
+  max-width: 300px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.g11 .g11__refs {
+  flex: none;
+  margin: 10px 0 0;
+}
+.g11 .g11__refs .refs__label {
+  font-size: 15px;
+}
+.g11 .g11__refs .refs__extra {
+  margin-left: 10px;
+  font-size: 15px;
+  color: var(--fg-faint);
+}

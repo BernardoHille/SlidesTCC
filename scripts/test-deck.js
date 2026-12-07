@@ -6,12 +6,13 @@
  *   node scripts/test-deck.js --target file   apenas file://
  *   node scripts/test-deck.js --target preview
  *   node scripts/test-deck.js --target dev    servidor de desenvolvimento em :5173
- *   node scripts/test-deck.js --target file --suite consolidada   só o conjunto da versão consolidada
+ *   node scripts/test-deck.js --target file --suite definitiva   só o conjunto da apresentação definitiva
  *
- * Quatro conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
+ * Cinco conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
  * anteriores), a defesa de 15 minutos (?version=15min, 18 slides e suplementares A01–A28), a defesa de
- * 20 minutos (?version=20min, 19 slides; Etapa 6.1) e a versão consolidada (padrão, sem parâmetro ou
- * ?version=consolidada; 18 slides de src/final/, suplementares A01–A28 e conteúdos a definir P1–P6).
+ * 20 minutos (?version=20min, 19 slides; Etapa 6.1), a versão consolidada (?version=consolidada; 18 slides
+ * de src/final/, suplementares A01–A28 e conteúdos a definir P1–P6) e a apresentação definitiva (padrão,
+ * sem parâmetro ou ?version=definitiva; 14 slides de src/definitive/, suplementares A01–A50).
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
  */
@@ -42,7 +43,7 @@ function citedRefs(REFS, texts) {
 
 const args = process.argv.slice(2);
 const ti = args.indexOf('--target');
-// --suite completa|15min|20min|consolidada: só um conjunto (verificação rápida durante o desenvolvimento)
+// --suite completa|15min|20min|consolidada|definitiva: só um conjunto (verificação rápida durante o desenvolvimento)
 const si = args.indexOf('--suite');
 const suite = si >= 0 ? args[si + 1] : null;
 const targets = ti >= 0 ? args[ti + 1].split(',') : ['file', 'preview', ...(existsSync(resolve(ROOT, 'dist-standalone', 'defesa-tcc.html')) ? ['standalone'] : [])];
@@ -176,7 +177,7 @@ async function runTarget(browser, kind) {
     await load(p, t.url('#slide-05'));
     await p.keyboard.press('a');
     const idx1 = await p.evaluate(() => ({ open: !document.querySelector('.apxi').hidden, items: document.querySelectorAll('.apxi__item').length, hash: location.hash, focus: document.activeElement?.textContent || '' }));
-    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e as versões consolidada, de 15 e de 20 min) sem sair do slide 05', idx1.open && idx1.items === 15 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
+    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e as versões definitiva, consolidada, de 15 e de 20 min) sem sair do slide 05', idx1.open && idx1.items === 16 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
     await p.keyboard.press('Enter');
     R('apêndice', 'Enter abre A1', (await hash(p)) === '#slide-a1');
     await p.keyboard.press('ArrowRight');
@@ -184,7 +185,7 @@ async function runTarget(browser, kind) {
     const idx2 = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, focus: document.activeElement?.textContent || '' }));
     await p.keyboard.press('Enter');
     const back05 = await state(p);
-    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 16 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
+    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 17 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
     await load(p, t.url('#slide-24'));
     for (const k of ['a', '1', '1', 'Enter']) await p.keyboard.press(k);
     const a11 = await hash(p);
@@ -859,6 +860,17 @@ async function defensePlanChecksAsync() {
   const perSlide = [15, 40, 45, 30, 60, 30, 45, 70, 65, 65, 70, 70, 60, 65, 70, 50, 60, 50, 240];
   R('versão de 20 min: tempo de cada slide conforme o plano da Etapa 6.1', D.every((s, i) => s.duration === perSlide[i]), D.map((s) => s.duration).join(','));
   R('versão completa preservada: 24 slides no plano', plan.MAIN.length === 24);
+  // apresentação definitiva (padrão): 14 slides, 12 min 45 s (9 min 45 s de exposição e 3 min de demonstração)
+  const G = plan.DEFINITIVE;
+  R('apresentação definitiva: 14 slides numerados de 01 a 14', numbered(G, 14), G.map((s) => s.num).join(','));
+  R('apresentação definitiva: soma dos tempos = 765 s (12 min 45 s, margem de 2 min 15 s até 15 min)', sum(G) === 765, `${sum(G)} s`);
+  const perG = [10, 30, 30, 45, 35, 45, 60, 65, 50, 50, 45, 60, 60, 180];
+  R('apresentação definitiva: tempo de cada slide conforme o pedido do autor', G.every((s, i) => s.duration === perG[i]), G.map((s) => s.duration).join(','));
+  const atG = (n) => sum(G.slice(0, n));
+  R('apresentação definitiva: pontos de controle 2:30 (fim do 05), 5:20 (08), 7:45 (11), 9:45 (13) e 12:45 (14)', atG(5) === 150 && atG(8) === 320 && atG(11) === 465 && atG(13) === 585 && atG(14) === 765, [atG(5), atG(8), atG(11), atG(13), atG(14)].join(','));
+  const A = [...plan.SUPPLEMENT, ...plan.ARCHIVE];
+  R('apresentação definitiva: material suplementar A01–A50 fora da contagem de tempo, numerado pela posição', A.length === 50 && A.every((s, i) => s.num === `a${String(i + 1).padStart(2, '0')}` && s.duration === 0) && new Set(A.map((s) => s.key)).size === 50, A.map((s) => `${s.key}:${s.num}`).join(','));
+  R('apresentação definitiva: os slides 02 a 18 da versão consolidada e os conteúdos P1–P5 ficam no material suplementar', plan.FINAL.slice(1).every((k) => plan.ARCHIVE.some((a) => a.key === k.key)) && ['p1', 'p2', 'p3', 'p4', 'p5'].every((k) => plan.ARCHIVE.some((a) => a.key === k)));
 }
 let defensePlanPromise = null;
 function defensePlanChecks() {
@@ -906,8 +918,8 @@ const SHORT_VERSIONS = {
     apxLabels: 'A01–A28',
     probe: '#slide-a05',
     refsIndex: 27,
-    otherLabel: /Versão completa/,
-    selfLabel: /Versão de 15 min/,
+    otherLabel: /Completa/,
+    selfLabel: /15 min/,
     selfSearch: '?version=15min',
     presenter: { slide: '00:00 de 00:40', window: '01:45 → 02:25 de 12:30', diff: '+07:35 atrasado', remaining: 'Restante até 15 min\\s*05:00', goal: 'Meta 15 min' },
   },
@@ -920,8 +932,8 @@ const SHORT_VERSIONS = {
     apxLabels: 'A1–A11',
     probe: '#slide-a3',
     refsIndex: 0,
-    otherLabel: /Versão completa/,
-    selfLabel: /Versão de 20 min/,
+    otherLabel: /Completa/,
+    selfLabel: /20 min/,
     selfSearch: '?version=20min',
     presenter: { slide: '00:00 de 01:00', window: '02:10 → 03:10 de 20:00', diff: '+06:50 atrasado', remaining: 'Restante até 20 min\\s*10:00', goal: 'Meta 20 min' },
   },
@@ -1072,7 +1084,7 @@ async function runDefense(browser, kind, which = '15min') {
     await p.keyboard.press('a');
     await sleep(150);
     const idx = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, versions: [...document.querySelectorAll('.apxi__version')].map((e) => e.textContent).join(' | '), hash: location.hash }));
-    R('suplementar', `A abre o índice (${V.apxLabels}, percurso em imagens e as outras três versões) sem sair do slide 05`, idx.items === V.apx + 4 && /Versão consolidada/.test(idx.versions) && V.otherLabel.test(idx.versions) && !V.selfLabel.test(idx.versions) && idx.hash === '#slide-05', JSON.stringify(idx));
+    R('suplementar', `A abre o índice (${V.apxLabels}, percurso em imagens e as outras quatro versões) sem sair do slide 05`, idx.items === V.apx + 5 && /Definitiva/.test(idx.versions) && /Consolidada/.test(idx.versions) && V.otherLabel.test(idx.versions) && !V.selfLabel.test(idx.versions) && idx.hash === '#slide-05', JSON.stringify(idx));
     await p.keyboard.press('Escape');
     await load(p, t.url(V.probe));
     await p.keyboard.press('a');
@@ -1096,10 +1108,10 @@ async function runDefense(browser, kind, which = '15min') {
     R('demonstração', `slide ${NN}: botão "Explorar a exposição", QR Code carregado e URL escrita`, demo.button && demo.qr && demo.url, JSON.stringify(demo));
     // troca de versão pelo índice: esta → completa → esta
     await load(p, t.url('#slide-02'));
-    const toComplete = await switchVersion(/Versão completa/);
+    const toComplete = await switchVersion(/Completa/);
     const cn = await chromeNum();
     const back = await switchVersion(V.selfLabel);
-    R('versões', `índice → "Versão completa" abre ?version=complete no slide 01 / 24 e o retorno abre a ${V.label}`, toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === V.selfSearch && back.hash === '#slide-01' && (await chromeNum()) === `01/${NN}`, JSON.stringify({ toComplete, cn, back }));
+    R('versões', `índice → "Completa" abre ?version=complete no slide 01 / 24 e o retorno abre a ${V.label}`, toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === V.selfSearch && back.hash === '#slide-01' && (await chromeNum()) === `01/${NN}`, JSON.stringify({ toComplete, cn, back }));
     // apresentador: tempos da versão
     await p.evaluate(() => localStorage.setItem('tcc-defesa-deck:timer', JSON.stringify({ acc: 600000, startedAt: null })));
     await load(p, t.url('#slide-05'));
@@ -1142,21 +1154,59 @@ async function runDefense(browser, kind, which = '15min') {
 }
 
 /**
- * Versão consolidada (padrão, sem parâmetro; também ?version=consolidada): 18 slides (src/final/, um
- * arquivo por slide), 17 avanços, um estado por slide; material suplementar A01–A28 e conteúdos a definir
- * P1–P6 fora da sequência.
- * Os tempos do apresentador vêm do plano (provisórios até o ensaio cronometrado).
+ * Versões de um arquivo por slide e um estado por slide:
+ *   definitiva (padrão, sem parâmetro; também ?version=definitiva): 14 slides (src/definitive/), 13 avanços;
+ *     material suplementar A01–A50 (A29–A50 em faixa própria: slides completos da consolidada e P1–P5).
+ *   consolidada (?version=consolidada): 18 slides (src/final/), 17 avanços; material suplementar A01–A28 e
+ *     conteúdos a definir P1–P6 fora da sequência.
+ * Os tempos do apresentador vêm do plano (a validar em ensaio cronometrado).
  */
-async function runConsolidated(browser, kind) {
+const SINGLE_VERSIONS = {
+  definitiva: {
+    label: 'apresentação definitiva',
+    list: 'DEFINITIVE',
+    extra: 'ARCHIVE',
+    prefix: 'g',
+    n: 14,
+    param: null,
+    alias: 'definitiva',
+    selfSearch: '',
+    selfLabel: /Definitiva/,
+    probeIndex: 1,
+    probe: 'Documentar uma exposição é registrar os objetos e as relações entre eles.',
+    direct: 12,
+    goal: 'apresentação definitiva',
+    firstExtra: '#slide-a29',
+  },
+  consolidada: {
+    label: 'versão consolidada',
+    list: 'FINAL',
+    extra: 'PENDING',
+    prefix: 'k',
+    n: 18,
+    param: 'consolidada',
+    alias: 'consolidada',
+    selfSearch: '?version=consolidada',
+    selfLabel: /Consolidada/,
+    probeIndex: 10,
+    probe: 'Spirula Studio: resultados intermediários',
+    direct: 15,
+    goal: 'versão consolidada',
+    firstExtra: '#slide-p1',
+  },
+};
+
+async function runSingle(browser, kind, which) {
+  const V = SINGLE_VERSIONS[which];
   const plan = await import(new URL('../src/slides/plan.js', import.meta.url));
-  const F = plan.FINAL;
+  const F = plan[V.list];
   const N = F.length;
   const NN = String(N).padStart(2, '0');
-  const label = 'versão consolidada';
+  const label = V.label;
   console.log(`\n== Alvo: ${kind} · ${label} ==`);
   aborted.splice(0);
   const t0 = await openTarget(kind);
-  const t = withVersion(t0, null); // endereço padrão
+  const t = withVersion(t0, V.param); // definitiva: endereço padrão
   const R = (g, n, ok, d) => record(kind, `${label} · ${g}`, n, ok, d);
   const external = [];
   const errs = [];
@@ -1169,27 +1219,31 @@ async function runConsolidated(browser, kind) {
       return document.querySelector('.stage .slide .chrome')?.textContent.match(/(\d\d) \/ (\d\d)/)?.slice(1).join('/') || '';
     }, i);
   const nSup = plan.SUPPLEMENT.length;
-  const nPend = plan.PENDING.length;
+  const EXTRA = plan[V.extra];
+  const nPend = EXTRA.length;
   const NAPX = nSup + nPend;
+  const isDef = which === 'definitiva';
+  const extraLabel = isDef ? `A29–A${NAPX}` : `P1–P${nPend}`;
+  const DIRECT = String(V.direct).padStart(2, '0');
   try {
-    R('plano', `${N} slides numerados de 01 a ${NN}, chaves únicas k01–k${NN}`, N === 18 && F.every((s, i) => s.num === String(i + 1).padStart(2, '0') && s.key === `k${s.num}`) && new Set(F.map((s) => s.key)).size === N, F.map((s) => s.key).join(','));
-    R('plano', `conteúdos a definir P1–P${nPend} fora da contagem de tempo`, nPend === 6 && plan.PENDING.every((s, i) => s.key === `p${i + 1}` && s.duration === 0));
-    // o endereço padrão e ?version=consolidada abrem a mesma versão (título do slide 11 só existe nela)
+    R('plano', `${N} slides numerados de 01 a ${NN}, chaves únicas ${V.prefix}01–${V.prefix}${NN}`, N === V.n && F.every((s, i) => s.num === String(i + 1).padStart(2, '0') && s.key === `${V.prefix}${s.num}`) && new Set(F.map((s) => s.key)).size === N, F.map((s) => s.key).join(','));
+    R('plano', `${extraLabel} fora da contagem de tempo`, nPend === (isDef ? 22 : 6) && EXTRA.every((s) => s.duration === 0) && (isDef || EXTRA.every((s, i) => s.key === `p${i + 1}`)));
+    // o endereço da versão e o seu nome por extenso abrem a mesma versão (texto que só existe nela)
     const s11 = () =>
-      p.evaluate(async () => {
+      p.evaluate(async ([pi, probe]) => {
         const at = window.__deck.state;
-        window.__deck.go('main', 10, 0);
+        window.__deck.go('main', pi, 0);
         await new Promise((r) => setTimeout(r, 40));
         const txt = document.querySelector('.stage .slide')?.textContent || '';
         window.__deck.go(at.track, at.index, at.step);
-        return /Spirula Studio: resultados intermediários/.test(txt) ? 'Spirula Studio: resultados intermediários' : txt.slice(0, 60);
-      });
-    await load(p, withVersion(t0, 'consolidada').url('#slide-01'));
+        return txt.includes(probe) ? probe : txt.slice(0, 60);
+      }, [V.probeIndex, V.probe]);
+    await load(p, withVersion(t0, V.alias).url('#slide-01'));
     const alias = await s11();
     await load(p, t.url('#slide-01'));
     const st0 = await state(p);
     const dflt = await s11();
-    R('navegação', `o endereço padrão (sem parâmetro) e ?version=consolidada abrem a ${label} na capa`, st0.track === 'main' && st0.index === 0 && dflt === alias && /Spirula Studio: resultados intermediários/.test(dflt), JSON.stringify({ dflt, alias }));
+    R('navegação', isDef ? `o endereço padrão (sem parâmetro) e ?version=definitiva abrem a ${label} na capa` : `?version=consolidada abre a ${label} na capa`, st0.track === 'main' && st0.index === 0 && dflt === alias && dflt === V.probe, JSON.stringify({ dflt, alias }));
     const nums = [];
     for (let i = 1; i < N; i++) nums.push(await chromeAt(i));
     const wantNums = Array.from({ length: N - 1 }, (_, i) => `${String(i + 2).padStart(2, '0')}/${NN}`);
@@ -1221,14 +1275,14 @@ async function runConsolidated(browser, kind) {
     await p.keyboard.press('1');
     await p.keyboard.press('Enter');
     await sleep(80);
-    R('navegação', 'número + Enter (11) e carga direta por endereço (#slide-15)', (await hash(p)) === '#slide-11' && (await load(p, t.url('#slide-15')), (await state(p)).index === 14));
-    // títulos da visão geral = títulos do plano consolidado, na ordem definida
+    R('navegação', `número + Enter (11) e carga direta por endereço (#slide-${DIRECT})`, (await hash(p)) === '#slide-11' && (await load(p, t.url(`#slide-${DIRECT}`)), (await state(p)).index === V.direct - 1));
+    // títulos da visão geral = títulos do plano, na ordem definida
     await p.keyboard.press('g');
     await sleep(150);
     const ov = await p.evaluate(() => ({ open: !document.querySelector('.overview').hidden, items: [...document.querySelectorAll('.overview__item')].map((e) => e.textContent), cur: document.querySelector('.overview__item.is-current .overview__meta b')?.textContent }));
     await p.keyboard.press('Escape');
     const wrong = F.filter((s, i) => !(ov.items[i] || '').includes(s.title)).map((s) => s.num);
-    R('visão geral', `G mostra os ${N} slides na ordem e com os títulos do plano consolidado`, ov.open && ov.items.length === N && ov.cur === '15' && wrong.length === 0, `itens ${ov.items.length}; títulos divergentes: ${wrong.join(',')}`);
+    R('visão geral', `G mostra os ${N} slides na ordem e com os títulos do plano`, ov.open && ov.items.length === N && ov.cur === DIRECT && wrong.length === 0, `itens ${ov.items.length}; títulos divergentes: ${wrong.join(',')}`);
     const prog = await p.evaluate(() => [...document.querySelectorAll('.stage .slide .progress__part')].map((e) => Number(e.style.flexGrow || e.style.flex.split(' ')[0])));
     const wantProg = [];
     for (const s of F) {
@@ -1253,12 +1307,13 @@ async function runConsolidated(browser, kind) {
       if (r.dash) dashes.push(i + 1);
       texts.push(r.txt);
     }
-    // 06 (= página 8 da versão completa, preservada como está): o recorte da captura usa overflow próprio,
-    // herdado da versão completa; qualquer outro transbordo falha
-    const realOverflow = overflow.filter((x) => !/^6 rolagem interna: [^;]*$/.test(x));
+    // consolidada, slide 06 (= página 8 da versão completa, preservada como está): o recorte da captura usa
+    // overflow próprio, herdado da versão completa; qualquer outro transbordo falha
+    const realOverflow = overflow.filter((x) => isDef || !/^6 rolagem interna: [^;]*$/.test(x));
     R('layout', `${N} slides sem rolagem interna nem transbordo do palco (1920 × 1080)`, realOverflow.length === 0, overflow.join(' | '));
     R('conteúdo', `${N} slides sem travessão (—) no texto visível nem em alt, title e aria`, dashes.length === 0, dashes.join(','));
-    // material suplementar A01–A28 e conteúdos a definir P1–P6
+    // material suplementar A01–A28 e os itens da faixa (P1–P6 na consolidada; A29–A50 na definitiva)
+    const apxTexts = [];
     const apxIssues = [];
     const apxDashes = [];
     const pending = [];
@@ -1277,16 +1332,21 @@ async function runConsolidated(browser, kind) {
       const r = await p.evaluate(() => {
         const root = document.querySelector('.stage .slide');
         const attrs = [...root.querySelectorAll('[alt],[title],[aria-label],[aria-valuetext]')].flatMap((e) => ['alt', 'title', 'aria-label', 'aria-valuetext'].map((a) => e.getAttribute(a) || ''));
-        return { dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).length, pending: !!root.querySelector('.pending, .slide--pending, [data-status="pending"]'), hash: location.hash };
+        return { txt: root.textContent, dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).length, pending: !!root.querySelector('.pending, .slide--pending, [data-status="pending"]'), hash: location.hash };
       });
+      if (i >= nSup) apxTexts.push(r.txt);
       if (r.dash) apxDashes.push(i + 1);
       if (r.pending) pending.push(i + 1);
       labels.push(r.hash);
     }
-    R('suplementar', `A01–A28 e P1–P${nPend}: todos os estados sem rolagem interna nem transbordo do palco`, apxIssues.length === 0, apxIssues.slice(0, 4).join(' | '));
-    R('suplementar', `A01–A28 e P1–P${nPend}: sem travessão (—) e sem slide pendente`, apxDashes.length === 0 && pending.length === 0, `travessão: ${apxDashes.join(',')} · pendentes: ${pending.join(',')}`);
-    R('suplementar', `endereços #slide-a01 … #slide-a28 e #slide-p1 … #slide-p${nPend}`, labels[0] === '#slide-a01' && labels[nSup - 1] === '#slide-a28' && labels[nSup] === '#slide-p1' && labels[NAPX - 1] === `#slide-p${nPend}`, `${labels[0]} ${labels[nSup - 1]} ${labels[nSup]} ${labels[NAPX - 1]}`);
-    // referências: as citadas nos 18 slides constam do slide de referências (A28)
+    // definitiva: A33 é o slide 06 da consolidada, com o mesmo recorte de overflow próprio
+    const k06 = nSup + EXTRA.findIndex((s) => s.key === 'k06') + 1;
+    const realApx = apxIssues.filter((x) => !(isDef && new RegExp(`^${k06}\\.0 rolagem interna: [^;]*$`).test(x)));
+    R('suplementar', `A01–A28 e ${extraLabel}: todos os estados sem rolagem interna nem transbordo do palco`, realApx.length === 0, realApx.slice(0, 4).join(' | '));
+    R('suplementar', `A01–A28 e ${extraLabel}: sem travessão (—) e sem slide pendente`, apxDashes.length === 0 && pending.length === 0, `travessão: ${apxDashes.join(',')} · pendentes: ${pending.join(',')}`);
+    const lastExtra = isDef ? `#slide-a${NAPX}` : `#slide-p${nPend}`;
+    R('suplementar', `endereços #slide-a01 … #slide-a28 e ${V.firstExtra} … ${lastExtra}`, labels[0] === '#slide-a01' && labels[nSup - 1] === '#slide-a28' && labels[nSup] === V.firstExtra && labels[NAPX - 1] === lastExtra, `${labels[0]} ${labels[nSup - 1]} ${labels[nSup]} ${labels[NAPX - 1]}`);
+    // referências: as citadas nos slides principais constam do slide de referências (A28)
     const REFS = JSON.parse(readFileSync(resolve(ROOT, 'data/references.json'), 'utf8')).references;
     await p.evaluate((idx) => window.__deck.go('appendix', idx, 0), nSup - 1);
     await sleep(40);
@@ -1295,13 +1355,17 @@ async function runConsolidated(browser, kind) {
     const missing = cited.filter((k) => !a1Keys.includes(k));
     const extra = a1Keys.filter((k) => !cited.includes(k));
     R('suplementar', `referências citadas nos slides principais (${cited.length}) constam do slide de referências (A28)`, a1Keys.length > 0 && missing.length === 0, missing.join(', ') || `listadas ${a1Keys.length}; além das citadas: ${extra.join(', ') || 'nenhuma'}`);
-    // índice: A01–A28, faixa P1–P6, percurso e as outras três versões
+    const citedX = citedRefs(REFS, apxTexts);
+    const missingX = citedX.filter((k) => !a1Keys.includes(k));
+    R('suplementar', `referências citadas em ${extraLabel} (${citedX.length}) constam do slide de referências (A28)`, missingX.length === 0, missingX.join(', '));
+    // índice: A01–A28, faixa própria, percurso e as outras quatro versões
     await load(p, t.url('#slide-05'));
     await p.keyboard.press('a');
     await sleep(150);
     const idx = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, pend: document.querySelectorAll('.apxi__pend .apxi__item').length, versions: [...document.querySelectorAll('.apxi__version')].map((e) => e.textContent).join(' | '), hash: location.hash, scroll: (() => { const c = document.querySelector('.apxi__card'); return c ? c.scrollHeight > c.clientHeight + 1 : true; })() }));
-    R('suplementar', `A abre o índice (A01–A28, P1–P${nPend} em faixa própria, percurso e as outras três versões) sem sair do slide 05`, idx.items === NAPX + 4 && idx.pend === nPend && /Versão de 15 min/.test(idx.versions) && /Versão de 20 min/.test(idx.versions) && /Versão completa/.test(idx.versions) && !/consolidada/.test(idx.versions) && idx.hash === '#slide-05' && !idx.scroll, JSON.stringify(idx));
-    // P1 pelo índice (setas) e A05 por número + Enter
+    const others = [/Definitiva/, /Consolidada/, /15 min/, /20 min/, /Completa/].filter((re) => re.source !== V.selfLabel.source);
+    R('suplementar', `A abre o índice (A01–A28, ${extraLabel} em faixa própria, percurso e as outras quatro versões) sem sair do slide 05`, idx.items === NAPX + 5 && idx.pend === nPend && others.every((re) => re.test(idx.versions)) && !V.selfLabel.test(idx.versions) && idx.hash === '#slide-05' && !idx.scroll, JSON.stringify(idx));
+    // primeiro item da faixa pelo índice (setas)
     const p1 = await p.evaluate(() => {
       const b = document.querySelector('.apxi__pend .apxi__item');
       b?.focus();
@@ -1309,7 +1373,18 @@ async function runConsolidated(browser, kind) {
     });
     await p.keyboard.press('Enter');
     await sleep(150);
-    R('suplementar', 'P1 (Parâmetros de treinamento, a definir) abre pelo índice', p1 && (await hash(p)) === '#slide-p1' && (await state(p)).track === 'appendix');
+    R('suplementar', `o primeiro item da faixa (${V.firstExtra.slice(7).toUpperCase()}) abre pelo índice`, p1 && (await hash(p)) === V.firstExtra && (await state(p)).track === 'appendix');
+    if (isDef) {
+      // número + Enter alcança a faixa: A, 4, 2, Enter abre A42 (condições tecnológicas, slide 15 da consolidada)
+      await p.keyboard.press('a');
+      await sleep(120);
+      await p.keyboard.press('4');
+      await p.keyboard.press('2');
+      await p.keyboard.press('Enter');
+      await sleep(150);
+      const a42 = await p.evaluate(() => ({ hash: location.hash, txt: document.querySelector('.stage .slide')?.textContent || '' }));
+      R('suplementar', 'A, 42, Enter abre A42 (Condições tecnológicas, slide completo da versão consolidada)', a42.hash === '#slide-a42' && /Condições tecnológicas/.test(a42.txt), a42.hash);
+    }
     await p.keyboard.press('a');
     await sleep(120);
     await p.keyboard.press('Enter');
@@ -1321,23 +1396,23 @@ async function runConsolidated(browser, kind) {
     await p.keyboard.press('Escape');
     await sleep(150);
     R('percurso', 'C abre o percurso em imagens; Esc volta ao slide de origem', inRoute === 'contingency' && (await hash(p)) === '#slide-05');
-    // troca de versão pelo índice: consolidada → completa → consolidada (endereço padrão, sem parâmetro)
+    // troca de versão pelo índice: versão atual → completa → versão atual
     await load(p, t.url('#slide-02'));
     await p.keyboard.press('a');
     await sleep(120);
-    await p.evaluate(() => [...document.querySelectorAll('.apxi__version')].find((x) => /Versão completa/.test(x.textContent))?.focus());
+    await p.evaluate(() => [...document.querySelectorAll('.apxi__version')].find((x) => /Completa/.test(x.textContent))?.focus());
     await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
     await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
     const toComplete = await p.evaluate(() => ({ search: location.search, hash: location.hash, n: window.__deck.state && document.querySelectorAll('.overview__item').length }));
     await p.keyboard.press('a');
     await sleep(120);
-    await p.evaluate(() => [...document.querySelectorAll('.apxi__version')].find((x) => /Versão consolidada/.test(x.textContent))?.focus());
+    await p.evaluate((src) => [...document.querySelectorAll('.apxi__version')].find((x) => new RegExp(src).test(x.textContent))?.focus(), V.selfLabel.source);
     await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
     await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
     const back = await p.evaluate(() => ({ search: location.search, hash: location.hash }));
     const backS11 = await s11();
-    R('versões', 'índice → "Versão completa" abre ?version=complete no slide 01; "Versão consolidada" volta ao endereço padrão', toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && back.search === '' && back.hash === '#slide-01' && backS11 === dflt, JSON.stringify({ toComplete, back }));
-    // apresentador: tempos do plano consolidado
+    R('versões', `índice → "Completa" abre ?version=complete no slide 01; o retorno abre a ${label} (${V.selfSearch || 'endereço padrão'})`, toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && back.search === V.selfSearch && back.hash === '#slide-01' && backS11 === dflt, JSON.stringify({ toComplete, back }));
+    // apresentador: tempos do plano
     await load(p, t.url('#slide-05'));
     await p.evaluate(() => localStorage.setItem('tcc-defesa-deck:timer', JSON.stringify({ acc: 600000, startedAt: null })));
     await load(p, t.url('#slide-05'));
@@ -1358,7 +1433,7 @@ async function runConsolidated(browser, kind) {
     const total = F.reduce((a, s) => a + s.duration, 0);
     const win = `${clock(start5)} → ${clock(end5)} de ${clock(total)}`;
     R('apresentador', `conecta à ${label} e mostra o slide 05`, synced);
-    R('apresentador', `previsto acumulado do plano (${win}), restante até 15 min e meta da versão consolidada`, pv.includes(win) && /Restante até 15 min\s*05:00/.test(pv) && pv.includes('versão consolidada'), pv);
+    R('apresentador', `previsto acumulado do plano (${win}), restante até 15 min e meta da ${label}`, pv.includes(win) && /Restante até 15 min\s*05:00/.test(pv) && pv.includes(V.goal), pv);
     R('apresentador', 'notas do slide 05 presentes na janela do apresentador', notesTxt.trim().length > 40, notesTxt.slice(0, 60));
     await pres.keyboard.press('ArrowRight');
     await sleep(400);
@@ -1413,7 +1488,10 @@ function publicBuildChecks() {
     };
     walk(resolve(ROOT, 'src'));
     walk(resolve(ROOT, 'data'));
-    for (const f of readdirSync(NOTES).filter((x) => /^(s\d\d|d\d\d|f\d\d|x\d\d|a\d+|c\d+)-.*\.js$/.test(x))) {
+    // as notas da apresentação definitiva (gNN) ficam em lib/definitiva.js, fonte única do roteiro oral
+    const files = readdirSync(NOTES).filter((x) => /^(s\d\d|d\d\d|f\d\d|x\d\d|a\d+|c\d+)-.*\.js$/.test(x));
+    if (existsSync(resolve(NOTES, 'lib', 'definitiva.js'))) files.push('lib/definitiva.js');
+    for (const f of files) {
       const src = readFileSync(resolve(NOTES, f), 'utf8');
       for (const [, txt] of src.matchAll(/'([^'\\$`\n]{40,})'/g)) if (!shared.includes(txt)) probes.push(txt);
     }
@@ -1435,7 +1513,8 @@ for (const kind of targets) {
   if (!suite || suite === 'completa') await runTarget(browser, kind);
   if (!suite || suite === '15min') await runDefense(browser, kind, '15min');
   if (!suite || suite === '20min') await runDefense(browser, kind, '20min');
-  if (!suite || suite === 'consolidada') await runConsolidated(browser, kind);
+  if (!suite || suite === 'consolidada') await runSingle(browser, kind, 'consolidada');
+  if (!suite || suite === 'definitiva') await runSingle(browser, kind, 'definitiva');
 }
 await browser.close();
 

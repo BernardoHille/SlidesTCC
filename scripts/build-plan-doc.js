@@ -54,7 +54,7 @@ out.push('> Gerado por `node scripts/build-plan-doc.js` a partir de `src/slides/
 out.push('');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-/** Seção de uma versão de um estado por slide (15 min, 20 min ou consolidada). */
+/** Seção de uma versão de um estado por slide (definitiva, consolidada, 15 min ou 20 min). */
 function condensed(list, { heading, address, target, originLabel, demo = true }) {
   const sum = list.reduce((a, s) => a + s.duration, 0);
   out.push(`## ${heading}`);
@@ -84,10 +84,25 @@ function condensed(list, { heading, address, target, originLabel, demo = true })
   out.push('');
 }
 
-// versão consolidada (padrão), versão de 15 min (?version=15min) e versão de 20 min (?version=20min)
+// apresentação definitiva (padrão), versão consolidada (?version=consolidada), versão de 15 min (?version=15min)
+// e versão de 20 min (?version=20min)
+condensed(plan.DEFINITIVE, {
+  heading: 'Apresentação definitiva de defesa (padrão)',
+  address: 'Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 dez. 2026, depois do ensaio que passou de 30 minutos com a versão consolidada: 14 slides, um arquivo por slide em `src/definitive/` (gNN), com 9 min 45 s de exposição oral e 3 min de demonstração. Pontos de controle do tempo acumulado: 2:30 (fim do 05), 5:20 (fim do 08), 7:45 (fim do 11), 9:45 (fim do 13) e 12:45 (fim do 14). Tempos planejados, a validar em ensaio cronometrado. Origem: slide da versão consolidada (kNN) ou conteúdo que estava fora da sequência (pN).',
+  target: plan.DEFINITIVE_TARGET_MIN,
+  originLabel: 'Origem (consolidada)',
+});
+out.push('### Material suplementar da apresentação definitiva (A01–A50; tecla A, fora do tempo)');
+out.push('');
+out.push('A01–A28 são os mesmos da versão de 15 min (tabela mais abaixo). A29–A50 reúnem os slides completos da versão consolidada que foram simplificados, unidos ou retirados da sequência principal e os conteúdos que já estavam fora dela:');
+out.push('');
+out.push('| Slide | Chave | Título | Conteúdo |');
+out.push('|---|---|---|---|');
+for (const s of plan.ARCHIVE) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.title} | ${s.purpose} |`);
+out.push('');
 condensed(plan.FINAL, {
-  heading: 'Versão consolidada (padrão)',
-  address: 'Endereço padrão (`/#slide-01`; também `?version=consolidada`). Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos.',
+  heading: 'Versão consolidada (`?version=consolidada`)',
+  address: 'Endereço `?version=consolidada#slide-01` (era o padrão até a apresentação definitiva). Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos.',
   target: plan.FINAL_TARGET_MIN,
   originLabel: 'Origem (PDF · página)',
   demo: false,
@@ -175,7 +190,7 @@ for (const s of plan.LAB) {
 out.push('');
 
 writeFileSync(resolve(ROOT, 'documentation/presentation-plan.md'), out.join('\n'));
-console.log(`documentation/presentation-plan.md: 15 min ${plan.SHORT.length} + ${plan.SUPPLEMENT.length}; consolidada ${plan.FINAL.length} + ${plan.PENDING.length}; 20 min ${plan.DEFENSE.length}; completa ${plan.MAIN.length} + ${plan.APPENDIX.length}; lab ${plan.LAB.length}`);
+console.log(`documentation/presentation-plan.md: definitiva ${plan.DEFINITIVE.length} + ${plan.SUPPLEMENT.length + plan.ARCHIVE.length}; 15 min ${plan.SHORT.length} + ${plan.SUPPLEMENT.length}; consolidada ${plan.FINAL.length} + ${plan.PENDING.length}; 20 min ${plan.DEFENSE.length}; completa ${plan.MAIN.length} + ${plan.APPENDIX.length}; lab ${plan.LAB.length}`);
 if (missing.length) {
   console.error(`Evidências não encontradas: ${missing.join(', ')}`);
   process.exit(1);

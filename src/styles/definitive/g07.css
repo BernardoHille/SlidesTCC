@@ -1,0 +1,187 @@
+/* Apresentação definitiva · slide 07 (src/definitive/g07-preparacao.js). Classes com prefixo .g07__
+   Três áreas: fluxo simplificado e barra de etapas (topo) · quatro registros (centro) · indicadores e ressalvas (base). */
+.g07 {
+  position: absolute;
+  inset: 0;
+  padding: 46px var(--pad-x) 0;
+}
+.g07 p,
+.g07 figure,
+.g07 ol {
+  margin: 0;
+}
+.g07__head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.g07__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.g07__src {
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--fg-faint);
+}
+
+/* ---------- topo: fluxo simplificado ---------- */
+.g07__flow {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 130px;
+  display: flex;
+  align-items: baseline;
+  padding: 0;
+  list-style: none;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  white-space: nowrap;
+}
+.g07__flow li + li::before {
+  content: '→';
+  margin: 0 20px;
+  font-weight: 400;
+  color: var(--accent-ink);
+}
+
+/* barra de etapas real (1,0×), como evidência */
+.g07__bar {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 178px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.g07__bar .fcrop {
+  border-radius: 2px;
+}
+.g07__bar .g07__src {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- centro: quatro registros ---------- */
+.g07__center {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 240px;
+  height: 552px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.g07__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.g07__p {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.g07__cap {
+  height: 26px;
+  font-size: 22px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+.g07__cap b {
+  font-weight: 640;
+}
+.g07__shot {
+  background: #1e1f22;
+  outline: 1px solid rgba(32, 39, 32, 0.25);
+}
+.g07__maps {
+  gap: 0;
+}
+.g07__maps .g07__cap {
+  margin-bottom: 8px;
+}
+.g07__lbl {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 24px;
+  color: var(--fg-muted);
+}
+.g07__lbl + .g07__shot {
+  margin-top: 10px;
+}
+
+/* ---------- base: indicadores (Tabelas 1 e 7) e ressalvas ---------- */
+.g07__inds {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 806px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-strong);
+}
+.g07__indk {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.g07__note {
+  padding-left: 10px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 18px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.g07__ms {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+  margin-top: 12px;
+}
+.g07__mv {
+  display: flex;
+  align-items: flex-end;
+  height: 58px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 58px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.g07__unit {
+  font-size: 42px;
+}
+.g07__ml {
+  margin-top: 6px;
+  font-size: 20px;
+  line-height: 25px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.g07__m .g07__note {
+  margin-top: 4px;
+}
+.g07__m--sec {
+  padding-left: 40px;
+  border-left: 1px solid var(--line-strong);
+}
+.g07__m--sec .g07__mv {
+  font-size: 38px;
+}
+.g07__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 988px;
+  font-size: 16px;
+}
+.g07__refs .refs__label {
+  font-size: 15px;
+}

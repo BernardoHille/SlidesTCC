@@ -1,6 +1,7 @@
 /**
  * Índice do material suplementar (tecla A). Sobreposição com o material suplementar da versão ativa
- * (A01–A28 na de 15 minutos, em três colunas; A1–A11 nas de 20 minutos e completa), seleção direta e retorno.
+ * (A01–A50 na definitiva, em quatro colunas; A01–A28 na consolidada e na de 15 minutos, em três colunas;
+ * A1–A11 nas de 20 minutos e completa), seleção direta e retorno.
  *
  *   ↑ ↓ (← → trocam de coluna) · número + Enter · Enter abre · Esc ou A fecha sem navegar
  *
@@ -8,23 +9,27 @@
  * último item suplementar visitado e Esc mantém o slide atual. Aberto dentro do material suplementar
  * (ou do percurso), inclui "Voltar ao slide NN" (slide de onde se saiu; o último slide, a demonstração,
  * quando a página foi aberta direto num endereço do apêndice) e o foco começa nele: A, Enter volta.
- * O rodapé dá acesso às outras versões da apresentação (consolidada, 15 min, 20 min e completa).
+ * O rodapé dá acesso às outras versões da apresentação (definitiva, consolidada, 15 min, 20 min e completa).
  */
 import { h } from './dom.js';
 import { TRACKS } from './registry.js';
 import { VERSION } from './flags.js';
 
 // itens por coluna: A1–A6 | A7–A11 (duas colunas) ou A01–A10 | A11–A20 | A21–A28 (três colunas); na versão
-// consolidada, os conteúdos a definir (P1–P6) ficam numa faixa própria abaixo das colunas
-const isPending = (s) => /^P/.test(s.label);
+// consolidada, os conteúdos a definir (P1–P6) ficam numa faixa própria abaixo das colunas; na definitiva
+// (quatro colunas), a faixa reúne A29–A50: slides completos da versão consolidada e demais conteúdos
+const isPending = (s) => /^P/.test(s.label) || !!s.strip;
 const NSUP = () => TRACKS.appendix.filter((s) => !isPending(s)).length;
-const NCOLS = () => (NSUP() > 12 ? 3 : 2);
+const NNUM = () => TRACKS.appendix.filter((s) => /^A/.test(s.label)).length; // alcance de número + Enter
+const NCOLS = () => (TRACKS.appendix.length > 40 ? 4 : NSUP() > 12 ? 3 : 2);
 const COL = () => Math.ceil(NSUP() / NCOLS());
+const STRIP_TITLE = VERSION === 'definitive' ? 'Slides completos da versão consolidada · demais conteúdos' : 'Conteúdos a definir · fora da sequência principal';
 const VERSIONS = [
-  { target: 'final', text: 'Versão consolidada', sub: '18 slides' },
-  { target: 'short', text: 'Versão de 15 min', sub: '18 slides' },
-  { target: 'defense', text: 'Versão de 20 min', sub: '19 slides' },
-  { target: 'complete', text: 'Versão completa', sub: '24 slides' },
+  { target: 'definitive', text: 'Definitiva', sub: '14 slides' },
+  { target: 'final', text: 'Consolidada', sub: '18 slides' },
+  { target: 'short', text: '15 min', sub: '18 slides' },
+  { target: 'defense', text: '20 min', sub: '19 slides' },
+  { target: 'complete', text: 'Completa', sub: '24 slides' },
 ];
 
 export function createAppendixIndex({ onSelect }) {
@@ -62,6 +67,7 @@ export function createAppendixIndex({ onSelect }) {
     const route = item({ type: 'route' }, `apxi__route ${o.track === 'contingency' ? 'is-current' : ''}`, h('span', {}, 'Percurso em imagens'));
     foot.append(route);
     // acesso às outras versões da apresentação (recarrega a página no slide 01 da versão escolhida)
+    foot.append(h('p', { class: 'apxi__vlabel' }, 'Outras versões'));
     for (const other of VERSIONS.filter((v) => v.target !== VERSION)) {
       foot.append(item({ type: 'version', target: other.target }, 'apxi__route apxi__version', h('span', {}, other.text), h('span', { class: 'apxi__sub' }, other.sub)));
     }
@@ -69,8 +75,11 @@ export function createAppendixIndex({ onSelect }) {
     const nSup = NSUP();
     const cols = Array.from({ length: NCOLS() }, (_, c) => h('div', { class: 'apxi__col' }, list.slice(c * col, Math.min(nSup, (c + 1) * col))));
     const pending = list.slice(nSup);
+    // faixa longa (definitiva): em colunas, na mesma ordem de leitura da lista de cima
+    const pcol = Math.ceil(pending.length / NCOLS());
+    const pkids = pending.length > 8 ? Array.from({ length: NCOLS() }, (_, c) => h('div', { class: 'apxi__col' }, pending.slice(c * pcol, (c + 1) * pcol))) : pending;
     const pend = pending.length
-      ? h('div', { class: 'apxi__pend' }, h('p', { class: 'apxi__pk' }, 'Conteúdos a definir · fora da sequência principal'), h('div', { class: `apxi__cols apxi__cols--${NCOLS()}` }, ...pending))
+      ? h('div', { class: 'apxi__pend' }, h('p', { class: 'apxi__pk' }, STRIP_TITLE), h('div', { class: `apxi__cols apxi__cols--${NCOLS()}` }, ...pkids))
       : null;
 
     el.replaceChildren(
@@ -85,6 +94,7 @@ export function createAppendixIndex({ onSelect }) {
       ),
     );
     el.classList.toggle('apxi--wide', NCOLS() > 2);
+    el.classList.toggle('apxi--dense', NCOLS() > 3);
     el.hidden = false;
     const start = inside ? back : list[Math.max(0, Math.min(o.last || 0, list.length - 1))];
     start.focus({ preventScroll: true });
@@ -114,7 +124,7 @@ export function createAppendixIndex({ onSelect }) {
     const k = e.key;
     const cur = items.findIndex((x) => x.btn === document.activeElement);
     const nApx = TRACKS.appendix.length;
-    const nSup = NSUP(); // número + Enter escolhe só entre A01–A28 (P1–P6 pelas setas ou clique)
+    const nSup = NNUM(); // número + Enter escolhe entre os itens A (P1–P6 pelas setas ou clique)
     if (k === 'ArrowDown' || k === 'ArrowUp') {
       e.preventDefault();
       focusAt((cur < 0 ? 0 : cur) + (k === 'ArrowDown' ? 1 : -1));

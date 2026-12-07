@@ -1,0 +1,217 @@
+/* Apresentação definitiva · slide 04 (src/definitive/g04-gaussian.js). Classes com prefixo .g04__
+   Cópia de src/styles/final/k05.css; mudam os rótulos das etapas (uma linha) e a faixa inferior:
+   créditos curtos, referências em um bloco e a Figura 13 maior.
+   As ilustrações das etapas (.gs-steps, .illo-*) usam as regras globais de slides.css;
+   aqui só se definem as variáveis de cor que lá ficam no escopo .s05. */
+.g04 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+  --illo-g1: rgba(66, 107, 79, 0.55);
+  --illo-g2: rgba(180, 154, 117, 0.6);
+  --illo-g3: rgba(228, 191, 56, 0.5);
+  --gs-c1: #426b4f;
+  --gs-c1b: #8a6d09;
+}
+.g04__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.g04__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+
+/* faixa de contexto: só os nomes, sem tabela nem ranking */
+.g04__strip {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.g04__strip-k {
+  flex: none;
+}
+.g04__techs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+}
+.g04__tech {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  color: var(--fg-muted);
+}
+.g04__tech + .g04__tech::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: var(--fg-faint);
+}
+/* técnica adotada: só um marcador visual (sublinhado amarelo), sem etiqueta */
+.g04__tech.is-focus {
+  color: var(--fg);
+  font-weight: 620;
+}
+.g04__focus {
+  box-shadow: inset 0 -0.32em 0 rgba(228, 191, 56, 0.55);
+}
+
+/* protagonista: as quatro etapas da Figura 12 */
+.g04__steps {
+  margin-top: 14px;
+}
+.g04__steps .gs-steps {
+  width: 100%;
+  height: auto;
+}
+.g04__names {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2px;
+}
+.g04__names li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 16px 0 0;
+  margin-right: 28px;
+  border-top: 2px solid var(--fg);
+}
+.g04__snum {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 0.95;
+  margin-top: -4px;
+  font-weight: 340;
+  color: var(--c-green);
+}
+.g04__sname {
+  font-size: 27px;
+  line-height: 1.22;
+  font-weight: 560;
+}
+
+/* faixa inferior: uma gaussiana, crédito do esquema e referências | Figura 13 inteira | crédito da Figura 13 */
+.g04__foot {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 588px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 232px;
+  column-gap: 32px;
+  align-items: stretch;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.g04__one {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.g04__gauss {
+  display: block;
+  width: 648px; /* esquema vetorial 600 × 226 ampliado (rótulos ≈ 24 px), como no k05 */
+  height: auto;
+  overflow: visible;
+}
+.g04__gextent {
+  fill: none;
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.5;
+}
+.g04__gaxis {
+  stroke: var(--c-graphite);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.g04__gref {
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.g04__garc {
+  fill: none;
+  stroke: var(--c-yellow-deep);
+  stroke-width: 2.5;
+}
+.g04__gcenter {
+  fill: var(--c-yellow);
+  stroke: var(--c-graphite);
+  stroke-width: 2;
+}
+.g04__glead {
+  stroke: var(--fg-faint);
+  stroke-width: 1.2;
+}
+.g04__glabel {
+  font-family: var(--font-text);
+  font-size: 22px;
+  font-weight: 560;
+  fill: var(--fg);
+}
+.g04__gswatch {
+  stroke: var(--c-graphite);
+  stroke-width: 1;
+}
+
+/* crédito do esquema e referências: um bloco só, na base da coluna (alinhado à base da Figura 13) */
+.g04__notes {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.g04__credit {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+/* referências em texto corrido (rótulo na mesma linha) */
+.g04__refs {
+  display: block;
+  font-size: 17px;
+}
+.g04__refs .refs__label {
+  font-size: 15px;
+  margin-right: 12px;
+}
+
+/* Figura 13: arquivo inteiro, proporção original (as duas metades preservadas) */
+.g04__f13 {
+  flex: none;
+}
+.g04__f13 .afig__frame {
+  flex: none;
+  background: #0b100d;
+}
+.g04__cap13 {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.g04__caption {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.g04__source {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.g04__nw {
+  white-space: nowrap;
+}

@@ -63,19 +63,20 @@ export const AXES = [
     groups: [
       ['Slide 02 · introdução e problematização', ['ibramsd']],
       // versão de defesa: a Figura 13 (Innoarea) fica só no slide 05 da versão completa
-      ...(VERSION === 'complete' || VERSION === 'final'
-        ? [['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd', 'innoareasd']]]
+      ...(VERSION === 'complete' || VERSION === 'final' || VERSION === 'definitive'
+        ? [[`Slide ${VERSION === 'definitive' ? '04' : '05'} · digitalização 3D e Gaussian Splatting`, ['covincesd', 'innoareasd']]]
         : [['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd']], ['Slide 05 da versão completa · Figura 13', ['innoareasd']]]),
       // versão de 15 minutos: os exemplos externos (antigo slide 06) passam ao suplementar A01
-      [VERSION === 'short' ? 'Suplementar A01 · exemplos de ambientes interativos' : 'Slide 06 · ambientes digitais interativos', ['playcanvas2024', 'nmnhsd', 'topshammuseumsd']],
+      [VERSION === 'short' ? 'Suplementar A01 · exemplos de ambientes interativos' : VERSION === 'definitive' ? 'Suplementares A01 e A33 · ambientes digitais interativos' : 'Slide 06 · ambientes digitais interativos', ['playcanvas2024', 'nmnhsd', 'topshammuseumsd']],
     ],
   },
 ];
 // versão de 15 min: acrescenta as referências citadas nos slides novos (principais e suplementares) e retira
 // as que essa versão não cita, para que o slide liste exatamente as referências desta apresentação
-// referências da lista da versão de 15 min que a versão consolidada não cita (conferido pelo teste automático)
+// referências da lista da versão de 15 min que a versão consolidada não cita (conferido pelo teste automático);
+// a apresentação definitiva mantém os slides da consolidada no material suplementar e usa a mesma lista
 const FINAL_DROP = ['lee2025', 'liu2026'];
-if (VERSION === 'short' || VERSION === 'final') {
+if (VERSION === 'short' || VERSION === 'final' || VERSION === 'definitive') {
   const ADD = {
     'Gaussian Splatting e campos de radiância': ['deutsch2026', 'wangyuehao2024'],
     'Digitalização 3D do patrimônio': ['mendes2010', 'cavalcanti2019'],
@@ -85,7 +86,7 @@ if (VERSION === 'short' || VERSION === 'final') {
     'Processamento e modelagem': ['spirula2026b', 'rother2004', 'chacon2014'],
   };
   // versão consolidada: os slides da versão completa (02, 04, 06, 15) e a Figura 13 no slide 05 voltam a citar parte delas
-  const DROP = new Set(VERSION === 'final' ? FINAL_DROP : ['londoncharter2009', 'nasem2019', 'dubrull2021', 'silva2019', 'lemos2020', 'jahn2016', 'simon2010', 'lee2025', 'liu2026', 'innoareasd']);
+  const DROP = new Set(VERSION === 'final' || VERSION === 'definitive' ? FINAL_DROP : ['londoncharter2009', 'nasem2019', 'dubrull2021', 'silva2019', 'lemos2020', 'jahn2016', 'simon2010', 'lee2025', 'liu2026', 'innoareasd']);
   for (const a of AXES) {
     a.groups = a.groups.map(([label, keys]) => [label, [...keys, ...(ADD[label] || [])].filter((k) => !DROP.has(k))]).filter(([, keys]) => keys.length);
   }
