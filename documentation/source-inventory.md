@@ -291,8 +291,8 @@ Ao receber originais, substituir os arquivos mantendo nomes e proporções; roda
 
 ## 5. Dados da pesquisa (`data/research-data.json`)
 
-- **560 itens** em 15 seções: pesquisa (12), exposicao (11), aquisicao (16), preparacao (24), reconstrucao (21), otimizacao (17), artefato (21), avaliacao (12), discussao (17), consideracoes (18), fundamentacao (40), metodo (42), resultados (156), interpretacao (109), conclusao (44).
-- Status: documentado 555 · parcial 3 · indeterminado 2. Legenda: `documentado` = valor registrado no TCC; `indeterminado` = o TCC declara que o dado não foi determinado ou registrado; `parcial` = registro incompleto ou condicionado; `disponivel-nao-usado` = recurso disponível no software, não aplicado no processamento de referência.
+- **561 itens** em 15 seções: pesquisa (12), exposicao (11), aquisicao (16), preparacao (24), reconstrucao (21), otimizacao (17), artefato (21), avaliacao (12), discussao (17), consideracoes (18), fundamentacao (40), metodo (42), resultados (157), interpretacao (109), conclusao (44).
+- Status: documentado 556 · parcial 3 · indeterminado 2. Legenda: `documentado` = valor registrado no TCC; `indeterminado` = o TCC declara que o dado não foi determinado ou registrado; `parcial` = registro incompleto ou condicionado; `disponivel-nao-usado` = recurso disponível no software, não aplicado no processamento de referência.
 - Cada item guarda página física e impressa, elemento de origem (texto, tabela, quadro) e trechos literais conferidos contra o PDF; o script falha se algum trecho não for encontrado.
 
 ### Itens não plenamente documentados

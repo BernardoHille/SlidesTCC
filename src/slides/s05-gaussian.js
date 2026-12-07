@@ -24,7 +24,7 @@ const STATES = ['Tecnologias', 'Etapas', 'Representação'];
 // legendas curtas das etapas (paráfrase do §2.3.2, p. 38); os TÍTULOS são os da Figura 12
 const STEP_NOTES = [
   'fotografias sobrepostas, de diferentes posições',
-  'o SfM estima as poses das câmeras e pontos iniciais',
+  'o SfM (Structure from Motion) estima as poses das câmeras e pontos iniciais',
   'vistas renderizadas são comparadas às fotografias; as primitivas são ajustadas',
   'gaussianas projetadas e combinadas por profundidade, visibilidade e opacidade',
 ];
@@ -110,7 +110,7 @@ export default {
       h(
         'div',
         { class: 's05__f13' },
-        academicFigure({ n: 13, caption: `Figura 13 – Cena renderizada (à esquerda) e sua nuvem de pontos e gaussianas (à direita) (TCC, p. ${F13.printedPage})`, alt: figureCaption(F13) }),
+        academicFigure({ n: 13, caption: `Figura 13 (TCC, p. ${F13.printedPage}): cena renderizada, à esquerda, e nuvem de pontos e gaussianas, à direita`, alt: figureCaption(F13) }),
         h('p', { class: 's05__caveat' }, 'Ilustra a representação; não constitui comparação controlada nem comprova precisão geométrica ', h('span', { class: 's05__nw' }, `(TCC, p. ${Q['fig13-ressalva'].src.printedPage}).`)),
       ),
       h(

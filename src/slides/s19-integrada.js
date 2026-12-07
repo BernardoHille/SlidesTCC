@@ -48,7 +48,7 @@ const ROWS = [
     scene: { n: 89, rect: [700, 35, 400, 207], k: 0.45, cap: 'Fig. 89b · estante na cena' },
     res: { n: 89, rect: [400, 470, 560, 310], k: 0.321, cap: 'Fig. 89c · granito na inspeção' },
     resText: 'Modelo individual para girar e aproximar a peça.',
-    note: `faces ocultas podem incluir geometria inferida: registrar as decisões de modelagem (Quadro 16)`,
+    note: `faces ocultas podem incluir geometria inferida: fotografias de faces ausentes e registro das decisões de modelagem (Quadro 16)`,
   },
   {
     q: q16('Processo temporal'),

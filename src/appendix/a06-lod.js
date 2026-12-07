@@ -191,7 +191,7 @@ function transfer() {
       h('p', { class: 'apx__k' }, 'Medição isolada em produção (p. 107–108)'),
       h('p', {}, 'Primeiro conteúdo em 2,7 s (Streamed SOG) e 2,4 s (SOG único); Streamed SOG navegável em 2,8 s, sem medida equivalente para o arquivo único. Após cerca de dez segundos: 127,6 MB e 45,7 MB transferidos.'),
       h('p', { class: 'a6__caveat' }, R('producao-limitada').value),
-      h('p', { class: 'a6__small' }, `${R('condicoes-acesso').value} ${R('dispositivos-avaliacao').value.replace(/\.$/, '')} (p. ${pg(R('condicoes-acesso'))} e ${pg(R('dispositivos-avaliacao'))})`),
+      h('p', { class: 'a6__small' }, `Ensaio local de 15 nov. 2026: Windows 11, RTX 3060, navegador baseado em Chromium com WebGPU, tela de 60 Hz e cache da aplicação vazio. ${R('dispositivos-avaliacao').value.replace(/\.$/, '')} (p. ${pg(R('condicoes-ensaio-local'))} e ${pg(R('dispositivos-avaliacao'))})`),
     ),
   );
 }
@@ -220,7 +220,7 @@ function functions() {
       'p',
       { class: 'apx__note' },
       h('b', {}, 'Ensaio do controlador automático (p. 137). '),
-      'Sob carga, a taxa permaneceu em torno de 22 FPS, abaixo da meta de aproximadamente 59; o orçamento caiu de 2,2 para 1,6 e depois 1,2 milhão de gaussianas, e a escala de resolução chegou a 60%. A recuperação da qualidade foi coberta apenas por testes de lógica: na sessão em navegador, a taxa permaneceu abaixo da faixa de recuperação.',
+      'Sob carga, a taxa ficou em torno de 22 FPS, abaixo da meta de aproximadamente 59, e o orçamento caiu de 2,2 para 1,6 e depois 1,2 milhão de gaussianas. Retirada a carga, a taxa seguiu abaixo da meta e a escala de resolução chegou a 60%. A recuperação da qualidade foi coberta apenas por testes de lógica: na sessão em navegador, a taxa permaneceu abaixo da faixa de recuperação.',
     ),
   );
 }

@@ -28,7 +28,7 @@ const ROWS = [
   ['Passagens', '≈ 1,70 m do piso, pontos a ≈ 1,50 m; segunda a ≈ 1,00 m (mesas, prateleiras e objetos baixos)', `p. ${pg(A('altura-1'))}`],
   ['Tomadas', '270 (270 INSP + 270 DNG) → 540 imagens fisheye, duas por tomada; não são 540 posições', `p. ${pg(A('fisheye'))}`],
   ['Captura', '28 out. 2026 · INSP de 14 h 09 min 52 s a 16 h 30 min 04 s', `p. ${pg(A('horarios'))}`],
-  ['Detalhe', '211 JPEG do Samsung Galaxy S25, 4.000 × 2.252 pixels (modelagem e avaliação)', `p. ${pg(A('complementares'))}`],
+  ['Detalhe', '211 JPEG do Samsung Galaxy S25, 4.000 × 2.252 pixels (modelagem e avaliação)', `p. ${pg(A('complementares-dim'))} e ${pg(A('complementares'))}`],
 ];
 
 if (A('exposicao-manual').value !== '1/160 s · ISO 100 · balanço de branco 5200 K') throw new Error('a2: exposição divergente do TCC');

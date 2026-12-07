@@ -42,7 +42,7 @@ export default {
         { class: 's06__pair' },
         h('p', { class: 's06__term' }, h('span', { class: 's06__k' }, 'Observar'), h('span', {}, 'uma vista da representação')),
         h('span', { class: 's06__vs', 'aria-hidden': 'true' }, '×'),
-        h('p', { class: 's06__term s06__term--on' }, h('span', { class: 's06__k' }, 'Explorar'), h('span', {}, 'deslocar-se, acionar conteúdos e reconhecer a resposta do sistema'), h('span', { class: 's06__pg' }, ` (TCC, p. ${Q.interagir.src.printedPage})`)),
+        h('p', { class: 's06__term s06__term--on' }, h('span', { class: 's06__k' }, 'Interagir'), h('span', {}, 'deslocar-se, acionar conteúdos e reconhecer a resposta do sistema'), h('span', { class: 's06__pg' }, ` (TCC, p. ${Q.interagir.src.printedPage})`)),
       ),
     );
 

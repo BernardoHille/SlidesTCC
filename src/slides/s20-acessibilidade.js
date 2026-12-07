@@ -8,7 +8,7 @@
  *       de cada recurso (Vercel como serviço comercial).
  *   3 · Modelos de IA integrados ao Spirula Studio — Figura 55 (nuvem densa intermediária produzida com o RoMa v2);
  *       SAM 3 em ensaios (cobertura no conjunto definitivo indeterminada), MoGe-2 (pesos 0,01 e zero), RoMa v2.
- *   4 · Agentes de programação — Figura 75a (GLB aberto no expositor correto, exemplo da p. 151); atividades da p. 151.
+ *   4 · Agentes de programação — Figura 75a (destaque da estante antes da inspeção, p. 114; exemplo do GLB na p. 151); atividades da p. 151.
  * Faixa de convergência: o artefato, as decisões do pesquisador (p. 152) e a reprodução como investigação futura (p. 149).
  * Todas as funções e condições são lidas do Quadro 15 e conferidas pelo nome do recurso.
  */
@@ -127,7 +127,7 @@ export default {
       4,
       'Agentes de programação',
       C75,
-      'Fig. 75a · GLB aberto no expositor correto',
+      'Fig. 75a · destaque da estante antes da inspeção',
       'Experimentar, implementar e integrar reconstrução, navegação e inspeção',
       h('ul', { class: 's20__acts' }, ACTIVITIES.map((a) => h('li', {}, a))),
       `abrir o GLB certo exigiu coordenar seleção, modelo e estado da visita (p. ${pg(D('agentes-glb'))}); ferramentas da OpenAI e da Anthropic (p. ${pg(D('ferramentas-ia'))}); os 29 dias não medem economia de tempo (p. ${pg(D('sem-economia-tempo'))})`,

@@ -2,7 +2,9 @@
  * Slide 23 — Conclusão e trabalhos futuros (definitivo, Etapa 4). Parte VI — Considerações finais (Cap. 6, p. 158–161).
  *
  * Estados exclusivos (uma página por estado no PDF):
- *   0 · Resposta — pergunta de pesquisa (texto integral, p. 18) → resposta (Resumo, com o Cap. 6) → três contribuições
+ *   0 · Resposta — pergunta de pesquisa (texto integral, p. 18) → resposta das Considerações finais (p. 158: aplicável à
+ *       aparência e à organização espacial visível; alcance parcial em textos pequenos, superfícies encobertas e fenômenos
+ *       temporais) → três contribuições
  *       (representação · integração · aplicabilidade) → Expressão Gráfica em uma linha → trabalhos futuros, com a
  *       comparação entre técnicas em destaque (p. 160) e as demais possibilidades descritas no manuscrito.
  *   1 · Memória da exposição — eco discreto da capa (Figura 91b no mesmo tamanho e posição, campo de gaussianas à
@@ -31,9 +33,8 @@ const mark = (text, term) => {
 const CONTRIB = [
   {
     t: 'Representação',
-    s: 'aparência e organização espacial visível da montagem, consultáveis por navegação',
-    l: 'alcance parcial em textos pequenos, superfícies encobertas e fenômenos temporais',
-    p: `p. ${pg(C('aplicavel'))}`,
+    s: 'cena navegável para consultar a disposição dos expositores e reconhecer elementos durante o percurso',
+    p: `p. ${pg(C('navegavel-permitiu'))}`,
   },
   {
     t: 'Integração',
@@ -42,17 +43,17 @@ const CONTRIB = [
   },
   {
     t: 'Aplicabilidade',
-    s: 'procedimento e diretrizes para planejar a captura, integrar as fontes e avaliar o resultado em exposições temporárias, itinerantes ou sujeitas a reorganizações',
+    s: 'procedimento e diretrizes que podem orientar a captura, a integração das fontes e a avaliação em exposições temporárias, itinerantes ou sujeitas a reorganizações',
     p: `Resumo; p. ${pg(C('procedimento-referencias'))}`,
   },
 ];
 
 const FUTURE = [
   'testar as diretrizes em mostras temporárias, itinerantes e reorganizadas',
-  'dispositivos físicos, percursos e redes comparáveis',
+  'ensaios com dispositivos físicos, percursos e redes comparáveis',
   'estudos com visitantes',
   'conservação dos originais, versões e migração de formatos',
-  'influência da segmentação, das estimativas geométricas e dos agentes',
+  'influência da segmentação, das estimativas geométricas e da assistência de agentes',
 ];
 
 export default {
@@ -70,8 +71,9 @@ export default {
       h(
         'section',
         { class: 's23__ans' },
-        h('p', { class: 's23__at' }, mark(C('resumo-base').value, 'base fotorrealista e navegável')),
-        h('p', { class: 's23__src' }, `Resumo; Considerações finais, p. ${pg(C('aplicavel'))}`),
+        // resposta à pergunta (potencialidades e limitações) nos termos das Considerações finais (p. 158)
+        h('p', { class: 's23__at' }, mark(C('aplicavel').value, 'aplicável à documentação da aparência e da organização espacial visível da montagem'), ' ', mark(C('alcance-parcial').value, 'alcance foi parcial')),
+        h('p', { class: 's23__src' }, `Considerações finais, p. ${pg(C('aplicavel'))}`),
       ),
       h(
         'ol',

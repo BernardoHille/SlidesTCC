@@ -59,7 +59,7 @@ export default {
       h('div', { class: 's08__fact s08__fact--big' }, h('dt', {}, 'Área'), h('dd', {}, h('span', { class: 's08__pre' }, 'cerca de'), h('span', { class: 's08__n t-num' }, AREA_N), h('span', { class: 's08__u' }, 'm²'))),
       h('div', { class: 's08__fact s08__fact--big' }, h('dt', {}, 'Módulos'), h('dd', {}, h('span', { class: 's08__n t-num' }, MOD_N), h('span', { class: 's08__d' }, MOD_THEMES))),
       h('div', { class: 's08__fact' }, h('dt', {}, 'Implantação'), h('dd', {}, `${E.implantacao.value} · ${E.local.value}`)),
-      h('div', { class: 's08__fact' }, h('dt', {}, 'Visitas'), h('dd', {}, E.modalidades.value)),
+      h('div', { class: 's08__fact' }, h('dt', {}, 'Modalidades do roteiro'), h('dd', {}, E.modalidades.value)),
       h('p', { class: 's08__src' }, `TCC, p. ${E.nome.src.printedPage}`),
     );
 

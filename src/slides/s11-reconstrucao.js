@@ -118,7 +118,7 @@ function facts() {
     'ul',
     { class: 's11__facts' },
     h('li', {}, h('b', {}, 'Spirula Studio'), ' · 3D Gaussian Splatting'),
-    h('li', {}, 'teto de ', h('b', { class: 't-num' }, TETO), ' gaussianas (Quadro 6)'),
+    h('li', {}, 'teto no treinamento selecionado: ', h('b', { class: 't-num' }, TETO), ' gaussianas (Quadro 6)'),
     h('li', {}, h('b', {}, '60.000 adotada'), ' → ', h('b', { class: 't-num' }, T3_TRAT[1]), ' após remover 41 no SuperSplat (Tabela 3)'),
   );
 }

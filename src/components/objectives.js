@@ -13,7 +13,7 @@ import { rd } from '../core/data.js';
 export const OBJECTIVES = [
   { id: 'a', title: 'Caracterizar e identificar requisitos', desc: 'a exposição e o que sua documentação digital exige' },
   { id: 'b', title: 'Planejar e realizar a captura', desc: 'imagens 360° e registros complementares' },
-  { id: 'c', title: 'Produzir e otimizar a reconstrução', desc: 'por Gaussian Splatting, para uso na web' },
+  { id: 'c', title: 'Produzir e otimizar a reconstrução', desc: 'por Gaussian Splatting: qualidade visual e uso na web' },
   { id: 'd', title: 'Desenvolver o protótipo web', desc: 'navegação, orientação espacial e acesso a conteúdos' },
 ].map((o) => ({ ...o, full: rd(`pesquisa.objetivo-${o.id}`) }));
 

@@ -117,9 +117,9 @@ export default {
           'div',
           { class: 'a3__foot' },
           h('p', { class: 'apx__note' }, h('b', {}, 'Pesos obtidos separadamente. '), `Os arquivos com os parâmetros previamente treinados de SAM 3, MoGe-2 e RoMa v2 são baixados à parte e carregados pelo próprio programa (p. ${pg(P('modelos-integrados'))}).`),
-          h('p', { class: 'apx__note is-muted' }, h('b', {}, `${STATUS.disponivel}. `), `Recursos posteriores à preparação de referência ilustram a evolução da ferramenta; seu uso no treinamento adotado não foi estabelecido (p. ${pg(I('spirula-evolucao'))}).`),
+          h('p', { class: 'apx__note is-muted' }, h('b', {}, `${STATUS.disponivel}. `), 'As versões de 30 out. e 12 nov. acrescentaram suporte a MoGe 3 e um mapeador global para SfM; seu uso no treinamento adotado não foi estabelecido (p. 150–151).'),
         ),
-        apxSource('Seção 3.3.3 (TCC, p. 55–57) e seção 5.5 (p. 151)', 'Spirula Studio (2026a); Lowe (2004); Edstedt et al. (2025); Wang et al. (2025); Carion et al. (2026)'),
+        apxSource('Seção 3.3.3 (TCC, p. 55–57) e seção 5.5 (p. 150–151)', 'Spirula Studio (2026a); Lowe (2004); Edstedt et al. (2025); Wang et al. (2025); Carion et al. (2026)'),
       ),
     );
 
@@ -136,7 +136,7 @@ export default {
         h(
           'section',
           { class: 'a3__ind' },
-          apxTable({ caption: `Tabela ${T1.number} · indicadores do alinhamento e da nuvem densa (p. ${T1.printedPage})`, columns: T1.columns, rows: T1.rows, cols: ['', 'num'], className: 'a3__t1' }),
+          apxTable({ caption: `Tabela ${T1.number} · indicadores de aquisição e processamento das imagens panorâmicas (p. ${T1.printedPage})`, columns: T1.columns, rows: T1.rows, cols: ['', 'num'], className: 'a3__t1' }),
           h('p', { class: 'apx__note' }, h('b', {}, 'Pontos não são gaussianas. '), 'As nuvens esparsa e densa são etapas da preparação; as reconstruções treinadas têm cerca de 3 milhões de gaussianas (Tabela 2, em A4).'),
           h('p', { class: 'a3__small' }, `A representação gravada posteriormente continha 15.385.700 pontos; a causa da diferença permaneceu indeterminada (p. 97). ${P('execucoes-distintas').value} (p. ${pg(P('execucoes-distintas'))}).`),
           apxSource('Quadro 5 (TCC, p. 57) e Tabela 1 (p. 95)'),

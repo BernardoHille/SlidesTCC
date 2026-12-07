@@ -134,6 +134,8 @@ def main(pdf):
     keys = {}
     for e in entries:
         text = re.sub(r"\s+", " ", e["text"]).strip()
+        # URLs não contêm espaços: remove os espaços introduzidos pela quebra de linha do PDF
+        text = re.sub(r"(Disponível em: )(\S.*?)(\.? Acesso em)", lambda m: m.group(1) + m.group(2).replace(" ", "") + m.group(3), text)
         doi = re.search(r"DOI:\s*(https?://doi\.org/\S+?)(?:\.\s|\s|$)", text)
         url = re.search(r"Disponível em:\s*(\S+?)\.?\s+Acesso", text)
         year = None

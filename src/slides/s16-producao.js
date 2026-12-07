@@ -125,7 +125,7 @@ export default {
           { class: 's16__cell s16__cell--scene' },
           h('p', { class: 's16__n s16__n--xl t-num' }, '2,99', h('small', {}, ' mi')),
           h('p', { class: 's16__t' }, 'gaussianas na cena tratada'),
-          h('p', { class: 's16__d' }, '2.994.965 · publicada em SOG único e em Streamed SOG (4 níveis · 21 blocos), duas formas da mesma cena'),
+          h('p', { class: 's16__d' }, '2.994.965 · Streamed SOG como fonte padrão (4 níveis · 21 blocos) e SOG único como contingência: duas formas da mesma cena'),
         ),
         h(
           'div',
@@ -158,7 +158,7 @@ export default {
           h('div', { class: 's16__sub s16__sub--row' }, h('p', { class: 's16__n s16__n--m t-num' }, '14'), h('p', { class: 's16__d' }, h('b', {}, 'clipes'), ' em 11 módulos, um por modelo animado: 11 com narração, 3 em ciclo')),
         ),
       ),
-      h('p', { class: 's16__warn' }, h('b', {}, 'Não se somam: '), '113 itens ≠ 113 modelos · os 14 animados estão entre os 109 · os 109 GLB não são digitalizações (nenhum atribuível com segurança a fotogrametria convencional).'),
+      h('p', { class: 's16__warn' }, h('b', {}, 'Não se somam: '), '113 itens ≠ 113 modelos · os 14 animados estão entre os 109 · nenhum GLB atribuível com segurança à fotogrametria convencional (73 têm técnica indeterminada).'),
     );
     const time = h(
       'section',
@@ -178,7 +178,7 @@ export default {
           { class: 's16__tlwrap' },
           timeline(),
           h('p', { class: 's16__dur' }, h('b', {}, 'Durações registradas: '), `preparação de referência ${PREP[1].split('·')[1].trim()} · treinamento preliminar de 30.000 iterações ${PRELIM[1]} (não é o de 60.000 adotado).`),
-          h('p', { class: 's16__dur s16__dur--na' }, h('b', {}, 'Não recuperadas, e não estimadas: '), 'horas de modelagem, narrações e programação; durações dos treinamentos de 30.000 (comparativo), 60.000 (selecionado) e 120.000 iterações.'),
+          h('p', { class: 's16__dur s16__dur--na' }, h('b', {}, 'Indeterminadas no TCC (não estimadas aqui): '), 'horas de modelagem, narrações e programação; durações dos treinamentos de 30.000 (comparativo), 60.000 (selecionado) e 120.000 iterações.'),
         ),
       ),
     );

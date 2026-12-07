@@ -421,7 +421,7 @@ async function runTarget(browser, kind) {
     R('conteúdo', 'slide 17: 12 segmentos rotulados — 10 atendidos, parciais 2 e 8, sem porcentagem', q14.n === 12 && q14.ok === 10 && q14.part === '2,8' && q14.labels && !q14.pct, JSON.stringify(q14));
     await load(p, t.url('#slide-16'));
     const t16 = await p.evaluate(() => document.querySelector('.stage .s16').textContent);
-    R('conteúdo', 'slide 16: 29 dias como intervalo entre marcos; tempos não recuperados declarados', /29 dias/.test(t16) && /não horas de trabalho/.test(t16) && /Não recuperadas, e não estimadas/.test(t16));
+    R('conteúdo', 'slide 16: 29 dias como intervalo entre marcos; tempos não recuperados declarados', /29 dias/.test(t16) && /não horas de trabalho/.test(t16) && /Indeterminadas no TCC \(não estimadas aqui\)/.test(t16));
 
     // ---------- Etapa 4 (slides 18–23): estados, conteúdo verificável e restrições de linguagem ----------
     for (const [n, cls] of [

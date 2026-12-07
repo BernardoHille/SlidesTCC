@@ -90,7 +90,7 @@ export default {
         h('span', { class: 's07__sep', 'aria-hidden': 'true' }, '·'),
         h('strong', {}, 'Design Science Research (DSR)'),
         h('span', { class: 's07__sep', 'aria-hidden': 'true' }, '·'),
-        h('span', {}, 'operacionalizada pela DSRM, em seis atividades'),
+        h('span', {}, 'operacionalizada pela DSRM (Design Science Research Methodology), em seis atividades'),
         h('span', { class: 's07__pg' }, `TCC, p. ${CAR.src.printedPage}`),
       ),
       refsLine(['santos2018', 'peffers2007', 'gregor2013']),

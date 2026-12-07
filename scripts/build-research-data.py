@@ -760,6 +760,10 @@ SECTIONS["resultados"] = {
           note="Início do período na página anterior: 'A comparação fica limitada'."),
         T("condicoes-acesso", "Condições de acesso examinadas", 88, "§3.4",
           "Para examinar condições de acesso, usou-se Chrome com diagnóstico, Windows 11 Pro e RTX 3060."),
+        T("condicoes-ensaio-local", "Condições do ensaio local de transferência (8 s) e caminhada", 89, "§3.4",
+          "Em 15 de novembro de 2026, compararam-se Streamed SOG e SOG de arquivo único no modo Automático, em compilação de produção local, com Windows 11, RTX 3060, o navegador baseado em Chromium integrado ao aplicativo Claude, WebGPU e tela de 60 Hz",
+          extra=["sem blocos guardados para reutilização no cache da aplicação"],
+          note="Condições distintas das usadas na inspeção do LOD no perfil Alto (condicoes-acesso, p. 87)."),
         T("dispositivos-avaliacao", "Dispositivos físicos distintos ainda exigem avaliação", 153, "§5.5",
           "A recuperação automática em condições comparáveis e a resposta em dispositivos físicos distintos ainda exigem avaliação."),
         # ---- 13 · Modelagem complementar

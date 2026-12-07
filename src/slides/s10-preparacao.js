@@ -203,7 +203,7 @@ export default {
         h('div', {}, h('dt', {}, 'erro de reprojeção médio · mediano'), h('dd', { class: 't-num' }, `${ERR_MEAN} · ${ERR_MED}`)),
       ),
       h('p', { class: 's10__caveat' }, 'Erro: concordância entre projeções e observações, em pixels, no plano das imagens; não é precisão dimensional da sala.'),
-      h('p', { class: 's10__use' }, 'No treinamento adotado, as posições iniciais das gaussianas vieram da nuvem esparsa.'),
+      h('p', { class: 's10__use' }, 'Indicadores do ensaio preliminar de 29 out. (p. 98). No treinamento adotado, as posições iniciais das gaussianas também vieram da nuvem esparsa (p. 151).'),
       h('p', { class: 's10__msrc' }, `Figura 54 (TCC, p. ${F[54].printedPage}). Captura de tela no Spirula Studio, 29 out. 2026.`),
     );
     const dense = h(

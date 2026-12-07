@@ -37,7 +37,7 @@ export default {
       'dl',
       { class: 's02__contrast', 'data-step': '1' },
       h('div', { class: 's02__row' }, h('dt', {}, 'Permanece'), h('dd', {}, 'a peça, conservada e identificada no acervo')),
-      h('div', { class: 's02__row s02__row--lost' }, h('dt', {}, 'Pode se perder'), h('dd', {}, 'sua posição, os textos próximos, a iluminação, a sequência em que era observada')),
+      h('div', { class: 's02__row s02__row--lost' }, h('dt', {}, 'Pode se perder'), h('dd', {}, 'a informação sobre sua posição, os textos próximos, a iluminação e a sequência de observação')),
     );
 
     // passo 2 — síntese + insuficiência dos registros dispersos (p. 17–18)
@@ -48,7 +48,7 @@ export default {
       h(
         'div',
         { class: 's02__aside' },
-        h('p', {}, 'Fotografias, catálogos e plantas dispersos não bastam para restituir a organização espacial da mostra.'),
+        h('p', {}, 'Fotografias, catálogos e plantas dispersos não bastam para restituir a organização espacial da mostra (TCC, p. 17–18).'),
         refsLine(REFS),
       ),
     );

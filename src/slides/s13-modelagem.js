@@ -35,7 +35,7 @@ const KIND = {
 
 // Caixa 1 — etapas (recortes em pixels das figuras extraídas; títulos impressos dos painéis excluídos)
 const STAGES = [
-  { n: 35, rect: [106, 28, 370, 297], t: 'Fotografia e silhueta', d: 'contorno da rocha sobre a fotografia do roteiro', kinds: ['foto'], step: 1, p: 'a' },
+  { n: 35, rect: [106, 28, 370, 297], t: 'Fotografia e silhueta', d: 'contorno da rocha sobre a fotografia do roteiro, de Daniel Treml de Lima (Silva et al., 2026, p. 10)', kinds: ['foto'], step: 1, p: 'a' },
   { n: 35, rect: [764, 28, 249, 297], t: 'Hipótese em laje', d: 'descartada: extremidade fina nas vistas livres', kinds: ['est'], step: 2, p: 'b', off: true },
   { n: 35, rect: [36, 364, 511, 340], t: 'Bloco arredondado', d: 'forma adotada; regiões ocultas interpretadas', kinds: ['est'], step: 2, p: 'c' },
   { n: 36, rect: [0, 29, 601, 292], t: 'Projeção e atlas de cor', d: 'cor da fotografia nas superfícies visíveis; áreas sem cobertura com amostras compatíveis', kinds: ['foto', 'apar'], step: 3, p: 'a–b' },
@@ -50,6 +50,7 @@ const EXAMPLES = [
     imgs: [[33, [61, 28, 453, 258], '(a) marcação inicial'], [33, [604, 28, 549, 258], '(b) contornos refinados']],
     d: `GrabCut (OpenCV) separou o fragmento do fundo; a silhueta orientou a projeção da malha. IoU de ${R('iou-granito').value.match(/0,\d+/)[0]} entre silhueta renderizada e máscara.`,
     f: 33,
+    cr: 'Fotografia de Daniel Treml de Lima (Silva et al., 2026, p. 13).',
   },
   {
     t: 'Horizonte A',
@@ -133,9 +134,9 @@ function state0(refs) {
       h('li', {}, h('b', {}, 'Fotografias do Galaxy S25'), ' (4.000 × 2.252 pixels): vistas superiores e laterais para reconhecimento, proporções ou cor'),
       h('li', {}, h('b', {}, 'Explicações da equipe'), ': etapas dos experimentos'),
     ),
-    h('p', { class: 's13__note' }, 'A reconstrução por Gaussian Splatting usou o levantamento com a Insta360 X5; os modelos não derivam só dela.'),
+    h('p', { class: 's13__note' }, 'A Insta360 X5 foi a entrada da reconstrução espacial; fotografias de detalhe e roteiro orientaram os modelos (p. 67, 108).'),
   );
-  const FLOW = ['fotografia de referência', 'segmentação e contornos', 'ajuste de câmera e malha', 'projeção de textura e materiais', 'comparação e refinamento', 'exportação em GLB', 'inspeção na aplicação'];
+  const FLOW = ['roteiro e fotografias complementares', 'segmentação e contornos', 'ajuste de câmera e malha', 'projeção de textura e materiais', 'comparação e refinamento', 'animação, se aplicável, e exportação em GLB', 'inspeção na aplicação'];
   const flow = h(
     'section',
     { class: 's13__flow' },
@@ -178,7 +179,7 @@ function state1(ctx, refs) {
         h('p', { class: 's13__et' }, e.t),
         h('div', { class: 's13__eimgs' }, e.imgs.map(([n, rect, lbl]) => h('figure', {}, crop(n, rect, 130, 250, `Figura ${n} ${lbl}`), h('figcaption', {}, lbl)))),
         h('p', { class: 's13__ed' }, e.d),
-        h('p', { class: 's13__cf' }, `${figureCaption(figure(e.f))}`),
+        h('p', { class: 's13__cf' }, `${figureCaption(figure(e.f))}${e.cr ? `. ${e.cr}` : ''}`),
       ),
     ),
   );
@@ -197,7 +198,7 @@ function state1(ctx, refs) {
       { class: 's13__isnt' },
       h('p', { class: 's13__k' }, 'Leitura dos modelos'),
       h('p', {}, `${R('inspecao-distingue').value} (p. ${pg(R('inspecao-distingue'))}).`),
-      h('p', { class: 's13__note' }, 'Não são fotogrametria convencional nem têm fidelidade dimensional comprovada.'),
+      h('p', { class: 's13__note' }, 'Nenhum modelo pôde ser atribuído com segurança à fotogrametria convencional, e a precisão dimensional não foi aferida.'),
     ),
     refs,
   );

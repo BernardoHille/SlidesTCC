@@ -105,7 +105,7 @@ export default {
       h('header', { class: 's21__ch' }, h('h3', {}, 'Conhecimento produzido · 8 diretrizes'), h('p', {}, 'conhecimento de projeto formulado a partir da implementação (Gregor; Hevner, 2013)')),
       h('div', { class: 's21__groups' }, GROUPS.map(group)),
       h('p', { class: 's21__gnote' }, `Formulações do Quadro 17 (TCC, p. ${Q17.printedPage}); os quatro agrupamentos são uma organização gráfica desta apresentação.`),
-      h('p', { class: 's21__contrib' }, h('span', { class: 's21__rk' }, 'Contribuição transferível'), ' decisões sobre o que registrar, como vincular os detalhes à montagem e como verificar se a consulta atende à instituição', h('span', { class: 's21__cite' }, ` (p. ${pg(D('contribuicao-transferivel'))})`)),
+      h('p', { class: 's21__contrib' }, h('span', { class: 's21__rk' }, 'Contribuição transferível'), ' decisões sobre o que registrar, como vincular representações de detalhe à montagem e como verificar se a representação permite consultar o que a instituição precisa documentar', h('span', { class: 's21__cite' }, ` (p. ${pg(D('contribuicao-transferivel'))})`)),
     );
 
     const ctx = h(

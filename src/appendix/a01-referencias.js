@@ -50,7 +50,7 @@ export const AXES = [
     id: 'plataformas',
     label: 'Plataformas e IA',
     groups: [
-      ['Publicação web', ['mdn2025', 'playcanvassd', 'playcanvas2026', 'splattransformsd', 'vercelsd']],
+      ['Publicação web', ['mdn2025', 'playcanvassd', 'playcanvas2025', 'playcanvas2026', 'vercelsd']],
       ['Processamento e modelagem', ['spirula2026a', 'blendersd', 'opencvsd']],
       ['Inteligência artificial no desenvolvimento', ['openaisd', 'yang2024', 'becker2025', 'cui2026']],
     ],

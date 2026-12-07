@@ -72,16 +72,17 @@ export default {
         'tbody',
         {},
         Q7.rows.map((r) => h('tr', {}, r.map((v, j) => (j === 0 ? h('th', { scope: 'row' }, v) : h('td', { class: `${differs(r, j) ? 'is-diff' : ''} ${j === REF_COL ? 'is-ref' : ''}` }, v))))),
-        h('tr', { class: 'a4__count' }, h('th', { scope: 'row' }, 'Diferenças em relação ao 60.000 e 120.000'), h('td', {}, `${diffCount(1)} de ${Q7.rows.length}`), h('td', {}, `${diffCount(2)} de ${Q7.rows.length}`), h('td', { class: 'is-ref' }, 'referência')),
       ),
     );
+    // contagem derivada do Quadro 7 (não faz parte do quadro): fica em nota, sob a tabela
+    const countNote = h('p', { class: 'a4__small' }, `Contagem desta apresentação, a partir do Quadro ${Q7.number}: o 30.000 preliminar difere do 60.000 e do 120.000 em ${diffCount(1)} dos ${Q7.rows.length} parâmetros; o 30.000 comparativo, em ${diffCount(2)}.`);
 
     const st1 = apxState(
       1,
       h(
         'div',
         { class: 'a4__s1' },
-        matrix,
+        h('div', { class: 'a4__right' }, matrix, countNote),
         h(
           'div',
           { class: 'a4__why' },

@@ -151,7 +151,7 @@ export default {
         h('p', { class: 's09__s25-h' }, h('span', { class: 't-num' }, N_S25), ` fotografias de detalhe · Galaxy S25 (${A['complementares-dim'].value})`),
         h('p', {}, `${M['complementares-uso'].value.replace(/^Esses registros complementares serviram/, 'Serviram')}. Não integraram a entrada da reconstrução: as panorâmicas constituíram esse conjunto.`),
       ),
-      h('p', { class: 's09__src' }, `TCC, p. ${A['altura-1'].src.printedPage}–${M['entrada-reconstrucao'].src.printedPage} e ${A.complementares.src.printedPage}.`),
+      h('p', { class: 's09__src' }, `TCC, p. ${A['altura-1'].src.printedPage}–${M['entrada-reconstrucao'].src.printedPage}, ${A['complementares-dim'].src.printedPage} e ${A.complementares.src.printedPage}.`),
     );
     const st0 = h('div', { class: 's09__state s09__state--0', 'data-step': '0', 'data-step-until': '0', 'data-step-fx': 'fade' }, passes, counts);
 

@@ -112,7 +112,7 @@ function concepts() {
     { k: 'SOG v2', t: 'compactação', d: R('sog-compacta').value, src: `p. ${pg(R('sog-compacta'))}`, x: 'não muda a quantidade de gaussianas' },
     { k: 'LOD', t: 'níveis de detalhe', d: R('lod-def').value, src: `p. ${pg(R('lod-def'))}`, x: `4 níveis: ${LODS[0].g} → ${LODS[3].g} gaussianas (Tabela 4)` },
     { k: 'Streamed SOG', t: 'carregamento progressivo', d: `${R('streamed-blocos').value} ${R('streamed-solicita').value}`, src: `p. ${pg(R('streamed-blocos'))}–${pg(R('streamed-solicita'))}`, x: 'organiza a transferência; não garante transferir menos' },
-    { k: 'Controle gráfico', t: 'ajuste de qualidade', d: `Modos manuais fixam o orçamento de gaussianas e a escala da resolução. No automático, ${R('controlador-reduz').value.charAt(0).toLowerCase()}${R('controlador-reduz').value.slice(1)}`, src: `Quadro 10 e p. ${pg(R('controlador-reduz'))}`, x: q10.join(' | ') },
+    { k: 'Controle gráfico', t: 'ajuste de qualidade', d: 'Modos manuais fixam o orçamento de gaussianas e a escala da resolução. No Automático, o controlador reduz o orçamento de gaussianas ou a escala de resolução quando o desempenho permanece abaixo da meta.', src: `Quadro 10 e p. ${pg(R('controlador-reduz'))}`, x: q10.join(' | ') },
   ];
   return h(
     'section',
@@ -166,7 +166,7 @@ export default {
       { class: 's12__state s12__state--0', 'data-step': '0', 'data-step-until': '0', 'data-step-fx': 'fade' },
       bars(),
       concepts(),
-      refsLine(['papantonakis2024', 'playcanvas2026', 'splattransformsd'], { className: 's12__refs' }),
+      refsLine(['papantonakis2024', 'playcanvas2025', 'playcanvas2026'], { className: 's12__refs' }),
     );
 
     // ---------- estado 1
@@ -188,7 +188,7 @@ export default {
         'div',
         { class: 's12__limits' },
         h('p', { class: 's12__k' }, 'Limites'),
-        h('p', {}, `Ensaio local, sem repetição; ${R('condicoes-acesso').value.replace('Para examinar condições de acesso, usou-se ', 'condições examinadas em ').replace(/\.$/, '')}. ${R('dispositivos-avaliacao').value}`),
+        h('p', {}, `Ensaio local de 15 nov. 2026: Windows 11, RTX 3060, navegador baseado em Chromium com WebGPU, tela de 60 Hz e cache da aplicação vazio (p. ${pg(R('condicoes-ensaio-local'))}). ${R('dispositivos-avaliacao').value}`),
       ),
     );
 

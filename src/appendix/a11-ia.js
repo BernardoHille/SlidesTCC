@@ -23,7 +23,7 @@ const RS = (k) => rd(`resultados.${k}`);
 const pg = (it) => it.src.printedPage;
 const cut = (s) => s.replace(/\.$/, '');
 const STATES = ['Ferramentas no fluxo', 'Narrações', 'Assistência e responsabilidade'];
-const MESSAGE = 'As ferramentas de inteligência artificial auxiliaram a implementação e a experimentação, enquanto as decisões metodológicas, documentais e científicas foram conduzidas pelo pesquisador.';
+const MESSAGE = 'As ferramentas de IA auxiliaram scripts, desenvolvimento web, testes e preparação editorial e geraram a voz das narrações; as decisões e a responsabilidade técnica e acadêmica couberam ao pesquisador (p. 91, 152).';
 
 /* ---------- estado 0 ---------- */
 function tools() {
@@ -85,7 +85,7 @@ function narration() {
       h('p', { class: 'apx__note' }, h('b', {}, 'Crédito. '), 'O conteúdo científico e educativo das narrações é da equipe da Exposição Didática de Solos (Silva et al., 2026). A ferramenta de IA produziu a voz das faixas a partir dos textos adaptados.'),
       h('p', { class: 'apx__note is-muted' }, h('b', {}, 'Tempo de produção. '), 'A duração caracteriza a quantidade de conteúdo disponível; o tempo empregado para produzi-lo permanece indeterminado. A narração, já gravada, é reproduzida pela aplicação (p. 152).'),
     ),
-    apxSource(`Seções 3.4 e 5.5 (TCC, p. 81–82 e 152); Tabela 6 (p. 138); ${AR('narracoes').value} (p. ${pg(AR('narracoes'))})`, `${ref('openaisd').cite}; ${ref('silva2026').cite}`),
+    apxSource(`Seções 3.3.6 e 5.5 (TCC, p. 81–82 e 152); Tabela 6 (p. 138); ${AR('narracoes').value} (p. ${pg(AR('narracoes'))})`, `${ref('openaisd').cite}; ${ref('silva2026').cite}`),
   );
 }
 
@@ -119,7 +119,7 @@ function responsibility() {
       ),
     ),
     h('p', { class: 'a11__team' }, h('b', {}, 'Conteúdo científico e educativo: '), 'equipe da Exposição Didática de Solos (Silva et al., 2026).'),
-    h('blockquote', { class: 'a11__msg' }, MESSAGE),
+    h('p', { class: 'a11__msg' }, MESSAGE),
     h('p', { class: 'a11__small' }, 'Sem percentuais de contribuição: o TCC descreve a contribuição pelas atividades apoiadas e pelas verificações realizadas (p. 152).'),
   );
 }

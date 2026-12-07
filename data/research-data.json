@@ -4589,6 +4589,22 @@
      ]
     },
     {
+     "id": "condicoes-ensaio-local",
+     "label": "Condições do ensaio local de transferência (8 s) e caminhada",
+     "value": "Em 15 de novembro de 2026, compararam-se Streamed SOG e SOG de arquivo único no modo Automático, em compilação de produção local, com Windows 11, RTX 3060, o navegador baseado em Chromium integrado ao aplicativo Claude, WebGPU e tela de 60 Hz",
+     "status": "documentado",
+     "note": "Condições distintas das usadas na inspeção do LOD no perfil Alto (condicoes-acesso, p. 87).",
+     "src": {
+      "pdfPage": 89,
+      "element": "§3.4",
+      "printedPage": 88
+     },
+     "verify": [
+      "Em 15 de novembro de 2026, compararam-se Streamed SOG e SOG de arquivo único no modo Automático, em compilação de produção local, com Windows 11, RTX 3060, o navegador baseado em Chromium integrado ao aplicativo Claude, WebGPU e tela de 60 Hz",
+      "sem blocos guardados para reutilização no cache da aplicação"
+     ]
+    },
+    {
      "id": "dispositivos-avaliacao",
      "label": "Dispositivos físicos distintos ainda exigem avaliação",
      "value": "A recuperação automática em condições comparáveis e a resposta em dispositivos físicos distintos ainda exigem avaliação.",
