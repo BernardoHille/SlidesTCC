@@ -140,12 +140,43 @@
 }
 .pv__planned {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 13px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
   color: #a7b0a3;
 }
-.pv__planned .is-late {
+.pv__rows {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+}
+.pv__row {
+  display: grid;
+  grid-template-columns: 11.5em 1fr;
+  gap: 8px;
+}
+.pv__row dt {
+  color: #8d968a;
+}
+.pv__row dd {
+  margin: 0;
+  color: #e9e6dd;
+  font-variant-numeric: tabular-nums;
+}
+.pv__row.is-over dd,
+.pv__over {
+  color: var(--c-yellow);
+}
+.pv__goal {
+  margin: 0;
+  font-size: 13px;
+}
+/* indicação discreta de slide acima do tempo previsto: fio amarelo sob a miniatura atual */
+.pv__screen--current.is-over {
+  box-shadow: 0 3px 0 var(--c-yellow);
+}
+.pv__planned .is-late,
+.pv__row dd.is-late {
   color: #ef7d5e;
 }
 .pv__planned .is-early {

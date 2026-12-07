@@ -2,13 +2,14 @@
  * Modo apresentador (janela separada, ?mode=presenter).
  * Mostra slide atual e próximo, notas, cronômetro manual, tempo planejado acumulado,
  * seção e controles. Sincroniza com a apresentação via sync.js.
- * Limites: 25 min (meta) e 30 min (máximo).
+ * Meta da versão de defesa: 20 min (versão completa: 25 min); máximo 30 min. Sem avanço automático
+ * e sem interrupção ao atingir a meta: os tempos servem só de referência.
  */
 import { h, formatClock, blurOnPointer } from './dom.js';
-import { TRACKS, TRACK_LABEL, plannedElapsed, PLANNED_TOTAL } from './registry.js';
+import { TRACKS, TRACK_LABEL, plannedElapsed, PLANNED_TOTAL, TARGET_MIN, MAX_MIN, VERSION } from './registry.js';
 import { renderSlide, applyStep } from './render.js';
 import { createSync } from './sync.js';
-import { TARGET_MIN, MAX_MIN } from '../slides/plan.js';
+import { versionHref } from './flags.js';
 
 const TIMER_KEY = 'tcc-defesa-deck:timer';
 
@@ -73,7 +74,7 @@ export function createPresenter(root) {
       h('div', { class: 'pv__current' }, curBox, curMeta),
       h('aside', { class: 'pv__aside' }, h('div', { class: 'pv__timer' }, clock, timerControls, bar, planned), h('div', { class: 'pv__next' }, h('p', { class: 'pv__label' }, 'Próximo'), nextBox, nextMeta)),
       h('section', { class: 'pv__notes-wrap' }, h('p', { class: 'pv__label' }, 'Notas'), notes),
-      h('footer', { class: 'pv__foot' }, controls, h('p', { class: 'pv__hint' }, '→ / ← navegam · Espaço avança · T inicia/pausa · R zera · B tela preta')),
+      h('footer', { class: 'pv__foot' }, controls, h('p', { class: 'pv__hint' }, '→ / ← navegam · Espaço avança · T inicia/pausa · R zera · B tela preta · diferença: 0 enquanto o tempo real estiver dentro da janela prevista do slide')),
     ),
   );
   bar.style.setProperty('--target', `${(TARGET_MIN / MAX_MIN) * 100}%`);
@@ -81,6 +82,13 @@ export function createPresenter(root) {
   // ---------- sincronização ----------
   const sync = createSync((msg) => {
     if (msg.type === 'state') {
+      // a apresentação mudou de versão (defesa ↔ completa): o apresentador acompanha
+      if (msg.version && msg.version !== VERSION) {
+        const url = new URL(versionHref(msg.version, ''));
+        url.searchParams.set('mode', 'presenter');
+        location.replace(url.toString());
+        return;
+      }
       state.connected = true;
       Object.assign(state, { track: msg.track, index: msg.index, step: msg.step, total: msg.total });
       render();
@@ -158,6 +166,9 @@ export function createPresenter(root) {
     saveTimer();
     tick();
   }
+  // tempo neste slide: conta a partir da entrada no slide atual da trilha principal
+  let slideKey = '';
+  let slideStart = 0;
   function tick() {
     const ms = elapsed();
     const min = ms / 60000;
@@ -166,15 +177,38 @@ export function createPresenter(root) {
     root.classList.toggle('is-over-target', min >= TARGET_MIN && min < MAX_MIN);
     root.classList.toggle('is-over-max', min >= MAX_MIN);
     bar.querySelector('.pv__bar-fill').style.width = `${Math.min(100, (min / MAX_MIN) * 100)}%`;
+    const key = `${state.track}:${state.index}`;
+    if (key !== slideKey) {
+      slideKey = key;
+      slideStart = ms;
+    }
+    const sec = ms / 1000;
+    const remaining = TARGET_MIN * 60 - sec;
+    const left = h('div', { class: 'pv__row' }, h('dt', {}, remaining >= 0 ? `Restante até ${TARGET_MIN} min` : `Além de ${TARGET_MIN} min`), h('dd', { class: remaining < 0 ? 'is-late' : '' }, formatClock(Math.abs(remaining) * 1000)));
     if (state.track === 'main') {
-      const plan = plannedElapsed(state.index);
-      const diff = ms / 1000 - plan;
+      const slide = TRACKS.main[state.index];
+      const dur = slide.duration || 0;
+      const start = plannedElapsed(state.index);
+      const end = start + dur;
+      const onSlide = (ms - slideStart) / 1000;
+      const over = !!ms && onSlide > dur;
+      // diferença real − previsto: 0 dentro da janela prevista do slide; antes dela, adiantado; depois, atrasado
+      const diff = sec < start ? sec - start : sec > end ? sec - end : 0;
+      const sign = (d) => (d > 0 ? '+' : d < 0 ? '−' : '') + formatClock(Math.abs(d) * 1000);
+      curBox.classList.toggle('is-over', over);
       planned.replaceChildren(
-        h('span', {}, `Planejado até aqui: ${formatClock(plan * 1000)} de ${formatClock(PLANNED_TOTAL * 1000)}`),
-        ms ? h('span', { class: diff > 30 ? 'is-late' : diff < -30 ? 'is-early' : '' }, diff >= 0 ? `+${formatClock(diff * 1000)}` : `−${formatClock(-diff * 1000)}`) : null,
-        h('span', {}, `Meta ${TARGET_MIN} min · máximo ${MAX_MIN} min`),
+        h('dl', { class: 'pv__rows' },
+          h('div', { class: `pv__row${over ? ' is-over' : ''}` }, h('dt', {}, 'Neste slide'), h('dd', {}, `${formatClock(onSlide * 1000)} de ${formatClock(dur * 1000)}`, over ? h('span', { class: 'pv__over' }, ' acima do previsto') : null)),
+          h('div', { class: 'pv__row' }, h('dt', {}, 'Previsto acumulado'), h('dd', {}, `${formatClock(start * 1000)} → ${formatClock(end * 1000)} de ${formatClock(PLANNED_TOTAL * 1000)}`)),
+          h('div', { class: 'pv__row' }, h('dt', {}, 'Diferença'), h('dd', { class: !ms ? '' : diff > 30 ? 'is-late' : diff < -30 ? 'is-early' : '' }, ms ? (diff === 0 ? 'no previsto' : `${sign(diff)} ${diff > 0 ? 'atrasado' : 'adiantado'}`) : '·')),
+          left,
+        ),
+        h('p', { class: 'pv__goal' }, `Meta ${TARGET_MIN} min · máximo ${MAX_MIN} min${VERSION === 'complete' ? ' · versão completa' : ''}`),
       );
-    } else planned.replaceChildren(h('span', {}, `Fora da trilha principal · meta ${TARGET_MIN} min · máximo ${MAX_MIN} min`));
+    } else {
+      curBox.classList.remove('is-over');
+      planned.replaceChildren(h('dl', { class: 'pv__rows' }, left), h('p', { class: 'pv__goal' }, `Fora da trilha principal · meta ${TARGET_MIN} min · máximo ${MAX_MIN} min`));
+    }
   }
   setInterval(tick, 500);
 
