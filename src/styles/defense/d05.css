@@ -1,1 +1,220 @@
-/* Defesa · slide 05 (d05-gaussian). Classes com prefixo .d05__ */
+/* Defesa · slide 05 (d05-gaussian). Classes com prefixo .d05__
+   As ilustrações das etapas (.gs-steps, .illo-*) usam as regras globais de slides.css;
+   aqui só se definem as variáveis de cor que lá ficam no escopo .s05. */
+.d05 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+  --illo-g1: rgba(66, 107, 79, 0.55);
+  --illo-g2: rgba(180, 154, 117, 0.6);
+  --illo-g3: rgba(228, 191, 56, 0.5);
+  --gs-c1: #426b4f;
+  --gs-c1b: #8a6d09;
+}
+.d05__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.d05__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+
+/* faixa de contexto: só os nomes, sem tabela nem ranking */
+.d05__strip {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.d05__strip-k {
+  flex: none;
+}
+.d05__techs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+}
+.d05__tech {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  color: var(--fg-muted);
+}
+.d05__tech + .d05__tech::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 16px;
+  border-radius: 50%;
+  background: var(--fg-faint);
+}
+.d05__tech.is-focus {
+  color: var(--fg);
+  font-weight: 600;
+}
+.d05__tag {
+  padding: 3px 10px;
+  background: var(--c-yellow);
+  color: var(--c-graphite);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* protagonista: as quatro etapas da Figura 12 */
+.d05__steps {
+  margin-top: 14px;
+}
+.d05__steps .gs-steps {
+  width: 100%;
+  height: auto;
+}
+.d05__names {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2px;
+}
+.d05__names li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 16px 0 0;
+  margin-right: 28px;
+  border-top: 2px solid var(--fg);
+}
+.d05__snum {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 0.95;
+  margin-top: -4px;
+  font-weight: 340;
+  color: var(--c-green);
+}
+.d05__sname {
+  font-size: 27px;
+  line-height: 1.22;
+  font-weight: 560;
+  text-wrap: balance;
+}
+
+/* faixa inferior: uma gaussiana + ressalva, créditos e referências */
+.d05__foot {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 130px; /* acima da área dos controles de navegação (canto inferior direito) */
+  display: grid;
+  grid-template-columns: 640px 1fr;
+  column-gap: 64px;
+  align-items: end;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.d05__one {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.d05__kicker {
+  font-size: 23px;
+  font-weight: 560;
+}
+.d05__gauss {
+  display: block;
+  overflow: visible;
+}
+.d05__gextent {
+  fill: none;
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.5;
+}
+.d05__gaxis {
+  stroke: var(--c-graphite);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.d05__gref {
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.d05__garc {
+  fill: none;
+  stroke: var(--c-yellow-deep);
+  stroke-width: 2.5;
+}
+.d05__gcenter {
+  fill: var(--c-yellow);
+  stroke: var(--c-graphite);
+  stroke-width: 2;
+}
+.d05__glead {
+  stroke: var(--fg-faint);
+  stroke-width: 1.2;
+}
+.d05__glabel {
+  font-family: var(--font-text);
+  font-size: 22px;
+  font-weight: 560;
+  fill: var(--fg);
+}
+.d05__gswatch {
+  stroke: var(--c-graphite);
+  stroke-width: 1;
+}
+.d05__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+.d05__caveat {
+  font-size: 30px;
+  line-height: 1.3;
+}
+.d05__neq {
+  font-weight: 620;
+  box-shadow: inset 0 -0.32em 0 rgba(228, 191, 56, 0.55);
+}
+.d05__pg {
+  font-size: 19px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.d05__credit {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.d05__credit > p {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.d05__f12 {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  outline: 1px solid var(--line-strong);
+}
+.d05__f12 .afig__zoom {
+  width: 30px;
+  height: 30px;
+  right: 4px;
+  bottom: 4px;
+}
+.d05__f12 .afig__zoom svg {
+  width: 16px;
+  height: 16px;
+}

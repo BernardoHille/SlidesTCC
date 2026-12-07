@@ -1,1 +1,141 @@
 /* Defesa · slide 04 (d04-exposicoes). Classes com prefixo .d04__ */
+.d04 {
+  position: absolute;
+  inset: 0;
+  --d04-col: 1090px; /* coluna direita: após a fotografia (120 + 898) e um respiro */
+}
+.d04__head {
+  position: absolute;
+  left: var(--pad-x);
+  right: 180px;
+  top: 74px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.d04__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 50px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 60;
+  text-wrap: balance;
+}
+.d04__photo {
+  position: absolute;
+  left: var(--pad-x);
+  top: 252px;
+  margin: 0;
+  background: #0b100d;
+}
+.d04__photo img {
+  width: 100%;
+  height: 100%;
+}
+.d04__marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+.d04__dot {
+  fill: var(--c-yellow);
+  stroke: #17241e;
+  stroke-width: 3;
+}
+.d04__num {
+  font-family: var(--font-text);
+  font-size: 24px;
+  font-weight: 650;
+  fill: #17241e;
+}
+.d04__line {
+  fill: none;
+  stroke: var(--c-yellow);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+}
+.d04__line--arrow {
+  stroke-dasharray: 14 9;
+}
+.d04__line--head {
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+.d04__caption {
+  position: absolute;
+  left: var(--pad-x);
+  width: 898px;
+  top: 936px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.d04__legend {
+  position: absolute;
+  left: var(--d04-col);
+  right: var(--pad-x);
+  top: 248px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.d04__legend ol {
+  display: flex;
+  flex-direction: column;
+}
+.d04__legend li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.d04__ln {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--c-yellow);
+  color: #17241e;
+  font-size: 20px;
+  font-weight: 650;
+}
+.d04__term {
+  font-size: 30px;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.d04__legend .refs {
+  margin-top: 4px;
+}
+.d04__types {
+  position: absolute;
+  left: var(--d04-col);
+  right: var(--pad-x);
+  bottom: calc(1080px - 925px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+.d04__tnames {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--c-yellow);
+}
+.d04__tline {
+  font-size: 23px;
+  line-height: 1.38;
+  color: var(--fg);
+  text-wrap: pretty;
+}

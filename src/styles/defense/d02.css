@@ -1,1 +1,108 @@
 /* Defesa · slide 02 (d02-intro). Classes com prefixo .d02__ */
+.d02 {
+  position: absolute;
+  inset: 0;
+  --d02-col: 985px; /* início da coluna direita (logo após a fotografia de 905 px) */
+}
+.d02__photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #0b100d;
+}
+.d02__photo img {
+  width: 100%;
+  height: 100%;
+}
+.d02__caption {
+  position: absolute;
+  left: var(--pad-x);
+  width: 860px;
+  top: 614px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.d02__head {
+  position: absolute;
+  left: var(--d02-col);
+  right: var(--pad-x);
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.d02__kicker {
+  color: var(--c-yellow);
+}
+.d02__question {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 68px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 72;
+  text-wrap: balance;
+}
+.d02__note {
+  position: absolute;
+  left: var(--d02-col);
+  right: var(--pad-x);
+  bottom: calc(1080px - 599px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.d02__note > p:first-child {
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.d02__pg {
+  white-space: nowrap;
+}
+.d02__contrast {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 720px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: calc(var(--d02-col) - var(--pad-x) - 80px) 1fr;
+  column-gap: 80px;
+}
+.d02__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-strong);
+}
+.d02__col dt {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 46px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #f4f1e8;
+}
+.d02__col dd {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.36;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.d02__col--lost {
+  border-top: 3px solid var(--c-yellow);
+  padding-top: 20px;
+}
+.d02__col--lost dt {
+  color: var(--c-yellow);
+}
+.d02__col--lost dd {
+  color: var(--fg);
+}
