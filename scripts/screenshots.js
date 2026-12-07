@@ -1,7 +1,7 @@
 /**
  * Capturas de tela para revisão visual (não fazem parte da apresentação).
  *
- *   node scripts/screenshots.js                 dist/ via file://, 1920×1080 e 1366×768
+ *   node scripts/screenshots.js                 dist/ via file://, 1920×1080, 1366×768 e 2560×1440
  *   node scripts/screenshots.js --target dev    servidor de desenvolvimento
  *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
  *
@@ -22,6 +22,7 @@ const includeAll = args.includes('--all');
 const VIEWPORTS = [
   [1920, 1080],
   [1366, 768],
+  [2560, 1440],
 ];
 
 const t = await openTarget(target);

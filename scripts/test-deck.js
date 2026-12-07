@@ -740,6 +740,21 @@ async function runTarget(browser, kind) {
       await dk.keyboard.press('Escape');
       R('demonstração', 'Explorar a exposição abre a experiência em janela separada (sem vínculo com a apresentação); E reaproveita a mesma janela', /solosnaescola\.vercel\.app/.test(demoUrl) && openerNull && reused, JSON.stringify({ demoUrl, openerNull, reused, pedidos: [...new Set(demoReqs)].length }));
       R('demonstração', 'depois da experiência: slide 24 intacto, cronômetro do apresentador seguindo (não zera), índice do apêndice acessível', before.index === 23 && after.track === 'main' && after.index === 23 && clk1 !== '00:00' && clk2 > clk1 && idxAfter, JSON.stringify({ clk1, clk2, after: after.index }));
+      // percurso da arguição: índice → A5 → volta ao 24 → percurso em imagens → volta; o cronômetro nunca zera
+      const clocks = [clk2];
+      const tracks = [];
+      for (const keys of [['a', '5', 'Enter'], ['a', 'Enter'], ['c'], ['ArrowRight'], ['Escape']]) {
+        await dk.bringToFront();
+        for (const k of keys) await dk.keyboard.press(k);
+        await sleep(1100);
+        tracks.push(await dk.evaluate(() => `${window.__deck.state.track}:${window.__deck.state.index + 1}`));
+        clocks.push(await dpres.evaluate(() => document.querySelector('.pv__clock').textContent));
+      }
+      const presFollows = await dpres.evaluate(() => document.querySelector('.pv__meta b')?.textContent || '');
+      const monotonic = clocks.every((c, i) => i === 0 || c >= clocks[i - 1]) && clocks[clocks.length - 1] > clocks[0];
+      // notas só na janela do apresentador: nada delas na janela projetada
+      const projNotes = await dk.evaluate(() => /MENSAGEM:|OPERAÇÃO:|PONTOS/.test(document.body.innerText) || !!document.querySelector('.pv__notes'));
+      R('apresentador', 'índice, A5, retorno ao 24 e percurso em imagens: cronômetro segue sem zerar e o apresentador acompanha; notas ausentes da janela projetada', tracks.join() === 'appendix:5,main:24,contingency:1,contingency:2,main:24' && monotonic && presFollows.startsWith('24') && !projNotes, JSON.stringify({ tracks, clocks, presFollows, projNotes }));
       await dctx.close();
     }
 
