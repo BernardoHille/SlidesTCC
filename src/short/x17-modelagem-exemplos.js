@@ -1,5 +1,5 @@
 /**
- * Material suplementar da versão de 15 min · A17: Modelagem complementar, outros exemplos (estado único).
+ * Material suplementar da versão de 15 min · A18: Modelagem complementar, outros exemplos (estado único).
  * Seção 3.3.5 (TCC, p. 66–73), com resultados em 4.5.1 (p. 108–109) e 4.7.3 (p. 132).
  *
  * Complementa o slide 12 (Caixa 1) com quatro outros casos, cada um com uma faixa de recortes do TCC
@@ -162,7 +162,7 @@ export default {
   steps: 0,
   preload: [33, 89, 37, 38, 68].map((n) => figure(n).file),
   render(ctx) {
-    // rótulo do material suplementar da versão ativa (A17), não a chave interna x17
+    // rótulo do material suplementar da versão ativa (A18), não a chave interna x17
     const slide = { ...ctx.slide, key: ctx.slide.label || ctx.slide.num || ctx.slide.key };
     const aside = h(
       'p',

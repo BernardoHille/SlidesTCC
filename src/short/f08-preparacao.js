@@ -2,24 +2,32 @@
  * Versão de 15 min · slide 08: Preparação dos dados no Spirula Studio (estado único, tema claro, 55 s).
  * Parte IV: Resultados. Substitui, nesta versão, o slide 09 da versão de 20 min (d09, que permanece intacto).
  *
- * Composição: barra de etapas real da interface (recorte em tamanho nativo) com legendas em português
- * (TCC, p. 55) → três linhas "configuração → parâmetros → produto → indicador":
- *   1 · câmeras, feições e alinhamento: recortes do painel de configuração (360 camera; High; Fisheye
- *       (thin prism); One camera per folder; Automatic) + Quadro 5 + correspondências (original da
- *       Figura 27) + 540 de 540 e 1,162 px (Tabela 1);
- *   2 · reconstrução densa: Balanced + RoMa v2 2.0.1 + nuvem densa (original da Figura 55) + 15.430.252;
- *   3 · mapas geométricos: MoGe-2 base, normais e profundidade + etapa Depth + mapas das 540 imagens.
- * Tempos da Tabela 7 (p. 140) discretos em cada linha; preparação completa no cabeçalho (mesma execução,
- * não somar: "O intervalo total dessa execução já abrange as operações listadas", p. 140).
- * Ressalvas mantidas: pontos ≠ gaussianas e inicialização pela nuvem esparsa (p. 61, 151); indicadores da
- * execução de referência, do conjunto do ensaio preliminar, distinta do treinamento selecionado (p. 98, 158);
- * erro de reprojeção no plano das imagens, sem aferição dimensional da sala (p. 60, 144); SAM 3 só em
- * ensaios, com leitura de máscaras preexistentes habilitada, geração automática desativada, feições e
- * correspondências sem máscaras e cobertura indeterminada (Quadro 5; p. 59, 97).
+ * Revisão de síntese (7 dez. 2026): três áreas.
+ *   · Topo: barra de etapas real da interface (recorte em tamanho nativo, captada na etapa densa, em verde),
+ *     com marcadores 1-2-3 sob as etapas mostradas nas capturas (sequência das etapas: TCC, p. 55).
+ *   · Centro: três capturas reais ampliadas (escala ≤ 1, sem alterar pixels), cada uma com legenda curta:
+ *       1 · alinhamento e correspondências (Fisheye e SIFT): dois recortes da captura original da Figura 27
+ *           (matriz de pares e feições SIFT sobre duas vistas fisheye, p. 59–60) e recorte do painel de
+ *           configuração com Fisheye (thin prism) (mesma configuração da Figura 24, p. 57; Quadro 5);
+ *       2 · reconstrução densa (RoMa v2): recorte da captura original da Figura 55 (Placed cameras 540 of 540,
+ *           Points 15430252; p. 60–61, 96–97);
+ *       3 · estimativa geométrica (MoGe-2): recorte da etapa Depth (foto, normais e profundidade relativa da
+ *           mesma vista; p. 61).
+ *   · Base: três indicadores da Tabela 1 (p. 95): 540/540 imagens registradas, 1,162 px de erro médio de
+ *     reprojeção, 15,43 milhões de pontos na nuvem densa intermediária (15.430.252); indicador secundário:
+ *     preparação completa de 2 h 12 min 17 s (Tabela 7, p. 140).
+ * Ressalvas em um bloco: execução de referência (29 out. 2026) distinta do treinamento selecionado (p. 98, 158);
+ * nuvem densa fora da inicialização do treinamento selecionado (p. 61, 151); erro de reprojeção no plano das
+ * imagens, sem aferição dimensional (p. 60, 144); máscaras: extração e correspondência sem máscaras, cobertura
+ * indeterminada (p. 59, 97, 151).
+ * Identificação da execução: Spirula Studio v2026.10.16 · RTX 3060 (Quadro 5, p. 58).
  *
- * Capturas de tela originais do autor (public/assets/figures/screens/): recortes exibidos com escala ≤ 1,
- * sem alterar pixels (a imagem inteira fica numa janela com overflow oculto, como em figcrop.js).
- * Material suplementar: A03 (Quadro 5 integral), A04 (máscaras), A05 (alinhamento), A06 (densa e mapas).
+ * Saíram desta versão (sem perda: material suplementar): coluna de parâmetros do Quadro 5 e demais recortes do
+ * painel de configuração (A03), detalhamento das máscaras e do SAM 3 (A04), registro do alinhamento, nuvem
+ * esparsa, 270 de 270 por lente, erro mediano e observações (A05), checkpoint 2.0.1, ViT-B, 1.064 × 1.064 px,
+ * mapas das 540 imagens e contagem gravada posteriormente (A06), tempos individuais da Tabela 7 (A22).
+ *
+ * Os utilitários exportados (SCR, scrSrc, shot, q5, IND) são compartilhados com A03–A06: não alterar a interface.
  */
 import { h } from '../core/dom.js';
 import { frame, rd, table } from '../core/data.js';
@@ -81,14 +89,12 @@ export function q5(etapa, ...parts) {
   for (const p of parts) if (!r[1].includes(p)) throw new Error(`Quadro 5 · ${etapa}: falta "${p}"`);
   return r[1];
 }
-q5('Importação', '360 camera');
-q5('Câmeras', 'High', 'Fisheye (thin prism)', 'Um grupo de parâmetros intrínsecos por pasta');
-q5('Máscaras', 'Leitura de máscaras preexistentes habilitada', 'Geração automática');
-q5('Feições e pares', 'SIFT', '2.400 pixels', 'seleção automática de pares', 'força bruta', 'verificação geométrica');
-q5('Modelo esparso', 'Motor interno de SfM');
-q5('Reconstrução densa', 'Balanced', 'RoMa v2, checkpoint 2.0.1');
-q5('Mapas geométricos', 'MoGe-2 base (ViT-B)', '1.064 × 1.064', 'Profundidade relativa e normais');
-q5('Processamento', 'Spirula Studio v2026.10.16', 'NVIDIA GeForce RTX 3060');
+// termos exibidos neste slide (legendas e identificação da execução)
+q5('Câmeras', 'Fisheye (thin prism)');
+q5('Feições e pares', 'SIFT');
+q5('Reconstrução densa', 'RoMa v2');
+q5('Mapas geométricos', 'MoGe-2');
+q5('Processamento', 'Spirula Studio v2026.10.16', 'RTX 3060');
 
 const rowOf = (t, label) => {
   const r = t.rows.find((x) => x[0] === label);
@@ -115,168 +121,172 @@ export const IND = {
 };
 if (IND.reg !== '540 de 540' || IND.erroMedio !== '1,162 px' || IND.densa !== '15.430.252') throw new Error('f08: Tabela 1 divergente');
 if (IND.tAlin !== t1('Duração do alinhamento') || IND.tDensa !== t1('Tempo da reconstrução densa')) throw new Error('f08: Tabela 1 × Tabela 7');
-const MAPAS = rd('preparacao.mapas'); // mapas de normais e de profundidade relativa para as 540 imagens (p. 97)
-if (!/540 imagens/.test(MAPAS.value)) throw new Error('f08: preparacao.mapas');
 
-/* ---------- barra de etapas: centros dos nomes medidos no recorte (px) e legendas do TCC (p. 55) ---------- */
-const STAGES = [
-  ['Frames', 47, 'importação', 1],
-  ['Masks', 146, 'máscaras', 2],
-  ['Features', 253, 'feições (SIFT)', 1],
-  ['Matching', 372, 'correspondência', 2],
-  ['Mapping', 493, 'poses e nuvem esparsa', 1],
-  ['Align', 591, 'nivelamento pelo piso', 2],
-  ['Dense point cloud', 736, 'nuvem densa (RoMa v2)', 1],
-  ['Depth', 885, 'profundidade e normais (MoGe-2)', 2],
-  ['Finishing', 993, 'finalização', 1],
+/** 15.430.252 → "15,43" (milhões), sem arredondar para mais do que o registrado. */
+const DENSA_MI = (Number(IND.densa.replace(/\./g, '')) / 1e6).toFixed(2).replace('.', ',');
+if (DENSA_MI !== '15,43') throw new Error('f08: nuvem densa em milhões');
+const REG = IND.reg.replace(' de ', '/'); // 540/540
+
+// ressalvas: conferidas nos acessores (p. 151, 158)
+if (!/nuvem esparsa/.test(rd('preparacao.inicializacao').value)) throw new Error('f08: preparacao.inicializacao');
+if (!/execuções distintas/.test(rd('preparacao.execucoes-distintas').value)) throw new Error('f08: preparacao.execucoes-distintas');
+if (rd('preparacao.sam3-cobertura').value !== 'indeterminada') throw new Error('f08: preparacao.sam3-cobertura');
+
+/* ---------- barra de etapas: extensões dos nomes medidas no recorte (px) ---------- */
+const STAGES = ['Frames', 'Masks', 'Features', 'Matching', 'Mapping', 'Align', 'Dense point cloud', 'Depth', 'Finishing'];
+if (rd('preparacao.etapas').value !== `${STAGES.slice(0, -1).join(', ')} e Finishing`) throw new Error('f08: etapas divergentes do TCC');
+/** [nº da captura, x inicial, x final, etapas] · 1: Features → Mapping (alinhamento, p. 95); 2: Dense point cloud; 3: Depth. */
+const MARKS = [
+  [1, 213, 532, 'Features, Matching e Mapping'],
+  [2, 653, 819, 'Dense point cloud'],
+  [3, 858, 911, 'Depth'],
 ];
-if (rd('preparacao.etapas').value !== `${STAGES.slice(0, -1).map((s) => s[0]).join(', ')} e Finishing`) throw new Error('f08: etapas divergentes do TCC');
 
-const K = 0.7; // escala dos recortes do painel de configuração (texto da interface ≈ 15 px)
+/* ---------- recortes (pixels das capturas) e escalas ---------- */
+const R_MATRIX = [13, 273, 1206, 1206]; // matriz de pares (Figura 27)
+const R_FISH = [1234, 273, 1240, 613]; // feições SIFT sobre duas vistas fisheye (Figura 27)
+const R_LENS = [4, 389, 556, 50]; // painel de configuração: Fisheye (thin prism) · Camera / lens
+const R_DENSA = [0, 150, 1045, 612]; // Placed cameras / Points + visualizador (Figura 55)
+const R_MAPAS = [0, 184, 1120, 376]; // fotografia, normais e profundidade relativa da mesma vista
+const K1 = 0.437; // matriz 1206 → 527 px
+const W_RIGHT = 510; // largura da coluna direita (capturas 2 e 3)
+const K2 = W_RIGHT / SCR.densa.w; // 0,488
+const K3 = W_RIGHT / SCR.mapas.w; // 0,455
+const K_LENS = 0.9;
 
-/** Valor de destaque com rótulo. */
-const metric = (value, label, cls = '') => h('div', { class: `f08__m ${cls}` }, h('p', { class: 'f08__mv t-num' }, value), h('p', { class: 'f08__ml' }, label));
-/** Ressalva curta junto ao indicador. */
-const caveat = (...t) => h('p', { class: 'f08__cav' }, ...t);
-/** Tempo registrado (Tabela 7). */
-const time = (label, v) => h('p', { class: 'f08__time' }, `${label} `, h('b', { class: 't-num' }, v));
-/** Parâmetro do Quadro 5: etapa + valores. */
-const param = (k, v) => h('li', {}, h('b', {}, k), ' ', v);
-/** Produto: captura com crédito curto. */
-const product = (el, cap) => h('figure', { class: 'f08__prod' }, el, h('figcaption', { class: 'f08__source' }, cap));
+const badge = (n) => h('span', { class: 'f08__n t-num', 'aria-hidden': 'true' }, String(n));
+/** Legenda curta de uma captura: número, etapa e técnica; crédito à direita. */
+const cap = (n, stage, tech, credit) =>
+  h('figcaption', { class: 'f08__cap' }, badge(n), h('span', { class: 'f08__capt' }, h('b', {}, stage), ` · ${tech}`), h('span', { class: 'f08__src' }, credit));
+/** Indicador de destaque. */
+const metric = (n, value, label, cls = '') =>
+  h('div', { class: `f08__m ${cls}` }, h('p', { class: 'f08__mv t-num' }, value), h('p', { class: 'f08__ml' }, n ? badge(n) : null, label));
 
 export default {
   status: 'final',
   steps: 0,
-  preload: ['config', 'etapas', 'corresp', 'densa', 'mapas'].map(scrSrc),
+  preload: ['etapas', 'corresp', 'config', 'densa', 'mapas'].map(scrSrc),
   render() {
     const head = h(
       'header',
       { class: 'f08__head' },
       h('h2', { class: 'f08__title' }, 'Preparação dos dados no Spirula Studio'),
-      h(
-        'div',
-        { class: 'f08__meta' },
-        h('p', {}, h('b', {}, 'Execução de referência'), ' · 29 out. 2026'),
-        h('p', {}, 'Spirula Studio v2026.10.16 · NVIDIA GeForce RTX 3060'),
-      ),
+      h('p', { class: 'f08__meta' }, h('b', {}, 'Execução de referência'), ' · Spirula Studio v2026.10.16 · RTX 3060'),
     );
 
-    // barra real (1,0×) + legendas alternadas em duas linhas, com traços finos até cada etapa
+    // topo: barra real (1,0×) com marcadores das três capturas
     const bar = h(
       'div',
       { class: 'f08__bar' },
       shot('etapas', { alt: 'Barra de etapas da interface: Frames, Masks, Features, Matching, Mapping, Align, Dense point cloud (em verde, em execução), Depth e Finishing' }),
-      STAGES.map(([name, x, gloss, row]) => h('span', { class: `f08__gl f08__gl--${row}`, style: { left: `${x}px` }, title: name }, gloss)),
+      MARKS.map(([n, x0, x1, names]) => h('span', { class: 'f08__mk', style: { left: `${x0}px`, width: `${x1 - x0}px` }, title: names }, badge(n))),
     );
-    const stages = h(
+    const top = h(
       'section',
-      { class: 'f08__stages', 'aria-label': 'Etapas de preparação no Spirula Studio' },
+      { class: 'f08__top', 'aria-label': 'Sequência de etapas no Spirula Studio' },
       bar,
+      h('p', { class: 'f08__src f08__topsrc' }, 'Capturas de tela do autor no Spirula Studio, 29 out. 2026; recortes em escala ≤ 1. Barra de etapas captada na etapa densa (em verde). Sequência: TCC, p. 55.'),
+    );
+
+    // centro, 1: matriz de pares | feições SIFT nas vistas fisheye + modelo de lente
+    const p1 = h(
+      'figure',
+      { class: 'f08__p f08__p1' },
+      cap(1, 'Alinhamento e correspondências', 'Fisheye e SIFT', 'recortes; Fig. 27 (p. 60), interface da etapa densa'),
       h(
         'div',
-        { class: 'f08__barside' },
-        time('Preparação completa', IND.tPrep),
-        h('p', { class: 'f08__note' }, 'da importação ao encerramento; já inclui os tempos abaixo: mesma execução, não somar (Tabela 7, p. 140).'),
-        h('p', { class: 'f08__source' }, 'Recortes de capturas de tela do autor, 29 out. 2026, escala ≤ 1; tracejado: linhas omitidas. Barra captada na etapa densa (verde). Legendas: TCC, p. 55.'),
+        { class: 'f08__p1body' },
+        shot('corresp', {
+          rect: R_MATRIX,
+          scale: K1,
+          className: 'f08__shot',
+          alt: 'Matriz de correspondências: células em ciano marcam os pares de vistas relacionados',
+          cap: 'Captura de tela do autor no Spirula Studio, 29 out. 2026: matriz de correspondências e feições em duas imagens fisheye (original da Figura 27, TCC, p. 60).',
+        }),
+        h(
+          'div',
+          { class: 'f08__p1side' },
+          shot('corresp', {
+            rect: R_FISH,
+            scale: K1,
+            className: 'f08__shot',
+            alt: 'Duas imagens fisheye da sala com as feições SIFT marcadas por círculos verdes',
+            cap: 'Captura de tela do autor no Spirula Studio, 29 out. 2026: matriz de correspondências e feições em duas imagens fisheye (original da Figura 27, TCC, p. 60).',
+          }),
+          h('p', { class: 'f08__lbl' }, '↑ feições SIFT em duas vistas fisheye'),
+          h('p', { class: 'f08__lbl' }, '← matriz de pares de vistas'),
+          h(
+            'div',
+            { class: 'f08__lens' },
+            shot('config', {
+              rect: R_LENS,
+              scale: K_LENS,
+              className: 'f08__shot',
+              alt: 'Configuração Camera / lens: Fisheye (thin prism)',
+              cap: 'Captura de tela do autor no Spirula Studio, 29 out. 2026, 13:31: painel de configuração da preparação (mesma configuração da Figura 24, TCC, p. 57).',
+            }),
+            h('p', { class: 'f08__src' }, 'Recorte do painel de configuração, 13:31 (mesma configuração da Fig. 24, p. 57).'),
+          ),
+        ),
       ),
     );
 
-    // linha 1: câmeras, feições e alinhamento
-    const r1 = [
-      h(
-        'div',
-        { class: 'f08__ui' },
-        shot('config', { rect: [0, 56, 440, 48], scale: K, alt: 'Predefinição 360 camera (360-camera)' }),
-        h('span', { class: 'f08__omit', 'aria-hidden': 'true' }),
-        shot('config', { rect: [0, 333, 590, 216], scale: K, alt: 'Quality: High (recommended); Camera / lens: Fisheye (thin prism); Camera sharing: One camera per folder; Image matching: Automatic' }),
-      ),
-      h(
-        'ul',
-        { class: 'f08__q5' },
-        param('Importação', 'predefinição 360 camera'),
-        param('Câmeras', 'qualidade High · Fisheye (thin prism) · um grupo de intrínsecos por pasta'),
-        param('Feições e pares', 'SIFT, lado máximo de 2.400 px · seleção automática · força bruta e verificação geométrica'),
-        param('Modelo esparso', 'motor interno de SfM'),
-      ),
-      product(
-        shot('corresp', { rect: [0, 262, 2487, 1222], scale: 0.15, alt: 'Matriz de pares de vistas relacionados e feições SIFT marcadas em verde sobre duas imagens fisheye', cap: 'Captura de tela do autor no Spirula Studio, 29 out. 2026: matriz de correspondências e feições em duas imagens fisheye (original da Figura 27, TCC, p. 60).' }),
-        'Pares e feições (recorte; original da Fig. 27, p. 60)',
-      ),
-      h(
-        'div',
-        { class: 'f08__ind' },
-        h('div', { class: 'f08__pair' }, metric(IND.reg, `imagens registradas (${IND.porLente})`), metric(IND.erroMedio, 'erro médio de reprojeção')),
-        caveat('Ajuste no plano das imagens, não precisão dimensional da sala (p. 60, 144).'),
-        time('Alinhamento', IND.tAlin),
-      ),
-    ];
+    // centro, 2 e 3: nuvem densa e mapas geométricos
+    const p2 = h(
+      'figure',
+      { class: 'f08__p f08__p2' },
+      cap(2, 'Reconstrução densa', 'RoMa v2', 'recorte; Fig. 55 (p. 97)'),
+      shot('densa', {
+        rect: R_DENSA,
+        scale: K2,
+        className: 'f08__shot',
+        alt: 'Nuvem densa intermediária da sala com as posições das imagens em laranja; cabeçalho Placed cameras: 540 of 540, Points: 15430252',
+        cap: 'Captura do autor no Spirula Studio, 29 out. 2026: nuvem densa intermediária e posições das imagens (original da Figura 55, TCC, p. 97).',
+      }),
+    );
+    const p3 = h(
+      'figure',
+      { class: 'f08__p f08__p3' },
+      cap(3, 'Estimativa geométrica', 'MoGe-2', 'recorte; etapa Depth'),
+      shot('mapas', {
+        rect: R_MAPAS,
+        scale: K3,
+        className: 'f08__shot',
+        alt: 'Etapa Depth: fotografia fisheye, mapa de normais e mapa de profundidade relativa da mesma vista',
+        cap: 'Captura do autor no Spirula Studio, 29 out. 2026: etapa Depth com fotografia, normais e profundidade relativa da mesma vista.',
+      }),
+    );
+    const center = h('section', { class: 'f08__center', 'aria-label': 'Capturas das três etapas principais' }, p1, h('div', { class: 'f08__right' }, p2, p3));
 
-    // linha 2: reconstrução densa
-    const r2 = [
-      h('div', { class: 'f08__ui' }, shot('config', { rect: [0, 1044, 610, 104], scale: K, alt: 'Enable dense reconstruction marcado; Quality: Balanced (recommended)' })),
-      h('ul', { class: 'f08__q5' }, param('Reconstrução densa', 'qualidade Balanced · RoMa v2, checkpoint 2.0.1')),
-      product(
-        shot('densa', { scale: 0.22, alt: 'Nuvem densa intermediária da sala com as posições das imagens; cabeçalho Placed cameras: 540 of 540, Points: 15430252', cap: 'Captura do autor no Spirula Studio, 29 out. 2026: nuvem densa intermediária e posições das imagens (original da Figura 55, TCC, p. 97).' }),
-        'Nuvem densa (original da Fig. 55, p. 97)',
-      ),
-      h(
-        'div',
-        { class: 'f08__ind' },
-        metric(IND.densa, 'pontos na nuvem densa intermediária'),
-        caveat('Pontos não são gaussianas: o treinamento selecionado partiu da nuvem esparsa (p. 61).'),
-        time('Reconstrução densa', IND.tDensa),
-      ),
-    ];
-
-    // linha 3: mapas geométricos
-    const r3 = [
-      h(
-        'div',
-        { class: 'f08__ui' },
-        shot('config', { rect: [0, 687, 700, 104], scale: K, alt: 'Estimate depth and normals marcado; Geometry model: MoGe-2 base' }),
-        h('span', { class: 'f08__omit', 'aria-hidden': 'true' }),
-        shot('config', { rect: [37, 879, 375, 48], scale: K, alt: 'Normal maps e Depth maps marcados' }),
-      ),
-      h('ul', { class: 'f08__q5' }, param('Mapas geométricos', 'MoGe-2 base (ViT-B) · 1.064 × 1.064 px · profundidade relativa e normais')),
-      product(
-        shot('mapas', { scale: 0.26, alt: 'Etapa Depth: fotografia fisheye, mapa de normais e mapa de profundidade relativa da mesma vista', cap: 'Captura do autor no Spirula Studio, 29 out. 2026: etapa Depth com fotografia, normais e profundidade relativa da mesma vista.' }),
-        'Etapa Depth: foto, normais, profundidade',
-      ),
-      h(
-        'div',
-        { class: 'f08__ind' },
-        metric('540', 'imagens com mapas de normais e de profundidade (p. 97)', 'f08__m--sm'),
-        caveat('Profundidade relativa, sem escala física aferida (p. 61).'),
-        time('Mapas', IND.tMapas),
-      ),
-    ];
-
-    const grid = h(
+    // base: indicadores da Tabela 1 e tempo total (Tabela 7), ressalvas em um bloco
+    const indicators = h(
       'section',
-      { class: 'f08__grid', 'aria-label': 'Configuração, produtos e indicadores da execução de referência' },
-      h('p', { class: 'f08__ch' }, 'Interface · configuração'),
-      h('p', { class: 'f08__ch' }, `Quadro 5 · parâmetros (p. ${Q5.printedPage}–58)`),
-      h('p', { class: 'f08__ch' }, 'Interface · produto'),
-      h('p', { class: 'f08__ch' }, 'Indicadores registrados'),
-      ...r1.map((el) => (el.classList.add('f08__r1'), el)),
-      ...r2.map((el) => (el.classList.add('f08__r2'), el)),
-      ...r3.map((el) => (el.classList.add('f08__r3'), el)),
+      { class: 'f08__inds', 'aria-label': 'Indicadores da execução de referência' },
+      metric(1, REG, 'imagens registradas'),
+      metric(1, IND.erroMedio, 'erro médio de reprojeção'),
+      metric(2, h('span', {}, DENSA_MI, h('span', { class: 'f08__unit' }, ' milhões')), 'pontos na nuvem densa intermediária'),
+      metric(0, IND.tPrep, 'preparação completa', 'f08__m--sec'),
+      h('p', { class: 'f08__pg f08__indsrc' }, 'Tabela 1 (TCC, p. 95) e Tabela 7 (p. 140).'),
+    );
+    const cav = (text, pages) => h('li', {}, text, h('span', { class: 'f08__pg' }, ` (p. ${pages})`));
+    const caveats = h(
+      'ul',
+      { class: 'f08__cav', 'aria-label': 'Ressalvas' },
+      cav('Execução de referência (29 out. 2026), distinta do treinamento selecionado', '98, 158'),
+      cav('Erro de reprojeção ≠ precisão dimensional', '60, 144'),
+      cav('Nuvem densa não usada na inicialização do selecionado', '61, 151'),
+      cav('Máscaras: uso não comprovado integralmente (cobertura indeterminada)', '59, 97'),
     );
 
     return h(
       'div',
       { class: 'f08' },
       head,
-      stages,
-      grid,
-      h(
-        'div',
-        { class: 'f08__foot' },
-        h('p', {}, h('b', {}, 'Máscaras (Quadro 5): '), 'leitura de preexistentes habilitada; geração automática desativada; feições e correspondências sem máscaras. SAM 3 só em ensaios; cobertura indeterminada (p. 59, 97).'),
-        h('p', {}, h('b', {}, 'Execução de referência: '), 'conjunto do ensaio preliminar, distinta do treinamento selecionado (p. 98, 158).'),
-      ),
-      refsLine(['spirula2026a', 'lowe2004', 'schonberger2016', 'edstedt2025', 'wangmoge2025', 'carion2026'], { className: 'f08__refs' }),
+      top,
+      center,
+      indicators,
+      caveats,
+      refsLine(['spirula2026a', 'lowe2004', 'schonberger2016', 'edstedt2025', 'wangmoge2025'], { className: 'f08__refs' }),
     );
   },
 };

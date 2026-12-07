@@ -1,20 +1,20 @@
-/* Versão de 15 min · f08 (src/short/f08-preparacao.js). Classes com prefixo .f08__ */
+/* Versão de 15 min · f08 (src/short/f08-preparacao.js). Classes com prefixo .f08__
+   Três áreas: barra de etapas (topo) · três capturas (centro) · indicadores e ressalvas (base). */
 .f08 {
   position: absolute;
   inset: 0;
-  padding: 50px var(--pad-x) 0;
+  padding: 46px var(--pad-x) 0;
 }
 .f08 p,
-.f08 ul,
 .f08 figure {
   margin: 0;
 }
 .f08__head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: baseline;
   gap: 40px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line-strong);
 }
 .f08__title {
@@ -26,227 +26,205 @@
   font-variation-settings: 'opsz' 72;
 }
 .f08__meta {
-  text-align: right;
   font-size: 18px;
-  line-height: 1.4;
   color: var(--fg-muted);
+  white-space: nowrap;
 }
-.f08__meta b {
-  font-weight: 640;
-  color: var(--fg);
-}
-.f08__k,
-.f08__ch {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-.f08__source {
+.f08__src,
+.f08__pg {
   font-size: 15px;
   line-height: 1.32;
   color: var(--fg-faint);
 }
 
-/* ---------- barra de etapas real + legendas ---------- */
-.f08__stages {
+/* marcador numerado (captura ↔ etapa ↔ indicador) */
+.f08__n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-yellow);
+  color: var(--c-graphite);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- topo: barra de etapas real (1,0×) + marcadores ---------- */
+.f08__top {
   position: absolute;
   left: var(--pad-x);
   right: var(--pad-x);
-  top: 140px;
+  top: 132px;
   display: flex;
-  gap: 40px;
+  gap: 44px;
   align-items: flex-start;
 }
 .f08__bar {
   position: relative;
   flex: none;
   width: 1050px;
-  height: 96px;
+  height: 84px;
 }
 .f08__bar .fcrop {
   border-radius: 2px;
 }
-.f08__gl {
+.f08__mk {
   position: absolute;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--fg-muted);
+  top: 50px;
+  height: 8px;
+  border: 2px solid var(--c-yellow-deep);
+  border-top: 0;
 }
-.f08__gl::before {
-  content: '';
+.f08__mk .f08__n {
   position: absolute;
   left: 50%;
-  width: 1px;
-  background: var(--c-earth-deep);
+  top: 6px;
+  transform: translateX(-50%);
 }
-.f08__gl--1 {
-  top: 51px;
-}
-.f08__gl--1::before {
-  top: -7px;
-  height: 7px;
-}
-.f08__gl--2 {
-  top: 73px;
-}
-.f08__gl--2::before {
-  top: -29px;
-  height: 29px;
-}
-.f08__barside {
+.f08__topsrc {
   flex: 1;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.f08__note {
-  font-size: 16px;
-  line-height: 1.3;
-  color: var(--fg-muted);
+  padding-top: 2px;
 }
 
-/* ---------- grade: configuração → parâmetros → produto → indicador ---------- */
-.f08__grid {
+/* ---------- centro: três capturas ---------- */
+.f08__center {
   position: absolute;
   left: var(--pad-x);
   right: var(--pad-x);
-  top: 252px;
-  display: grid;
-  grid-template-columns: 490px 330px 400px 1fr;
-  grid-template-rows: auto auto auto auto;
-  column-gap: 28px;
-  row-gap: 0;
-  align-items: start;
-}
-.f08__ch {
-  padding-bottom: 8px;
-}
-.f08__r1,
-.f08__r2,
-.f08__r3 {
-  align-self: stretch;
-  padding: 9px 0 10px;
-  border-top: 1px solid var(--line-strong);
-}
-.f08__r1 {
-  grid-row: 2;
-}
-.f08__r2 {
-  grid-row: 3;
-}
-.f08__r3 {
-  grid-row: 4;
-}
-.f08__ui {
+  top: 228px;
+  height: 566px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
 }
-.f08__ui .fcrop {
+.f08__p {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f08__cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-size: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.f08__cap b {
+  font-weight: 640;
+}
+.f08__cap .f08__src {
+  margin-left: auto;
+  padding-left: 12px;
+}
+.f08__shot {
   background: #1e1f22;
   outline: 1px solid rgba(32, 39, 32, 0.25);
 }
-/* omissão entre recortes do mesmo painel */
-.f08__omit {
-  display: block;
-  width: 100%;
-  height: 10px;
-  background: linear-gradient(90deg, var(--c-earth-deep) 50%, transparent 0) 0 50% / 8px 1px repeat-x;
+.f08__p1body {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
 }
-.f08__q5 {
-  list-style: none;
-  padding: 0;
+.f08__p1side {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  font-size: 17px;
+  gap: 8px;
+}
+.f08__lbl {
+  font-size: 19px;
   line-height: 1.3;
+  color: var(--fg-muted);
 }
-.f08__q5 b {
-  font-weight: 640;
+.f08__p1side .f08__shot + .f08__lbl {
+  margin-top: 4px;
 }
-.f08__prod {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.f08__prod .fcrop {
-  background: #1e1f22;
-}
-.f08__ind {
+.f08__lens {
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-left: 16px !important;
-  border-left: 3px solid var(--c-yellow);
 }
-.f08__pair {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: start;
-  column-gap: 22px;
+.f08__right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
-.f08__pair .f08__ml {
-  max-width: 190px;
-}
-.f08__pair .f08__mv {
-  font-size: 38px;
+
+/* ---------- base: indicadores (Tabela 1 e Tabela 7) ---------- */
+.f08__inds {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 810px;
+  display: flex;
+  align-items: flex-end;
+  gap: 60px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
 }
 .f08__m {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
 }
 .f08__mv {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 40px;
+  font-size: 58px;
   line-height: 1;
   white-space: nowrap;
 }
-.f08__m--sm .f08__mv {
-  font-size: 34px;
+.f08__unit {
+  font-size: 42px;
 }
 .f08__ml {
-  font-size: 16px;
-  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  line-height: 1.25;
   color: var(--fg-muted);
+  white-space: nowrap;
 }
-.f08__cav {
-  font-size: 16px;
-  line-height: 1.3;
+.f08__ml .f08__n {
+  width: 25px;
+  height: 25px;
+  font-size: 15px;
 }
-.f08__time {
-  font-size: 16px;
-  color: var(--fg-muted);
+.f08__m--sec {
+  padding-left: 40px;
+  border-left: 1px solid var(--line-strong);
 }
-.f08__time b {
-  font-weight: 640;
-  color: var(--fg);
+.f08__m--sec .f08__mv {
+  font-size: 38px;
+}
+.f08__indsrc {
+  margin-left: auto;
+  align-self: flex-end;
+  padding-bottom: 2px;
 }
 
-.f08__foot {
+/* ressalvas essenciais, em um bloco (2 × 2) */
+.f08__cav {
   position: absolute;
   left: var(--pad-x);
-  right: var(--pad-x);
-  top: 928px;
+  top: 926px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  list-style: none;
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 32px;
-}
-.f08__foot p {
-  padding-left: 12px;
+  grid-template-columns: auto auto;
+  column-gap: 44px;
+  row-gap: 2px;
   border-left: 3px solid var(--c-yellow);
-  font-size: 16px;
-  line-height: 1.32;
-}
-.f08__foot b {
-  font-weight: 640;
+  font-size: 17px;
+  line-height: 1.34;
 }
 .f08__refs {
   position: absolute;
@@ -257,4 +235,8 @@
 }
 .f08__refs .refs__label {
   font-size: 15px;
+}
+.f08__meta b {
+  font-weight: 640;
+  color: var(--fg);
 }

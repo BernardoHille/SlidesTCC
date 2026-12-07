@@ -1,5 +1,5 @@
 /**
- * Material suplementar da versão de 15 min · A15: Colisão, interação e navegação guiada. Tema claro.
+ * Material suplementar da versão de 15 min · A16: Colisão, interação e navegação guiada. Tema claro.
  * Seção 3.3.6 (p. 75–80): Quadro 8 (p. 76), Figuras 41 (p. 77), 42 e 43 (p. 78), 44 (p. 79) e 45 (p. 80);
  * seção 4.5.2: Figura 73 (p. 113) e distâncias indicadas no percurso (p. 112).
  *

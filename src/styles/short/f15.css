@@ -1,4 +1,4 @@
-/* Versão de 15 min · f15. Classes com prefixo .f15__ (adaptado de defense/d15.css) */
+/* Versão de 15 min · f15 (revisão de síntese). Classes com prefixo .f15__ */
 .f15 {
   position: absolute;
   inset: 0;
@@ -21,91 +21,51 @@
   position: absolute;
   left: var(--pad-x);
   right: var(--pad-x);
-  top: 180px;
+  top: 178px;
   bottom: 92px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+
+/* duas faixas: texto | evidência */
 .f15__main {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: 800px 1fr;
+  grid-template-columns: 600px 1fr;
+  grid-template-rows: auto auto;
   column-gap: 44px;
-  align-items: start;
+  row-gap: 22px;
+  align-content: start;
 }
-.f15__k {
-  margin: 0;
+.f15__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.f15__pg,
+.f15__cite {
+  font-family: var(--font-text);
   font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg-faint);
+}
+.f15__lk {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 18px;
   font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--c-yellow);
 }
-.f15__k--ev {
-  color: var(--fg-muted);
-}
-
-/* coluna de texto */
-.f15__text {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
-.f15__ans {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.f15__at {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 380;
-  font-size: 31px;
-  line-height: 1.24;
-  color: var(--fg);
-  text-wrap: pretty;
-}
-.f15__mark {
-  background: none;
-  color: inherit;
-  box-shadow: inset 0 -0.28em 0 rgba(228, 191, 56, 0.42);
-}
-.f15__mark--soft {
-  box-shadow: inset 0 -0.08em 0 rgba(228, 191, 56, 0.85);
-}
-.f15__asrc {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.35;
-  color: var(--fg-faint);
-}
-
-/* listas */
-.f15__lists {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.f15__col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-.f15__lk {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--c-yellow);
-}
-.f15__col--lim .f15__lk {
+.f15__lk--lim {
   color: var(--c-earth);
 }
 .f15__list {
@@ -114,88 +74,90 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .f15__list li {
   position: relative;
-  padding-left: 22px;
-  font-size: 22px;
-  line-height: 1.26;
+  padding-left: 26px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.16;
   color: var(--fg);
 }
 .f15__list li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 10px;
-  width: 9px;
-  height: 9px;
+  top: 13px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--c-yellow);
 }
 .f15__list--lim li::before {
   background: none;
   border: 2px solid var(--c-earth);
-  width: 9px;
-  height: 9px;
   box-sizing: border-box;
 }
-.f15__list li.f15__scope {
-  margin-top: 3px;
-  padding-top: 8px;
+/* escopo da avaliação: não é um defeito observado */
+.f15__scope {
+  margin: 2px 0 0;
+  position: relative;
+  padding: 8px 0 0 26px;
   border-top: 1px dashed var(--line-strong);
+  font-size: 20px;
+  line-height: 1.3;
   color: var(--fg-muted);
 }
-.f15__list li.f15__scope::before {
+.f15__scope::before {
+  content: '';
+  position: absolute;
+  left: 0;
   top: 21px;
-  border-radius: 0;
-  border: 0;
+  width: 12px;
   height: 2px;
-  width: 11px;
   background: var(--fg-muted);
 }
 
-/* crédito do roteiro institucional */
-.f15__credit {
+/* condições da pesquisa · roteiro institucional */
+.f15__aside {
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 3px solid var(--c-yellow);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 12px 18px;
-  background: var(--c-forest-raised);
-  border-left: 3px solid var(--c-yellow);
-  border-radius: 2px;
+  gap: 3px;
 }
-.f15__credit p {
+.f15__aside p {
   margin: 0;
 }
-.f15__auth {
-  font-size: 18px;
-  line-height: 1.32;
+.f15__k {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+}
+.f15__at {
+  font-size: 21px;
+  line-height: 1.3;
   color: var(--fg);
 }
-.f15__cnote {
+.f15__credit {
   font-size: 15px;
-  line-height: 1.38;
+  line-height: 1.35;
   color: var(--fg-muted);
 }
 
-/* coluna de evidências */
-.f15__ev {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-.f15__grp {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+/* evidências */
 .f15__pair,
 .f15__chain {
   display: flex;
-  gap: 18px;
   align-items: flex-start;
+  min-width: 0;
+}
+.f15__pair {
+  gap: 24px;
 }
 .f15__chain {
   gap: 8px;
@@ -203,6 +165,7 @@
 .f15__pane,
 .f15__node {
   margin: 0;
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -211,14 +174,20 @@
 .f15__node figcaption {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 15px;
+  gap: 1px;
+  font-size: 16px;
   line-height: 1.3;
-  color: var(--fg-faint);
+  color: var(--fg-muted);
+}
+.f15__pane figcaption {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
 }
 .f15__pane figcaption b,
 .f15__node figcaption b {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--fg);
 }
@@ -231,9 +200,9 @@
   box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 .f15__arrow {
-  flex: 0 0 26px;
-  align-self: center;
-  margin-top: -44px;
+  flex: 0 0 30px;
+  align-self: flex-start;
+  margin-top: 124px;
   text-align: center;
   font-size: 30px;
   color: var(--c-yellow);
@@ -247,4 +216,9 @@
 }
 .f15__refs {
   flex: 0 0 auto;
+}
+
+/* rótulo "Referências" em 15 px, como nos demais slides da revisão de síntese */
+.f15 .f15__refs .refs__label {
+  font-size: 15px;
 }

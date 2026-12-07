@@ -4,88 +4,91 @@
 
 ## Versão de defesa de 15 min (padrão)
 
-Endereço padrão (`/#slide-01`). Origem: slide da versão de 20 min reaproveitado (dNN) ou novo (fNN). Meta: **15 min** (máximo 30 min). Soma planejada dos 19 slides: **14 min 05 s**, incluindo a demonstração de 1 min 30 s no slide 19. Um estado por slide: do 01 ao 19 em 18 avanços.
+Endereço padrão (`/#slide-01`). Revisão de síntese: 18 slides, 12 min 30 s planejados. Origem: slide da revisão anterior de 19 slides (fNN) ou módulo da versão de 20 min (dNN) em que o slide se baseia. Meta: **15 min** (máximo 30 min). Soma planejada dos 18 slides: **12 min 30 s**, incluindo a demonstração de 1 min 30 s no slide 18. Um estado por slide: do 01 ao 18 em 17 avanços.
 
 | Slide | Origem | Título | Tema | Tempo | Acumulado |
 |---|---|---|---|---|---|
 | 01 | d01 | Capa | escuro | 15 s | 0:15 |
-| 02 | d02 | Problematização | escuro | 35 s | 0:50 |
-| 03 | d03 | Pergunta de pesquisa e objetivos | claro | 30 s | 1:20 |
-| 04 | d04 + d06 | Documentação museológica | escuro | 25 s | 1:45 |
-| 05 | d05 | Digitalização 3D e Gaussian Splatting | claro | 45 s | 2:30 |
-| 06 | d07 | Design Science Research | terra | 40 s | 3:10 |
-| 07 | d08 | Exposição-caso e aquisição | escuro | 45 s | 3:55 |
-| 08 | d09 | Preparação dos dados no Spirula Studio | claro | 55 s | 4:50 |
-| 09 |  | Parâmetros de treinamento no Spirula Studio | escuro | 50 s | 5:40 |
-| 10 | d10 | Comparação entre os treinamentos | claro | 60 s | 6:40 |
-| 11 | d11 | Otimização, SOG, LOD e publicação | claro | 55 s | 7:35 |
-| 12 | d12 | Modelagem complementar | claro | 55 s | 8:30 |
-| 13 | d13 | Artefato desenvolvido | escuro | 70 s | 9:40 |
-| 14 | d14 | Avaliação do artefato | claro | 50 s | 10:30 |
-| 15 | d15 | Potencialidades e limitações | escuro | 45 s | 11:15 |
-| 16 | d16 | Condições tecnológicas | claro | 20 s | 11:35 |
-| 17 | d17 | Generalização e diretrizes | claro | 30 s | 12:05 |
-| 18 | d18 | Conclusão e trabalhos futuros | claro | 30 s | 12:35 |
-| 19 | d19 | Demonstração e encerramento | escuro | 90 s | 14:05 |
-| **Total** | | | | **845 s** | **14:05** |
+| 02 | d02 | Problematização | escuro | 30 s | 0:45 |
+| 03 | d03 | Pergunta de pesquisa e objetivos | claro | 35 s | 1:20 |
+| 04 | f04 | Documentação museológica | escuro | 25 s | 1:45 |
+| 05 | d05 | Digitalização 3D e Gaussian Splatting | claro | 40 s | 2:25 |
+| 06 | d07 | Design Science Research | terra | 35 s | 3:00 |
+| 07 | f07 | Exposição-caso e aquisição | escuro | 45 s | 3:45 |
+| 08 | f08 | Preparação dos dados no Spirula Studio | claro | 55 s | 4:40 |
+| 09 | f09 | Parâmetros de treinamento no Spirula Studio | escuro | 45 s | 5:25 |
+| 10 | f10 | Comparação entre os treinamentos | claro | 50 s | 6:15 |
+| 11 | d11 | Otimização, SOG, LOD e publicação | claro | 45 s | 7:00 |
+| 12 | d12 | Modelagem complementar | claro | 40 s | 7:40 |
+| 13 | f13 | Artefato desenvolvido | escuro | 45 s | 8:25 |
+| 14 | d14 | Avaliação do artefato | claro | 50 s | 9:15 |
+| 15 | f15 + d16 | Potencialidades e limitações | escuro | 45 s | 10:00 |
+| 16 | d17 | Generalização e diretrizes | claro | 30 s | 10:30 |
+| 17 | f18 | Conclusão e trabalhos futuros | claro | 30 s | 11:00 |
+| 18 | d19 | Demonstração e encerramento | escuro | 90 s | 12:30 |
+| **Total** | | | | **750 s** | **12:30** |
 
 | Parte | Slides | Tempo |
 |---|---|---|
 | I · Introdução e objetivos | 01, 02, 03 | 1 min 20 s |
-| II · Fundamentação teórica | 04, 05 | 1 min 10 s |
-| III · Método | 06 | 40 s |
-| IV · Resultados | 07, 08, 09, 10, 11, 12, 13, 14 | 7 min 20 s |
-| V · Discussão | 15, 16, 17 | 1 min 35 s |
-| VI · Considerações finais | 18 | 30 s |
-| VII · Demonstração | 19 | 1 min 30 s |
+| II · Fundamentação teórica | 04, 05 | 1 min 05 s |
+| III · Método | 06 | 35 s |
+| IV · Resultados | 07, 08, 09, 10, 11, 12, 13, 14 | 6 min 15 s |
+| V · Discussão | 15, 16 | 1 min 15 s |
+| VI · Considerações finais | 17 | 30 s |
+| VII · Demonstração | 18 | 1 min 30 s |
 
 - **01 · Capa**: Abertura, como nas demais versões. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Marcas: UFPR e Programa Solo na Escola.
-- **02 · Problematização**: O que permanece de uma exposição depois que ela é desmontada? Conservação do objeto × documentação da configuração expositiva. Evidências: Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23).
-- **03 · Pergunta de pesquisa e objetivos**: Pergunta, objetivo geral (com a avaliação) e os quatro objetivos específicos: caracterizar, capturar, reconstruir, desenvolver. Evidências: Dado: Pergunta de pesquisa (p. 18); Dado: Objetivo geral (p. 19).
-- **04 · Documentação museológica**: Fotografia anotada dos perfis de solo e o conceito do antigo slide 06: uma reconstrução espacial não é, por si só, um ambiente de consulta. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 1 — Tipologia das exposições museológicas (p. 27).
-- **05 · Digitalização 3D e Gaussian Splatting**: Quatro etapas da Figura 12, atributos da gaussiana e fotorrealismo ≠ precisão dimensional. Evidências: Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39); Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40).
-- **06 · Design Science Research**: Pesquisa aplicada, exploratória e qualitativa; seis atividades da DSRM com Design e desenvolvimento em destaque; o artefato como meio de investigação. Evidências: Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48).
-- **07 · Exposição-caso e aquisição**: Exposição Didática de Solos, Insta360 X5 (270 tomadas, 540 fisheye), alturas, espaçamento, ajustes fixos e 211 fotografias complementares. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49); Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Fig. 53 — Posições estimadas no alinhamento e pontos da reconstrução esparsa (p. 96).
-- **08 · Preparação dos dados no Spirula Studio**: Capturas originais da interface: etapas, configuração (Quadro 5), correspondências, mapas e nuvens; indicadores da execução de referência (Tabela 1). Evidências: Quadro 5 — Parâmetros adotados na preparação do conjunto de referência (p. 57); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95); Fig. 24 — Configuração da câmera e da estimativa geométrica no Spirula Studio (p. 57); Fig. 25 — Pré-visualização das imagens fisheye do levantamento (p. 58); Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61); Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97).
-- **09 · Parâmetros de treinamento no Spirula Studio**: Captura da interface do ensaio de 120.000 iterações (mesma configuração do selecionado, exceto iterações) e parâmetros do Quadro 6. Evidências: Quadro 6 — Parâmetros do treinamento selecionado de 60.000 iterações (p. 62); Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64); Fig. 29 — Exemplo ilustrativo dos controles de treinamento disponíveis no Spirula Studio (p. 63).
-- **10 · Comparação entre os treinamentos**: Fotografia × 30k, 60k e 120k com recortes ampliados (Figuras 58–61); 60k selecionado; contagens da Tabela 2; Quadro 7. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101); Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101); Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102); Tabela 2 — Duração e contagem das reconstruções de treinamento (p. 98).
-- **11 · Otimização, SOG, LOD e publicação**: 742,8 MB → 45,7 MB (−93,84%), quatro níveis de detalhe e as funções de SOG, LOD, streaming e controle gráfico. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106).
-- **12 · Modelagem complementar**: Caixa 1: da fotografia à inspeção do modelo texturizado; o que vem da fotografia e o que é estimado. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127).
-- **13 · Artefato desenvolvido**: Navegação espacial, inspeção individual e conteúdos e animações, com os indicadores da Tabela 6. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
-- **14 · Avaliação do artefato**: Oito unidades de inspeção, 27 módulos, 79 testes e 12 requisitos (10 atendidos, 2 parcialmente, nenhum não atendido). Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
-- **15 · Potencialidades e limitações**: O que o Gaussian Splatting documenta, o que precisa ser complementado e a maquete da voçoroca como exemplo integrado. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Fig. 94 — Maquete da voçoroca na fotografia, no ambiente e na inspeção (p. 133); Quadro 16 — Finalidades documentais e recursos complementares (p. 153).
-- **16 · Condições tecnológicas**: Equipamentos de consumo, ferramentas abertas, modelos de IA e agentes de programação; decisões do pesquisador. Evidências: Quadro 15 — Recursos empregados e condições de acesso no estudo (p. 148).
-- **17 · Generalização e diretrizes**: Do caso estudado a uma classe de problemas: oito diretrizes (Quadro 17) e contextos ainda não avaliados. Evidências: Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156).
-- **18 · Conclusão e trabalhos futuros**: Objetivos com evidências, resposta à pergunta de pesquisa, limites e trabalhos futuros. Evidências: Dado: Resumo: base fotorrealista e navegável.
-- **19 · Demonstração e encerramento**: Demonstração de 1 min 30 s, QR Code, endereço e agradecimento. Evidências: Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111).
+- **02 · Problematização**: Fotografia e a pergunta "o que permanece de uma exposição depois que ela é desmontada?"; o objeto permanece no acervo, a configuração expositiva pode desaparecer. Evidências: Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23).
+- **03 · Pergunta de pesquisa e objetivos**: Pergunta e objetivo geral do TCC; objetivos específicos pelos verbos caracterizar, capturar, reconstruir e otimizar, desenvolver. Evidências: Dado: Pergunta de pesquisa (p. 18); Dado: Objetivo geral (p. 19).
+- **04 · Documentação museológica**: Fotografia anotada com os cinco elementos da montagem; documentar a exposição é registrar as relações entre espaço, objetos e informações. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 1 — Tipologia das exposições museológicas (p. 27).
+- **05 · Digitalização 3D e Gaussian Splatting**: Quatro etapas da Figura 12 e atributos da gaussiana; aparência fotorrealista ≠ precisão dimensional. Evidências: Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39); Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40).
+- **06 · Design Science Research**: Seis atividades da DSRM com legendas curtas e Design e desenvolvimento em destaque; construção e avaliação do artefato como meio de investigação. Evidências: Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48).
+- **07 · Exposição-caso e aquisição**: Fotografias, 100 m², 270 tomadas, 540 fisheye, duas alturas, 1/160 s · ISO 100 · 5200 K e 211 fotografias complementares fora do treinamento. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49); Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Fig. 53 — Posições estimadas no alinhamento e pontos da reconstrução esparsa (p. 96).
+- **08 · Preparação dos dados no Spirula Studio**: Etapas do Spirula Studio; capturas ampliadas de alinhamento (Fisheye e SIFT), reconstrução densa (RoMa v2) e estimativa geométrica (MoGe-2); 540/540, 1,162 px e 15,43 milhões de pontos, com as ressalvas essenciais. Evidências: Quadro 5 — Parâmetros adotados na preparação do conjunto de referência (p. 57); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95); Fig. 24 — Configuração da câmera e da estimativa geométrica no Spirula Studio (p. 57); Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97).
+- **09 · Parâmetros de treinamento no Spirula Studio**: Recortes ampliados do registro do ensaio de 120.000 iterações (mesma configuração do selecionado, exceto iterações), com legendas breves. Evidências: Quadro 6 — Parâmetros do treinamento selecionado de 60.000 iterações (p. 62); Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64).
+- **10 · Comparação entre os treinamentos**: Fotografia × 30k, 60k e 120k com recortes ampliados; 60k selecionado; ensaios também diferiram em parâmetros. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101); Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101); Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102).
+- **11 · Otimização, SOG, LOD e publicação**: 742,8 MB → 45,7 MB (−93,84%), quatro níveis de detalhe e as funções de SOG, LOD, streaming e controle gráfico; armazenamento ≠ carga gráfica. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106).
+- **12 · Modelagem complementar**: Caixa 1 em cinco etapas com legendas curtas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127).
+- **13 · Artefato desenvolvido**: Navegação espacial, inspeção individual e conteúdos e animações; 27 módulos, 109 modelos, 14 clipes e 125 faixas. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
+- **14 · Avaliação do artefato**: Oito unidades, 27 módulos, 79 testes e 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem visitantes. Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
+- **15 · Potencialidades e limitações**: Três potencialidades e três limitações; coleção de perfis e maquete da voçoroca; roteiro institucional e condições tecnológicas em síntese. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Fig. 94 — Maquete da voçoroca na fotografia, no ambiente e na inspeção (p. 133); Quadro 16 — Finalidades documentais e recursos complementares (p. 153).
+- **16 · Generalização e diretrizes**: Do caso a uma classe de problemas: as oito diretrizes do Quadro 17 em quatro grupos e três contextos ainda não avaliados. Evidências: Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156).
+- **17 · Conclusão e trabalhos futuros**: Resposta à pesquisa, contribuição e três frentes de trabalhos futuros; conclusões restritas ao caso. Evidências: Dado: Resumo: base fotorrealista e navegável.
+- **18 · Demonstração e encerramento**: Demonstração de 1 min 30 s, QR Code, endereço e agradecimento. Evidências: Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111).
 
 ### Material suplementar da versão de 15 min (tecla A; fora do tempo)
 
-| Slide | Reaproveita | Título | Conteúdo |
-|---|---|---|---|
-| A01 | d06 | Exemplos de ambientes interativos | Antigo slide 06: navegação, camada informativa e Gaussian Splatting na web em exemplos externos citados no TCC. |
-| A02 | a2 | Configurações de captura | Insta360 X5: parâmetros, alturas, espaçamento, exposição manual e o ensaio preliminar em modo automático (Figura 51). |
-| A03 | novo | Configuração completa da preparação | Quadro 5 integral com as capturas originais da interface na execução de referência. |
-| A04 | novo | Segmentação e máscaras | SAM 3 em ensaios, demonstração posterior (Figura 26), leitura de máscaras preexistentes e limites dos registros. |
-| A05 | novo | Correspondências e alinhamento | SIFT, matriz de correspondências, posições das câmeras, nuvem esparsa e indicadores de reprojeção (Tabela 1). |
-| A06 | novo | Reconstrução densa e mapas geométricos | RoMa v2, MoGe-2, profundidade relativa, normais e nuvem densa intermediária. |
-| A07 | novo | Configuração completa do treinamento | Quadro 6 integral, registro de configuração do treinamento de 60.000 iterações e a Figura 29 como exemplo ilustrativo. |
-| A08 | a4 | Diferenças entre os ensaios de treinamento | Quadro 6 e Tabela 2 · Quadro 7 como matriz: os ensaios não diferem apenas no número de iterações. |
-| A09 | novo | Evolução das reconstruções | Figuras 56 e 57: estados preservados de execuções distintas, sem formar uma sequência contínua. |
-| A10 | a5 | Comparações detalhadas entre os treinamentos | Figuras 58–61 com recortes em tamanho nativo e detalhe sincronizado. |
-| A11 | novo | Tratamento no SuperSplat | Figura 62: limpeza, tratamento e preparação para exportação. |
-| A12 | a6 | Otimização e níveis de detalhe | PLY, SOG, Streamed SOG e LOD (Tabelas 3 e 4, Figuras 64 e 65). |
-| A13 | a7 | Redução uniforme e adaptativa (PSNR) | Tabela 5 e Figura 66: limites do indicador e comparação entre reduções. |
-| A14 | novo | Arquitetura da aplicação web | Figura 39: cena, PlayCanvas, navegação, colisão, modelos complementares, conteúdos e interface. |
-| A15 | novo | Colisão, interação e navegação guiada | Figuras 41–45: colisão voxelizada, volumes de interação, destaque, grade caminhável, percursos e minimapa. |
-| A16 | novo | Controle automático da qualidade gráfica | Figura 48, Quadro 10 e Figuras 82–83, sem generalização a todos os equipamentos. |
-| A17 | novo | Modelagem complementar: outros exemplos | Rochas, amostras, horizontes, maquetes e animações: registro fotográfico × estimativa geométrica. |
-| A18 | a8 | Matriz de requisitos | Os 12 requisitos (Quadro 14) com resultado e evidência; 10 atendidos e 2 parcialmente. |
-| A19 | novo | Inspeção documental | As oito unidades avaliadas e exemplos das Figuras 86–96. |
-| A20 | a9 | Tempos de produção e processamento | Tabela 7: durações registradas, intervalos, marcos e durações não determinadas. |
-| A21 | a10 | Diretrizes e generalização | Quadro 17 ampliado: evidência no caso e aplicação em outra exposição, ainda não validada. |
-| A22 | a11 | Uso da IA e contribuição autoral | Ferramentas no fluxo, cadeia das narrações e responsabilidade do pesquisador. |
-| A23 | a1 | Referências | Referências citadas na apresentação, com o texto ABNT do TCC (p. 162–173). |
+| Slide | Chave | Reaproveita | Título | Conteúdo |
+|---|---|---|---|---|
+| A01 | x01 | d06 | Exemplos de ambientes interativos | Antigo slide 06: navegação, camada informativa e Gaussian Splatting na web em exemplos externos citados no TCC. |
+| A02 | x02 | a2 | Configurações de captura | Insta360 X5: parâmetros (INSP de 11.904 × 5.952, 72 MP, f/2,0), alturas, espaçamento, exposição manual e o ensaio preliminar em modo automático (Figura 51). |
+| A03 | x03 | módulo próprio | Configuração completa da preparação | Quadro 5 integral com as capturas originais da interface na execução de referência. |
+| A04 | x04 | módulo próprio | Segmentação e máscaras | SAM 3 em ensaios, demonstração posterior (Figura 26), leitura de máscaras preexistentes e limites dos registros. |
+| A05 | x05 | módulo próprio | Correspondências e alinhamento | SIFT, matriz de correspondências, posições das câmeras, nuvem esparsa e indicadores de reprojeção (Tabela 1). |
+| A06 | x06 | módulo próprio | Reconstrução densa e mapas geométricos | RoMa v2, MoGe-2, profundidade relativa, normais e nuvem densa intermediária. |
+| A07 | x07 | módulo próprio | Configuração completa do treinamento | Quadro 6 integral, registro de configuração do treinamento de 60.000 iterações e a Figura 29 como exemplo ilustrativo. |
+| A08 | x24 | módulo próprio | Registro anotado da configuração do treinamento | Slide 09 da revisão anterior: captura completa do ensaio de 120.000 iterações com marcadores, recortes e a função de cada parâmetro. |
+| A09 | x08 | a4 | Diferenças entre os ensaios de treinamento | Quadro 6 e Tabela 2 (contagens de gaussianas) · Quadro 7 como matriz: os ensaios não diferem apenas no número de iterações. |
+| A10 | x09 | módulo próprio | Evolução das reconstruções | Figuras 56 e 57: estados preservados de execuções distintas, sem formar uma sequência contínua. |
+| A11 | x10 | a5 | Comparações detalhadas entre os treinamentos | Figuras 58–61 com recortes em tamanho nativo e detalhe sincronizado. |
+| A12 | x11 | módulo próprio | Tratamento no SuperSplat | Figura 62: limpeza, tratamento e preparação para exportação. |
+| A13 | x12 | a6 | Otimização e níveis de detalhe | PLY, SOG, Streamed SOG e LOD (Tabelas 3 e 4, Figuras 64 e 65). |
+| A14 | x13 | a7 | Redução uniforme e adaptativa (PSNR) | Tabela 5 e Figura 66: limites do indicador e comparação entre reduções. |
+| A15 | x14 | módulo próprio | Arquitetura da aplicação web | Figura 39: cena, PlayCanvas, navegação, colisão, modelos complementares, conteúdos e interface. |
+| A16 | x15 | módulo próprio | Colisão, interação e navegação guiada | Figuras 41–45: colisão voxelizada, volumes de interação, destaque, grade caminhável, percursos e minimapa. |
+| A17 | x16 | módulo próprio | Controle automático da qualidade gráfica | Figura 48, Quadro 10 e Figuras 82–83, sem generalização a todos os equipamentos. |
+| A18 | x17 | módulo próprio | Modelagem complementar: outros exemplos | Rochas, amostras, horizontes, maquetes e animações: registro fotográfico × estimativa geométrica. |
+| A19 | x25 | módulo próprio | Artefato: componentes e dimensão | Slide 13 da revisão anterior: listas completas dos três componentes e indicadores da Tabela 6 (113 itens, 95 estáticos e 14 animados, 11 clipes com narração, 1 h 15 min 39 s, 29 dias entre marcos). |
+| A20 | x18 | a8 | Matriz de requisitos | Os 12 requisitos (Quadro 14) com resultado e evidência; 10 atendidos e 2 parcialmente. |
+| A21 | x19 | módulo próprio | Inspeção documental | As oito unidades avaliadas e exemplos das Figuras 86–96. |
+| A22 | x20 | a9 | Tempos de produção e processamento | Tabela 7: durações registradas, intervalos, marcos e durações não determinadas. |
+| A23 | x26 | módulo próprio | Potencialidades e limitações: detalhamento | Slide 15 da revisão anterior: as seis potencialidades, as sete limitações e o papel do roteiro institucional, com as Figuras 91 e 94. |
+| A24 | x27 | d16 | Condições tecnológicas | Antigo slide 16: equipamentos de consumo, ferramentas abertas, modelos de IA e agentes de programação; decisões do pesquisador. |
+| A25 | x22 | a11 | Uso da IA e contribuição autoral | Ferramentas no fluxo, cadeia das narrações e responsabilidade do pesquisador. |
+| A26 | x21 | a10 | Diretrizes e generalização | Quadro 17 ampliado: as oito diretrizes com a evidência no caso e a aplicação em outra exposição, ainda não validada. |
+| A27 | x28 | módulo próprio | Objetivos, evidências e trabalhos futuros | Slide 18 da revisão anterior: atendimento a cada objetivo específico com evidências, resposta integral e os seis trabalhos futuros. |
+| A28 | x23 | a1 | Referências | Referências citadas na apresentação, com o texto ABNT do TCC (p. 162–173). |
 
 ## Versão de defesa de 20 min (`?version=20min`)
 

@@ -1,0 +1,185 @@
+/* Versão de 15 min · x25 (O artefato desenvolvido). Classes com prefixo .x25__ */
+.x25 {
+  position: absolute;
+  inset: 0;
+  padding: 70px var(--pad-x) 0;
+}
+.x25 p,
+.x25 ul {
+  margin: 0;
+}
+.x25__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 56px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.x25__title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.x25__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+}
+.x25__integ {
+  font-size: 21px;
+  line-height: 1.32;
+  color: var(--fg);
+}
+.x25__origin {
+  font-size: 18px;
+  line-height: 1.32;
+  color: var(--fg-muted);
+}
+.x25__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 180px;
+  bottom: 86px;
+  display: flex;
+  flex-direction: column;
+}
+.x25__src {
+  font-size: 15px;
+  line-height: 1.32;
+  color: var(--fg-faint);
+}
+
+/* três componentes: mesma altura de captura */
+.x25__cols {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.x25__col {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.x25__lab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.x25__ix {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--c-yellow);
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 23px;
+  letter-spacing: 0;
+  text-align: center;
+}
+.x25__feats {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 20px;
+  font-weight: 560;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.x25__feats li {
+  position: relative;
+  padding-left: 14px;
+}
+.x25__feats li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  background: var(--c-yellow);
+}
+.x25__note {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.x25__col .x25__src {
+  margin-top: 8px;
+}
+
+/* faixa de números (Tabela 6) e intervalo (Tabela 7) */
+.x25__nums {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, auto) minmax(0, 1fr);
+  column-gap: 52px;
+  align-items: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+}
+.x25__n {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 76px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.x25__t {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg);
+}
+.x25__d {
+  margin-top: 2px;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.x25__span {
+  align-self: stretch;
+  padding-left: 30px;
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.x25__sn {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 50px;
+  line-height: 1;
+  color: var(--fg);
+}
+.x25__sd {
+  font-size: 18px;
+  line-height: 1.34;
+  color: var(--fg-muted);
+}
+.x25__span .x25__src {
+  margin-top: auto;
+}
+.x25 .x25__refs {
+  flex: none;
+  margin: 14px 0 0;
+}

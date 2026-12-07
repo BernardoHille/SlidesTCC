@@ -1,8 +1,8 @@
 /**
  * Rótulo de um slide suplementar na versão ativa. Módulos reaproveitados entre versões citam o
  * material suplementar pela chave do apêndice A1–A11 (p. ex., 'a10'); na versão de 15 minutos a mesma
- * evidência está em outro número (A21), conforme SUPPLEMENT (plan.js).
- *   apxLabel('a10') → 'A10' (versões de 20 min e completa) · 'A21' (versão de 15 min)
+ * evidência está em outro número (A26), conforme SUPPLEMENT (plan.js).
+ *   apxLabel('a10') → 'A10' (versões de 20 min e completa) · 'A26' (versão de 15 min)
  */
 import { VERSION } from './flags.js';
 import { SUPPLEMENT } from '../slides/plan.js';

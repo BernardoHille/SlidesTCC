@@ -1,5 +1,5 @@
 /**
- * Material suplementar da versão de 15 min · A09 · Evolução das reconstruções (tema claro, estado único).
+ * Material suplementar da versão de 15 min · A10 · Evolução das reconstruções (tema claro, estado único).
  * §3.3.4 (p. 64) e §4.3 (p. 98–99).
  *
  *  - Figura 56 em tamanho original (1216 × 255): mesma câmera, estados preservados de EXECUÇÕES DISTINTAS

@@ -143,54 +143,57 @@ export const DEFENSE = [
 ];
 
 /**
- * Versão de defesa de 15 minutos (padrão): 19 slides de estado único, 845 s planejados (14 min 05 s,
- * incluindo 1 min 30 s de demonstração) e 55 s de margem. Blocos: introdução e fundamentação 2:30,
- * método 0:40, desenvolvimento e resultados 6:30, avaliação, discussão e conclusão 2:55, demonstração 1:30.
- * `from` indica o módulo reutilizado da versão de 20 minutos (dNN) ou da completa (NN), quando houver.
- * O material suplementar desta versão é SUPPLEMENT (A01–A23), fora da contagem de tempo.
+ * Versão de defesa de 15 minutos (padrão), revisão de síntese: 18 slides de estado único, 750 s planejados
+ * (12 min 30 s, incluindo 1 min 30 s de demonstração) e 2 min 30 s de margem até 15 min. Blocos: introdução
+ * e fundamentação 2:25 (01–05), método 0:35 (06), desenvolvimento e resultados 5:25 (07–13), avaliação,
+ * discussão e conclusão 2:35 (14–17), demonstração 1:30 (18). Pontos de controle: 3:00 início do slide 07;
+ * 8:25 início do 14; 11:00 fim do 17; 12:30 fim da demonstração.
+ * `from` indica o slide da revisão anterior (19 slides, tag v3.0-defesa-15min-19slides) e o módulo de origem.
+ * O material suplementar desta versão é SUPPLEMENT (A01–A28), fora da contagem de tempo.
  */
 const F = (num, from, title, part, theme, duration, purpose, sources = []) =>
   S(`f${num}`, title, part, theme, duration, purpose, sources, { num, from, status: 'final' });
 
 export const SHORT = [
   F('01', ['d01'], 'Capa', 'I', 'dark', 15, 'Abertura, como nas demais versões.', ['fig-091', 'logos']),
-  F('02', ['d02'], 'Problematização', 'I', 'dark', 35, 'O que permanece de uma exposição depois que ela é desmontada? Conservação do objeto × documentação da configuração expositiva.', ['fig-002']),
-  F('03', ['d03'], 'Pergunta de pesquisa e objetivos', 'I', 'light', 30, 'Pergunta, objetivo geral (com a avaliação) e os quatro objetivos específicos: caracterizar, capturar, reconstruir, desenvolver.', ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral']),
-  F('04', ['d04', 'd06'], 'Documentação museológica', 'II', 'dark', 25, 'Fotografia anotada dos perfis de solo e o conceito do antigo slide 06: uma reconstrução espacial não é, por si só, um ambiente de consulta.', ['fig-091', 'quadro-01']),
-  F('05', ['d05'], 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 45, 'Quatro etapas da Figura 12, atributos da gaussiana e fotorrealismo ≠ precisão dimensional.', ['fig-012', 'fig-013']),
-  F('06', ['d07'], 'Design Science Research', 'III', 'earth', 40, 'Pesquisa aplicada, exploratória e qualitativa; seis atividades da DSRM com Design e desenvolvimento em destaque; o artefato como meio de investigação.', ['quadro-03']),
-  F('07', ['d08'], 'Exposição-caso e aquisição', 'IV', 'dark', 45, 'Exposição Didática de Solos, Insta360 X5 (270 tomadas, 540 fisheye), alturas, espaçamento, ajustes fixos e 211 fotografias complementares.', ['fig-019', 'fig-022', 'fig-053']),
-  F('08', ['d09'], 'Preparação dos dados no Spirula Studio', 'IV', 'light', 55, 'Capturas originais da interface: etapas, configuração (Quadro 5), correspondências, mapas e nuvens; indicadores da execução de referência (Tabela 1).', ['quadro-05', 'tabela-01', 'fig-024', 'fig-025', 'fig-027', 'fig-028', 'fig-054', 'fig-055']),
-  F('09', [], 'Parâmetros de treinamento no Spirula Studio', 'IV', 'dark', 50, 'Captura da interface do ensaio de 120.000 iterações (mesma configuração do selecionado, exceto iterações) e parâmetros do Quadro 6.', ['quadro-06', 'quadro-07', 'fig-029']),
-  F('10', ['d10'], 'Comparação entre os treinamentos', 'IV', 'light', 60, 'Fotografia × 30k, 60k e 120k com recortes ampliados (Figuras 58–61); 60k selecionado; contagens da Tabela 2; Quadro 7.', ['fig-058', 'fig-059', 'fig-060', 'fig-061', 'tabela-02']),
-  F('11', ['d11'], 'Otimização, SOG, LOD e publicação', 'IV', 'light', 55, '742,8 MB → 45,7 MB (−93,84%), quatro níveis de detalhe e as funções de SOG, LOD, streaming e controle gráfico.', ['tabela-03', 'tabela-04', 'fig-065']),
-  F('12', ['d12'], 'Modelagem complementar', 'IV', 'light', 55, 'Caixa 1: da fotografia à inspeção do modelo texturizado; o que vem da fotografia e o que é estimado.', ['fig-035', 'fig-036', 'fig-088']),
-  F('13', ['d13'], 'Artefato desenvolvido', 'IV', 'dark', 70, 'Navegação espacial, inspeção individual e conteúdos e animações, com os indicadores da Tabela 6.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
-  F('14', ['d14'], 'Avaliação do artefato', 'IV', 'light', 50, 'Oito unidades de inspeção, 27 módulos, 79 testes e 12 requisitos (10 atendidos, 2 parcialmente, nenhum não atendido).', ['quadro-13', 'quadro-14']),
-  F('15', ['d15'], 'Potencialidades e limitações', 'V', 'dark', 45, 'O que o Gaussian Splatting documenta, o que precisa ser complementado e a maquete da voçoroca como exemplo integrado.', ['fig-091', 'fig-094', 'quadro-16']),
-  F('16', ['d16'], 'Condições tecnológicas', 'V', 'light', 20, 'Equipamentos de consumo, ferramentas abertas, modelos de IA e agentes de programação; decisões do pesquisador.', ['quadro-15']),
-  F('17', ['d17'], 'Generalização e diretrizes', 'V', 'light', 30, 'Do caso estudado a uma classe de problemas: oito diretrizes (Quadro 17) e contextos ainda não avaliados.', ['quadro-17']),
-  F('18', ['d18'], 'Conclusão e trabalhos futuros', 'VI', 'light', 30, 'Objetivos com evidências, resposta à pergunta de pesquisa, limites e trabalhos futuros.', ['rd:conclusao.resumo-base']),
-  F('19', ['d19'], 'Demonstração e encerramento', 'VII', 'dark', 90, 'Demonstração de 1 min 30 s, QR Code, endereço e agradecimento.', ['fig-071']),
+  F('02', ['d02'], 'Problematização', 'I', 'dark', 30, 'Fotografia e a pergunta "o que permanece de uma exposição depois que ela é desmontada?"; o objeto permanece no acervo, a configuração expositiva pode desaparecer.', ['fig-002']),
+  F('03', ['d03'], 'Pergunta de pesquisa e objetivos', 'I', 'light', 35, 'Pergunta e objetivo geral do TCC; objetivos específicos pelos verbos caracterizar, capturar, reconstruir e otimizar, desenvolver.', ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral']),
+  F('04', ['f04'], 'Documentação museológica', 'II', 'dark', 25, 'Fotografia anotada com os cinco elementos da montagem; documentar a exposição é registrar as relações entre espaço, objetos e informações.', ['fig-091', 'quadro-01']),
+  F('05', ['d05'], 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 40, 'Quatro etapas da Figura 12 e atributos da gaussiana; aparência fotorrealista ≠ precisão dimensional.', ['fig-012', 'fig-013']),
+  F('06', ['d07'], 'Design Science Research', 'III', 'earth', 35, 'Seis atividades da DSRM com legendas curtas e Design e desenvolvimento em destaque; construção e avaliação do artefato como meio de investigação.', ['quadro-03']),
+  F('07', ['f07'], 'Exposição-caso e aquisição', 'IV', 'dark', 45, 'Fotografias, 100 m², 270 tomadas, 540 fisheye, duas alturas, 1/160 s · ISO 100 · 5200 K e 211 fotografias complementares fora do treinamento.', ['fig-019', 'fig-022', 'fig-053']),
+  F('08', ['f08'], 'Preparação dos dados no Spirula Studio', 'IV', 'light', 55, 'Etapas do Spirula Studio; capturas ampliadas de alinhamento (Fisheye e SIFT), reconstrução densa (RoMa v2) e estimativa geométrica (MoGe-2); 540/540, 1,162 px e 15,43 milhões de pontos, com as ressalvas essenciais.', ['quadro-05', 'tabela-01', 'fig-024', 'fig-027', 'fig-028', 'fig-055']),
+  F('09', ['f09'], 'Parâmetros de treinamento no Spirula Studio', 'IV', 'dark', 45, 'Recortes ampliados do registro do ensaio de 120.000 iterações (mesma configuração do selecionado, exceto iterações), com legendas breves.', ['quadro-06', 'quadro-07']),
+  F('10', ['f10'], 'Comparação entre os treinamentos', 'IV', 'light', 50, 'Fotografia × 30k, 60k e 120k com recortes ampliados; 60k selecionado; ensaios também diferiram em parâmetros.', ['fig-058', 'fig-059', 'fig-060', 'fig-061']),
+  F('11', ['d11'], 'Otimização, SOG, LOD e publicação', 'IV', 'light', 45, '742,8 MB → 45,7 MB (−93,84%), quatro níveis de detalhe e as funções de SOG, LOD, streaming e controle gráfico; armazenamento ≠ carga gráfica.', ['tabela-03', 'tabela-04', 'fig-065']),
+  F('12', ['d12'], 'Modelagem complementar', 'IV', 'light', 40, 'Caixa 1 em cinco etapas com legendas curtas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo.', ['fig-035', 'fig-036', 'fig-088']),
+  F('13', ['f13'], 'Artefato desenvolvido', 'IV', 'dark', 45, 'Navegação espacial, inspeção individual e conteúdos e animações; 27 módulos, 109 modelos, 14 clipes e 125 faixas.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
+  F('14', ['d14'], 'Avaliação do artefato', 'IV', 'light', 50, 'Oito unidades, 27 módulos, 79 testes e 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem visitantes.', ['quadro-13', 'quadro-14']),
+  F('15', ['f15', 'd16'], 'Potencialidades e limitações', 'V', 'dark', 45, 'Três potencialidades e três limitações; coleção de perfis e maquete da voçoroca; roteiro institucional e condições tecnológicas em síntese.', ['fig-091', 'fig-094', 'quadro-16']),
+  F('16', ['d17'], 'Generalização e diretrizes', 'V', 'light', 30, 'Do caso a uma classe de problemas: as oito diretrizes do Quadro 17 em quatro grupos e três contextos ainda não avaliados.', ['quadro-17']),
+  F('17', ['f18'], 'Conclusão e trabalhos futuros', 'VI', 'light', 30, 'Resposta à pesquisa, contribuição e três frentes de trabalhos futuros; conclusões restritas ao caso.', ['rd:conclusao.resumo-base']),
+  F('18', ['d19'], 'Demonstração e encerramento', 'VII', 'dark', 90, 'Demonstração de 1 min 30 s, QR Code, endereço e agradecimento.', ['fig-071']),
 ];
 
 /**
- * Material suplementar da versão de 15 minutos (A01–A23): biblioteca de evidências para a arguição,
- * fora da contagem de tempo. `num` dá o rótulo e o endereço (#slide-a01); `alias` indica o módulo e
- * as notas reutilizados (slide da versão de 20 minutos ou apêndice A1–A11).
+ * Material suplementar da versão de 15 minutos (A01–A28): biblioteca de evidências para a arguição,
+ * fora da contagem de tempo. A chave xNN é estável (notas privadas e referências internas); o número
+ * exibido e o endereço (A08, #slide-a08) vêm da posição na lista. `alias` indica o módulo e as notas
+ * reutilizados (slide da versão de 20 minutos ou apêndice A1–A11). x24–x28 entraram na revisão de síntese:
+ * slides detalhados da revisão anterior e o antigo slide 16 (condições tecnológicas).
  */
-const X = (n, alias, title, theme, purpose, sources = []) =>
-  S(`x${n}`, title, 'AP', theme, 0, purpose, sources, { num: `a${n}`, alias, status: 'final' });
+const X = (n, alias, title, theme, purpose, sources = []) => S(`x${n}`, title, 'AP', theme, 0, purpose, sources, { alias, status: 'final' });
 
 export const SUPPLEMENT = [
   X('01', 'd06', 'Exemplos de ambientes interativos', 'dark', 'Antigo slide 06: navegação, camada informativa e Gaussian Splatting na web em exemplos externos citados no TCC.', ['fig-015', 'fig-018', 'fig-016']),
-  X('02', 'a2', 'Configurações de captura', 'light', 'Insta360 X5: parâmetros, alturas, espaçamento, exposição manual e o ensaio preliminar em modo automático (Figura 51).', ['fig-022', 'fig-051']),
+  X('02', 'a2', 'Configurações de captura', 'light', 'Insta360 X5: parâmetros (INSP de 11.904 × 5.952, 72 MP, f/2,0), alturas, espaçamento, exposição manual e o ensaio preliminar em modo automático (Figura 51).', ['fig-022', 'fig-051']),
   X('03', null, 'Configuração completa da preparação', 'light', 'Quadro 5 integral com as capturas originais da interface na execução de referência.', ['quadro-05', 'fig-024', 'fig-025']),
   X('04', null, 'Segmentação e máscaras', 'light', 'SAM 3 em ensaios, demonstração posterior (Figura 26), leitura de máscaras preexistentes e limites dos registros.', ['fig-026']),
   X('05', null, 'Correspondências e alinhamento', 'light', 'SIFT, matriz de correspondências, posições das câmeras, nuvem esparsa e indicadores de reprojeção (Tabela 1).', ['fig-027', 'fig-053', 'fig-054', 'tabela-01']),
   X('06', null, 'Reconstrução densa e mapas geométricos', 'light', 'RoMa v2, MoGe-2, profundidade relativa, normais e nuvem densa intermediária.', ['fig-028', 'fig-055']),
   X('07', null, 'Configuração completa do treinamento', 'light', 'Quadro 6 integral, registro de configuração do treinamento de 60.000 iterações e a Figura 29 como exemplo ilustrativo.', ['quadro-06', 'fig-029']),
-  X('08', 'a4', 'Diferenças entre os ensaios de treinamento', 'light', 'Quadro 6 e Tabela 2 · Quadro 7 como matriz: os ensaios não diferem apenas no número de iterações.', ['quadro-06', 'quadro-07', 'tabela-02']),
+  X('24', null, 'Registro anotado da configuração do treinamento', 'dark', 'Slide 09 da revisão anterior: captura completa do ensaio de 120.000 iterações com marcadores, recortes e a função de cada parâmetro.', ['quadro-06', 'quadro-07', 'fig-029']),
+  X('08', 'a4', 'Diferenças entre os ensaios de treinamento', 'light', 'Quadro 6 e Tabela 2 (contagens de gaussianas) · Quadro 7 como matriz: os ensaios não diferem apenas no número de iterações.', ['quadro-06', 'quadro-07', 'tabela-02']),
   X('09', null, 'Evolução das reconstruções', 'light', 'Figuras 56 e 57: estados preservados de execuções distintas, sem formar uma sequência contínua.', ['fig-056', 'fig-057']),
   X('10', 'a5', 'Comparações detalhadas entre os treinamentos', 'light', 'Figuras 58–61 com recortes em tamanho nativo e detalhe sincronizado.', ['fig-058', 'fig-059', 'fig-060', 'fig-061']),
   X('11', null, 'Tratamento no SuperSplat', 'light', 'Figura 62: limpeza, tratamento e preparação para exportação.', ['fig-062']),
@@ -200,13 +203,17 @@ export const SUPPLEMENT = [
   X('15', null, 'Colisão, interação e navegação guiada', 'light', 'Figuras 41–45: colisão voxelizada, volumes de interação, destaque, grade caminhável, percursos e minimapa.', ['fig-041', 'fig-042', 'fig-043', 'fig-044', 'fig-045']),
   X('16', null, 'Controle automático da qualidade gráfica', 'light', 'Figura 48, Quadro 10 e Figuras 82–83, sem generalização a todos os equipamentos.', ['fig-048', 'quadro-10', 'fig-082', 'fig-083']),
   X('17', null, 'Modelagem complementar: outros exemplos', 'light', 'Rochas, amostras, horizontes, maquetes e animações: registro fotográfico × estimativa geométrica.', ['fig-033', 'fig-034', 'fig-037', 'fig-038']),
+  X('25', null, 'Artefato: componentes e dimensão', 'dark', 'Slide 13 da revisão anterior: listas completas dos três componentes e indicadores da Tabela 6 (113 itens, 95 estáticos e 14 animados, 11 clipes com narração, 1 h 15 min 39 s, 29 dias entre marcos).', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
   X('18', 'a8', 'Matriz de requisitos', 'light', 'Os 12 requisitos (Quadro 14) com resultado e evidência; 10 atendidos e 2 parcialmente.', ['quadro-04', 'quadro-14']),
   X('19', null, 'Inspeção documental', 'light', 'As oito unidades avaliadas e exemplos das Figuras 86–96.', ['fig-086', 'fig-087', 'fig-089', 'fig-090', 'fig-092', 'fig-093', 'fig-095', 'fig-096']),
   X('20', 'a9', 'Tempos de produção e processamento', 'light', 'Tabela 7: durações registradas, intervalos, marcos e durações não determinadas.', ['tabela-07']),
-  X('21', 'a10', 'Diretrizes e generalização', 'light', 'Quadro 17 ampliado: evidência no caso e aplicação em outra exposição, ainda não validada.', ['quadro-17']),
+  X('26', null, 'Potencialidades e limitações: detalhamento', 'dark', 'Slide 15 da revisão anterior: as seis potencialidades, as sete limitações e o papel do roteiro institucional, com as Figuras 91 e 94.', ['fig-091', 'fig-094', 'quadro-16']),
+  X('27', 'd16', 'Condições tecnológicas', 'light', 'Antigo slide 16: equipamentos de consumo, ferramentas abertas, modelos de IA e agentes de programação; decisões do pesquisador.', ['quadro-15']),
   X('22', 'a11', 'Uso da IA e contribuição autoral', 'light', 'Ferramentas no fluxo, cadeia das narrações e responsabilidade do pesquisador.', []),
+  X('21', 'a10', 'Diretrizes e generalização', 'light', 'Quadro 17 ampliado: as oito diretrizes com a evidência no caso e a aplicação em outra exposição, ainda não validada.', ['quadro-17']),
+  X('28', null, 'Objetivos, evidências e trabalhos futuros', 'light', 'Slide 18 da revisão anterior: atendimento a cada objetivo específico com evidências, resposta integral e os seis trabalhos futuros.', ['rd:conclusao.resumo-base']),
   X('23', 'a1', 'Referências', 'light', 'Referências citadas na apresentação, com o texto ABNT do TCC (p. 162–173).', ['references']),
-];
+].map((s, i) => ({ ...s, num: `a${String(i + 1).padStart(2, '0')}` }));
 
 export const APPENDIX = [
   S('a1', 'Referências principais', 'AP', 'light', 0, 'Seis estados por eixo temático: as 50 referências citadas na apresentação, com o texto ABNT integral do TCC (p. 162–173); o último estado reúne as fontes das figuras de terceiros.', ['references'], { status: 'final' }),

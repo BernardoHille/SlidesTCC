@@ -1,19 +1,22 @@
 /**
- * Versão de 15 min · slide 10 · Três treinamentos, a mesma fotografia (adapta d10; tema claro, 60 s).
- * Parte IV · Resultados (§4.3, p. 98–104; Quadro 7, p. 64).
+ * Versão de 15 min · slide 10 · Três treinamentos, a mesma fotografia (tema claro, 50 s).
+ * Parte IV · Resultados (§4.3, p. 98–103; Quadro 7, p. 64). Revisão de síntese: menos texto, recortes maiores.
  *
- * Estado único, organizado por COLUNA de treinamento (fotografia · 30.000 · 60.000 · 120.000), para que
- * cada diferença seja lida na horizontal:
- *  - linha 1: vista geral da Figura 58 (painéis "matched" de 745 × 383 a 0,55×), com contornos tracejados
- *    nas regiões em que o TCC localiza as diferenças (montantes das janelas e bordas do armário, p. 99);
- *  - linhas 2 e 3: recortes em tamanho original (1:1, janela com overflow oculto) da MESMA região nas
- *    quatro vistas: texto impresso sobre a superfície curva (Figura 59) e linhas de texto do painel
- *    inclinado (Figura 60), conforme p. 100;
- *  - linha 4: Figura 61 (60.000 × 120.000, regiões 1 e 2, a 0,72×) nas colunas correspondentes; nas
- *    colunas da fotografia e do 30.000, a ressalva do Quadro 7, as fontes e as referências.
- * O 60.000 aparece emoldurado em toda a coluna, com o selo "selecionada". Contagens da Tabela 2 (e da
- * Tabela 3 para a representação tratada); nenhuma duração, FPS ou PSNR. Leituras com a redação do TCC
- * (p. 99, 101 e 103). Comparações completas: A10 (a05, reaproveitado); configurações: A08.
+ * Estado único, organizado por COLUNA (fotografia · 30.000 · 60.000 · 120.000), lido na horizontal:
+ *  - cabeçalho de cada coluna com uma leitura curta (TCC): 30.000 "menor definição" (p. 99); 60.000
+ *    "melhor adequação documental" (p. 103), emoldurado e com o selo "selecionada"; 120.000 "ganhos pontuais
+ *    e irregularidades" (p. 101 e 103); na fotografia, o que o tracejado marca (montantes das janelas e
+ *    bordas do armário, p. 99);
+ *  - linha 1: vista geral da Figura 58 (painéis "matched" de 745 × 383 a 0,55×), com contornos tracejados;
+ *  - linhas 2 e 3: recortes em tamanho original (1:1, janela com overflow oculto, mais altos que na revisão
+ *    anterior) da MESMA região nas quatro vistas: texto impresso sobre a superfície curva (Figura 59) e linhas
+ *    de texto do painel inclinado (Figura 60), conforme p. 100;
+ *  - linha 4: Figura 61 (60.000 × 120.000, regiões 1 e 2, a 0,78×) nas colunas correspondentes; nas colunas
+ *    da fotografia e do 30.000: "≈ 3 milhões de gaussianas" (Tabela 2, p. 98, conferido no módulo), a
+ *    ressalva "Os ensaios também diferiram em parâmetros de treinamento" (Quadro 7, p. 64), fontes e
+ *    referências.
+ * Movido para o material suplementar: contagens exatas (Tabela 2 e Tabela 3) e Quadro 7 como matriz em A09
+ * (x08); comparações detalhadas em A11 (x10). Nenhuma duração, FPS ou PSNR.
  */
 import { h } from '../core/dom.js';
 import { crop, figure, figureCaption, frame, rd, sourceLine, table } from '../core/data.js';
@@ -23,22 +26,21 @@ import { apxLabel } from '../core/apx.js';
 const R = (k) => rd(`resultados.${k}`);
 const RC = (k) => rd(`reconstrucao.${k}`);
 const pg = (it) => it.src.printedPage;
+const num = (s) => Number(String(s).replace(/\./g, '').replace(',', '.'));
 
 const T2 = table('tabela-02');
-const T3 = table('tabela-03');
 const Q7 = frame('quadro-07');
-const T2_ROW = (re) => {
+// "≈ 3 milhões de gaussianas": as três reconstruções comparadas ficam a menos de 1% de 3.000.000 (Tabela 2)
+for (const re of [/comparativo/, /^60\.000/, /^120\.000/]) {
   const r = T2.rows.find((x) => re.test(x[0]));
-  if (!r) throw new Error(`f10: Tabela 2 sem ${re}`);
-  return r[2];
-};
-const T3_TRAT = T3.rows.find((r) => /SuperSplat/.test(r[0]));
-if (!T3_TRAT || T3_TRAT[1] !== RC('gaussianas-tratadas').value) throw new Error('f10: Tabela 3 ≠ research-data (tratada)');
-const Q7_DEPTH = Q7.rows.find((r) => /profundidade/.test(r[0]));
-if (!Q7_DEPTH || Q7_DEPTH[2] === Q7_DEPTH[3]) throw new Error('f10: Quadro 7 sem a diferença de supervisão por profundidade');
-// leituras: conferência contra o texto verificado do TCC
-if (!/contornos e texturas/.test(R('obs-30-60').value)) throw new Error('f10: obs-30-60 inesperado');
-if (!/finalidade documental e à integração da cena na aplicação/.test(RC('criterio-60k').value)) throw new Error('f10: criterio-60k inesperado');
+  if (!r || Math.abs(num(r[2]) - 3e6) / 3e6 > 0.01) throw new Error(`f10: Tabela 2 sem contagem ≈ 3 milhões em ${re}`);
+}
+// ressalva: os ensaios diferiram em outros parâmetros (Quadro 7)
+const Q7_DIFF = Q7.rows.filter((r) => r[2] !== r[3]);
+if (!Q7_DIFF.length) throw new Error('f10: Quadro 7 sem diferenças entre o 30.000 comparativo e o 60.000/120.000');
+// leituras curtas: conferência contra o texto verificado do TCC
+if (!/favoráveis à segunda na definição de contornos e texturas/.test(R('obs-30-60').value)) throw new Error('f10: obs-30-60 inesperado');
+if (!/atenderam melhor à finalidade documental/.test(RC('criterio-60k').value)) throw new Error('f10: criterio-60k inesperado');
 if (!/ganhos locais de definição e também regiões com manchas e feições alongadas/.test(R('ganhos-120k').value)) throw new Error('f10: ganhos-120k inesperado');
 if (!/montantes das janelas e as bordas do armário/.test(R('obs-montantes').value)) throw new Error('f10: obs-montantes inesperado');
 if (!/texto impresso sobre a superfície curva/.test(R('obs-texto-curvo').value) || !/linhas de texto no painel inclinado/.test(R('obs-painel-foto').value)) throw new Error('f10: leituras das Figuras 59 e 60 inesperadas');
@@ -47,7 +49,8 @@ if (!/manchas na primeira região e feições alongadas na segunda/.test(R('fig6
 const COL = 408; // largura de cada coluna no palco
 const NAT = { w: 745, h: 383 }; // painéis "matched" das Figuras 58–60
 const GV = COL / NAT.w; // vista geral a ≈ 0,55×
-const K61 = 0.72; // Figura 61 (recortes de 250 px de largura)
+const DH = 116; // altura dos recortes 1:1 das Figuras 59 e 60
+const K61 = 0.78; // Figura 61 (recortes de 250 px de largura → 195 px)
 for (const n of [58, 59, 60]) {
   for (const p of ['a', 'b', 'c', 'd']) {
     const c = crop(n, p);
@@ -56,10 +59,10 @@ for (const n of [58, 59, 60]) {
 }
 
 const COLS = [
-  { panel: 'a', label: 'Fotografia de referência', count: 'mesmo enquadramento nas quatro vistas', read: 'tracejado: montantes das janelas e bordas do armário' },
-  { panel: 'b', label: '30.000 iterações', count: `${T2_ROW(/comparativo/)} gaussianas`, read: 'contornos e texturas menos definidos' },
-  { panel: 'c', label: '60.000 iterações', count: `${T2_ROW(/^60\.000/)} gaussianas · ${T3_TRAT[1]} após o tratamento`, read: 'atendeu melhor à finalidade documental e à integração na aplicação', selected: true },
-  { panel: 'd', label: '120.000 iterações', count: `${T2_ROW(/^120\.000/)} gaussianas`, read: 'ganhos locais, mas também manchas e feições alongadas' },
+  { panel: 'a', label: 'Fotografia de referência', read: `tracejado: janelas e armário`, key: true },
+  { panel: 'b', label: '30.000 iterações', read: 'menor definição' },
+  { panel: 'c', label: '60.000 iterações', read: 'melhor adequação documental', selected: true },
+  { panel: 'd', label: '120.000 iterações', read: 'ganhos pontuais e irregularidades' },
 ];
 // regiões destacadas na vista geral (pixels do painel de 745 × 383): montantes das janelas; bordas do armário
 const MARKS = [
@@ -68,8 +71,8 @@ const MARKS = [
 ];
 // recortes 1:1 (pixels do painel): texto sobre a superfície curva (59); linhas de texto do painel (60)
 const DETAIL = {
-  59: { rect: [250, 40, COL, 96], label: `Figura 59 · texto impresso sobre a superfície curva` },
-  60: { rect: [240, 100, COL, 96], label: `Figura 60 · linhas de texto do painel inclinado` },
+  59: { rect: [250, 22, COL, DH], label: 'Figura 59 · texto impresso sobre a superfície curva' },
+  60: { rect: [230, 98, COL, DH], label: 'Figura 60 · linhas de texto do painel inclinado' },
 };
 
 const zoomOf = (n) => {
@@ -132,7 +135,15 @@ export default {
         return el;
       };
       cells.push(
-        at(1, h('div', { class: `f10__ch ${c.selected ? 'is-selected' : ''}` }, h('p', { class: 'f10__label' }, h('b', {}, c.label), c.selected ? h('span', { class: 'pair__badge' }, 'selecionada') : null), h('p', { class: 'f10__count t-num' }, c.count), h('p', { class: `f10__read ${c.panel === 'a' ? 'is-key' : ''}` }, c.read))),
+        at(
+          1,
+          h(
+            'div',
+            { class: `f10__ch ${c.selected ? 'is-selected' : ''}` },
+            h('p', { class: 'f10__label' }, h('b', {}, c.label), c.selected ? h('span', { class: 'pair__badge' }, 'selecionada') : null),
+            h('p', { class: `f10__read ${c.key ? 'is-key' : ''}` }, c.read, c.key ? h('span', { class: 'f10__pg' }, ` (p. ${pg(R('obs-montantes'))})`) : null),
+          ),
+        ),
         at(2, general(c)),
         at(4, detail(59, c)),
         at(6, detail(60, c)),
@@ -144,27 +155,20 @@ export default {
     Object.assign(f61a.style, { gridColumn: '3', gridRow: '8' });
     Object.assign(f61b.style, { gridColumn: '4', gridRow: '8' });
 
-    const rowLabel = (row, text, colSpan = '1 / -1', cls = '') => h('p', { class: `f10__rl ${cls}`, style: { gridRow: String(row), gridColumn: colSpan } }, text);
+    const rowLabel = (row, content, colSpan = '1 / -1', cls = '') => h('p', { class: `f10__rl ${cls}`, style: { gridRow: String(row), gridColumn: colSpan } }, content);
+    const pgSpan = (t) => h('span', { class: 'f10__pg' }, t);
 
     const side = h(
       'div',
       { class: 'f10__side', style: { gridRow: '7 / 9', gridColumn: '1 / 3' } },
-      h(
-        'p',
-        { class: 'f10__caveat' },
-        'Comparação não controlada só pelas iterações: o 30.000 comparativo usou supervisão por profundidade de ',
-        h('span', { class: 't-num' }, Q7_DEPTH[2]),
-        '; o 60.000 e o 120.000, ',
-        h('span', { class: 't-num' }, Q7_DEPTH[3]),
-        ` (Quadro ${Q7.number}, TCC, p. ${Q7.printedPage}).`,
-      ),
-      h('p', { class: 'f10__more' }, `Contagens: Tabelas ${T2.number} e ${T3.number} (p. ${T2.printedPage} e ${T3.printedPage}) · configurações: ${apxLabel('a4')} · comparações detalhadas: ${apxLabel('a5')}`),
+      h('p', { class: 'f10__caveat' }, 'Os ensaios também diferiram em parâmetros de treinamento ', pgSpan(`(Quadro ${Q7.number}, p. ${Q7.printedPage})`)),
       h(
         'p',
         { class: 'f10__source' },
-        `Figuras 58 a 61 (TCC, p. ${figure(58).printedPage}–${figure(61).printedPage}). Fonte: fotografia e renderizações comparativas da pesquisa (2026). Figura 58 a ${GV.toFixed(2).replace('.', ',')}×; Figuras 59 e 60: recortes em tamanho original, na mesma posição nas quatro vistas; Figura 61 a ${String(K61).replace('.', ',')}×. Contornos: anotação desta apresentação. Leituras: TCC, p. ${pg(R('obs-30-60'))}, ${pg(R('ganhos-120k'))} e ${pg(RC('criterio-60k'))}.`,
+        `Figuras 58 a 61 (TCC, p. ${figure(58).printedPage}–${figure(61).printedPage}). Fonte: fotografia e renderizações comparativas da pesquisa (2026). Figura 58 a ${GV.toFixed(2).replace('.', ',')}×; 59 e 60: recortes em tamanho original, na mesma posição nas quatro vistas; 61 a ${String(K61).replace('.', ',')}×. Contornos: anotação desta apresentação. Leituras: TCC, p. ${pg(R('obs-30-60'))}, ${pg(R('ganhos-120k'))} e ${pg(RC('criterio-60k'))}.`,
       ),
       refsLine(['kerbl2023', 'spirula2026a'], { className: 'f10__refs' }),
+      h('p', { class: 'f10__apx', 'data-credit': '' }, `Contagens (Tabela ${T2.number}) e Quadro ${Q7.number}: ${apxLabel('x08')} · comparações detalhadas: ${apxLabel('x10')}`),
     );
 
     const grid = h(
@@ -172,10 +176,10 @@ export default {
       { class: 'f10__grid' },
       h('span', { class: 'f10__frame', 'aria-hidden': 'true' }),
       cells,
-      rowLabel(3, `${DETAIL[59].label} (p. ${pg(R('obs-texto-curvo'))}) · recortes em tamanho original`),
-      rowLabel(5, `${DETAIL[60].label} (p. ${pg(R('obs-painel-foto'))})`),
+      rowLabel(3, [DETAIL[59].label, pgSpan(` (p. ${pg(R('obs-texto-curvo'))})`), ' · recortes em tamanho original']),
+      rowLabel(5, [DETAIL[60].label, pgSpan(` (p. ${pg(R('obs-painel-foto'))})`)]),
       rowLabel(7, 'Figura 61 · regiões 1 e 2', '3', 'f10__rl--61'),
-      rowLabel(7, `manchas (1) e feições alongadas (2), p. ${pg(R('fig61-regioes'))}–102`, '4', 'f10__rl--61'),
+      rowLabel(7, ['manchas (1) e feições alongadas (2)', pgSpan(` (p. ${pg(R('fig61-regioes'))}–102)`)], '4', 'f10__rl--61'),
       f61a,
       f61b,
       side,
@@ -184,7 +188,12 @@ export default {
     return h(
       'div',
       { class: 'f10' },
-      h('header', { class: 'f10__head' }, h('h2', { class: 'f10__title' }, 'Três treinamentos, a mesma fotografia')),
+      h(
+        'header',
+        { class: 'f10__head' },
+        h('h2', { class: 'f10__title' }, 'Três treinamentos, a mesma fotografia'),
+        h('p', { class: 'f10__count' }, 'Três modelos com ', h('b', { class: 't-num' }, '≈ 3 milhões'), ' de gaussianas'),
+      ),
       h('div', { class: 'f10__stage' }, grid),
     );
   },

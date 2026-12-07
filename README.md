@@ -11,9 +11,10 @@ Apresentação própria em HTML/CSS/JS (Vite), palco 16:9 de 1920 × 1080 escala
 tela, totalmente offline (fontes, imagens e código locais; nenhuma CDN ou serviço externo). Só a
 demonstração (último slide) usa a internet, em janela separada.
 
-> **Estado: versão de 15 minutos.** A versão padrão é a defesa de 15 minutos: 19 slides, um estado
-> por slide, 14 min 05 s planejados (12 min 35 s de exposição e 1 min 30 s de demonstração, com
-> cerca de 55 s de margem), e 23 slides suplementares para a arguição (A01–A23, tecla A). A defesa
+> **Estado: versão de 15 minutos, revisão de síntese.** A versão padrão é a defesa de 15 minutos:
+> 18 slides, um estado por slide, 12 min 30 s planejados (11 min de exposição e 1 min 30 s de
+> demonstração, com 2 min 30 s de margem), e 28 slides suplementares para a arguição (A01–A28,
+> tecla A). A revisão anterior, de 19 slides e 14 min 05 s, está na tag `v3.0-defesa-15min-19slides`. A defesa
 > de 20 minutos continua em `?version=20min` (tag `v2.0-defesa-20min`) e a versão completa de 24
 > slides em `?version=complete` (tag `v1.0-apresentacao-completa`). Roteiro oral cronometrado nas
 > notas do apresentador (local).
@@ -22,16 +23,29 @@ demonstração (último slide) usa a internet, em janela separada.
 
 | Versão | Endereço | Slides | Tempo planejado |
 |---|---|---|---|
-| **Defesa de 15 min (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> | 19, um estado cada; suplementares A01–A23 | 14 min 05 s (meta 15 min), máximo 30 min |
+| **Defesa de 15 min (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> | 18, um estado cada; suplementares A01–A28 | 12 min 30 s (meta 15 min), máximo 30 min |
 | Defesa de 20 min | `dist/index.html?version=20min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=20min> | 19, um estado cada; apêndice A1–A11 | 20 min (meta), máximo 30 min |
 | Completa | `dist/index.html?version=complete#slide-01` · <https://slides-tcc-nine.vercel.app/?version=complete> | 24, com estados internos; apêndice A1–A11 | 25 min (meta), máximo 30 min |
 
 A troca também pode ser feita pelo índice do material suplementar (tecla **A** → o rodapé mostra as
-outras duas versões), que recarrega a página no slide 01 da versão escolhida. A versão de 15 min
-reaproveita os slides da de 20 min (01–03, 05, 11, 12, 14, 16, 17, 19 e a DSR, que passa a 06), revê
-04, 07, 13, 15 e 18, traz um slide novo de parâmetros de treinamento (09) e uma comparação nova entre
-treinamentos (10), e leva o antigo slide 06 (exemplos externos) ao suplementar A01. Nada foi removido
-das versões de 20 min e completa (ver `documentation/presentation-plan.md`).
+outras duas versões), que recarrega a página no slide 01 da versão escolhida. Na revisão de síntese
+da versão de 15 min, os slides 02 a 17 são módulos próprios em `src/short/`, com menos texto
+expositivo e imagens maiores; a capa e a demonstração reaproveitam módulos existentes. O que saiu dos
+slides principais (configurações completas, capturas inteiras, tempos, contagens detalhadas, listas
+completas, objetivos detalhados) está no material suplementar, e o antigo slide 16 (condições
+tecnológicas) passou a A24. Nada foi removido das versões de 20 min e completa (ver
+`documentation/presentation-plan.md`).
+
+| Revisão de síntese | Anterior (tag `v3.0-defesa-15min-19slides`) | Atual |
+|---|---|---|
+| Slides principais | 19 | 18 |
+| Palavras expositivas nos slides (sem créditos e referências) | 2.565 | 1.250 |
+| Tempo planejado | 14 min 05 s | 12 min 30 s (11:00 de exposição + 1:30 de demonstração) |
+| Fala da parte expositiva (roteiro) | 1.510 palavras | 1.106 palavras |
+| Material suplementar | A01–A23 | A01–A28 |
+
+O tempo planejado é uma estimativa; só fica validado depois de um ensaio oral cronometrado. Comparação
+lado a lado, slide a slide, em `exports/comparacao-sintese/` (local).
 
 ## Abrir a apresentação
 
@@ -69,7 +83,7 @@ simulação (`DRYRUN=1`); a abertura da janela em si não foi automatizada.
 | Esc | fechar sobreposição |
 
 Endereços diretos: `#slide-01` … `#slide-19` (defesas; `?version=complete#slide-01` … `#slide-24` na
-versão completa), `#slide-a01` … `#slide-a23` (suplementares da versão de 15 min), `#slide-a1` …
+versão completa), `#slide-a01` … `#slide-a28` (suplementares da versão de 15 min), `#slide-a1` …
 `#slide-a11` (apêndice das versões de 20 min e completa, com `?version=20min` ou `?version=complete`),
 `#slide-c1` …
 Componentes focados com Tab (cortina, alternador de variantes) usam as setas; PgUp/PgDn sempre
@@ -82,7 +96,7 @@ existem nesse modo e no servidor de desenvolvimento.
 ### Janela do apresentador (N)
 
 Slide atual e próximo, notas, cronômetro manual (T inicia/pausa, R zera) e, na trilha principal:
-tempo neste slide × previsto, previsto acumulado (início → fim do slide, do total planejado: 14:05 na
+tempo neste slide × previsto, previsto acumulado (início → fim do slide, do total planejado: 12:30 na
 versão de 15 min, 20:00 na de 20 min), diferença entre o real e o previsto (zero enquanto o tempo
 decorrido estiver dentro da janela prevista do slide) e tempo restante até a meta (15, 20 ou 25 min).
 Um fio amarelo sob a miniatura indica slide acima do tempo previsto; alertas na meta e aos 30 min
@@ -97,28 +111,33 @@ roteiro, reunido, fica em `private/roteiro-15min.md` (gerado das notas por
 `node private/tools/build-roteiro.mjs`) e a versão com palavras-chave em
 `private/roteiro-15min-resumo.md`; nada disso entra no repositório público.
 
-## Material suplementar da versão de 15 min (A01–A23)
+## Material suplementar da versão de 15 min (A01–A28)
 
-Vinte e três slides de consulta para a arguição, fora do tempo e da sequência principal (→ no último
-slide não entra neles). Os novos ficam em `src/short/` (x03–x07, x09, x11, x14–x17, x19); os demais
-reaproveitam o antigo slide 06 e o apêndice A1–A11.
+Vinte e oito slides de consulta para a arguição, fora do tempo e da sequência principal (→ no último
+slide não entra neles). Os novos ficam em `src/short/` (x03–x07, x09, x11, x14–x17, x19); x24, x25,
+x26 e x28 preservam slides detalhados da revisão anterior (parâmetros anotados, artefato,
+potencialidades e limitações, conclusão com objetivos), e os demais reaproveitam o antigo slide 06, o
+antigo slide de condições tecnológicas e o apêndice A1–A11. A chave interna (xNN) é estável; o número
+exibido vem da posição na lista.
 
 | | Conteúdo | | Conteúdo |
 |---|---|---|---|
-| A01 | Exemplos de ambientes interativos (antigo slide 06) | A13 | Redução uniforme e adaptativa (PSNR) |
-| A02 | Configurações de captura | A14 | Arquitetura da aplicação web |
-| A03 | Configuração completa da preparação (Quadro 5 e interface) | A15 | Colisão, interação e navegação guiada |
-| A04 | Segmentação e máscaras (SAM 3) | A16 | Controle automático da qualidade gráfica |
-| A05 | Correspondências e alinhamento | A17 | Modelagem complementar: outros exemplos |
-| A06 | Reconstrução densa e mapas geométricos | A18 | Matriz de requisitos |
-| A07 | Configuração completa do treinamento (Quadro 6, config.json) | A19 | Inspeção documental (oito unidades) |
-| A08 | Diferenças entre os ensaios de treinamento | A20 | Tempos de produção e processamento |
-| A09 | Evolução das reconstruções | A21 | Diretrizes e generalização |
-| A10 | Comparações detalhadas entre os treinamentos | A22 | Uso da IA e contribuição autoral |
-| A11 | Tratamento no SuperSplat | A23 | Referências (as 60 citadas nesta versão) |
-| A12 | Otimização e níveis de detalhe | | |
+| A01 | Exemplos de ambientes interativos (antigo slide 06) | A15 | Arquitetura da aplicação web |
+| A02 | Configurações de captura | A16 | Colisão, interação e navegação guiada |
+| A03 | Configuração completa da preparação (Quadro 5 e interface) | A17 | Controle automático da qualidade gráfica |
+| A04 | Segmentação e máscaras (SAM 3) | A18 | Modelagem complementar: outros exemplos |
+| A05 | Correspondências e alinhamento | A19 | Artefato: componentes e dimensão (slide anterior) |
+| A06 | Reconstrução densa e mapas geométricos | A20 | Matriz de requisitos |
+| A07 | Configuração completa do treinamento (Quadro 6, config.json) | A21 | Inspeção documental (oito unidades) |
+| A08 | Registro anotado da configuração do treinamento (slide anterior) | A22 | Tempos de produção e processamento |
+| A09 | Diferenças entre os ensaios de treinamento | A23 | Potencialidades e limitações: detalhamento (slide anterior) |
+| A10 | Evolução das reconstruções | A24 | Condições tecnológicas (antigo slide 16) |
+| A11 | Comparações detalhadas entre os treinamentos | A25 | Uso da IA e contribuição autoral |
+| A12 | Tratamento no SuperSplat | A26 | Diretrizes e generalização (as oito integrais) |
+| A13 | Otimização e níveis de detalhe | A27 | Objetivos, evidências e trabalhos futuros (slide anterior) |
+| A14 | Redução uniforme e adaptativa (PSNR) | A28 | Referências (as citadas nesta versão) |
 
-O índice (tecla A) mostra os 23 em três colunas; número + Enter abre direto (A, 0, 7, Enter → A07).
+O índice (tecla A) mostra os 28 em três colunas; número + Enter abre direto (A, 0, 7, Enter → A07).
 
 ## Apêndice das versões de 20 min e completa (A1–A11)
 
@@ -223,8 +242,8 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 
 | Arquivo | Conteúdo |
 |---|---|
-| `exports/apresentacao-defesa-15min.pdf` | versão de 15 min: 19 páginas, uma por slide (QR Code e URL no slide 19) |
-| `exports/apresentacao-defesa-15min-com-suplementares.pdf` | versão de 15 min com o material suplementar: 68 páginas (19 slides + A01–A23, uma página por estado) |
+| `exports/apresentacao-defesa-15min.pdf` | versão de 15 min: 18 páginas, uma por slide (QR Code e URL no slide 18) |
+| `exports/apresentacao-defesa-15min-com-suplementares.pdf` | versão de 15 min com o material suplementar: 72 páginas (18 slides + A01–A28, uma página por estado) |
 | `exports/apresentacao-defesa-20min.pdf` | versão de 20 min: 19 páginas, uma por slide (QR Code e URL no slide 19) |
 | `exports/apresentacao-completa.pdf` | versão completa: 24 slides em 37 páginas (estados exclusivos em páginas próprias) |
 | `exports/apresentacao-suplementares.pdf` | material suplementar A1–A11 (33 páginas, uma por estado) |
@@ -260,7 +279,7 @@ private/            (local, fora do Git) notas do apresentador e anotações de 
 - Texto, dados, quadros, tabelas e figuras: TCC do autor (UFPR, 2026). Cada figura é exibida com o
   número, o título, a página e a fonte do TCC. As figuras de terceiros (museus, instituições, autores
   citados e o roteiro da exposição) mantêm a atribuição do TCC, e as respectivas referências estão
-  no A1 (A23 na versão de 15 min); os direitos sobre essas imagens permanecem com seus titulares. Uso
+  no A1 (A28 na versão de 15 min); os direitos sobre essas imagens permanecem com seus titulares. Uso
   acadêmico.
 - Capturas de tela do Spirula Studio e do SuperSplat (`public/assets/figures/screens/`): recortes de
   capturas originais do autor, sem edição de pixels; os contornos e números sobre elas são desenhados

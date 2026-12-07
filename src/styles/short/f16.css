@@ -1,0 +1,209 @@
+/* Versão de 15 min · f16 (revisão de síntese). Classes com prefixo .f16__ */
+.f16 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.f16__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.f16__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.f16__hk {
+  margin: 0 0 6px;
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.f16__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 196px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* diagrama: caso → conhecimento → contextos */
+.f16__flow {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 360px 42px 1fr 42px 300px;
+  align-items: stretch;
+}
+.f16__node {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.f16__k {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-earth-deep);
+}
+.f16__arrow {
+  align-self: center;
+  text-align: center;
+  font-size: 40px;
+  color: var(--c-earth-deep);
+}
+
+/* caso */
+.f16__node--case,
+.f16__node--ctx {
+  align-self: center;
+}
+.f16__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.f16__caption {
+  font-size: 15px;
+  color: var(--fg-faint);
+}
+.f16__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.12;
+  color: var(--fg);
+}
+
+/* conhecimento de projeto: protagonista */
+.f16__node--know {
+  align-self: center;
+  padding: 30px 32px 26px;
+  background: var(--surface);
+  border-top: 4px solid var(--c-green);
+  border-radius: 2px;
+  gap: 26px;
+}
+.f16__kh {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.f16__kh .f16__k {
+  color: var(--c-green);
+}
+.f16__kh h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: 38px;
+  line-height: 1.1;
+}
+.f16__groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 36px;
+  row-gap: 30px;
+}
+.f16__g {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 2px solid var(--c-green);
+  min-width: 0;
+}
+.f16__ds {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.f16__d {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--c-green);
+  border-radius: 50%;
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--c-green);
+}
+.f16__g b {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 32px;
+  line-height: 1.12;
+  color: var(--fg);
+}
+.f16__gs {
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.f16__src {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+/* contextos propostos (não avaliados: contorno tracejado) */
+.f16__ctx {
+  margin: 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+  border-left: 2px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.f16__ctx li {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg);
+}
+.f16__note {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--c-earth-deep);
+}
+.f16__pg {
+  display: block;
+  white-space: nowrap;
+  font-size: 15px;
+  color: var(--fg-faint);
+}
+.f16__refs {
+  flex: 0 0 auto;
+}
+
+/* rótulo "Referências" em 15 px, como nos demais slides da revisão de síntese */
+.f16 .f16__refs .refs__label {
+  font-size: 15px;
+}

@@ -5,7 +5,7 @@
  *   node scripts/screenshots.js --target dev    servidor de desenvolvimento
  *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
  *
- * Saída: exports/screenshots/<largura>/<slide>.png (defesa de 15 minutos, 19 slides e suplementares A01–A23),
+ * Saída: exports/screenshots/<largura>/<slide>.png (defesa de 15 minutos, 18 slides e suplementares A01–A28),
  *        exports/screenshots/20min/<largura>/<slide>.png (defesa de 20 minutos, ?version=20min) e
  *        exports/screenshots/completa/<largura>/<slide>[-passoN].png (versão completa, ?version=complete)
  * Slides com passos: captura cada passo (estado inicial → final). Inclui o percurso em imagens

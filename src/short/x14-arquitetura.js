@@ -1,5 +1,5 @@
 /**
- * Material suplementar da versão de 15 min · A14: Arquitetura da aplicação web. Estado único, tema claro.
+ * Material suplementar da versão de 15 min · A15: Arquitetura da aplicação web. Estado único, tema claro.
  * Seção 3.3.6 (p. 73–83): Figura 39 (p. 74), texto da arquitetura (p. 73–74), carregamento (p. 74–75),
  * caminhada e colisão (p. 75–77, Quadro 8), inspeção (p. 80–81), narração e sincronização (p. 81–82).
  *

@@ -1,31 +1,28 @@
-/* Versão de 15 min · f04 (adapta d04 e incorpora a ideia do antigo slide 06). Classes com prefixo .f04__ */
+/* Versão de 15 min · slide 04 (f04-documentacao). Classes com prefixo .f04__ */
 .f04 {
   position: absolute;
   inset: 0;
   --f04-col: 1090px; /* coluna direita: após a fotografia (120 + 898) e um respiro */
+  --f04-top: 196px; /* topo da fotografia e da coluna direita */
 }
 .f04__head {
   position: absolute;
   left: var(--pad-x);
-  right: 180px;
+  right: var(--pad-x);
   top: 74px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
 }
 .f04__title {
   font-family: var(--font-display);
   font-weight: 380;
-  font-size: 50px;
-  line-height: 1.12;
+  font-size: 60px;
+  line-height: 1.04;
   letter-spacing: -0.01em;
-  font-variation-settings: 'opsz' 60;
-  text-wrap: balance;
+  font-variation-settings: 'opsz' 72;
 }
 .f04__photo {
   position: absolute;
   left: var(--pad-x);
-  top: 252px;
+  top: var(--f04-top);
   margin: 0;
   background: #0b100d;
 }
@@ -70,18 +67,18 @@
   position: absolute;
   left: var(--pad-x);
   width: 898px;
-  top: 936px;
+  top: calc(var(--f04-top) + 673px + 14px);
   font-size: 16px;
   line-height: 1.35;
   color: var(--fg-faint);
 }
 
-/* coluna direita: elementos da montagem (como no d04) */
+/* coluna direita: os cinco elementos da montagem */
 .f04__legend {
   position: absolute;
   left: var(--f04-col);
   right: var(--pad-x);
-  top: 248px;
+  top: calc(var(--f04-top) - 4px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -114,37 +111,25 @@
   font-weight: 560;
   line-height: 1.2;
 }
-.f04__legend .refs {
-  margin-top: 4px;
-}
 
-/* bloco do antigo slide 06: reconstrução ≠ ambiente completo de consulta */
-.f04__consult {
+/* a mensagem única: conclusão da leitura da fotografia, alinhada à base da imagem */
+.f04__msg {
   position: absolute;
   left: var(--f04-col);
   right: var(--pad-x);
-  bottom: calc(1080px - 925px);
+  bottom: calc(1080px - var(--f04-top) - 673px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line-strong);
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 3px solid var(--c-yellow);
 }
 .f04__claim {
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: 42px;
   font-weight: 400;
   line-height: 1.16;
   letter-spacing: -0.005em;
   color: var(--c-yellow);
   text-wrap: balance;
-}
-.f04__assoc {
-  font-size: 23px;
-  line-height: 1.38;
-  color: var(--fg);
-  text-wrap: pretty;
-}
-.f04__assoc b {
-  font-weight: 640;
 }

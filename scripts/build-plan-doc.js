@@ -87,15 +87,15 @@ function condensed(list, { heading, address, target, originLabel }) {
 // versão de 15 min (padrão) e versão de 20 min (?version=20min)
 condensed(plan.SHORT, {
   heading: 'Versão de defesa de 15 min (padrão)',
-  address: 'Endereço padrão (`/#slide-01`). Origem: slide da versão de 20 min reaproveitado (dNN) ou novo (fNN).',
+  address: 'Endereço padrão (`/#slide-01`). Revisão de síntese: 18 slides, 12 min 30 s planejados. Origem: slide da revisão anterior de 19 slides (fNN) ou módulo da versão de 20 min (dNN) em que o slide se baseia.',
   target: plan.SHORT_TARGET_MIN,
   originLabel: 'Origem',
 });
 out.push('### Material suplementar da versão de 15 min (tecla A; fora do tempo)');
 out.push('');
-out.push('| Slide | Reaproveita | Título | Conteúdo |');
-out.push('|---|---|---|---|');
-for (const s of plan.SUPPLEMENT) out.push(`| ${s.num.toUpperCase()} | ${s.alias || 'novo'} | ${s.title} | ${s.purpose} |`);
+out.push('| Slide | Chave | Reaproveita | Título | Conteúdo |');
+out.push('|---|---|---|---|---|');
+for (const s of plan.SUPPLEMENT) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.alias || 'módulo próprio'} | ${s.title} | ${s.purpose} |`);
 out.push('');
 condensed(plan.DEFENSE, {
   heading: 'Versão de defesa de 20 min (`?version=20min`)',

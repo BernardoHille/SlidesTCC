@@ -8,7 +8,7 @@
  *   node scripts/test-deck.js --target dev    servidor de desenvolvimento em :5173
  *
  * Três conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
- * anteriores), a defesa de 15 minutos (padrão, 19 slides e suplementares A01–A23) e a defesa de
+ * anteriores), a defesa de 15 minutos (padrão, 18 slides e suplementares A01–A28) e a defesa de
  * 20 minutos (?version=20min, 19 slides; Etapa 6.1).
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
@@ -821,25 +821,29 @@ async function runTarget(browser, kind) {
   }
 }
 
-/** Planos das versões de defesa (src/slides/plan.js): 15 min (845 s) e 20 min (1200 s), distribuição por bloco. */
+/** Planos das versões de defesa (src/slides/plan.js): 15 min (750 s) e 20 min (1200 s), distribuição por bloco. */
 async function defensePlanChecksAsync() {
   const plan = await import(new URL('../src/slides/plan.js', import.meta.url));
   const R = (n, ok, d) => record('plano', 'tempo', n, ok, d);
-  const numbered = (list) => list.length === 19 && list.every((s, i) => s.num === String(i + 1).padStart(2, '0'));
+  const numbered = (list, n) => list.length === n && list.every((s, i) => s.num === String(i + 1).padStart(2, '0'));
   const sum = (list) => list.reduce((a, s) => a + s.duration, 0);
   // 15 minutos (padrão)
   const F = plan.SHORT;
-  R('versão de 15 min: 19 slides numerados de 01 a 19', numbered(F), F.map((s) => s.num).join(','));
-  R('versão de 15 min: soma dos tempos = 845 s (14 min 05 s, margem de 55 s até 15 min)', sum(F) === 845, `${sum(F)} s`);
-  const blocks = { intro: sum(F.slice(0, 5)), metodo: sum(F.slice(5, 6)), resultados: sum(F.slice(6, 13)), discussao: sum(F.slice(13, 18)), demo: sum(F.slice(18)) };
-  R('versão de 15 min: blocos 2:30 / 0:40 / 6:30 / 2:55 / 1:30', JSON.stringify(blocks) === JSON.stringify({ intro: 150, metodo: 40, resultados: 390, discussao: 175, demo: 90 }), JSON.stringify(blocks));
-  const perF = [15, 35, 30, 25, 45, 40, 45, 55, 50, 60, 55, 55, 70, 50, 45, 20, 30, 30, 90];
-  R('versão de 15 min: tempo de cada slide conforme o planejamento da revisão', F.every((s, i) => s.duration === perF[i]), F.map((s) => s.duration).join(','));
-  R('versão de 15 min: material suplementar A01–A23 fora da contagem de tempo', plan.SUPPLEMENT.length === 23 && plan.SUPPLEMENT.every((s, i) => s.num === `a${String(i + 1).padStart(2, '0')}` && s.duration === 0), plan.SUPPLEMENT.map((s) => s.num).join(','));
+  R('versão de 15 min: 18 slides numerados de 01 a 18', numbered(F, 18), F.map((s) => s.num).join(','));
+  R('versão de 15 min: soma dos tempos = 750 s (12 min 30 s, margem de 2 min 30 s até 15 min)', sum(F) === 750, `${sum(F)} s`);
+  const blocks = { intro: sum(F.slice(0, 5)), metodo: sum(F.slice(5, 6)), resultados: sum(F.slice(6, 13)), discussao: sum(F.slice(13, 17)), demo: sum(F.slice(17)) };
+  R('versão de 15 min: blocos 2:25 / 0:35 / 5:25 / 2:35 / 1:30', JSON.stringify(blocks) === JSON.stringify({ intro: 145, metodo: 35, resultados: 325, discussao: 155, demo: 90 }), JSON.stringify(blocks));
+  const perF = [15, 30, 35, 25, 40, 35, 45, 55, 45, 50, 45, 40, 45, 50, 45, 30, 30, 90];
+  R('versão de 15 min: tempo de cada slide conforme o planejamento da revisão de síntese', F.every((s, i) => s.duration === perF[i]), F.map((s) => s.duration).join(','));
+  // pontos de controle do roteiro: 3:00 no início do 07, 8:25 no início do 14, 11:00 no fim do 17, 12:30 no fim do 18
+  const at = (n) => sum(F.slice(0, n));
+  R('versão de 15 min: pontos de controle 3:00 (07), 8:25 (14), 11:00 (fim do 17) e 12:30 (fim do 18)', at(6) === 180 && at(13) === 505 && at(17) === 660 && at(18) === 750, [at(6), at(13), at(17), at(18)].join(','));
+  const keys = plan.SUPPLEMENT.map((s) => s.key);
+  R('versão de 15 min: material suplementar A01–A28 fora da contagem de tempo, numerado pela posição e com chaves únicas', plan.SUPPLEMENT.length === 28 && new Set(keys).size === 28 && plan.SUPPLEMENT.every((s, i) => s.num === `a${String(i + 1).padStart(2, '0')}` && s.duration === 0), plan.SUPPLEMENT.map((s) => `${s.key}:${s.num}`).join(','));
   R('versão de 15 min: meta de 15 min', plan.SHORT_TARGET_MIN === 15);
   // 20 minutos (preservada)
   const D = plan.DEFENSE;
-  R('versão de 20 min: 19 slides numerados de 01 a 19', numbered(D), D.map((s) => s.num).join(','));
+  R('versão de 20 min: 19 slides numerados de 01 a 19', numbered(D, 19), D.map((s) => s.num).join(','));
   R('versão de 20 min: soma dos tempos = 1200 s (20 min)', sum(D) === 1200, `${sum(D)} s`);
   const byPart = {};
   for (const s of D) byPart[s.part] = (byPart[s.part] || 0) + s.duration;
@@ -882,27 +886,29 @@ function stageIssues() {
 }
 
 /**
- * Versões de defesa: 19 slides, um estado cada, 18 avanços.
- *   15 min (padrão, sem parâmetro): material suplementar A01–A23, apresentador com meta de 15 min.
+ * Versões de defesa: 15 min com 18 slides e 17 avanços; 20 min com 19 slides e 18 avanços; um estado cada.
+ *   15 min (padrão, sem parâmetro): material suplementar A01–A28, apresentador com meta de 15 min.
  *   20 min (?version=20min): apêndice A1–A11, apresentador com meta de 20 min.
  */
 const SHORT_VERSIONS = {
   '15min': {
     label: 'versão de 15 min',
     param: null,
-    progress: '3,2,1,8,3,1,1',
-    apx: 23,
-    apxLabels: 'A01–A23',
+    n: 18,
+    progress: '3,2,1,8,2,1,1',
+    apx: 28,
+    apxLabels: 'A01–A28',
     probe: '#slide-a05',
-    refsIndex: 22,
+    refsIndex: 27,
     otherLabel: /Versão completa/,
     selfLabel: /Versão de 15 min/,
     selfSearch: '',
-    presenter: { slide: '00:00 de 00:45', window: '01:45 → 02:30 de 14:05', diff: '+07:30 atrasado', remaining: 'Restante até 15 min\\s*05:00', goal: 'Meta 15 min' },
+    presenter: { slide: '00:00 de 00:40', window: '01:45 → 02:25 de 12:30', diff: '+07:35 atrasado', remaining: 'Restante até 15 min\\s*05:00', goal: 'Meta 15 min' },
   },
   '20min': {
     label: 'versão de 20 min',
     param: '20min',
+    n: 19,
     progress: '3,3,1,7,3,1,1',
     apx: 11,
     apxLabels: 'A1–A11',
@@ -917,6 +923,8 @@ const SHORT_VERSIONS = {
 
 async function runDefense(browser, kind, which = '15min') {
   const V = SHORT_VERSIONS[which];
+  const N = V.n; // slides da trilha principal (15 min: 18; 20 min: 19)
+  const NN = String(N).padStart(2, '0');
   console.log(`\n== Alvo: ${kind} · ${V.label} ==`);
   if (defensePlanPromise) {
     await defensePlanPromise;
@@ -959,38 +967,39 @@ async function runDefense(browser, kind, which = '15min') {
   try {
     await load(p, t.url('#slide-01'));
     const st0 = await state(p);
-    R('navegação', `${V.param ? `?version=${V.param}` : 'endereço padrão'} abre a ${V.label} na capa (01 / 19)`, st0.track === 'main' && st0.index === 0 && (await chromeNum()) === '01/19', await chromeNum());
-    // 01 → 19 em exatamente 18 avanços, sem passos internos
+    R('navegação', `${V.param ? `?version=${V.param}` : 'endereço padrão'} abre a ${V.label} na capa (01 / ${NN})`, st0.track === 'main' && st0.index === 0 && (await chromeNum()) === `01/${NN}`, await chromeNum());
+    // 01 → último em exatamente N − 1 avanços, sem passos internos
     const seq = [];
     const totals = [];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < N - 1; i++) {
       totals.push((await state(p)).total);
       await p.keyboard.press('ArrowRight');
       await sleep(40);
       seq.push(await hash(p));
     }
     totals.push((await state(p)).total);
-    const expected = Array.from({ length: 18 }, (_, i) => `#slide-${String(i + 2).padStart(2, '0')}`);
-    R('navegação', '18 avanços (→) levam do slide 01 ao 19, um slide por avanço', seq.join() === expected.join(), seq.slice(-3).join(','));
-    R('navegação', 'nenhum estado interno obrigatório (0 passos nos 19 slides)', totals.every((x) => x === 0), totals.join(','));
+    const expected = Array.from({ length: N - 1 }, (_, i) => `#slide-${String(i + 2).padStart(2, '0')}`);
+    R('navegação', `${N - 1} avanços (→) levam do slide 01 ao ${NN}, um slide por avanço`, seq.join() === expected.join(), seq.slice(-3).join(','));
+    R('navegação', `nenhum estado interno obrigatório (0 passos nos ${N} slides)`, totals.every((x) => x === 0), totals.join(','));
     for (const k of ['ArrowRight', 'PageDown', ' ']) await p.keyboard.press(k);
     await sleep(120);
     const end = await p.evaluate(() => ({ hash: location.hash, toast: !document.querySelector('.toast')?.hidden && document.querySelector('.toast')?.textContent }));
-    R('navegação', '→, PgDn e Espaço no slide 19 não entram no material suplementar', end.hash === '#slide-19' && !end.toast, JSON.stringify(end));
+    R('navegação', `→, PgDn e Espaço no slide ${NN} não entram no material suplementar`, end.hash === `#slide-${NN}` && !end.toast, JSON.stringify(end));
     await p.keyboard.press('ArrowLeft');
     await sleep(60);
-    R('navegação', '← volta ao slide 18', (await hash(p)) === '#slide-18');
+    const prevN = String(N - 1).padStart(2, '0');
+    R('navegação', `← volta ao slide ${prevN}`, (await hash(p)) === `#slide-${prevN}`);
     await p.keyboard.press('Home');
     await sleep(60);
     const home = await hash(p);
     await p.keyboard.press('End');
     await sleep(60);
-    R('navegação', 'Home → 01 e End → 19', home === '#slide-01' && (await hash(p)) === '#slide-19');
+    R('navegação', `Home → 01 e End → ${NN}`, home === '#slide-01' && (await hash(p)) === `#slide-${NN}`);
     await p.keyboard.press('1');
     await p.keyboard.press('2');
     await p.keyboard.press('Enter');
     await sleep(80);
-    R('navegação', 'número + Enter (12) e numeração no cromo (12 / 19)', (await hash(p)) === '#slide-12' && (await chromeNum()) === '12/19');
+    R('navegação', `número + Enter (12) e numeração no cromo (12 / ${NN})`, (await hash(p)) === '#slide-12' && (await chromeNum()) === `12/${NN}`);
     await load(p, t.url('#slide-15'));
     R('navegação', 'carga direta por endereço (#slide-15)', (await state(p)).index === 14);
     // visão geral
@@ -998,14 +1007,14 @@ async function runDefense(browser, kind, which = '15min') {
     await sleep(150);
     const ov = await p.evaluate(() => ({ open: !document.querySelector('.overview').hidden, items: document.querySelectorAll('.overview__item').length, cur: document.querySelector('.overview__item.is-current .overview__meta b')?.textContent }));
     await p.keyboard.press('Escape');
-    R('visão geral', `G mostra os 19 slides da ${V.label}, com o atual marcado`, ov.open && ov.items === 19 && ov.cur === '15', JSON.stringify(ov));
+    R('visão geral', `G mostra os ${N} slides da ${V.label}, com o atual marcado`, ov.open && ov.items === N && ov.cur === '15', JSON.stringify(ov));
     const prog = await p.evaluate(() => [...document.querySelectorAll('.stage .slide .progress__part')].map((e) => Number(e.style.flexGrow || e.style.flex.split(' ')[0])));
-    R('visão geral', `barra de progresso: 7 partes somando 19 slides (${V.progress.replace(/,/g, '+')})`, prog.join() === V.progress, prog.join(','));
-    // cobertura de layout e texto dos 19 slides e do material suplementar
+    R('visão geral', `barra de progresso: 7 partes somando ${N} slides (${V.progress.replace(/,/g, '+')})`, prog.join() === V.progress, prog.join(','));
+    // cobertura de layout e texto dos slides principais e do material suplementar
     const overflow = [];
     const dashes = [];
     const texts = [];
-    for (let i = 0; i < 19; i++) {
+    for (let i = 0; i < N; i++) {
       await p.evaluate((idx) => window.__deck.go('main', idx, 0), i);
       await sleep(40);
       const issues = await p.evaluate(stageIssues);
@@ -1018,8 +1027,8 @@ async function runDefense(browser, kind, which = '15min') {
       if (r.dash) dashes.push(i + 1);
       texts.push(r.txt);
     }
-    R('layout', '19 slides sem rolagem interna nem transbordo do palco (1920 × 1080)', overflow.length === 0, overflow.join(' | '));
-    R('conteúdo', '19 slides sem travessão (—) no texto visível nem em alt, title e aria', dashes.length === 0, dashes.join(','));
+    R('layout', `${N} slides sem rolagem interna nem transbordo do palco (1920 × 1080)`, overflow.length === 0, overflow.join(' | '));
+    R('conteúdo', `${N} slides sem travessão (—) no texto visível nem em alt, title e aria`, dashes.length === 0, dashes.join(','));
     const apxIssues = [];
     const apxDashes = [];
     const pending = [];
@@ -1064,27 +1073,27 @@ async function runDefense(browser, kind, which = '15min') {
     await sleep(120);
     await p.keyboard.press('Enter');
     await sleep(150);
-    R('suplementar', 'aberto direto num endereço do material suplementar, o retorno vai ao slide 19', (await hash(p)) === '#slide-19');
+    R('suplementar', `aberto direto num endereço do material suplementar, o retorno vai ao slide ${NN}`, (await hash(p)) === `#slide-${NN}`);
     await p.keyboard.press('c');
     await sleep(150);
     const inRoute = (await state(p)).track;
     await p.keyboard.press('Escape');
     await sleep(150);
-    R('percurso', 'C no slide 19 abre o percurso em imagens; Esc volta ao 19', inRoute === 'contingency' && (await hash(p)) === '#slide-19');
-    // slide 19: botão da experiência, QR Code e URL escrita
+    R('percurso', `C no slide ${NN} abre o percurso em imagens; Esc volta ao ${NN}`, inRoute === 'contingency' && (await hash(p)) === `#slide-${NN}`);
+    // último slide: botão da experiência, QR Code e URL escrita
     const demo = await p.evaluate(async () => {
       const root = document.querySelector('.stage .slide');
       const imgs = [...root.querySelectorAll('img')];
       await Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))));
       return { button: [...root.querySelectorAll('button, a')].some((b) => /Explorar a exposição/.test(b.textContent)), qr: imgs.some((i) => /qr/i.test(i.getAttribute('src') || '') && i.naturalWidth > 0), url: /solosnaescola\.vercel\.app/.test(root.textContent) };
     });
-    R('demonstração', 'slide 19: botão "Explorar a exposição", QR Code carregado e URL escrita', demo.button && demo.qr && demo.url, JSON.stringify(demo));
+    R('demonstração', `slide ${NN}: botão "Explorar a exposição", QR Code carregado e URL escrita`, demo.button && demo.qr && demo.url, JSON.stringify(demo));
     // troca de versão pelo índice: esta → completa → esta
     await load(p, t.url('#slide-02'));
     const toComplete = await switchVersion(/Versão completa/);
     const cn = await chromeNum();
     const back = await switchVersion(V.selfLabel);
-    R('versões', `índice → "Versão completa" abre ?version=complete no slide 01 / 24 e o retorno abre a ${V.label}`, toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === V.selfSearch && back.hash === '#slide-01' && (await chromeNum()) === '01/19', JSON.stringify({ toComplete, cn, back }));
+    R('versões', `índice → "Versão completa" abre ?version=complete no slide 01 / 24 e o retorno abre a ${V.label}`, toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === V.selfSearch && back.hash === '#slide-01' && (await chromeNum()) === `01/${NN}`, JSON.stringify({ toComplete, cn, back }));
     // apresentador: tempos da versão
     await p.evaluate(() => localStorage.setItem('tcc-defesa-deck:timer', JSON.stringify({ acc: 600000, startedAt: null })));
     await load(p, t.url('#slide-05'));
@@ -1115,7 +1124,7 @@ async function runDefense(browser, kind, which = '15min') {
     await p.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 30000 });
     const pages = await p.evaluate(() => document.querySelectorAll('.print__page').length);
     const brokenImgs = await p.evaluate(() => [...document.querySelectorAll('.print img')].filter((i) => !i.naturalWidth).length);
-    R('impressão', '?print=main: 19 páginas (uma por slide), imagens carregadas', pages === 19 && brokenImgs === 0, `${pages} páginas, ${brokenImgs} imagens com falha`);
+    R('impressão', `?print=main: ${N} páginas (uma por slide), imagens carregadas`, pages === N && brokenImgs === 0, `${pages} páginas, ${brokenImgs} imagens com falha`);
     R('offline', 'nenhuma requisição externa', external.length === 0, external.slice(0, 5).join(', '));
     R('console', 'sem erros de console, de página ou de requisição', errs.length === 0, errs.slice(0, 5).join(' | '));
   } catch (e) {

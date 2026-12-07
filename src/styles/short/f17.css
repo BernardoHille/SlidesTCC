@@ -1,0 +1,185 @@
+/* Versão de 15 min · f17 (revisão de síntese). Classes com prefixo .f17__ */
+.f17 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.f17__head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.f17__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.f17__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 200px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* linhas editoriais: rótulo | conteúdo */
+.f17__row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: baseline;
+  padding: 30px 0 32px;
+  border-top: 1px solid var(--line);
+}
+.f17__row--ans {
+  padding-top: 0;
+  border-top: 0;
+}
+.f17__k {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.f17__row--ans .f17__k {
+  color: var(--accent-ink);
+}
+.f17__c {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.f17__c p {
+  margin: 0;
+}
+.f17__pg,
+.f17__src,
+.f17__csrc {
+  font-family: var(--font-text);
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--fg-faint);
+}
+
+/* resposta à pesquisa */
+.f17__at {
+  max-width: 1260px;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 44px;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+.f17__at .f17__src {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+.f17__mark {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 -0.28em 0 rgba(228, 191, 56, 0.55);
+}
+.f17__lim {
+  margin-top: 8px !important;
+  padding-left: 14px;
+  border-left: 3px solid var(--c-earth);
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+/* contribuição */
+.f17__con {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--fg);
+}
+.f17__and {
+  color: var(--fg-muted);
+}
+.f17__con .f17__pg {
+  margin-left: 10px;
+}
+.f17__sub {
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+/* trabalhos futuros */
+.f17__fl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 40px;
+}
+.f17__fl li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: baseline;
+  padding-top: 12px;
+  border-top: 2px solid var(--c-earth);
+}
+.f17__n {
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--c-earth-deep);
+}
+.f17__ft {
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.f17__ft .f17__pg {
+  white-space: nowrap;
+}
+.f17__apx {
+  margin-top: 6px !important;
+  text-align: right;
+}
+
+/* fecho (p. 161) */
+.f17__close {
+  margin: auto 0 0;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: start;
+}
+.f17__qm {
+  justify-self: end;
+  margin: -22px 26px 0 0;
+  font-family: var(--font-display);
+  font-size: 110px;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.f17__cq {
+  margin: 0;
+  max-width: 1240px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.32;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+.f17__cq .f17__csrc {
+  margin-left: 12px;
+  white-space: nowrap;
+}

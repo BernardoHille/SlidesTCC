@@ -1,0 +1,123 @@
+/* Versão de 15 min · slide 03 (f03-objetivos). Classes com prefixo .f03__ */
+.f03 {
+  position: absolute;
+  inset: 0;
+  padding: 88px var(--pad-x) 0;
+  display: flex;
+  flex-direction: column;
+}
+.f03__question {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.f03__q {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.13;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+  text-wrap: pretty;
+}
+.f03__mark {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 -0.3em 0 rgba(228, 191, 56, 0.55);
+}
+.f03__general {
+  margin-top: 50px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 40px;
+}
+.f03__general .t-label,
+.f03__specifics > .t-label {
+  padding-top: 6px;
+}
+.f03__g {
+  font-size: 27px;
+  line-height: 1.42;
+  max-width: 1340px;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+.f03__strong {
+  background: none;
+  color: var(--fg);
+  font-weight: 640;
+}
+
+/* objetivos específicos: o verbo é a âncora; uma linha curta abaixo */
+.f03__specifics {
+  margin-top: 58px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.f03__objs {
+  --obj-accent: var(--c-green);
+  display: grid;
+  /* coluna c mais larga: "Reconstruir e otimizar" em uma linha */
+  grid-template-columns: 1fr 1fr 1.3fr 1fr;
+  grid-template-rows: repeat(3, auto);
+}
+/* subgrid: círculo, verbo e linha alinhados entre as quatro colunas */
+.f03__obj {
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: 14px;
+  padding-right: 44px;
+}
+.f03__node {
+  position: relative;
+  height: 58px;
+  display: flex;
+  align-items: center;
+}
+.f03__node::after {
+  content: '';
+  position: absolute;
+  left: 72px;
+  right: -30px;
+  top: 50%;
+  height: 2px;
+  background: var(--line-strong);
+}
+.f03__obj:last-child .f03__node::after {
+  right: 40%;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+}
+.f03__letter {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--obj-accent);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 34px;
+  line-height: 1;
+  padding-bottom: 6px;
+  color: var(--obj-accent);
+}
+.f03__verb {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: 44px;
+  line-height: 1.04;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 60;
+  text-wrap: balance;
+}
+.f03__line {
+  font-size: 24px;
+  line-height: 1.34;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}

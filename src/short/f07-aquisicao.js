@@ -1,19 +1,17 @@
 /**
- * Versão de 15 min · slide 07: Exposição-caso e aquisição (estado único, 45 s).
- * Adapta o slide 08 da versão de 20 min (src/defense/d08-exposicao-aquisicao.js), mantendo a composição.
- * Parte IV: Resultados. Tema escuro.
+ * Versão de 15 min · slide 07: Exposição-caso e aquisição (estado único, 45 s). Parte IV: Resultados. Tema escuro.
+ * Revisão de síntese (7 dez. 2026): fotografias maiores, indicadores grandes e texto mínimo.
  *
- * Exposição: Figura 19 (TCC, p. 49; fotografias de Ligia Dias Calsavara Silva, Silva et al., 2026, p. 9),
- * exibida sem ampliação; nome, programa, UFPR e cerca de 100 m² (exposicao.*, p. 92).
- * Aquisição definitiva: Figura 22 (Insta360 X5 no tripé, p. 54); 270 tomadas → 540 imagens fisheye
- * (duas por tomada; não são 540 posições, p. 53); acréscimo desta versão: arquivo INSP de 11.904 × 5.952
- * pixels, dimensões do modo nominal de 72 MP, e abertura nominal fixa de f/2,0 (§3.3.2, p. 53).
- * Esquema das duas passagens (≈ 1,70 m e ≈ 1,00 m; intervalo ≈ 1,50 m na primeira, p. 53), desenhado
- * para a apresentação; 1/160 s · ISO 100 · 5200 K (p. 53); 211 fotografias de detalhe com o Galaxy S25,
- * complementares (modelagem e avaliação documental), fora do conjunto de entrada da reconstrução (p. 53–54, 94).
- * Roteiro institucional: menção breve com a capa (CC BY-NC-ND 4.0) e o uso no planejamento (p. 49).
- * Comparação entre captura automática e manual (Figura 51, p. 94): só um indicador para o material
- * suplementar (apêndice a2 → A02 nesta versão).
+ * Topo: Figura 19 (TCC, p. 49; fotografias de Ligia Dias Calsavara Silva, Silva et al., 2026, p. 9) e Figura 22
+ * (Insta360 X5 no tripé, p. 54), ambas sem ampliação; nome, programa, UFPR e cerca de 100 m² (exposicao.*, p. 49);
+ * coluna de indicadores: Insta360 X5 · 270 tomadas panorâmicas → 540 imagens fisheye, "duas imagens por tomada"
+ * (não são 540 posições, p. 53; Tabela 1, p. 95).
+ * Base: esquema das duas passagens (≈ 1,70 m e ≈ 1,00 m; ≈ 1,50 m entre pontos na primeira, p. 53), desenhado para
+ * a apresentação; 1/160 s · ISO 100 · 5200 K (p. 53); 211 fotografias do Galaxy S25, complementares (modelagem e
+ * avaliação documental, p. 53, 94), fora do conjunto de entrada da reconstrução adotada (p. 54); roteiro
+ * institucional: capa (CC BY-NC-ND 4.0, p. 90) e uma linha sobre o papel no planejamento (p. 49).
+ * Saíram desta versão (material suplementar A02): arquivo INSP de 11.904 × 5.952 px, modo nominal de 72 MP,
+ * abertura nominal f/2,0 e o ensaio preliminar em modo automático (Figura 51, p. 94).
  */
 import { h } from '../core/dom.js';
 import { figure, rd } from '../core/data.js';
@@ -24,9 +22,8 @@ import { apxLabel } from '../core/apx.js';
 
 const F19 = figure(19);
 const F22 = figure(22);
-const F51 = figure(51);
 const E = Object.fromEntries(['nome', 'area', 'roteiro-licenca'].map((k) => [k, rd(`exposicao.${k}`)]));
-const A = Object.fromEntries(['camera', 'insp', 'exposicao-manual', 'altura-1', 'altura-2', 'tomadas', 'fisheye', 'complementares'].map((k) => [k, rd(`aquisicao.${k}`)]));
+const A = Object.fromEntries(['camera', 'exposicao-manual', 'altura-1', 'altura-2', 'tomadas', 'fisheye', 'complementares'].map((k) => [k, rd(`aquisicao.${k}`)]));
 const M = Object.fromEntries(['roteiro-planejar', 'entrada-reconstrucao'].map((k) => [k, rd(`metodo.${k}`)]));
 
 const num = (item, re) => {
@@ -42,12 +39,11 @@ const H2 = num(A['altura-2'], /aproximadamente ([\d,]+ m)/);
 const N_TOMADAS = num(A.tomadas, /^(\d+) tomadas/);
 const N_FISHEYE = num(A.fisheye, /^(\d+) imagens/);
 const N_S25 = num(A.complementares, /^(\d+) fotografias/);
-const INSP_PX = num(A.insp, /^INSP de ([\d.]+ × [\d.]+) pixels/); // "11.904 × 5.952"
-const INSP_MP = num(A.insp, /modo nominal de (\d+ MP)/); // "72 MP"
-const APERTURE = 'f/2,0'; // "abertura nominal fixa de f/2,0" (TCC, p. 53, §3.3.2); sem acessor no research-data
 const [EXP_T, EXP_ISO, EXP_WB] = A['exposicao-manual'].value.split(' · ');
 const WB = EXP_WB.replace(/^balanço de branco /, '');
 if (!/^(\d+) imagens fisheye \(duas por tomada\)/.test(A.fisheye.value)) throw new Error('aquisicao.fisheye: redação inesperada');
+if (!/^As fotografias panorâmicas constituíram o conjunto de entrada/.test(M['entrada-reconstrucao'].value)) throw new Error('metodo.entrada-reconstrucao');
+if (!/planejar o levantamento/.test(M['roteiro-planejar'].value)) throw new Error('metodo.roteiro-planejar');
 const COVER = { src: 'assets/roteiro/roteiro-capa.jpg', w: 745, h: 1053 };
 
 /** Esquema das duas passagens (alturas proporcionais aos valores aproximados do TCC; sem escala de planta). */
@@ -110,6 +106,12 @@ const sized = (fig, w, hgt) => {
   return fig;
 };
 
+/* fotografias do topo: mesma altura, sem ampliação (Figura 19: 1230 × 458 px; Figura 22: 413 × 734 px) */
+const H_TOP = 420;
+const W19 = Math.round((F19.width / F19.height) * H_TOP); // 1128 px · 0,92×
+const W22 = Math.round((F22.width / F22.height) * H_TOP); // 236 px · 0,57×
+if (W19 > F19.width || H_TOP > F22.height) throw new Error('f07: fotografia ampliada');
+
 export default {
   status: 'final',
   steps: 0,
@@ -131,53 +133,46 @@ export default {
       ),
     );
 
-    // Figura 19: 1230 px nativos → 1040 px (sem ampliação)
-    const W19 = 1040;
-    const H19 = Math.round((F19.height / F19.width) * W19);
-    const photo = h(
+    const photos = h(
       'div',
-      { class: 'f07__photo' },
-      sized(
-        academicFigure({ n: 19, showCaption: false, className: 'f07__fig19', alt: 'Duas vistas da Exposição Didática de Solos: à esquerda, passagens entre suportes sob a luz das janelas; à direita, bancadas com recipientes, amostras e maquetes diante de painéis' }),
-        W19,
-        H19,
+      { class: 'f07__photos' },
+      h(
+        'div',
+        { class: 'f07__row-ph' },
+        sized(
+          academicFigure({ n: 19, showCaption: false, className: 'f07__fig19', alt: 'Duas vistas da Exposição Didática de Solos: à esquerda, passagens entre suportes sob a luz das janelas; à direita, bancadas com recipientes, amostras e maquetes diante de painéis' }),
+          W19,
+          H_TOP,
+        ),
+        sized(academicFigure({ n: 22, showCaption: false, className: 'f07__fig22', alt: 'Câmera Insta360 X5 em tripé entre recipientes expositivos, em um ponto do levantamento' }), W22, H_TOP),
       ),
-      h('p', { class: 'f07__cap' }, `Figura 19 (TCC, p. ${F19.printedPage}). Fotografias de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9).`),
-    );
-
-    // Figura 22: 413 × 734 px nativos → mesma altura da Figura 19 (sem ampliação)
-    const W22 = Math.round((F22.width / F22.height) * H19);
-    const camera = h(
-      'div',
-      { class: 'f07__camera', style: { width: `${W22}px` } },
-      sized(academicFigure({ n: 22, showCaption: false, className: 'f07__fig22', alt: 'Câmera Insta360 X5 em tripé entre recipientes expositivos, em um ponto do levantamento' }), W22, H19),
-      h('p', { class: 'f07__cap' }, `Figura 22 (TCC, p. ${F22.printedPage}). Registro de campo da pesquisa (2026).`),
+      h(
+        'p',
+        { class: 'f07__src' },
+        `Figura 19 (TCC, p. ${F19.printedPage}): fotografias de Ligia Dias Calsavara Silva (Silva et al., 2026, p. 9). `,
+        `Figura 22 (p. ${F22.printedPage}): Insta360 X5 em um ponto de captura, registro de campo da pesquisa (2026).`,
+      ),
     );
 
     const counts = h(
       'section',
       { class: 'f07__counts', 'aria-label': 'Aquisição definitiva' },
-      h('p', { class: 'f07__k f07__k--on' }, `${A.camera.value} · aquisição definitiva`),
-      h('p', { class: 'f07__row' }, h('span', { class: 'f07__big t-num' }, N_TOMADAS), h('span', { class: 'f07__lbl' }, 'tomadas panorâmicas')),
-      h('p', { class: 'f07__x' }, '× 2 lentes'),
-      h('p', { class: 'f07__row' }, h('span', { class: 'f07__big t-num' }, N_FISHEYE), h('span', { class: 'f07__lbl' }, 'imagens fisheye')),
-      h('p', { class: 'f07__note' }, 'Cada tomada origina duas imagens: não são 540 posições de captura.'),
-      h(
-        'div',
-        { class: 'f07__spec' },
-        h('p', { class: 'f07__spec-px t-num' }, `${INSP_PX} px`),
-        h('p', { class: 'f07__spec-sub' }, `arquivo INSP · modo nominal de ${INSP_MP}`),
-        h('p', { class: 'f07__spec-sub' }, `abertura nominal fixa ${APERTURE}`),
-      ),
-      h('p', { class: 'f07__src' }, `TCC, p. ${A.fisheye.src.printedPage}.`),
+      h('p', { class: 'f07__k f07__k--on' }, A.camera.value),
+      h('p', { class: 'f07__big t-num' }, N_TOMADAS),
+      h('p', { class: 'f07__lbl' }, 'tomadas panorâmicas'),
+      h('p', { class: 'f07__arrow', 'aria-hidden': 'true' }, '↓'),
+      h('p', { class: 'f07__big t-num' }, N_FISHEYE),
+      h('p', { class: 'f07__lbl' }, 'imagens fisheye'),
+      h('p', { class: 'f07__note' }, 'duas imagens por tomada'),
+      h('p', { class: 'f07__src' }, `TCC, p. ${A.fisheye.src.printedPage} e Tabela 1 (p. 95).`),
     );
 
     const passes = h(
       'section',
       { class: 'f07__passes-box' },
-      h('p', { class: 'f07__k' }, 'Duas alturas'),
+      h('p', { class: 'f07__k' }, 'Duas alturas de captura'),
       passesSvg(),
-      h('p', { class: 'f07__src' }, `Esquema elaborado para esta apresentação; medidas aproximadas do TCC (p. ${A['altura-1'].src.printedPage}).`),
+      h('p', { class: 'f07__src' }, `Esquema elaborado para esta apresentação; medidas aproximadas (TCC, p. ${A['altura-1'].src.printedPage}).`),
     );
 
     const settings = h(
@@ -188,14 +183,14 @@ export default {
       h(
         'div',
         { class: 'f07__s25' },
-        h('p', { class: 'f07__row' }, h('span', { class: 'f07__mid t-num' }, N_S25), h('span', { class: 'f07__lbl' }, 'fotografias de detalhe · Galaxy S25')),
-        h('p', { class: 'f07__note' }, 'Complementares (modelagem e avaliação documental); fora do treinamento da reconstrução.'),
+        h('p', { class: 'f07__row' }, h('span', { class: 'f07__mid t-num' }, N_S25), h('span', { class: 'f07__lbl' }, 'fotografias complementares · Galaxy S25')),
+        h('p', { class: 'f07__note' }, 'modelagem e avaliação; fora do treinamento selecionado'),
       ),
       h(
         'p',
         { class: 'f07__src' },
         `TCC, p. ${A['exposicao-manual'].src.printedPage}–${M['entrada-reconstrucao'].src.printedPage} e ${A.complementares.src.printedPage}. `,
-        h('span', { class: 'f07__nw' }, `Ensaio preliminar em modo automático (Figura ${F51.number}): ${apxLabel('a2')}.`),
+        h('span', { class: 'f07__nw' }, `Formato, resolução e ensaio automático: ${apxLabel('a2')}.`),
       ),
     );
 
@@ -207,7 +202,7 @@ export default {
         'div',
         { class: 'f07__rt' },
         h('p', { class: 'f07__k' }, 'Roteiro institucional'),
-        h('p', { class: 'f07__rt-txt' }, 'Roteiro e fotografias da equipe da exposição orientaram o planejamento do levantamento.'),
+        h('p', { class: 'f07__rt-txt' }, 'Orientou o planejamento do levantamento.'),
         h('p', { class: 'f07__src' }, `Silva et al. (2026); TCC, p. ${M['roteiro-planejar'].src.printedPage}. `, h('span', { class: 'f07__nw' }, `Capa: ${E['roteiro-licenca'].value}.`)),
       ),
     );
@@ -216,7 +211,7 @@ export default {
       'div',
       { class: 'f07' },
       head,
-      h('div', { class: 'f07__top' }, photo, camera, counts),
+      h('div', { class: 'f07__top' }, photos, counts),
       h('div', { class: 'f07__bottom' }, passes, settings, roteiro),
       refsLine(['silva2026', 'insta360sd', 'samsungsd', 'barberoalvarez2023'], { className: 'f07__refs' }),
     );

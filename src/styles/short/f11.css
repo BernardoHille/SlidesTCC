@@ -1,0 +1,196 @@
+/* Versão de 15 min · f11 (Otimização, SOG, LOD e publicação). Classes com prefixo .f11__ */
+.f11 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.f11 p {
+  margin: 0;
+}
+.f11__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 184px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+}
+.f11__pg {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--fg-faint);
+}
+
+/* ---------- faixa superior: armazenamento (Tabela 3) e quatro recursos ---------- */
+.f11__top {
+  display: grid;
+  grid-template-columns: 900px 1fr;
+  column-gap: 96px;
+}
+
+/* barras em escala, linha de base comum (zero à esquerda) */
+.f11__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.f11__bn {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.f11__bline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+.f11__bar {
+  display: block;
+  flex: none;
+  height: 36px;
+  background: var(--c-earth);
+}
+.is-sog .f11__bar {
+  background: var(--c-green);
+}
+.f11__bv {
+  font-size: 34px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.f11__red {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+.f11__redv {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-weight: 380;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.f11__redt {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.f11__redn {
+  margin-top: 2px !important;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+
+/* quatro recursos: glosas de uma linha */
+.f11__clist {
+  margin: 14px 0 0;
+}
+.f11__clist div {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.f11__clist div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.f11__clist dt {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.f11__clist dd {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--fg-muted);
+}
+.f11__caveat {
+  margin-top: 20px !important;
+  padding-left: 14px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- níveis de detalhe: Figura 65 (recortes reais, 0,9×) ---------- */
+.f11__lods {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.f11__lrow {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* larguras e alturas definidas no módulo (recorte × escala) */
+.f11__limg {
+  cursor: zoom-in;
+  background: #0b100d;
+}
+.f11__limg img {
+  display: block;
+}
+.f11__lcap {
+  margin-top: 8px;
+}
+.f11__lname {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+  font-size: 24px;
+  line-height: 32px;
+}
+.f11__lname b {
+  font-weight: 600;
+}
+.f11__lpct {
+  font-weight: 600;
+  color: var(--c-earth-deep);
+}
+.f11__lbar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--line);
+}
+.f11__lbar i {
+  display: block;
+  height: 100%;
+  background: var(--c-green);
+}
+.f11__source {
+  margin-top: 12px !important;
+}
+.f11__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.f11__refs {
+  font-size: 17px;
+}
+.f11__refs .refs__label {
+  font-size: 15px;
+}
+.f11__apx {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}

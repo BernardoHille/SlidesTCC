@@ -11,8 +11,8 @@ export const LAB_ENABLED = import.meta.env.DEV || params.has('lab');
 
 /**
  * Versão da apresentação principal.
- *   (padrão)             defesa de 15 minutos: 19 slides, um estado por slide (src/short/), material
- *                        suplementar próprio A01–A23 (biblioteca de evidências para a arguição)
+ *   (padrão)             defesa de 15 minutos: 18 slides, um estado por slide (src/short/), material
+ *                        suplementar próprio A01–A28 (biblioteca de evidências para a arguição)
  *   ?version=20min       defesa de 20 minutos (Etapa 6.1): 19 slides (src/defense/), apêndice A1–A11
  *   ?version=complete    versão completa da Etapa 6: 24 slides e 37 telas (src/slides/), apêndice A1–A11
  * O percurso em imagens é o mesmo nas três versões.

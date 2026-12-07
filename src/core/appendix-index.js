@@ -1,6 +1,6 @@
 /**
  * Índice do material suplementar (tecla A). Sobreposição com o material suplementar da versão ativa
- * (A01–A23 na de 15 minutos, em três colunas; A1–A11 nas de 20 minutos e completa), seleção direta e retorno.
+ * (A01–A28 na de 15 minutos, em três colunas; A1–A11 nas de 20 minutos e completa), seleção direta e retorno.
  *
  *   ↑ ↓ (← → trocam de coluna) · número + Enter · Enter abre · Esc ou A fecha sem navegar
  *
@@ -14,11 +14,11 @@ import { h } from './dom.js';
 import { TRACKS } from './registry.js';
 import { VERSION } from './flags.js';
 
-// itens por coluna: A1–A6 | A7–A11 (duas colunas) ou A01–A08 | A09–A16 | A17–A23 (três colunas)
+// itens por coluna: A1–A6 | A7–A11 (duas colunas) ou A01–A10 | A11–A20 | A21–A28 (três colunas)
 const NCOLS = () => (TRACKS.appendix.length > 12 ? 3 : 2);
 const COL = () => Math.ceil(TRACKS.appendix.length / NCOLS());
 const VERSIONS = [
-  { target: 'short', text: 'Versão de 15 min', sub: '19 slides' },
+  { target: 'short', text: 'Versão de 15 min', sub: '18 slides' },
   { target: 'defense', text: 'Versão de 20 min', sub: '19 slides' },
   { target: 'complete', text: 'Versão completa', sub: '24 slides' },
 ];

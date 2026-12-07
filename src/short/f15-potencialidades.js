@@ -1,19 +1,36 @@
 /**
- * Versão de 15 min · slide 15: Potencialidades e limitações (adapta src/defense/d15-potencialidades.js).
- * Parte V: Discussão (§5.1–5.3, §5.6; evidências §4.7; Considerações finais, p. 158–159). Estado único, 45 s.
+ * Versão de 15 min · slide 15: Potencialidades e limitações (revisão de síntese; antigos slides 15 e 16).
+ * Parte V: Discussão (§5.1–5.6, Quadro 16; Considerações finais, p. 158–159). Estado único, 45 s.
  *
- * Coluna de texto:
- *   · Resposta central: "aplicável à documentação da aparência e da organização espacial visível da montagem"
- *     (Considerações finais, p. 158) e "complementa registros fotográficos, plantas e textos, sem substituí-los"
- *     (§2.3.3, p. 40). O trecho de p. 158 é conferido contra research-data.json.
- *   · Duas listas curtas com termos do TCC (mapeamento item → página nas notas privadas). A última limitação
- *     (aferição dimensional e colorimétrica) é de escopo da avaliação, não um defeito observado: marcador distinto.
- *   · Crédito ao roteiro institucional (decisivo para a documentação integrada, p. 146).
- * Coluna de evidências (documentação institucional × cena reconstruída × recurso complementar):
- *   · Figura 91 lado a lado (pontos de vista diferentes; crops.json alignment "different" → sem cortina), menor que
- *     na versão de 20 min para manter o corpo das listas.
- *   · Exemplo integrado da Maquete da Voçoroca: roteiro p. 60 (página inteira, sem marcação) → Figura 94b → 94c.
+ * Duas faixas, texto à esquerda e evidência ampliada à direita:
+ *   1. Potencialidades (3 agrupamentos) + escopo (precisão dimensional e colorimétrica não aferida) + condições da
+ *      pesquisa em uma linha ↔ Figura 91 lado a lado (documentação institucional × cena reconstruída, outro ponto
+ *      de vista; crops.json alignment "different" → sem cortina).
+ *   2. Limitações (3 agrupamentos) + roteiro institucional (decisivo para a documentação integrada, com o crédito
+ *      integral aos autores) ↔ Maquete da Voçoroca: roteiro p. 60 (página inteira, sem marcação) → Figura 94b → 94c.
+ *
+ * Agrupamentos (conferidos no TCC; mapeamento das seis potencialidades e sete limitações da revisão anterior):
+ *   · Fotorrealismo e reconhecimento visual ← aparência fotorrealista; materiais, texturas e cores aparentes
+ *     (p. 142, 159; Quadro 16 "Aparência", p. 153).
+ *   · Registro das relações espaciais ← configuração expositiva; relações espaciais visíveis (p. 142; Quadro 16
+ *     "Configuração espacial").
+ *   · Exploração e contextualização da montagem ← diferentes pontos de vista; associação aos demais registros
+ *     (p. 142–143).
+ *   · Legibilidade e detalhes de pequena escala ← textos pequenos; peças difíceis de ver (p. 143, 145; Quadro 16
+ *     "Informação escrita").
+ *   · Oclusões, reflexos e condições de iluminação ← superfícies encobertas; reflexos e transparências; alto
+ *     contraste (p. 143–144, 152, 159; Quadro 16 "Configuração espacial" e "Aparência").
+ *   · Representação de fenômenos temporais (p. 146, 158; Quadro 16 "Processo temporal").
+ *   · Escopo: aferições dimensionais e colorimétricas fora do escopo (p. 142, 153, 159): marcador distinto, não é
+ *     um defeito observado.
+ *   · Condições da pesquisa (antigo slide 16, agora suplementar A24 = x27): equipamentos de consumo (p. 147),
+ *     ferramentas abertas (p. 148, 150; Quadro 15), assistência de IA e decisões do pesquisador (p. 151–152).
+ *     Não se afirma que tudo foi aberto ou gratuito: hospedagem e assistência têm condições próprias (p. 148, A24).
+ * A resposta à pergunta de pesquisa fica na conclusão (slide 17). Removidos daqui e preservados no suplementar
+ * A23 (x26): a síntese introdutória, as listas de seis e sete itens e a nota sobre o uso do roteiro (cobertura,
+ * modelagem, animações e conferência, p. 146).
  */
+import { apxLabel } from '../core/apx.js';
 import { h } from '../core/dom.js';
 import { crop, figure, figureCaption, rd, sourceLine } from '../core/data.js';
 import { refsLine } from '../components/refs.js';
@@ -21,13 +38,12 @@ import { figCrop } from '../components/figcrop.js';
 import cropsJson from '../../data/crops.json';
 
 const D = (k) => rd(`interpretacao.${k}`);
-const C = (k) => rd(`conclusao.${k}`);
 const pg = (it) => it.src.printedPage;
 
-/** Confere que o trecho exibido existe no texto do TCC (research-data.json). */
-const verbatim = (it, term) => {
-  if (!it.value.includes(term)) throw new Error(`f15: "${term}" ausente de ${it.id}`);
-  return term;
+/** Confere que o termo exibido em síntese existe no trecho do TCC (research-data.json). */
+const has = (it, ...terms) => {
+  for (const t of terms) if (!it.value.includes(t)) throw new Error(`f15: "${t}" ausente de ${it.id}`);
+  return pg(it);
 };
 
 /** Retângulo [x, y, w, h] (pixels da figura) de um painel recortado, a partir de crops.json. */
@@ -39,51 +55,49 @@ function panelRect(n, p) {
   return { rect: [x0, y0, x1 - x0, y1 - y0], c };
 }
 
-// Figura 91: escala comum para os dois painéis (alturas 673 e 676 px), sem ampliação
+// alturas de exibição das duas faixas (px do palco); escalas ≤ 1 em todos os painéis
+const H1 = 312;
+const H2 = 292;
+// Figura 91 (1269 × 1454): painéis a e b de crops.json (alturas 673 e 676 px)
 const F91 = figure(91);
-const K91 = 0.385;
 // Figura 94 (1348 × 908): painéis b e c medidos na figura extraída (como na versão de 20 min)
 const F94 = figure(94);
-const K94 = 0.555;
 const P94B = [720, 39, 588, 410];
 const P94C = [462, 498, 424, 410];
-const PAGE60 = { src: 'assets/roteiro/roteiro-p60.jpg', w: 894, h: 1264, k: 0.18 };
+const PAGE60 = { src: 'assets/roteiro/roteiro-p60.jpg', w: 894, h: 1264 };
 
-// listas: termos do TCC (Resumo; p. 142–146, 153, 158–161). Mapeamento item → página nas notas privadas.
-const POT = [
-  'Reconhecimento da configuração expositiva',
-  'Preservação das relações espaciais visíveis',
-  'Aparência fotorrealista',
-  'Reconhecimento de materiais, texturas e cores aparentes',
-  'Exploração a partir de diferentes pontos de vista',
-  'Associação da cena aos demais registros documentais',
-];
-const LIM = [
-  'Legibilidade de textos pequenos',
-  'Detalhes de peças difíceis de ver no percurso',
-  'Superfícies encobertas',
-  'Reflexos e transparências',
-  'Regiões de alto contraste de iluminação',
-  'Registro de fenômenos temporais',
-];
+const POT = ['Fotorrealismo e reconhecimento visual', 'Registro das relações espaciais', 'Exploração e contextualização da montagem'];
+const LIM = ['Legibilidade e detalhes de pequena escala', 'Oclusões, reflexos e condições de iluminação', 'Representação de fenômenos temporais'];
 
-function pane91(p, kind, sub) {
+// rastreabilidade dos termos exibidos
+const P_ESCOPO = has(D('aparencia-escopo'), 'aferições dimensionais e colorimétricas fora de seu escopo');
+has(D('aferir-cor'), 'Aferir a cor ou as dimensões');
+const AUTORES = 'Ligia Dias Calsavara Silva, Maria Alice Leprevost de Brito, Marcelo Ricardo de Lima e Daniel Treml de Lima';
+const P_ROTEIRO = has(D('roteiro-decisivo'), AUTORES, 'decisivo para a documentação integrada');
+has(D('consumo-dispensou'), 'equipamentos de consumo');
+has(D('opcao-concreta'), 'ferramentas abertas');
+has(D('pesquisador-definiu'), 'O pesquisador definiu', 'Os agentes prestaram assistência');
+has(D('pilha-condicoes'), 'hospedagem e serviços de assistência seguem condições próprias');
+
+function pane91(p, kind, note) {
   const { rect, c } = panelRect(91, p);
   if (c.alignment === 'matched') throw new Error('f15: Figura 91 tem enquadramento compatível; rever a escolha lado a lado');
+  const k = H1 / rect[3];
   return h(
     'figure',
-    { class: 'f15__pane', style: { width: `${Math.round(rect[2] * K91)}px` } },
-    figCrop({ n: 91, rect, scale: K91, alt: `Figura 91 ${c.label}` }),
-    h('figcaption', {}, h('b', {}, kind), h('span', {}, sub)),
+    { class: 'f15__pane', style: { width: `${Math.round(rect[2] * k)}px` } },
+    figCrop({ n: 91, rect, scale: k, alt: `Figura 91 ${c.label}` }),
+    h('figcaption', {}, h('b', {}, kind), note ? h('span', {}, note) : null),
   );
 }
 
-function node94(rect, kind, sub) {
+function node94(rect, kind, note, alt) {
+  const k = H2 / rect[3];
   return h(
     'figure',
-    { class: 'f15__node', style: { width: `${Math.round(rect[2] * K94)}px` } },
-    figCrop({ n: 94, rect, scale: K94, alt: `Figura 94, ${kind}` }),
-    h('figcaption', {}, h('b', {}, kind), h('span', {}, sub)),
+    { class: 'f15__node', style: { width: `${Math.round(rect[2] * k)}px` } },
+    figCrop({ n: 94, rect, scale: k, alt }),
+    h('figcaption', {}, h('b', {}, kind), note ? h('span', {}, note) : null),
   );
 }
 
@@ -92,110 +106,82 @@ export default {
   steps: 0,
   preload: [F91.file, F94.file, PAGE60.src],
   render() {
-    const head = h('header', { class: 'f15__head' }, h('h2', { class: 'f15__title' }, 'Potencialidades e limitações do Gaussian Splatting'));
+    const head = h('header', { class: 'f15__head' }, h('h2', { class: 'f15__title' }, 'Potencialidades e limitações'));
+    const list = (items, cls) => h('ul', { class: `f15__list ${cls}` }, items.map((t) => h('li', {}, t)));
 
-    // --- resposta central (p. 158; p. 40)
-    const aplicavel = verbatim(C('aplicavel'), 'aplicável à documentação da aparência e da organização espacial visível da montagem');
-    verbatim(rd('fundamentacao.complementa'), 'sem substituí-los');
-    const resposta = h(
+    // --- faixa 1: potencialidades
+    const pot = h(
       'section',
-      { class: 'f15__ans' },
-      h('p', { class: 'f15__k' }, 'Síntese da discussão'),
-      h(
-        'p',
-        { class: 'f15__at' },
-        'O Gaussian Splatting mostrou-se ',
-        h('mark', { class: 'f15__mark' }, aplicavel),
-        ', mas ',
-        h('mark', { class: 'f15__mark f15__mark--soft' }, 'não substitui todas as demais formas de documentação'),
-        '.',
-      ),
-      h('p', { class: 'f15__asrc' }, `Considerações finais, p. ${pg(C('aplicavel'))} · complementa registros fotográficos, plantas e textos, sem substituí-los (p. ${pg(rd('fundamentacao.complementa'))})`),
-    );
-
-    // --- listas
-    const listas = h(
-      'section',
-      { class: 'f15__lists' },
+      { class: 'f15__txt' },
+      h('p', { class: 'f15__lk' }, 'Potencialidades', h('span', { class: 'f15__pg' }, 'p. 142–143')),
+      list(POT, 'f15__list--pot'),
+      h('p', { class: 'f15__scope' }, 'Precisão dimensional e colorimétrica não aferida', h('span', { class: 'f15__pg' }, ` (p. ${P_ESCOPO})`)),
       h(
         'div',
-        { class: 'f15__col f15__col--pot' },
-        h('p', { class: 'f15__lk' }, 'Potencialidades'),
-        h('ul', { class: 'f15__list' }, POT.map((t) => h('li', {}, t))),
-      ),
-      h(
-        'div',
-        { class: 'f15__col f15__col--lim' },
-        h('p', { class: 'f15__lk' }, 'Limitações'),
-        h(
-          'ul',
-          { class: 'f15__list f15__list--lim' },
-          LIM.map((t) => h('li', {}, t)),
-          h('li', { class: 'f15__scope' }, 'Aferições dimensionais e colorimétricas fora do escopo'),
-        ),
+        { class: 'f15__aside' },
+        h('p', { class: 'f15__k' }, 'Condições da pesquisa'),
+        h('p', { class: 'f15__at' }, 'Equipamentos de consumo, ferramentas abertas e assistência de IA, sob responsabilidade do pesquisador'),
+        h('p', { class: 'f15__pg' }, `TCC, p. 147–152 · detalhes: ${apxLabel('x27')}`),
       ),
     );
 
-    const credit = h(
-      'aside',
-      { class: 'f15__credit' },
-      h('p', { class: 'f15__k' }, `Roteiro institucional · decisivo para a documentação integrada (p. ${pg(D('roteiro-decisivo'))})`),
-      h('p', { class: 'f15__auth' }, 'Ligia Dias Calsavara Silva, Maria Alice Leprevost de Brito, Marcelo Ricardo de Lima e Daniel Treml de Lima (Silva et al., 2026)'),
-      h('p', { class: 'f15__cnote' }, 'fotografias e descrições orientaram a cobertura, a modelagem, as animações e a conferência'),
+    // --- faixa 2: limitações + roteiro institucional
+    const lim = h(
+      'section',
+      { class: 'f15__txt' },
+      h('p', { class: 'f15__lk f15__lk--lim' }, 'Limitações', h('span', { class: 'f15__pg' }, 'p. 143–146 · Quadro 16')),
+      list(LIM, 'f15__list--lim'),
+      h(
+        'div',
+        { class: 'f15__aside' },
+        h('p', { class: 'f15__k' }, 'Roteiro institucional'),
+        h('p', { class: 'f15__at' }, 'Decisivo para a documentação integrada', h('span', { class: 'f15__pg' }, ` (p. ${P_ROTEIRO})`)),
+        h('p', { class: 'f15__credit' }, `${AUTORES} (Silva et al., 2026)`),
+      ),
     );
 
     // --- evidências
+    const ev1 = h(
+      'div',
+      { class: 'f15__pair' },
+      pane91('a', 'Documentação institucional'),
+      pane91('b', 'Cena reconstruída', 'outro ponto de vista'),
+    );
+
+    const k60 = H2 / PAGE60.h;
     const page = h(
       'figure',
-      { class: 'f15__node f15__page', style: { width: `${Math.round(PAGE60.w * PAGE60.k)}px` } },
+      { class: 'f15__node f15__page', style: { width: `${Math.round(PAGE60.w * k60)}px` } },
       h('img', {
         src: PAGE60.src,
         width: PAGE60.w,
         height: PAGE60.h,
         alt: 'Página 60 do roteiro da visita autoguiada: Maquete da voçoroca, com texto, descrição da maquete e duas fotografias',
-        style: { width: `${Math.round(PAGE60.w * PAGE60.k)}px`, height: `${Math.round(PAGE60.h * PAGE60.k)}px` },
+        style: { width: `${Math.round(PAGE60.w * k60)}px`, height: `${H2}px` },
       }),
-      h('figcaption', {}, h('b', {}, 'Documentação institucional'), h('span', {}, 'roteiro, p. 60')),
+      h('figcaption', {}, h('b', {}, 'Roteiro'), h('span', { class: 'f15__cite' }, 'p. 60')),
     );
     page.addEventListener('click', () =>
       page.dispatchEvent(new CustomEvent('deck-zoom', { bubbles: true, detail: { src: PAGE60.src, caption: 'Roteiro da visita autoguiada, p. 60: Maquete da voçoroca (Silva et al., 2026). CC BY-NC-ND 4.0.' } })),
     );
     const arrow = () => h('span', { class: 'f15__arrow', 'aria-hidden': 'true' }, '→');
-
-    const evid = h(
+    const ev2 = h(
       'div',
-      { class: 'f15__ev' },
-      h(
-        'section',
-        { class: 'f15__grp' },
-        h('p', { class: 'f15__k f15__k--ev' }, 'Coleção de perfis · Figura 91'),
-        h(
-          'div',
-          { class: 'f15__pair' },
-          pane91('a', 'Documentação institucional', 'Silva et al. (2026, p. 36)'),
-          pane91('b', 'Cena reconstruída', 'captura do autor, 16 nov. 2026 · outro ponto de vista'),
-        ),
-      ),
-      h(
-        'section',
-        { class: 'f15__grp' },
-        h('p', { class: 'f15__k f15__k--ev' }, 'Exemplo integrado · Maquete da Voçoroca'),
-        h(
-          'div',
-          { class: 'f15__chain' },
-          page,
-          arrow(),
-          node94(P94B, 'Cena reconstruída', `localiza a maquete (p. ${pg(D('vocoroca-localiza'))})`),
-          arrow(),
-          node94(P94C, 'Recurso complementar', `marcadores; faces menos visíveis interpretadas (p. ${pg(D('vocoroca-marcadores'))})`),
-        ),
-      ),
+      { class: 'f15__chain' },
+      page,
+      arrow(),
+      node94(P94B, 'Cena reconstruída', 'localiza a maquete', 'Figura 94b: a maquete da voçoroca no ambiente reconstruído'),
+      arrow(),
+      node94(P94C, 'Recurso complementar', 'faces menos visíveis interpretadas', 'Figura 94c: modelo complementar da maquete com marcadores na inspeção'),
     );
+    // páginas das legendas (Figura 94b–c: p. 132)
+    has(D('vocoroca-localiza'), 'localizar a maquete');
+    has(D('vocoroca-interpretativa'), 'faces menos visíveis é interpretativa');
 
     const sources = h(
       'p',
       { class: 'f15__src' },
-      `${figureCaption(F91)}. ${sourceLine(F91)} ${figureCaption(F94)}. Fonte (b–c): capturas do autor, 16 nov. 2026. Recortes dos painéis b e c. Listas: Resumo; TCC, p. 142–146, 153, 158–161.`,
+      `${figureCaption(F91)}. ${sourceLine(F91)} ${figureCaption(F94)}, painéis b–c: capturas do autor, 16 nov. 2026 (p. ${pg(D('vocoroca-localiza'))}). Roteiro da visita autoguiada, p. 60 (Silva et al., 2026), página integral, CC BY-NC-ND 4.0. Detalhamento das listas: ${apxLabel('x26')}.`,
     );
 
     return h(
@@ -205,7 +191,7 @@ export default {
       h(
         'div',
         { class: 'f15__stage' },
-        h('div', { class: 'f15__main' }, h('div', { class: 'f15__text' }, resposta, listas, credit), evid),
+        h('div', { class: 'f15__main' }, pot, ev1, lim, ev2),
         sources,
         refsLine(['mendes2010', 'cavalcanti2019', 'silva2026'], { className: 'f15__refs' }),
       ),

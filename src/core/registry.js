@@ -1,8 +1,8 @@
 /**
  * Registro dos slides: combina o plano (plan.js) com os módulos implementados.
- * Trilha principal conforme a versão (flags.js): defesa de 15 minutos (padrão, src/short/ e módulos
- * reaproveitados), defesa de 20 minutos (?version=20min, src/defense/) ou versão completa de 24 slides
- * (?version=complete, src/slides/). O material suplementar também depende da versão: A01–A23
+ * Trilha principal conforme a versão (flags.js): defesa de 15 minutos (padrão, 18 slides em src/short/,
+ * 12 min 30 s planejados), defesa de 20 minutos (?version=20min, src/defense/) ou versão completa de
+ * 24 slides (?version=complete, src/slides/). O material suplementar também depende da versão: A01–A28
  * (SUPPLEMENT) na de 15 minutos; A1–A11 (APPENDIX) nas outras duas.
  * Slides sem módulo próprio usam o modelo "pendente", que exibe apenas o planejamento.
  * As notas do apresentador não ficam nos módulos públicos: vêm de `virtual:private-notes` (vite.config.js).
@@ -69,14 +69,22 @@ import d15 from '../defense/d15-potencialidades.js';
 import d16 from '../defense/d16-acessibilidade.js';
 import d17 from '../defense/d17-generalizacao.js';
 import d18 from '../defense/d18-conclusao.js';
+import f02 from '../short/f02-problematizacao.js';
+import f03 from '../short/f03-objetivos.js';
 import f04 from '../short/f04-documentacao.js';
+import f05 from '../short/f05-gaussian.js';
+import f06 from '../short/f06-dsr.js';
 import f07 from '../short/f07-aquisicao.js';
 import f08 from '../short/f08-preparacao.js';
 import f09 from '../short/f09-treinamento.js';
 import f10 from '../short/f10-comparacao.js';
+import f11 from '../short/f11-otimizacao.js';
+import f12 from '../short/f12-modelagem.js';
 import f13 from '../short/f13-artefato.js';
+import f14 from '../short/f14-avaliacao.js';
 import f15 from '../short/f15-potencialidades.js';
-import f18 from '../short/f18-conclusao.js';
+import f16 from '../short/f16-generalizacao.js';
+import f17 from '../short/f17-conclusao.js';
 import x03 from '../short/x03-preparacao-completa.js';
 import x04 from '../short/x04-mascaras.js';
 import x05 from '../short/x05-alinhamento.js';
@@ -89,6 +97,10 @@ import x15 from '../short/x15-colisao-navegacao.js';
 import x16 from '../short/x16-qualidade-grafica.js';
 import x17 from '../short/x17-modelagem-exemplos.js';
 import x19 from '../short/x19-inspecao.js';
+import x24 from '../short/x24-treinamento-anotado.js';
+import x25 from '../short/x25-artefato-detalhado.js';
+import x26 from '../short/x26-potencialidades-detalhadas.js';
+import x28 from '../short/x28-objetivos-evidencias.js';
 
 export { VERSION };
 
@@ -148,27 +160,29 @@ const IMPLEMENTED = {
   d17,
   d18,
   d19: s24,
-  // versão de 15 minutos: módulos novos (src/short/) e reaproveitados da versão de 20 minutos
+  // versão de 15 minutos (12 min 30 s planejados): módulos próprios em src/short/ (f02–f17); capa e
+  // demonstração idênticas às das demais versões
   f01: cover,
-  f02: d02,
-  f03: d03,
+  f02,
+  f03,
   f04,
-  f05: d05,
-  f06: d07,
+  f05,
+  f06,
   f07,
   f08,
   f09,
   f10,
-  f11: d11,
-  f12: d12,
+  f11,
+  f12,
   f13,
-  f14: d14,
+  f14,
   f15,
-  f16: d16,
-  f17: d17,
-  f18,
-  f19: s24,
-  // material suplementar da versão de 15 minutos (A01–A23)
+  f16,
+  f17,
+  f18: s24,
+  // material suplementar da versão de 15 minutos (A01–A28). A chave xNN é estável; o número exibido
+  // (A01–A28) vem da posição em SUPPLEMENT (plan.js). x24–x28: slides detalhados da revisão anterior
+  // (19 slides) e o antigo slide de condições tecnológicas, preservados para a arguição.
   x01: d06,
   x02: a02,
   x03,
@@ -192,6 +206,11 @@ const IMPLEMENTED = {
   x21: a10,
   x22: a11,
   x23: a01,
+  x24,
+  x25,
+  x26,
+  x27: d16,
+  x28,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,
@@ -199,7 +218,7 @@ const IMPLEMENTED = {
 
 function build(plan, track, i, list) {
   const impl = IMPLEMENTED[plan.key];
-  const num = plan.num || plan.key; // defesa: chave d08 → número exibido e endereço 08; suplementar x05 → a05
+  const num = plan.num || plan.key; // defesa: chave d08 → número exibido e endereço 08; suplementar: número pela posição (x24 → a08)
   const base = {
     ...plan,
     track,

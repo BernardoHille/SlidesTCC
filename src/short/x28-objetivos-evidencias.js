@@ -25,12 +25,12 @@ const Q17 = frame('quadro-17');
 /** Destaca um trecho sem alterar o texto do TCC. */
 const mark = (text, term) => {
   const i = text.indexOf(term);
-  if (i < 0) throw new Error(`f18: "${term}" ausente do texto do TCC`);
-  return [text.slice(0, i), h('mark', { class: 'f18__mark' }, term), text.slice(i + term.length)];
+  if (i < 0) throw new Error(`x28: "${term}" ausente do texto do TCC`);
+  return [text.slice(0, i), h('mark', { class: 'x28__mark' }, term), text.slice(i + term.length)];
 };
 /** Confere que um termo exibido em síntese existe no trecho do TCC. */
 const has = (it, ...terms) => {
-  for (const t of terms) if (!it.value.includes(t)) throw new Error(`f18: "${t}" ausente de ${it.id}`);
+  for (const t of terms) if (!it.value.includes(t)) throw new Error(`x28: "${t}" ausente de ${it.id}`);
   return pg(it);
 };
 
@@ -55,18 +55,18 @@ const FUTURE = [
 has(rd('pesquisa.delimitacao'), 'preservação digital');
 has(D('contribuicao-transferivel'), 'o que registrar', 'como vincular representações de detalhe à montagem');
 has(D('diretrizes-testar'), 'decisões a testar em outras montagens');
-if (Q17.rows.length !== 8) throw new Error('f18: Quadro 17 deveria ter oito diretrizes');
+if (Q17.rows.length !== 8) throw new Error('x28: Quadro 17 deveria ter oito diretrizes');
 
 export default {
   status: 'final',
   steps: 0,
   preload: [],
   render() {
-    const head = h('header', { class: 'f18__head' }, h('h2', { class: 'f18__title' }, 'Conclusão e trabalhos futuros'));
+    const head = h('header', { class: 'x28__head' }, h('h2', { class: 'x28__title' }, 'Conclusão e trabalhos futuros'));
 
     const annotate = (obj) => {
       const e = EVIDENCE[obj.id];
-      return h('p', { class: 'f18__ev' }, h('span', { class: 'f18__num t-num' }, e.num), h('small', {}, `${e.unit} `, h('span', { class: 'f18__pg' }, `(p. ${pg(e.it)})`)));
+      return h('p', { class: 'x28__ev' }, h('span', { class: 'x28__num t-num' }, e.num), h('small', {}, `${e.unit} `, h('span', { class: 'x28__pg' }, `(p. ${pg(e.it)})`)));
     };
     const track = objectivesTrack({ mode: 'review', annotate });
     // compacto: título e evidência; as sínteses permanecem no slide 03
@@ -74,23 +74,23 @@ export default {
 
     const objetivos = h(
       'section',
-      { class: 'f18__obj' },
+      { class: 'x28__obj' },
       h(
         'div',
-        { class: 'f18__objh' },
-        h('p', { class: 'f18__k' }, 'Objetivos específicos e evidências'),
-        h('p', { class: 'f18__geral' }, `Objetivo geral alcançado pela articulação entre levantamento, reconstrução, protótipo, demonstração e avaliação (p. ${pg(C('geral-alcancado'))})`),
+        { class: 'x28__objh' },
+        h('p', { class: 'x28__k' }, 'Objetivos específicos e evidências'),
+        h('p', { class: 'x28__geral' }, `Objetivo geral alcançado pela articulação entre levantamento, reconstrução, protótipo, demonstração e avaliação (p. ${pg(C('geral-alcancado'))})`),
       ),
       track,
     );
 
     const resposta = h(
       'section',
-      { class: 'f18__ans' },
-      h('p', { class: 'f18__k' }, 'Resposta à pergunta de pesquisa'),
+      { class: 'x28__ans' },
+      h('p', { class: 'x28__k' }, 'Resposta à pergunta de pesquisa'),
       h(
         'p',
-        { class: 'f18__at' },
+        { class: 'x28__at' },
         mark(C('aplicavel').value, 'aplicável à documentação da aparência e da organização espacial visível da montagem'),
         ' ',
         mark(C('alcance-parcial').value, 'alcance foi parcial'),
@@ -99,39 +99,39 @@ export default {
       ),
       h(
         'p',
-        { class: 'f18__lim' },
-        h('span', { class: 'f18__src' }, `Considerações finais, p. ${pg(C('aplicavel'))}`),
-        h('span', { class: 'f18__limk' }, 'Limites'),
+        { class: 'x28__lim' },
+        h('span', { class: 'x28__src' }, `Considerações finais, p. ${pg(C('aplicavel'))}`),
+        h('span', { class: 'x28__limk' }, 'Limites'),
         h('span', {}, `conclusões restritas à exposição estudada, às oito unidades selecionadas e às condições de inspeção (p. ${has(C('restringem'), 'oito unidades selecionadas')})`),
       ),
     );
 
     const dsr = h(
       'section',
-      { class: 'f18__dsr' },
-      h('p', { class: 'f18__k' }, 'Conhecimento de projeto (DSR)'),
-      h('p', { class: 'f18__dnum' }, h('span', { class: 't-num' }, String(Q17.rows.length)), ' diretrizes', h('small', {}, ` Quadro 17, p. ${Q17.printedPage}`)),
-      h('p', { class: 'f18__dtxt' }, `o que registrar, como vincular o detalhe à montagem e como verificar a consulta (p. ${pg(D('contribuicao-transferivel'))}); decisões a testar em outras montagens (p. ${pg(D('diretrizes-testar'))})`),
+      { class: 'x28__dsr' },
+      h('p', { class: 'x28__k' }, 'Conhecimento de projeto (DSR)'),
+      h('p', { class: 'x28__dnum' }, h('span', { class: 't-num' }, String(Q17.rows.length)), ' diretrizes', h('small', {}, ` Quadro 17, p. ${Q17.printedPage}`)),
+      h('p', { class: 'x28__dtxt' }, `o que registrar, como vincular o detalhe à montagem e como verificar a consulta (p. ${pg(D('contribuicao-transferivel'))}); decisões a testar em outras montagens (p. ${pg(D('diretrizes-testar'))})`),
     );
 
     const futuro = h(
       'section',
-      { class: 'f18__fut' },
-      h('p', { class: 'f18__k' }, 'Trabalhos futuros'),
+      { class: 'x28__fut' },
+      h('p', { class: 'x28__k' }, 'Trabalhos futuros'),
       h(
         'ol',
-        { class: 'f18__fl' },
+        { class: 'x28__fl' },
         FUTURE.map((f) => h('li', {}, h('b', {}, f.t), h('span', {}, f.s, h('small', {}, ` (p. ${f.p})`)))),
       ),
     );
 
     const fecho = h(
       'p',
-      { class: 'f18__close' },
-      h('span', { class: 'f18__ck' }, 'Memória institucional', h('span', { class: 'f18__csrc' }, ` · TCC, p. ${pg(C('fecho-memoria'))}`)),
-      h('span', { class: 'f18__cq' }, `“${C('fecho-memoria').value}”`),
+      { class: 'x28__close' },
+      h('span', { class: 'x28__ck' }, 'Memória institucional', h('span', { class: 'x28__csrc' }, ` · TCC, p. ${pg(C('fecho-memoria'))}`)),
+      h('span', { class: 'x28__cq' }, `“${C('fecho-memoria').value}”`),
     );
 
-    return h('div', { class: 'f18' }, head, h('div', { class: 'f18__stage' }, objetivos, resposta, h('div', { class: 'f18__row' }, dsr, futuro), fecho));
+    return h('div', { class: 'x28' }, head, h('div', { class: 'x28__stage' }, objetivos, resposta, h('div', { class: 'x28__row' }, dsr, futuro), fecho));
   },
 };

@@ -1,12 +1,21 @@
-/* Versão de defesa de 15 minutos (src/short/): um arquivo por slide novo ou adaptado. */
+/* Versão de defesa de 15 minutos (src/short/): um arquivo por slide principal (f02–f17) e por slide
+   suplementar próprio (xNN). */
+@import './f02.css';
+@import './f03.css';
 @import './f04.css';
+@import './f05.css';
+@import './f06.css';
 @import './f07.css';
 @import './f08.css';
 @import './f09.css';
 @import './f10.css';
+@import './f11.css';
+@import './f12.css';
 @import './f13.css';
+@import './f14.css';
 @import './f15.css';
-@import './f18.css';
+@import './f16.css';
+@import './f17.css';
 @import './x03.css';
 @import './x04.css';
 @import './x05.css';
@@ -19,3 +28,7 @@
 @import './x16.css';
 @import './x17.css';
 @import './x19.css';
+@import './x24.css';
+@import './x25.css';
+@import './x26.css';
+@import './x28.css';

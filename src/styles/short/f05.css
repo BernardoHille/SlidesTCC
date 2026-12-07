@@ -1,0 +1,217 @@
+/* Versão de 15 min · slide 05 (f05-gaussian). Classes com prefixo .f05__
+   As ilustrações das etapas (.gs-steps, .illo-*) usam as regras globais de slides.css;
+   aqui só se definem as variáveis de cor que lá ficam no escopo .s05. */
+.f05 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+  --illo-g1: rgba(66, 107, 79, 0.55);
+  --illo-g2: rgba(180, 154, 117, 0.6);
+  --illo-g3: rgba(228, 191, 56, 0.5);
+  --gs-c1: #426b4f;
+  --gs-c1b: #8a6d09;
+}
+.f05__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.f05__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+
+/* faixa de contexto: só os nomes, sem tabela nem ranking */
+.f05__strip {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.f05__strip-k {
+  flex: none;
+}
+.f05__techs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 0;
+}
+.f05__tech {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  color: var(--fg-muted);
+}
+.f05__tech + .f05__tech::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: var(--fg-faint);
+}
+/* técnica adotada: só um marcador visual (sublinhado amarelo), sem etiqueta */
+.f05__tech.is-focus {
+  color: var(--fg);
+  font-weight: 620;
+}
+.f05__focus {
+  box-shadow: inset 0 -0.32em 0 rgba(228, 191, 56, 0.55);
+}
+
+/* protagonista: as quatro etapas da Figura 12 */
+.f05__steps {
+  margin-top: 14px;
+}
+.f05__steps .gs-steps {
+  width: 100%;
+  height: auto;
+}
+.f05__names {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2px;
+}
+.f05__names li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 16px 0 0;
+  margin-right: 28px;
+  border-top: 2px solid var(--fg);
+}
+.f05__snum {
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 0.95;
+  margin-top: -4px;
+  font-weight: 340;
+  color: var(--c-green);
+}
+.f05__sname {
+  font-size: 27px;
+  line-height: 1.22;
+  font-weight: 560;
+  text-wrap: balance;
+}
+
+/* faixa inferior: uma gaussiana + ressalva em destaque, créditos e referências */
+.f05__foot {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 130px; /* acima da área dos controles de navegação (canto inferior direito) */
+  display: grid;
+  grid-template-columns: 660px 1fr;
+  column-gap: 64px;
+  align-items: end;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.f05__one {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.f05__gauss {
+  display: block;
+  width: 648px; /* esquema vetorial 600 × 226 ampliado (rótulos ≈ 24 px) */
+  height: auto;
+  overflow: visible;
+}
+.f05__gextent {
+  fill: none;
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.5;
+}
+.f05__gaxis {
+  stroke: var(--c-graphite);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.f05__gref {
+  stroke: var(--c-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  opacity: 0.6;
+}
+.f05__garc {
+  fill: none;
+  stroke: var(--c-yellow-deep);
+  stroke-width: 2.5;
+}
+.f05__gcenter {
+  fill: var(--c-yellow);
+  stroke: var(--c-graphite);
+  stroke-width: 2;
+}
+.f05__glead {
+  stroke: var(--fg-faint);
+  stroke-width: 1.2;
+}
+.f05__glabel {
+  font-family: var(--font-text);
+  font-size: 22px;
+  font-weight: 560;
+  fill: var(--fg);
+}
+.f05__gswatch {
+  stroke: var(--c-graphite);
+  stroke-width: 1;
+}
+.f05__side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 4px;
+}
+.f05__caveat {
+  font-size: 44px;
+  line-height: 1.22;
+}
+.f05__neq {
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 -0.32em 0 rgba(228, 191, 56, 0.55);
+}
+.f05__pg {
+  margin-left: 6px;
+  font-size: 16px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.f05__credit {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.f05__credit > p {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.f05__f12 {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  outline: 1px solid var(--line-strong);
+}
+.f05__f12 .afig__zoom {
+  width: 30px;
+  height: 30px;
+  right: 4px;
+  bottom: 4px;
+}
+.f05__f12 .afig__zoom svg {
+  width: 16px;
+  height: 16px;
+}
+.f05__side .refs__label {
+  font-size: 15px;
+}

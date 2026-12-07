@@ -1,5 +1,5 @@
 /**
- * Material suplementar da versão de 15 min · A16: Controle automático da qualidade gráfica. Tema claro.
+ * Material suplementar da versão de 15 min · A17: Controle automático da qualidade gráfica. Tema claro.
  * Seção 3.3.6 (p. 82–83): Quadro 10 (p. 82) e Figura 48 (p. 83); seção 4.5.4: Figuras 82 e 83 (p. 120–121);
  * condições do ensaio (p. 87–88); resposta registrada na seção 4.7.4 (p. 137); seção 5.5 (p. 152).
  *

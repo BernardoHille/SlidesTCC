@@ -6,8 +6,8 @@
  *   node scripts/export-pdf.js --target dev    usa o servidor de desenvolvimento
  *
  * Conjuntos (saída em exports/):
- *   apresentacao-defesa-15min                     defesa de 15 minutos (padrão): 19 slides, uma página por slide
- *   apresentacao-defesa-15min-com-suplementares   os 19 slides seguidos do material suplementar A01–A23
+ *   apresentacao-defesa-15min                     defesa de 15 minutos (padrão): 18 slides, uma página por slide
+ *   apresentacao-defesa-15min-com-suplementares   os 18 slides seguidos do material suplementar A01–A28
  *   apresentacao-defesa-20min                     defesa de 20 minutos (?version=20min): 19 slides
  *   apresentacao-completa                         versão completa (?version=complete): 24 slides, 37 páginas
  *   apresentacao-suplementares                    apêndice A1–A11 das versões de 20 min e completa (uma página por estado)

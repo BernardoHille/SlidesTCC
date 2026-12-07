@@ -1,5 +1,5 @@
 /**
- * A19 (versão de 15 min) · Inspeção documental: as oito unidades do Quadro 13 (TCC, p. 124) com um exemplo de
+ * A21 (versão de 15 min) · Inspeção documental: as oito unidades do Quadro 13 (TCC, p. 124) com um exemplo de
  * cada comparação das Figuras 86 a 96 (seção 4.7, p. 124–135). Material suplementar, fora do tempo.
  *
  * Dois estados de quatro linhas (U1–U4: sala, elementos e coleção · U5–U8: legibilidade, superfícies e recursos
@@ -164,7 +164,7 @@ export default {
   printSteps: [0, 1],
   preload: [86, 88, 89, 90, 91, 92, 93, 94, 95, 96].map((n) => figure(n).file),
   render(ctx) {
-    // rótulo do material suplementar na versão ativa (A19), não a chave interna x19
+    // rótulo do material suplementar na versão ativa (A21), não a chave interna x19
     const head = apxHead({ ...ctx.slide, key: ctx.slide.label || ctx.slide.key }, { states: ['U1–U4 · sala, elementos e coleção', 'U5–U8 · legibilidade, superfícies e recursos'] });
     return h(
       'div',

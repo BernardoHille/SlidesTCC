@@ -1,5 +1,5 @@
 /**
- * Material suplementar da versão de 15 min · A11: Tratamento no SuperSplat. Estado único, tema claro.
+ * Material suplementar da versão de 15 min · A12: Tratamento no SuperSplat. Estado único, tema claro.
  * Seções 3.3.4 (p. 65) e 4.3 (p. 103–104); Figura 62 (p. 103); Tabela 3 (p. 104); Tabela 7 (p. 140).
  *
  * Composição:
@@ -9,7 +9,7 @@
  *    assets/figures/screens/supersplat-painel-transformar.png), exibido a 1,0×, com contornos finos;
  *  - o que foi feito, conforme o TCC: inspeção sob diferentes ângulos, remoção de gaussianas isoladas (41),
  *    rotação de 180° em Z; exportação em PLY tratado e SOG v2 de arquivo único (Tabela 3), com a conferência
- *    de 300.000 gaussianas; a rotação de −90° em X e os LOD pertencem à etapa seguinte (A12).
+ *    de 300.000 gaussianas; a rotação de −90° em X e os LOD pertencem à etapa seguinte (A13).
  * Nenhum número é escrito à mão quando há acessor: Tabela 3 e itens de research-data são conferidos ao carregar.
  */
 import { h } from '../core/dom.js';
