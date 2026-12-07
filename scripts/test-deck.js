@@ -7,6 +7,8 @@
  *   node scripts/test-deck.js --target preview
  *   node scripts/test-deck.js --target dev    servidor de desenvolvimento em :5173
  *
+ * Dois conjuntos por alvo: a versão completa (?version=complete, 24 slides; verificações das etapas
+ * anteriores) e a versão de defesa (padrão, 19 slides; Etapa 6.1).
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
  */
@@ -70,9 +72,14 @@ async function load(p, url) {
   await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
 }
 
+/** Alvo apontando para a versão completa: acrescenta version=complete a todo endereço. */
+function completeVersion(t0) {
+  return { ...t0, url: (suffix = '') => t0.url(suffix.startsWith('?') ? `?version=complete&${suffix.slice(1)}` : `?version=complete${suffix}`) };
+}
+
 async function runTarget(browser, kind) {
-  console.log(`\n== Alvo: ${kind} ==`);
-  const t = await openTarget(kind);
+  console.log(`\n== Alvo: ${kind} · versão completa ==`);
+  const t = completeVersion(await openTarget(kind));
   const R = (g, n, ok, d) => record(kind, g, n, ok, d);
   const external = [];
   const errs = [];
@@ -139,7 +146,7 @@ async function runTarget(browser, kind) {
     await load(p, t.url('#slide-05'));
     await p.keyboard.press('a');
     const idx1 = await p.evaluate(() => ({ open: !document.querySelector('.apxi').hidden, items: document.querySelectorAll('.apxi__item').length, hash: location.hash, focus: document.activeElement?.textContent || '' }));
-    R('apêndice', 'A abre o índice (A1–A11 e percurso em imagens) sem sair do slide 05', idx1.open && idx1.items === 12 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
+    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e versão de defesa) sem sair do slide 05', idx1.open && idx1.items === 13 && idx1.hash === '#slide-05' && /^A1/.test(idx1.focus), JSON.stringify(idx1));
     await p.keyboard.press('Enter');
     R('apêndice', 'Enter abre A1', (await hash(p)) === '#slide-a1');
     await p.keyboard.press('ArrowRight');
@@ -147,7 +154,7 @@ async function runTarget(browser, kind) {
     const idx2 = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, focus: document.activeElement?.textContent || '' }));
     await p.keyboard.press('Enter');
     const back05 = await state(p);
-    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 13 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
+    R('apêndice', 'dentro do apêndice, A + Enter volta ao ponto de saída (05, estado final)', idx2.items === 14 && /Voltar ao slide 05/.test(idx2.focus) && back05.track === 'main' && back05.index === 4 && back05.step === back05.total, JSON.stringify({ ...idx2, back05 }));
     await load(p, t.url('#slide-24'));
     for (const k of ['a', '1', '1', 'Enter']) await p.keyboard.press(k);
     const a11 = await hash(p);
@@ -794,6 +801,239 @@ async function runTarget(browser, kind) {
   }
 }
 
+/** Plano da versão de defesa (src/slides/plan.js): 19 slides, 1200 s, distribuição por parte. */
+async function defensePlanChecksAsync() {
+  const plan = await import(new URL('../src/slides/plan.js', import.meta.url));
+  const D = plan.DEFENSE;
+  const R = (n, ok, d) => record('plano', 'tempo', n, ok, d);
+  const total = D.reduce((a, s) => a + s.duration, 0);
+  R('versão de defesa: 19 slides numerados de 01 a 19', D.length === 19 && D.every((s, i) => s.num === String(i + 1).padStart(2, '0')), D.map((s) => s.num).join(','));
+  R('versão de defesa: soma dos tempos = 1200 s (20 min)', total === 1200, `${total} s`);
+  const byPart = {};
+  for (const s of D) byPart[s.part] = (byPart[s.part] || 0) + s.duration;
+  const want = { 'I+II': 220, III: 45, IV: 465, V: 180, VI: 50, VII: 240 };
+  const got = { 'I+II': (byPart.I || 0) + (byPart.II || 0), III: byPart.III, IV: byPart.IV, V: byPart.V, VI: byPart.VI, VII: byPart.VII };
+  R('versão de defesa: partes 3:40 / 0:45 / 7:45 / 3:00 / 0:50 / 4:00', JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
+  const perSlide = [15, 40, 45, 30, 60, 30, 45, 70, 65, 65, 70, 70, 60, 65, 70, 50, 60, 50, 240];
+  R('versão de defesa: tempo de cada slide conforme o plano da Etapa 6.1', D.every((s, i) => s.duration === perSlide[i]), D.map((s) => s.duration).join(','));
+  R('versão completa preservada: 24 slides no plano', plan.MAIN.length === 24);
+}
+let defensePlanPromise = null;
+function defensePlanChecks() {
+  defensePlanPromise = defensePlanChecksAsync();
+}
+
+/** Problemas de layout do slide visível: rolagem interna ou elementos fora do palco. */
+function stageIssues() {
+  const stage = document.querySelector('.stage');
+  const sr = stage.getBoundingClientRect();
+  const out = [];
+  const slide = stage.querySelector('.slide');
+  for (const el of slide.querySelectorAll('*')) {
+    const cs = getComputedStyle(el);
+    if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) out.push(`rolagem interna: ${el.className}`);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || el.closest('svg')) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (r.right > sr.right + 2 || r.bottom > sr.bottom + 2 || r.left < sr.left - 2 || r.top < sr.top - 2) {
+      let clipped = false;
+      for (let a = el.parentElement; a && a !== slide && !clipped; a = a.parentElement) {
+        const ac = getComputedStyle(a);
+        if (!/(hidden|clip)/.test(ac.overflowX + ac.overflowY)) continue;
+        const ar = a.getBoundingClientRect();
+        clipped = ar.right <= sr.right + 2 && ar.bottom <= sr.bottom + 2 && ar.left >= sr.left - 2 && ar.top >= sr.top - 2;
+      }
+      if (!el.closest('.slide__bleed, canvas') && !clipped) out.push(`fora do palco: ${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`);
+    }
+  }
+  return [...new Set(out)].slice(0, 4);
+}
+
+/** Versão de defesa (padrão): 19 slides, um estado cada, 18 avanços, apresentador de 20 min. */
+async function runDefense(browser, kind) {
+  console.log(`\n== Alvo: ${kind} · versão de defesa ==`);
+  if (defensePlanPromise) {
+    await defensePlanPromise;
+    defensePlanPromise = null;
+  }
+  const t = await openTarget(kind);
+  const R = (g, n, ok, d) => record(kind, `defesa · ${g}`, n, ok, d);
+  const external = [];
+  const errs = [];
+  const ctx = await newContext(browser, external);
+  const p = await newPage(ctx, errs);
+  // número / total no cromo (a capa não tem cromo: lê no slide atual ou, na capa, no slide 02 e volta)
+  const chromeNum = () =>
+    p.evaluate(async () => {
+      const read = () => document.querySelector('.stage .slide .chrome')?.textContent.match(/(\d\d) \/ (\d\d)/)?.slice(1) || null;
+      const st = window.__deck.state;
+      if (st.track === 'main' && st.index === 0) {
+        window.__deck.go('main', 1, 0);
+        await new Promise((r) => setTimeout(r, 30));
+        const v = read();
+        window.__deck.go('main', 0, 0);
+        return v ? `01/${v[1]}` : '';
+      }
+      return (read() || []).join('/');
+    });
+  try {
+    await load(p, t.url('#slide-01'));
+    const st0 = await state(p);
+    R('navegação', 'endereço padrão abre a versão de defesa na capa (01 / 19)', st0.track === 'main' && st0.index === 0 && (await chromeNum()) === '01/19', await chromeNum());
+    // 01 → 19 em exatamente 18 avanços, sem passos internos
+    const seq = [];
+    const totals = [];
+    for (let i = 0; i < 18; i++) {
+      totals.push((await state(p)).total);
+      await p.keyboard.press('ArrowRight');
+      await sleep(40);
+      seq.push(await hash(p));
+    }
+    totals.push((await state(p)).total);
+    const expected = Array.from({ length: 18 }, (_, i) => `#slide-${String(i + 2).padStart(2, '0')}`);
+    R('navegação', '18 avanços (→) levam do slide 01 ao 19, um slide por avanço', seq.join() === expected.join(), seq.slice(-3).join(','));
+    R('navegação', 'nenhum estado interno obrigatório (0 passos nos 19 slides)', totals.every((x) => x === 0), totals.join(','));
+    for (const k of ['ArrowRight', 'PageDown', ' ']) await p.keyboard.press(k);
+    await sleep(120);
+    const end = await p.evaluate(() => ({ hash: location.hash, toast: !document.querySelector('.toast')?.hidden && document.querySelector('.toast')?.textContent }));
+    R('navegação', '→, PgDn e Espaço no slide 19 não entram no material suplementar', end.hash === '#slide-19' && !end.toast, JSON.stringify(end));
+    await p.keyboard.press('ArrowLeft');
+    await sleep(60);
+    R('navegação', '← volta ao slide 18', (await hash(p)) === '#slide-18');
+    await p.keyboard.press('Home');
+    await sleep(60);
+    const home = await hash(p);
+    await p.keyboard.press('End');
+    await sleep(60);
+    R('navegação', 'Home → 01 e End → 19', home === '#slide-01' && (await hash(p)) === '#slide-19');
+    await p.keyboard.press('1');
+    await p.keyboard.press('2');
+    await p.keyboard.press('Enter');
+    await sleep(80);
+    R('navegação', 'número + Enter (12) e numeração no cromo (12 / 19)', (await hash(p)) === '#slide-12' && (await chromeNum()) === '12/19');
+    await load(p, t.url('#slide-15'));
+    R('navegação', 'carga direta por endereço (#slide-15)', (await state(p)).index === 14);
+    // visão geral
+    await p.keyboard.press('g');
+    await sleep(150);
+    const ov = await p.evaluate(() => ({ open: !document.querySelector('.overview').hidden, items: document.querySelectorAll('.overview__item').length, cur: document.querySelector('.overview__item.is-current .overview__meta b')?.textContent }));
+    await p.keyboard.press('Escape');
+    R('visão geral', 'G mostra os 19 slides da versão de defesa, com o atual marcado', ov.open && ov.items === 19 && ov.cur === '15', JSON.stringify(ov));
+    // progresso: barra com 19 marcas
+    const prog = await p.evaluate(() => [...document.querySelectorAll('.stage .slide .progress__part')].map((e) => Number(e.style.flexGrow || e.style.flex.split(' ')[0])));
+    R('visão geral', 'barra de progresso: 7 partes somando 19 slides (3+3+1+7+3+1+1)', prog.join() === '3,3,1,7,3,1,1', prog.join(','));
+    // cobertura de layout e texto dos 19 slides
+    const overflow = [];
+    const dashes = [];
+    const texts = [];
+    for (let i = 0; i < 19; i++) {
+      await p.evaluate((idx) => window.__deck.go('main', idx, 0), i);
+      await sleep(40);
+      const issues = await p.evaluate(stageIssues);
+      if (issues.length) overflow.push(`${i + 1} ${issues.join('; ')}`);
+      const r = await p.evaluate(() => {
+        const root = document.querySelector('.stage .slide');
+        const attrs = [...root.querySelectorAll('[alt],[title],[aria-label],[aria-valuetext]')].flatMap((e) => ['alt', 'title', 'aria-label', 'aria-valuetext'].map((a) => e.getAttribute(a) || ''));
+        return { txt: root.textContent, dash: [root.textContent, ...attrs].filter((x) => x.includes('—')).length };
+      });
+      if (r.dash) dashes.push(i + 1);
+      texts.push(r.txt);
+    }
+    R('layout', '19 slides sem rolagem interna nem transbordo do palco (1920 × 1080)', overflow.length === 0, overflow.join(' | '));
+    R('conteúdo', '19 slides sem travessão (—) no texto visível nem em alt, title e aria', dashes.length === 0, dashes.join(','));
+    // referências citadas na versão de defesa estão todas no A1
+    const REFS = JSON.parse(readFileSync(resolve(ROOT, 'data/references.json'), 'utf8')).references;
+    await p.evaluate(() => window.__deck.go('appendix', 0, 0));
+    await sleep(40);
+    const a1Keys = await p.evaluate(() => [...document.querySelectorAll('.stage .a1 [data-ref]')].map((e) => e.dataset.ref));
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const cited = REFS.filter((r) => {
+      const re = new RegExp(`${esc(r.authorsShort.split(/[ ;,]/)[0])}[^()\\d]{0,40}?\\(?${esc(r.yearLabel)}`, 'u');
+      return texts.some((x) => x.includes(r.cite) || re.test(x));
+    }).map((r) => r.key);
+    const missing = cited.filter((k) => !a1Keys.includes(k));
+    R('apêndice', `referências citadas na versão de defesa (${cited.length}) constam do A1`, missing.length === 0, missing.join(', ') || '');
+    // material suplementar e troca de versão
+    await load(p, t.url('#slide-05'));
+    await p.keyboard.press('a');
+    await sleep(150);
+    const idx = await p.evaluate(() => ({ items: document.querySelectorAll('.apxi__item').length, version: document.querySelector('.apxi__version')?.textContent || '', hash: location.hash }));
+    R('apêndice', 'A abre o índice (A1–A11, percurso em imagens e versão completa) sem sair do slide 05', idx.items === 13 && /Versão completa/.test(idx.version) && idx.hash === '#slide-05', JSON.stringify(idx));
+    await p.keyboard.press('Escape');
+    await load(p, t.url('#slide-a3'));
+    await p.keyboard.press('a');
+    await sleep(120);
+    await p.keyboard.press('Enter');
+    await sleep(150);
+    R('apêndice', 'aberto direto num endereço do apêndice, o retorno vai ao slide 19', (await hash(p)) === '#slide-19');
+    await p.keyboard.press('c');
+    await sleep(150);
+    const inRoute = (await state(p)).track;
+    await p.keyboard.press('Escape');
+    await sleep(150);
+    R('percurso', 'C no slide 19 abre o percurso em imagens; Esc volta ao 19', inRoute === 'contingency' && (await hash(p)) === '#slide-19');
+    // slide 19: botão da experiência, QR Code e URL escrita
+    const demo = await p.evaluate(async () => {
+      const root = document.querySelector('.stage .slide');
+      const imgs = [...root.querySelectorAll('img')];
+      await Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((r) => (i.onload = i.onerror = r)))));
+      return { button: [...root.querySelectorAll('button, a')].some((b) => /Explorar a exposição/.test(b.textContent)), qr: imgs.some((i) => /qr/i.test(i.getAttribute('src') || '') && i.naturalWidth > 0), url: /solosnaescola\.vercel\.app/.test(root.textContent) };
+    });
+    R('demonstração', 'slide 19: botão "Explorar a exposição", QR Code carregado e URL escrita', demo.button && demo.qr && demo.url, JSON.stringify(demo));
+    // troca de versão pelo índice: defesa → completa → defesa
+    await load(p, t.url('#slide-02'));
+    await p.keyboard.press('a');
+    await sleep(120);
+    await p.evaluate(() => document.querySelector('.apxi__version').focus());
+    await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
+    await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
+    const toComplete = await p.evaluate(() => ({ search: location.search, hash: location.hash }));
+    const cn = await chromeNum();
+    await p.keyboard.press('a');
+    await sleep(120);
+    await p.evaluate(() => document.querySelector('.apxi__version').focus());
+    await Promise.all([p.waitForNavigation({ waitUntil: 'load' }).catch(() => null), p.keyboard.press('Enter')]);
+    await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
+    const back = await p.evaluate(() => ({ search: location.search, hash: location.hash }));
+    R('versões', 'índice → "Versão completa" abre ?version=complete no slide 01 / 24 e "Versão de defesa" volta ao padrão', toComplete.search === '?version=complete' && toComplete.hash === '#slide-01' && cn === '01/24' && back.search === '' && back.hash === '#slide-01' && (await chromeNum()) === '01/19', JSON.stringify({ toComplete, cn, back }));
+    // apresentador: tempos da defesa (20 min)
+    await p.evaluate(() => localStorage.setItem('tcc-defesa-deck:timer', JSON.stringify({ acc: 600000, startedAt: null })));
+    await load(p, t.url('#slide-05'));
+    const pres = await newPage(ctx, errs);
+    await pres.goto(t.url('?mode=presenter'), { waitUntil: 'load' });
+    let synced = false;
+    try {
+      await pres.waitForFunction(() => document.querySelector('.pv__status')?.classList.contains('is-ok') && /05 ·/.test(document.querySelector('.pv__meta b')?.textContent || ''), null, { timeout: 6000 });
+      synced = true;
+    } catch {
+      synced = false;
+    }
+    const pv = await pres.evaluate(() => document.querySelector('.pv__planned')?.textContent || '');
+    R('apresentador', 'conecta à versão de defesa e mostra o slide 05', synced);
+    R('apresentador', 'tempo do slide (01:00), previsto acumulado (02:10 → 03:10 de 20:00), diferença e restante até 20 min', /Neste slide\s*00:00 de 01:00/.test(pv) && /02:10 → 03:10 de 20:00/.test(pv) && /\+06:50 atrasado/.test(pv) && /Restante até 20 min\s*10:00/.test(pv) && /Meta 20 min/.test(pv), pv);
+    await pres.keyboard.press('ArrowRight');
+    await sleep(400);
+    R('apresentador', '→ no apresentador avança um slide inteiro (06)', (await hash(p)) === '#slide-06');
+    await pres.keyboard.press('r');
+    await p.evaluate(() => localStorage.removeItem('tcc-defesa-deck:timer'));
+    await pres.close();
+    // impressão: uma página por slide
+    await p.goto('about:blank');
+    await p.goto(t.url('?print=main'), { waitUntil: 'load' });
+    await p.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 20000 });
+    const pages = await p.evaluate(() => document.querySelectorAll('.print__page').length);
+    const brokenImgs = await p.evaluate(() => [...document.querySelectorAll('.print img')].filter((i) => !i.naturalWidth).length);
+    R('impressão', '?print=main: 19 páginas (uma por slide), imagens carregadas', pages === 19 && brokenImgs === 0, `${pages} páginas, ${brokenImgs} imagens com falha`);
+    R('offline', 'nenhuma requisição externa', external.length === 0, external.slice(0, 5).join(', '));
+    R('console', 'sem erros de console, de página ou de requisição', errs.length === 0, errs.slice(0, 5).join(' | '));
+  } catch (e) {
+    R('execução', 'exceção durante os testes', false, e.stack || e.message);
+  } finally {
+    await ctx.close();
+    await t.close();
+  }
+}
+
 /** Build público (npm run build:public → dist-public): sem notas privadas, gravação local nem caminhos da máquina. */
 function publicBuildChecks() {
   const pubFile = resolve(ROOT, 'dist-public', 'index.html');
@@ -820,7 +1060,7 @@ function publicBuildChecks() {
     };
     walk(resolve(ROOT, 'src'));
     walk(resolve(ROOT, 'data'));
-    for (const f of readdirSync(NOTES).filter((x) => /^(s\d\d|a\d+|c\d+)-.*\.js$/.test(x))) {
+    for (const f of readdirSync(NOTES).filter((x) => /^(s\d\d|d\d\d|a\d+|c\d+)-.*\.js$/.test(x))) {
       const src = readFileSync(resolve(NOTES, f), 'utf8');
       for (const [, txt] of src.matchAll(/'([^'\\$`\n]{40,})'/g)) if (!shared.includes(txt)) probes.push(txt);
     }
@@ -836,8 +1076,12 @@ function publicBuildChecks() {
 }
 
 publicBuildChecks();
+defensePlanChecks();
 const browser = await launch();
-for (const kind of targets) await runTarget(browser, kind);
+for (const kind of targets) {
+  await runTarget(browser, kind);
+  await runDefense(browser, kind);
+}
 await browser.close();
 
 const failed = results.filter((r) => !r.ok);
