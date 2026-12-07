@@ -11,9 +11,9 @@ Apresentação própria em HTML/CSS/JS (Vite), palco 16:9 de 1920 × 1080 escala
 tela, totalmente offline (fontes, imagens e código locais; nenhuma CDN ou serviço externo). Só a
 demonstração do slide 24 usa a internet, em janela separada.
 
-> **Estado: Etapa 5 de 7.** Prontos: os 24 slides principais, o material suplementar A1–A11 (fora da
-> navegação principal, tecla A) e a contingência da demonstração (tecla C). Restam as revisões finais
-> das Etapas 6 e 7.
+> **Estado: Etapa 6 de 7.** Prontos: os 24 slides principais, o material suplementar A1–A11 (fora da
+> navegação principal, tecla A) e a contingência da demonstração (tecla C). A auditoria final de
+> conteúdo, legibilidade e publicação (Etapa 6) foi concluída; resta a preparação da fala (Etapa 7).
 
 ## Abrir a apresentação
 
@@ -121,15 +121,18 @@ As notas ficam em `private/notes/*.js` (uma por slide) e entram no build pelo m�
 pasta presente. `npm run build:public` gera `dist-public/` assim, e o teste automatizado confere que
 nenhum trecho das notas e nenhum caminho da máquina aparecem nesse build.
 
-### Hospedagem estática (Vercel ou similar)
+### Versões publicadas
 
-O projeto já está pronto para hospedagem estática; nenhuma publicação foi feita. Num clone limpo
-do repositório não há `private/` nem vídeos, então o build padrão já é a versão pública:
+Num clone limpo do repositório não há `private/` nem vídeos, então o build padrão já é a versão
+pública (sem notas do apresentador):
 
-- Framework: Vite · Build Command: `npm run build` · Output Directory: `dist`
-- Node.js 22 (testado com 22.23.1). Nenhuma variável de ambiente é necessária.
-- Também funciona em qualquer servidor de arquivos estáticos: publicar o conteúdo de `dist/`
-  (ou de `dist-public/`, se gerado numa máquina que tem o material privado).
+- **Vercel**: <https://slides-tcc-nine.vercel.app/> · Framework: Vite · Build Command:
+  `npm run build` · Output Directory: `dist` · Node.js 22. Nenhuma variável de ambiente é necessária.
+- **GitHub Pages**: <https://bernardohille.github.io/SlidesTCC/>, publicado pelo workflow
+  `.github/workflows/pages.yml` a cada push na `main` (fonte do Pages: GitHub Actions). Os caminhos
+  são relativos, então o subcaminho `/SlidesTCC/` funciona sem configuração.
+- Qualquer servidor de arquivos estáticos: publicar o conteúdo de `dist/` (ou de `dist-public/`,
+  se gerado numa máquina que tem o material privado).
 
 A apresentação não depende do GitHub nem da hospedagem durante a defesa: a versão local abre
 por `file://`.
