@@ -507,6 +507,29 @@ kbd {
 .apxi__version + .apxi__version {
   margin-left: 0;
 }
+/* cartão de duas colunas (A1–A11) com três outras versões no rodapé: nome e número de slides em duas
+   linhas, sem quebrar o texto no meio */
+.apxi:not(.apxi--wide) .apxi__version {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.apxi:not(.apxi--wide) .apxi__foot .apxi__item span,
+.apxi:not(.apxi--wide) .apxi__stay {
+  white-space: nowrap;
+}
+/* "Voltar ao slide NN": título do slide de origem na linha de baixo, alinhado ao texto */
+.apxi:not(.apxi--wide) .apxi__back {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 14px;
+  align-items: baseline;
+}
+.apxi:not(.apxi--wide) .apxi__foot .apxi__back .apxi__sub {
+  grid-column: 2;
+  max-width: 320px;
+  white-space: normal;
+}
 /* material suplementar da versão de 15 minutos (A01–A28): três colunas */
 .apxi--wide .apxi__card {
   width: 1720px;

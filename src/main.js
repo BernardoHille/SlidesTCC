@@ -3,7 +3,8 @@
  *   (padrão)            apresentação
  *   ?mode=presenter     janela do apresentador
  *   ?print=main|full|plan|appendix|lab|preview   impressão / exportação PDF
- *   (sem parâmetro)     defesa de 15 minutos (19 slides) · ?version=20min defesa de 20 minutos (19 slides)
+ *   (sem parâmetro)     versão consolidada (18 slides; também ?version=consolidada)
+ *   ?version=15min      defesa de 15 minutos (18 slides) · ?version=20min defesa de 20 minutos (19 slides)
  *   ?version=complete   versão completa (24 slides)
  */
 import './styles/fonts.css';

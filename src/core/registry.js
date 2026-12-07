@@ -1,9 +1,10 @@
 /**
  * Registro dos slides: combina o plano (plan.js) com os módulos implementados.
- * Trilha principal conforme a versão (flags.js): defesa de 15 minutos (padrão, 18 slides em src/short/,
- * 12 min 30 s planejados), defesa de 20 minutos (?version=20min, src/defense/) ou versão completa de
- * 24 slides (?version=complete, src/slides/). O material suplementar também depende da versão: A01–A28
- * (SUPPLEMENT) na de 15 minutos; A1–A11 (APPENDIX) nas outras duas.
+ * Trilha principal conforme a versão (flags.js): versão consolidada (padrão, 18 slides em src/final/),
+ * defesa de 15 minutos (?version=15min, 18 slides em src/short/), defesa de 20 minutos (?version=20min,
+ * src/defense/) ou versão completa de 24 slides (?version=complete, src/slides/). O material suplementar
+ * também depende da versão: A01–A28 (SUPPLEMENT) na consolidada (com P1–P6) e na de 15 minutos; A1–A11
+ * (APPENDIX) nas outras duas.
  * Slides sem módulo próprio usam o modelo "pendente", que exibe apenas o planejamento.
  * As notas do apresentador não ficam nos módulos públicos: vêm de `virtual:private-notes` (vite.config.js).
  */
@@ -102,7 +103,7 @@ import x25 from '../short/x25-artefato-detalhado.js';
 import x26 from '../short/x26-potencialidades-detalhadas.js';
 import x28 from '../short/x28-objetivos-evidencias.js';
 
-// versão consolidada (?version=consolidada): um arquivo por slide em src/final/
+// versão consolidada (padrão; também ?version=consolidada): um arquivo por slide em src/final/
 import k01 from '../final/k01-capa.js';
 import k02 from '../final/k02-problematizacao.js';
 import k03 from '../final/k03-objetivos.js';
@@ -231,7 +232,7 @@ const IMPLEMENTED = {
   x26,
   x27: d16,
   x28,
-  // versão consolidada (?version=consolidada): k01–k18, um módulo por slide (src/final/); P1–P6 são os
+  // versão consolidada (padrão): k01–k18, um módulo por slide (src/final/); P1–P6 são os
   // conteúdos ainda não definidos, preservados no material suplementar desta versão
   k01,
   k02,

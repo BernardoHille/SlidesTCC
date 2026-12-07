@@ -113,7 +113,7 @@ export const MAIN = [
 ];
 
 /**
- * Versão de defesa (padrão; Etapa 6.1): 19 slides, um estado por slide, 20 min (16 min de exposição
+ * Versão de defesa de 20 minutos (?version=20min; Etapa 6.1): 19 slides, um estado por slide, 20 min (16 min de exposição
  * e 4 min de demonstração). `num` dá o número exibido e o endereço (#slide-NN); `from` lista os slides
  * da versão completa que cada um condensa. A versão completa continua em MAIN (?version=complete).
  */
@@ -143,7 +143,7 @@ export const DEFENSE = [
 ];
 
 /**
- * Versão de defesa de 15 minutos (padrão), revisão de síntese: 18 slides de estado único, 750 s planejados
+ * Versão de defesa de 15 minutos (?version=15min), revisão de síntese: 18 slides de estado único, 750 s planejados
  * (12 min 30 s, incluindo 1 min 30 s de demonstração) e 2 min 30 s de margem até 15 min. Blocos: introdução
  * e fundamentação 2:25 (01–05), método 0:35 (06), desenvolvimento e resultados 5:25 (07–13), avaliação,
  * discussão e conclusão 2:35 (14–17), demonstração 1:30 (18). Pontos de controle: 3:00 início do slide 07;
@@ -216,7 +216,7 @@ export const SUPPLEMENT = [
 ].map((s, i) => ({ ...s, num: `a${String(i + 1).padStart(2, '0')}` }));
 
 /**
- * Versão consolidada (?version=consolidada): seleção dos melhores slides das três versões anteriores,
+ * Versão consolidada (padrão; também ?version=consolidada): seleção dos melhores slides das três versões anteriores,
  * na sequência definida pelo autor (consolidação de 7 dez. 2026). 18 slides de estado único; um arquivo
  * por slide em src/final/ (kNN-*.js), para que a alteração de um slide não afete os demais nem as outras
  * versões. `from` registra a origem nos PDFs de referência (página física): A = apresentacao-completa.pdf

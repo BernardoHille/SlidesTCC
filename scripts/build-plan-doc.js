@@ -84,22 +84,10 @@ function condensed(list, { heading, address, target, originLabel, demo = true })
   out.push('');
 }
 
-// versão de 15 min (padrão) e versão de 20 min (?version=20min)
-condensed(plan.SHORT, {
-  heading: 'Versão de defesa de 15 min (padrão)',
-  address: 'Endereço padrão (`/#slide-01`). Revisão de síntese: 18 slides, 12 min 30 s planejados. Origem: slide da revisão anterior de 19 slides (fNN) ou módulo da versão de 20 min (dNN) em que o slide se baseia.',
-  target: plan.SHORT_TARGET_MIN,
-  originLabel: 'Origem',
-});
-out.push('### Material suplementar da versão de 15 min (tecla A; fora do tempo)');
-out.push('');
-out.push('| Slide | Chave | Reaproveita | Título | Conteúdo |');
-out.push('|---|---|---|---|---|');
-for (const s of plan.SUPPLEMENT) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.alias || 'módulo próprio'} | ${s.title} | ${s.purpose} |`);
-out.push('');
+// versão consolidada (padrão), versão de 15 min (?version=15min) e versão de 20 min (?version=20min)
 condensed(plan.FINAL, {
-  heading: 'Versão consolidada (`?version=consolidada`)',
-  address: 'Endereço `?version=consolidada#slide-01`. Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos.',
+  heading: 'Versão consolidada (padrão)',
+  address: 'Endereço padrão (`/#slide-01`; também `?version=consolidada`). Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos.',
   target: plan.FINAL_TARGET_MIN,
   originLabel: 'Origem (PDF · página)',
   demo: false,
@@ -109,6 +97,18 @@ out.push('');
 out.push('| Slide | Chave | Reaproveita | Origem | Título | Conteúdo |');
 out.push('|---|---|---|---|---|---|');
 for (const s of plan.PENDING) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.alias} | ${s.from.join(' + ')} | ${s.title} | ${s.purpose} |`);
+out.push('');
+condensed(plan.SHORT, {
+  heading: 'Versão de defesa de 15 min (`?version=15min`)',
+  address: 'Endereço `?version=15min#slide-01` (era o padrão até a versão consolidada). Revisão de síntese: 18 slides, 12 min 30 s planejados. Origem: slide da revisão anterior de 19 slides (fNN) ou módulo da versão de 20 min (dNN) em que o slide se baseia.',
+  target: plan.SHORT_TARGET_MIN,
+  originLabel: 'Origem',
+});
+out.push('### Material suplementar da versão de 15 min (tecla A; fora do tempo)');
+out.push('');
+out.push('| Slide | Chave | Reaproveita | Título | Conteúdo |');
+out.push('|---|---|---|---|---|');
+for (const s of plan.SUPPLEMENT) out.push(`| ${s.num.toUpperCase()} | ${s.key} | ${s.alias || 'módulo próprio'} | ${s.title} | ${s.purpose} |`);
 out.push('');
 condensed(plan.DEFENSE, {
   heading: 'Versão de defesa de 20 min (`?version=20min`)',

@@ -9,27 +9,27 @@ Experiência demonstrada: <https://solosnaescola.vercel.app/>
 
 Apresentação própria em HTML/CSS/JS (Vite), palco 16:9 de 1920 × 1080 escalado para qualquer
 tela, totalmente offline (fontes, imagens e código locais; nenhuma CDN ou serviço externo). Só a
-demonstração (último slide) usa a internet, em janela separada.
+demonstração usa a internet, em janela separada.
 
-> **Estado: versão de 15 minutos, revisão de síntese.** A versão padrão é a defesa de 15 minutos:
-> 18 slides, um estado por slide, 12 min 30 s planejados (11 min de exposição e 1 min 30 s de
-> demonstração, com 2 min 30 s de margem), e 28 slides suplementares para a arguição (A01–A28,
-> tecla A). A revisão anterior, de 19 slides e 14 min 05 s, está na tag `v3.0-defesa-15min-19slides`. A defesa
-> de 20 minutos continua em `?version=20min` (tag `v2.0-defesa-20min`) e a versão completa de 24
-> slides em `?version=complete` (tag `v1.0-apresentacao-completa`). Roteiro oral cronometrado nas
-> notas do apresentador (local).
+> **Estado: versão consolidada.** A versão padrão é a consolidada: 18 slides selecionados das três
+> versões anteriores, um estado por slide, 12 min 50 s planejados provisoriamente, com o material
+> suplementar A01–A28 e os conteúdos ainda a definir P1–P6 (tecla A). A defesa de 15 minutos
+> (revisão de síntese, 18 slides) passou a `?version=15min`; a revisão anterior dela, de 19 slides,
+> está na tag `v3.0-defesa-15min-19slides`. A defesa de 20 minutos continua em `?version=20min` (tag
+> `v2.0-defesa-20min`) e a versão completa de 24 slides em `?version=complete` (tag
+> `v1.0-apresentacao-completa`). Roteiro oral e ensaio cronometrado da versão consolidada: pendentes.
 
 ## Versões da apresentação
 
 | Versão | Endereço | Slides | Tempo planejado |
 |---|---|---|---|
-| **Defesa de 15 min (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> | 18, um estado cada; suplementares A01–A28 | 12 min 30 s (meta 15 min), máximo 30 min |
+| **Consolidada (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> (também `?version=consolidada`) | 18, um estado cada; suplementares A01–A28 e conteúdos a definir P1–P6 | 12 min 50 s provisórios (meta 15 min), máximo 30 min |
+| Defesa de 15 min | `dist/index.html?version=15min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=15min> | 18, um estado cada; suplementares A01–A28 | 12 min 30 s (meta 15 min), máximo 30 min |
 | Defesa de 20 min | `dist/index.html?version=20min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=20min> | 19, um estado cada; apêndice A1–A11 | 20 min (meta), máximo 30 min |
 | Completa | `dist/index.html?version=complete#slide-01` · <https://slides-tcc-nine.vercel.app/?version=complete> | 24, com estados internos; apêndice A1–A11 | 25 min (meta), máximo 30 min |
-| Consolidada | `dist/index.html?version=consolidada#slide-01` (local; ainda não publicada) | 18, um estado cada; suplementares A01–A28 e conteúdos a definir P1–P6 | 12 min 50 s provisórios (meta 15 min), máximo 30 min |
 
 A troca também pode ser feita pelo índice do material suplementar (tecla **A** → o rodapé mostra as
-outras duas versões), que recarrega a página no slide 01 da versão escolhida. Na revisão de síntese
+outras três versões), que recarrega a página no slide 01 da versão escolhida. Na revisão de síntese
 da versão de 15 min, os slides 02 a 17 são módulos próprios em `src/short/`, com menos texto
 expositivo e imagens maiores; a capa e a demonstração reaproveitam módulos existentes. O que saiu dos
 slides principais (configurações completas, capturas inteiras, tempos, contagens detalhadas, listas
@@ -48,7 +48,7 @@ tecnológicas) passou a A24. Nada foi removido das versões de 20 min e completa
 O tempo planejado é uma estimativa; só fica validado depois de um ensaio oral cronometrado. Comparação
 lado a lado, slide a slide, em `exports/comparacao-sintese/` (local).
 
-### Versão consolidada (`?version=consolidada`)
+### Versão consolidada (padrão)
 
 Seleção dos slides das três versões anteriores, na ordem definida pelo autor, sem alterar as versões
 de origem. Cada slide é um arquivo próprio em `src/final/` (kNN), com estilos próprios em
@@ -91,7 +91,7 @@ Os tempos do apresentador são provisórios até o ensaio cronometrado.
 | Forma | Como | Testado |
 |---|---|---|
 | **Pasta `dist/` (recomendada)** | duplo clique em `abrir-apresentacao.bat`, ou abrir `dist/index.html` no Chrome/Edge | `file://` no Chrome e no Edge (headless): navegação, apresentador, fontes, imagens, impressão |
-| Versão consolidada | `abrir-apresentacao.bat consolidada`, ou `dist/index.html?version=consolidada#slide-01` no Chrome/Edge | `file://` no Chrome (headless); lançador em modo de simulação (`DRYRUN=1`) |
+| Versão de 15 min | `abrir-apresentacao.bat 15min`, ou `dist/index.html?version=15min#slide-01` no Chrome/Edge | `file://` no Chrome (headless); lançador em modo de simulação (`DRYRUN=1`) |
 | Servidor local | `abrir-apresentacao.bat servidor` ou `npm run preview` → http://localhost:4173 | Chrome (headless) |
 | Arquivo único | `abrir-apresentacao.bat unico` ou abrir `dist-standalone/defesa-tcc.html` (≈ 44 MB, imagens incorporadas) | `file://` no Chrome (headless) |
 
@@ -123,7 +123,7 @@ simulação (`DRYRUN=1`); a abertura da janela em si não foi automatizada.
 | Esc | fechar sobreposição |
 
 Endereços diretos: `#slide-01` … `#slide-19` (defesas; `?version=complete#slide-01` … `#slide-24` na
-versão completa), `#slide-a01` … `#slide-a28` (suplementares da versão de 15 min), `#slide-a1` …
+versão completa), `#slide-a01` … `#slide-a28` (suplementares das versões consolidada e de 15 min; `#slide-p1` … `#slide-p6` na consolidada), `#slide-a1` …
 `#slide-a11` (apêndice das versões de 20 min e completa, com `?version=20min` ou `?version=complete`),
 `#slide-c1` …
 Componentes focados com Tab (cortina, alternador de variantes) usam as setas; PgUp/PgDn sempre
@@ -270,7 +270,7 @@ npm run preview             # serve dist/ em http://localhost:4173
 npm test                    # testes automatizados (file://, preview e arquivo único; versões completa, de 15 e de 20 min) → logs/test-report.json
 npm run validate            # integridade de manifestos, arquivos, dimensões, licenças e ausência de URLs externas
 npm run export:pdf          # PDFs em exports/ (ver abaixo)
-npm run screenshots         # capturas 1920×1080, 1366×768 e 2560×1440 em exports/screenshots/ (15 min), exports/screenshots/20min/ e exports/screenshots/completa/
+npm run screenshots         # capturas 1920×1080, 1366×768 e 2560×1440 em exports/screenshots/ (15 min), exports/screenshots/20min/, exports/screenshots/completa/ e exports/screenshots/consolidada/
 npm run docs                # regenera documentation/presentation-plan.md e source-inventory.md
 npm run data                # regenera data/figures.json a partir da extração e da curadoria
 ```
@@ -282,18 +282,18 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 
 | Arquivo | Conteúdo |
 |---|---|
+| `exports/apresentacao-consolidada.pdf` | versão consolidada (padrão): 18 páginas, uma por slide |
+| `exports/apresentacao-consolidada-com-suplementares.pdf` | versão consolidada seguida de A01–A28 e P1–P6 (uma página por estado) |
 | `exports/apresentacao-defesa-15min.pdf` | versão de 15 min: 18 páginas, uma por slide (QR Code e URL no slide 18) |
 | `exports/apresentacao-defesa-15min-com-suplementares.pdf` | versão de 15 min com o material suplementar: 72 páginas (18 slides + A01–A28, uma página por estado) |
 | `exports/apresentacao-defesa-20min.pdf` | versão de 20 min: 19 páginas, uma por slide (QR Code e URL no slide 19) |
-| `exports/apresentacao-consolidada.pdf` | versão consolidada: 18 páginas, uma por slide |
-| `exports/apresentacao-consolidada-com-suplementares.pdf` | versão consolidada seguida de A01–A28 e P1–P6 (uma página por estado) |
 | `exports/apresentacao-completa.pdf` | versão completa: 24 slides em 37 páginas (estados exclusivos em páginas próprias) |
 | `exports/apresentacao-suplementares.pdf` | material suplementar A1–A11 (33 páginas, uma por estado) |
 | `exports/planejamento.pdf`, `exports/apendice-planejamento.pdf` | versão completa e apêndice com a marcação de status (de etapas anteriores) |
 | `exports/previa-etapa1.pdf` | capa + Protótipos A, B (2 páginas) e C |
 
 Também pelo navegador: `dist/index.html?print=main|appendix|full|plan|lab|preview` (`full` = principais
-+ suplementares; acrescentar `&version=20min`, `&version=complete` ou `&version=consolidada` para as outras versões) e Ctrl+P
++ suplementares; sem parâmetro, a versão consolidada; acrescentar `&version=15min`, `&version=20min` ou `&version=complete` para as outras versões) e Ctrl+P
 (tamanho de página definido pelo CSS, margens nulas, gráficos de fundo ativados). Esse caminho
 manual não foi testado; o caminho verificado é o script.
 
@@ -307,7 +307,7 @@ src/components/     figura acadêmica, comparador, alternador, métrica, gráfic
 src/slides/         plano (plan.js: fonte única da estrutura e dos tempos das duas versões) e slides 01–24 da versão completa
 src/defense/        slides condensados da versão de 20 min (01 e 19 reutilizam a capa e a demonstração)
 src/short/          slides novos ou revistos da versão de 15 min (fNN) e seus suplementares novos (xNN)
-src/final/          versão consolidada (?version=consolidada): um arquivo por slide (kNN), estilos em src/styles/final/
+src/final/          versão consolidada (padrão): um arquivo por slide (kNN), estilos em src/styles/final/
 src/appendix/       material suplementar A1–A11
 src/contingency/    percurso em imagens (contingência da demonstração)
 src/lab/            protótipos A (conceitual), B (técnico), C (impacto); só com ?lab

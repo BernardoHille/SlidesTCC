@@ -2,9 +2,73 @@
 
 > Gerado por `node scripts/build-plan-doc.js` a partir de `src/slides/plan.js`. Não editar à mão.
 
-## Versão de defesa de 15 min (padrão)
+## Versão consolidada (padrão)
 
-Endereço padrão (`/#slide-01`). Revisão de síntese: 18 slides, 12 min 30 s planejados. Origem: slide da revisão anterior de 19 slides (fNN) ou módulo da versão de 20 min (dNN) em que o slide se baseia. Meta: **15 min** (máximo 30 min). Soma planejada dos 18 slides: **12 min 30 s**, incluindo a demonstração de 1 min 30 s no slide 18. Um estado por slide: do 01 ao 18 em 17 avanços.
+Endereço padrão (`/#slide-01`; também `?version=consolidada`). Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos. Meta: **15 min** (máximo 30 min). Soma planejada dos 18 slides: **12 min 50 s**. Um estado por slide: do 01 ao 18 em 17 avanços.
+
+| Slide | Origem (PDF · página) | Título | Tema | Tempo | Acumulado |
+|---|---|---|---|---|---|
+| 01 | A p. 1 | Capa | escuro | 15 s | 0:15 |
+| 02 | A p. 2 | Introdução e problematização | escuro | 45 s | 1:00 |
+| 03 | A p. 3 | Pergunta de pesquisa e objetivos | claro | 45 s | 1:45 |
+| 04 | A p. 4 | Documentar uma exposição | escuro | 40 s | 2:25 |
+| 05 | B p. 5 + A p. 7 | Digitalização 3D e Gaussian Splatting | claro | 45 s | 3:10 |
+| 06 | A p. 8 | Uma reconstrução ainda não é um ambiente de consulta | escuro | 40 s | 3:50 |
+| 07 | B p. 6 | Design Science Research | terra | 35 s | 4:25 |
+| 08 | B p. 7 + A p. 10 | Exposição Didática de Solos | escuro | 35 s | 5:00 |
+| 09 | A p. 11 + A p. 12 + B p. 7 | 270 tomadas 360° em duas passagens | claro | 45 s | 5:45 |
+| 10 | A p. 13 + B p. 8 | Preparação dos dados no Spirula Studio | claro | 45 s | 6:30 |
+| 11 | A p. 14 + B p. 8 | Preparação dos dados no Spirula Studio: resultados intermediários | claro | 40 s | 7:10 |
+| 12 | A p. 15 + A p. 16 + B p. 10 | Três treinamentos, a mesma fotografia | claro | 50 s | 8:00 |
+| 13 | A p. 17 + A p. 18 + B p. 11 | Do arquivo de 742,8 MB ao navegador | claro | 45 s | 8:45 |
+| 14 | A p. 19 + A p. 20 + B p. 12 | Modelagem complementar | claro | 40 s | 9:25 |
+| 15 | A p. 32 | Condições tecnológicas que viabilizaram o artefato | claro | 45 s | 10:10 |
+| 16 | A p. 21–24 + B p. 13 | O artefato desenvolvido | escuro | 50 s | 11:00 |
+| 17 | C p. 15 | Potencialidades e limitações do Gaussian Splatting | escuro | 60 s | 12:00 |
+| 18 | A p. 26 + A p. 27 + B p. 14 | O que a avaliação verificou e o que não verificou | claro | 50 s | 12:50 |
+| **Total** | | | | **770 s** | **12:50** |
+
+| Parte | Slides | Tempo |
+|---|---|---|
+| I · Introdução e objetivos | 01, 02, 03 | 1 min 45 s |
+| II · Fundamentação teórica | 04, 05, 06 | 2 min 05 s |
+| III · Método | 07 | 35 s |
+| IV · Resultados | 08, 09, 10, 11, 12, 13, 14, 15, 16 | 6 min 35 s |
+| V · Discussão | 17, 18 | 1 min 50 s |
+
+- **01 · Capa**: Como na versão completa. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Marcas: UFPR e Programa Solo na Escola.
+- **02 · Introdução e problematização**: Como na versão completa (estado final, sem passos). Evidências: Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23).
+- **03 · Pergunta de pesquisa e objetivos**: Como na versão completa (estado final, sem passos). Evidências: Dado: Pergunta de pesquisa (p. 18); Dado: Objetivo geral (p. 19).
+- **04 · Documentar uma exposição**: Como na versão completa (estado final, sem passos). Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 1 — Tipologia das exposições museológicas (p. 27).
+- **05 · Digitalização 3D e Gaussian Splatting**: Composição da versão de 18 slides; o bloco "Aparência fotorrealista ≠ precisão dimensional" dá lugar à Figura 13 (Innoarea). Evidências: Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39); Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40).
+- **06 · Uma reconstrução ainda não é um ambiente de consulta**: Como na versão completa (estado final, sem passos). Evidências: Fig. 15 — Exemplo de navegação híbrida em tour virtual museológico, com menu lateral, pontos de interesse e mapa de orientação (p. 43); Fig. 18 — Interface de navegação do Topsham Museum Virtual Tour, com camada de informação sobreposta ao espaço tridimensional (p. 47); Fig. 16 — Exemplo de integração entre Gaussian Splatting e interface informativa em ambiente web (p. 45).
+- **07 · Design Science Research**: Como na versão de 18 slides. Evidências: Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48).
+- **08 · Exposição Didática de Solos**: A exposição-caso na linguagem da versão de 18 slides: fotografias, cerca de 100 m², 27 módulos e o roteiro institucional. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49).
+- **09 · 270 tomadas 360° em duas passagens**: Equipamento e cobertura da versão completa com os ajustes manuais 1/160 s · ISO 100 · 5200 K. Evidências: Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Fig. 53 — Posições estimadas no alinhamento e pontos da reconstrução esparsa (p. 96).
+- **10 · Preparação dos dados no Spirula Studio**: Fluxo de etapas e modelos (SAM 3, SIFT, RoMa v2, MoGe-2) com imagens reais. Evidências: Fig. 23 — Sequência de preparação dos dados no Spirula Studio (p. 56); Fig. 26 — Demonstração complementar de segmentação com o SAM 3 (p. 59); Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61).
+- **11 · Preparação dos dados no Spirula Studio: resultados intermediários**: Nuvem esparsa e câmeras, nuvem densa e indicadores da execução de referência. Evidências: Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95).
+- **12 · Três treinamentos, a mesma fotografia**: Como na versão de 18 slides, que já reúne as páginas 15 e 16 da versão completa. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101); Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101); Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102).
+- **13 · Do arquivo de 742,8 MB ao navegador**: Composição da versão de 18 slides: PLY × SOG, funções dos recursos e os quatro níveis de detalhe. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 64 — Quatro níveis de detalhe na vista geral da exposição (p. 105).
+- **14 · Modelagem complementar**: Como na versão de 18 slides, que já reúne as páginas 19 e 20 da versão completa. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127).
+- **15 · Condições tecnológicas que viabilizaram o artefato**: Como na versão completa. Evidências: Quadro 15 — Recursos empregados e condições de acesso no estudo (p. 148).
+- **16 · O artefato desenvolvido**: Três colunas da versão de 18 slides: navegação espacial, inspeção individual, conteúdos e animações; indicadores da produção. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
+- **17 · Potencialidades e limitações do Gaussian Splatting**: Como na versão de 19 slides. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Fig. 94 — Maquete da voçoroca na fotografia, no ambiente e na inspeção (p. 133); Quadro 16 — Finalidades documentais e recursos complementares (p. 153).
+- **18 · O que a avaliação verificou e o que não verificou**: Composição da versão de 18 slides: indicadores, os 12 requisitos e as duas limitações; avaliação pelo pesquisador, sem visitantes. Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
+
+### Conteúdos a definir da versão consolidada (P1–P6; tecla A, fora da sequência principal)
+
+| Slide | Chave | Reaproveita | Origem | Título | Conteúdo |
+|---|---|---|---|---|---|
+| P1 | p1 | f09 | B p. 9 | A definir · Parâmetros de treinamento no Spirula Studio | Slide 09 da versão de 18 slides. |
+| P2 | p2 | 16 | A p. 25 | A definir · O tamanho da produção | Slide 16 da versão completa. |
+| P3 | p3 | f16 | B p. 16 | A definir · Generalização e diretrizes da DSR | Slide 16 da versão de 18 slides (A p. 33 e C p. 17 nas respectivas versões). |
+| P4 | p4 | 22 | A p. 34 | A definir · Retomada dos objetivos | Slide 22 da versão completa. |
+| P5 | p5 | f17 | B p. 17 | A definir · Conclusão e trabalhos futuros | Slide 17 da versão de 18 slides (A p. 35–36 e C p. 18 nas respectivas versões). |
+| P6 | p6 | f18 | B p. 18 | A definir · Demonstração e agradecimentos | Slide de demonstração, com QR Code, endereço e agradecimento. |
+
+## Versão de defesa de 15 min (`?version=15min`)
+
+Endereço `?version=15min#slide-01` (era o padrão até a versão consolidada). Revisão de síntese: 18 slides, 12 min 30 s planejados. Origem: slide da revisão anterior de 19 slides (fNN) ou módulo da versão de 20 min (dNN) em que o slide se baseia. Meta: **15 min** (máximo 30 min). Soma planejada dos 18 slides: **12 min 30 s**, incluindo a demonstração de 1 min 30 s no slide 18. Um estado por slide: do 01 ao 18 em 17 avanços.
 
 | Slide | Origem | Título | Tema | Tempo | Acumulado |
 |---|---|---|---|---|---|
@@ -89,70 +153,6 @@ Endereço padrão (`/#slide-01`). Revisão de síntese: 18 slides, 12 min 30 s p
 | A26 | x21 | a10 | Diretrizes e generalização | Quadro 17 ampliado: as oito diretrizes com a evidência no caso e a aplicação em outra exposição, ainda não validada. |
 | A27 | x28 | módulo próprio | Objetivos, evidências e trabalhos futuros | Slide 18 da revisão anterior: atendimento a cada objetivo específico com evidências, resposta integral e os seis trabalhos futuros. |
 | A28 | x23 | a1 | Referências | Referências citadas na apresentação, com o texto ABNT do TCC (p. 162–173). |
-
-## Versão consolidada (`?version=consolidada`)
-
-Endereço `?version=consolidada#slide-01`. Seleção dos slides das três versões anteriores, na ordem definida pelo autor, um arquivo por slide em `src/final/` (kNN). Origem: página física do PDF de cada versão (A = `apresentacao-completa.pdf`, B = `apresentacao-defesa-15min.pdf`, C = `apresentacao-defesa-20min.pdf`). Tempos provisórios até o ensaio cronometrado; a demonstração e o fechamento ainda não estão definidos. Meta: **15 min** (máximo 30 min). Soma planejada dos 18 slides: **12 min 50 s**. Um estado por slide: do 01 ao 18 em 17 avanços.
-
-| Slide | Origem (PDF · página) | Título | Tema | Tempo | Acumulado |
-|---|---|---|---|---|---|
-| 01 | A p. 1 | Capa | escuro | 15 s | 0:15 |
-| 02 | A p. 2 | Introdução e problematização | escuro | 45 s | 1:00 |
-| 03 | A p. 3 | Pergunta de pesquisa e objetivos | claro | 45 s | 1:45 |
-| 04 | A p. 4 | Documentar uma exposição | escuro | 40 s | 2:25 |
-| 05 | B p. 5 + A p. 7 | Digitalização 3D e Gaussian Splatting | claro | 45 s | 3:10 |
-| 06 | A p. 8 | Uma reconstrução ainda não é um ambiente de consulta | escuro | 40 s | 3:50 |
-| 07 | B p. 6 | Design Science Research | terra | 35 s | 4:25 |
-| 08 | B p. 7 + A p. 10 | Exposição Didática de Solos | escuro | 35 s | 5:00 |
-| 09 | A p. 11 + A p. 12 + B p. 7 | 270 tomadas 360° em duas passagens | claro | 45 s | 5:45 |
-| 10 | A p. 13 + B p. 8 | Preparação dos dados no Spirula Studio | claro | 45 s | 6:30 |
-| 11 | A p. 14 + B p. 8 | Preparação dos dados: resultados intermediários | claro | 40 s | 7:10 |
-| 12 | A p. 15 + A p. 16 + B p. 10 | Três treinamentos, a mesma fotografia | claro | 50 s | 8:00 |
-| 13 | A p. 17 + A p. 18 + B p. 11 | Do arquivo de 742,8 MB ao navegador | claro | 45 s | 8:45 |
-| 14 | A p. 19 + A p. 20 + B p. 12 | Modelagem complementar | claro | 40 s | 9:25 |
-| 15 | A p. 32 | Condições tecnológicas que viabilizaram o artefato | claro | 45 s | 10:10 |
-| 16 | A p. 21–24 + B p. 13 | O artefato desenvolvido | escuro | 50 s | 11:00 |
-| 17 | C p. 15 | Potencialidades e limitações do Gaussian Splatting | escuro | 60 s | 12:00 |
-| 18 | A p. 26 + A p. 27 + B p. 14 | O que a avaliação verificou e o que não verificou | claro | 50 s | 12:50 |
-| **Total** | | | | **770 s** | **12:50** |
-
-| Parte | Slides | Tempo |
-|---|---|---|
-| I · Introdução e objetivos | 01, 02, 03 | 1 min 45 s |
-| II · Fundamentação teórica | 04, 05, 06 | 2 min 05 s |
-| III · Método | 07 | 35 s |
-| IV · Resultados | 08, 09, 10, 11, 12, 13, 14, 15, 16 | 6 min 35 s |
-| V · Discussão | 17, 18 | 1 min 50 s |
-
-- **01 · Capa**: Como na versão completa. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Marcas: UFPR e Programa Solo na Escola.
-- **02 · Introdução e problematização**: Como na versão completa (estado final, sem passos). Evidências: Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23).
-- **03 · Pergunta de pesquisa e objetivos**: Como na versão completa (estado final, sem passos). Evidências: Dado: Pergunta de pesquisa (p. 18); Dado: Objetivo geral (p. 19).
-- **04 · Documentar uma exposição**: Como na versão completa (estado final, sem passos). Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 1 — Tipologia das exposições museológicas (p. 27).
-- **05 · Digitalização 3D e Gaussian Splatting**: Composição da versão de 18 slides; o bloco "Aparência fotorrealista ≠ precisão dimensional" dá lugar à Figura 13 (Innoarea). Evidências: Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39); Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40).
-- **06 · Uma reconstrução ainda não é um ambiente de consulta**: Como na versão completa (estado final, sem passos). Evidências: Fig. 15 — Exemplo de navegação híbrida em tour virtual museológico, com menu lateral, pontos de interesse e mapa de orientação (p. 43); Fig. 18 — Interface de navegação do Topsham Museum Virtual Tour, com camada de informação sobreposta ao espaço tridimensional (p. 47); Fig. 16 — Exemplo de integração entre Gaussian Splatting e interface informativa em ambiente web (p. 45).
-- **07 · Design Science Research**: Como na versão de 18 slides. Evidências: Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48).
-- **08 · Exposição Didática de Solos**: A exposição-caso na linguagem da versão de 18 slides: fotografias, cerca de 100 m², 27 módulos e o roteiro institucional. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49).
-- **09 · 270 tomadas 360° em duas passagens**: Equipamento e cobertura da versão completa com os ajustes manuais 1/160 s · ISO 100 · 5200 K. Evidências: Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Fig. 53 — Posições estimadas no alinhamento e pontos da reconstrução esparsa (p. 96).
-- **10 · Preparação dos dados no Spirula Studio**: Fluxo de etapas e modelos (SAM 3, SIFT, RoMa v2, MoGe-2) com imagens reais. Evidências: Fig. 23 — Sequência de preparação dos dados no Spirula Studio (p. 56); Fig. 26 — Demonstração complementar de segmentação com o SAM 3 (p. 59); Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61).
-- **11 · Preparação dos dados: resultados intermediários**: Nuvem esparsa e câmeras, nuvem densa e indicadores da execução de referência. Evidências: Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95).
-- **12 · Três treinamentos, a mesma fotografia**: Como na versão de 18 slides, que já reúne as páginas 15 e 16 da versão completa. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101); Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101); Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102).
-- **13 · Do arquivo de 742,8 MB ao navegador**: Composição da versão de 18 slides: PLY × SOG, funções dos recursos e os quatro níveis de detalhe. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 64 — Quatro níveis de detalhe na vista geral da exposição (p. 105).
-- **14 · Modelagem complementar**: Como na versão de 18 slides, que já reúne as páginas 19 e 20 da versão completa. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127).
-- **15 · Condições tecnológicas que viabilizaram o artefato**: Como na versão completa. Evidências: Quadro 15 — Recursos empregados e condições de acesso no estudo (p. 148).
-- **16 · O artefato desenvolvido**: Três colunas da versão de 18 slides: navegação espacial, inspeção individual, conteúdos e animações; indicadores da produção. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
-- **17 · Potencialidades e limitações do Gaussian Splatting**: Como na versão de 19 slides. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Fig. 94 — Maquete da voçoroca na fotografia, no ambiente e na inspeção (p. 133); Quadro 16 — Finalidades documentais e recursos complementares (p. 153).
-- **18 · O que a avaliação verificou e o que não verificou**: Composição da versão de 18 slides: indicadores, os 12 requisitos e as duas limitações; avaliação pelo pesquisador, sem visitantes. Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
-
-### Conteúdos a definir da versão consolidada (P1–P6; tecla A, fora da sequência principal)
-
-| Slide | Chave | Reaproveita | Origem | Título | Conteúdo |
-|---|---|---|---|---|---|
-| P1 | p1 | f09 | B p. 9 | A definir · Parâmetros de treinamento no Spirula Studio | Slide 09 da versão de 18 slides. |
-| P2 | p2 | 16 | A p. 25 | A definir · O tamanho da produção | Slide 16 da versão completa. |
-| P3 | p3 | f16 | B p. 16 | A definir · Generalização e diretrizes da DSR | Slide 16 da versão de 18 slides (A p. 33 e C p. 17 nas respectivas versões). |
-| P4 | p4 | 22 | A p. 34 | A definir · Retomada dos objetivos | Slide 22 da versão completa. |
-| P5 | p5 | f17 | B p. 17 | A definir · Conclusão e trabalhos futuros | Slide 17 da versão de 18 slides (A p. 35–36 e C p. 18 nas respectivas versões). |
-| P6 | p6 | f18 | B p. 18 | A definir · Demonstração e agradecimentos | Slide de demonstração, com QR Code, endereço e agradecimento. |
 
 ## Versão de defesa de 20 min (`?version=20min`)
 

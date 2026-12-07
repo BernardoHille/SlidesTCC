@@ -8,7 +8,7 @@
  * último item suplementar visitado e Esc mantém o slide atual. Aberto dentro do material suplementar
  * (ou do percurso), inclui "Voltar ao slide NN" (slide de onde se saiu; o último slide, a demonstração,
  * quando a página foi aberta direto num endereço do apêndice) e o foco começa nele: A, Enter volta.
- * O rodapé dá acesso às outras versões da apresentação (15 min, 20 min, completa e consolidada).
+ * O rodapé dá acesso às outras versões da apresentação (consolidada, 15 min, 20 min e completa).
  */
 import { h } from './dom.js';
 import { TRACKS } from './registry.js';
@@ -21,10 +21,10 @@ const NSUP = () => TRACKS.appendix.filter((s) => !isPending(s)).length;
 const NCOLS = () => (NSUP() > 12 ? 3 : 2);
 const COL = () => Math.ceil(NSUP() / NCOLS());
 const VERSIONS = [
+  { target: 'final', text: 'Versão consolidada', sub: '18 slides' },
   { target: 'short', text: 'Versão de 15 min', sub: '18 slides' },
   { target: 'defense', text: 'Versão de 20 min', sub: '19 slides' },
   { target: 'complete', text: 'Versão completa', sub: '24 slides' },
-  { target: 'final', text: 'Versão consolidada', sub: '18 slides' },
 ];
 
 export function createAppendixIndex({ onSelect }) {
@@ -62,8 +62,7 @@ export function createAppendixIndex({ onSelect }) {
     const route = item({ type: 'route' }, `apxi__route ${o.track === 'contingency' ? 'is-current' : ''}`, h('span', {}, 'Percurso em imagens'));
     foot.append(route);
     // acesso às outras versões da apresentação (recarrega a página no slide 01 da versão escolhida)
-    // a versão consolidada lista as outras três; as versões anteriores ficam como estavam (sem o atalho para ela)
-    for (const other of VERSIONS.filter((v) => v.target !== VERSION && (v.target !== 'final' || VERSION === 'final'))) {
+    for (const other of VERSIONS.filter((v) => v.target !== VERSION)) {
       foot.append(item({ type: 'version', target: other.target }, 'apxi__route apxi__version', h('span', {}, other.text), h('span', { class: 'apxi__sub' }, other.sub)));
     }
     const col = COL();
