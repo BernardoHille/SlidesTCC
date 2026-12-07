@@ -21,7 +21,9 @@ export const PARTS = {
   LAB: 'Laboratório visual',
 };
 
+// versão completa (24 slides, ?version=complete): meta de 25 min; versão de defesa (19 slides): 20 min
 export const TARGET_MIN = 25;
+export const DEFENSE_TARGET_MIN = 20;
 export const MAX_MIN = 30;
 
 const S = (key, title, part, theme, duration, purpose, sources, extra = {}) => ({
@@ -107,6 +109,36 @@ export const MAIN = [
   S('24', 'Explore a exposição', 'VII', 'dark', 240,
     'Estado único: eco da capa com a Figura 71 (entrada real da visita no ambiente web) · Exposição Didática de Solos / Ambiente 3D interativo navegável · botão Explorar a exposição (janela separada, sem recarregar a apresentação; tecla E) · QR Code local com a URL escrita · identificação discreta e Obrigado! · roteiro da demonstração e contingência (tecla C) nas notas privadas.',
     ['fig-071', 'rd:avaliacao.demonstracao'], { status: 'final' }),
+];
+
+/**
+ * Versão de defesa (padrão; Etapa 6.1): 19 slides, um estado por slide, 20 min (16 min de exposição
+ * e 4 min de demonstração). `num` dá o número exibido e o endereço (#slide-NN); `from` lista os slides
+ * da versão completa que cada um condensa. A versão completa continua em MAIN (?version=complete).
+ */
+const D = (num, from, title, part, theme, duration, purpose, sources = []) =>
+  S(`d${num}`, title, part, theme, duration, purpose, sources, { num, from, status: 'final' });
+
+export const DEFENSE = [
+  D('01', ['01'], 'Capa', 'I', 'dark', 15, 'Abertura, como na versão completa.', ['fig-091', 'logos']),
+  D('02', ['02'], 'Introdução e problematização', 'I', 'dark', 40, 'Pergunta "o que permanece de uma exposição depois que ela é desmontada?", fotografia e contraste objeto × configuração.', ['fig-002']),
+  D('03', ['03'], 'Pergunta de pesquisa e objetivos', 'I', 'light', 45, 'Pergunta, objetivo geral e os quatro objetivos específicos em estado único.', ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral']),
+  D('04', ['04'], 'Exposições museológicas e documentação', 'II', 'dark', 30, 'Fotografia anotada dos perfis de solo (Figura 91a) e registro das relações entre os elementos da montagem.', ['fig-091', 'quadro-01']),
+  D('05', ['05'], 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 60, 'Composição única: tecnologias de contexto, as quatro etapas da Figura 12 e esquema da gaussiana; fotorrealismo ≠ precisão dimensional.', ['fig-012', 'fig-013']),
+  D('06', ['06'], 'Ambientes digitais interativos', 'II', 'dark', 30, 'Uma reconstrução ainda não é um ambiente de consulta: três exemplos externos citados no TCC.', ['fig-015', 'fig-018', 'fig-016']),
+  D('07', ['07'], 'Design Science Research', 'III', 'earth', 45, 'Caracterização e as seis atividades da DSRM, com Design e desenvolvimento em destaque.', ['quadro-03']),
+  D('08', ['08', '09'], 'Exposição e aquisição', 'IV', 'dark', 70, 'Exposição Didática de Solos e aquisição definitiva: 270 tomadas (540 fisheye), duas alturas, ajustes fixos e 211 fotografias de detalhe.', ['fig-019', 'fig-022', 'fig-053']),
+  D('09', ['10'], 'Preparação dos dados', 'IV', 'light', 65, 'Spirula Studio e modelos integrados; imagens dos produtos intermediários e indicadores do alinhamento de referência (Tabela 1).', ['fig-023', 'fig-026', 'fig-027', 'fig-028', 'fig-054', 'fig-055', 'tabela-01']),
+  D('10', ['11'], 'Reconstrução por Gaussian Splatting', 'IV', 'light', 65, 'Fotografia de referência × 30k, 60k e 120k nos enquadramentos originais; 60k selecionado.', ['fig-058', 'tabela-02']),
+  D('11', ['12'], 'Compactação, LOD e streaming', 'IV', 'light', 70, '742,8 MB → 45,7 MB (−93,84%) e níveis de detalhe da Tabela 4 com as imagens reais.', ['tabela-03', 'tabela-04', 'fig-064']),
+  D('12', ['13'], 'Modelagem complementar', 'IV', 'light', 70, 'Caixa 1: da fotografia à inspeção do modelo texturizado.', ['fig-035', 'fig-036', 'fig-037', 'fig-067']),
+  D('13', ['14', '15', '16'], 'Artefato desenvolvido', 'IV', 'dark', 60, 'Dimensão do artefato (Tabela 6) e capturas reais de navegação, inspeção e conteúdos.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
+  D('14', ['17'], 'Avaliação do artefato', 'IV', 'light', 65, 'Oito unidades de inspeção, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente).', ['quadro-13', 'quadro-14']),
+  D('15', ['18', '19'], 'Potencialidades e limitações', 'V', 'dark', 70, 'O que o Gaussian Splatting documenta e o que precisa ser complementado, com o exemplo integrado da voçoroca.', ['fig-091', 'fig-094', 'quadro-16']),
+  D('16', ['20'], 'Acessibilidade tecnológica e IA', 'V', 'light', 50, 'Equipamentos de consumo, ferramentas abertas, modelos de IA e agentes de programação.', ['quadro-15', 'fig-022', 'fig-062', 'fig-055', 'fig-075']),
+  D('17', ['21'], 'Generalização conforme a DSR', 'V', 'light', 60, 'Caso → oito diretrizes (Quadro 17) → contextos de aplicação propostos, ainda não avaliados.', ['quadro-17']),
+  D('18', ['22', '23'], 'Objetivos, conclusão e trabalhos futuros', 'VI', 'light', 50, 'Objetivos com evidências, resposta à pergunta de pesquisa com limites e trabalhos futuros.', ['rd:conclusao.resumo-base']),
+  D('19', ['24'], 'Explore a exposição', 'VII', 'dark', 240, 'Demonstração, como na versão completa.', ['fig-071']),
 ];
 
 export const APPENDIX = [

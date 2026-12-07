@@ -3,6 +3,7 @@
  *   (padrão)            apresentação
  *   ?mode=presenter     janela do apresentador
  *   ?print=main|plan|appendix|lab|preview   impressão / exportação PDF
+ *   ?version=complete   versão completa (24 slides); sem o parâmetro, versão de defesa (19 slides)
  */
 import './styles/fonts.css';
 import './styles/tokens.css';
@@ -10,6 +11,7 @@ import './styles/base.css';
 import './styles/deck.css';
 import './styles/components.css';
 import './styles/slides.css';
+import './styles/defense/index.css';
 import './styles/appendix.css';
 import './styles/contingency.css';
 import './styles/lab.css';

@@ -1,10 +1,12 @@
 /**
  * Registro dos slides: combina o plano (plan.js) com os módulos implementados.
+ * Trilha principal conforme a versão (flags.js): defesa de 19 slides (padrão, src/defense/) ou
+ * versão completa de 24 slides (?version=complete, src/slides/).
  * Slides sem módulo próprio usam o modelo "pendente", que exibe apenas o planejamento.
  * As notas do apresentador não ficam nos módulos públicos: vêm de `virtual:private-notes` (vite.config.js).
  */
 
-import { MAIN, APPENDIX, LAB, PARTS } from '../slides/plan.js';
+import { MAIN, DEFENSE, APPENDIX, LAB, PARTS, TARGET_MIN as COMPLETE_TARGET_MIN, DEFENSE_TARGET_MIN, MAX_MIN as PLAN_MAX_MIN } from '../slides/plan.js';
 import { pendingSlide } from '../slides/pending.js';
 // notas privadas do apresentador (private/notes, fora do repositório público); null quando ausentes
 import PRIVATE_NOTES from 'virtual:private-notes';
@@ -47,7 +49,26 @@ import labA from '../lab/lab-a.js';
 import labB from '../lab/lab-b.js';
 import labC from '../lab/lab-c.js';
 import { CONTINGENCY } from '../contingency/route.js';
-import { LAB_ENABLED } from './flags.js';
+import { LAB_ENABLED, VERSION } from './flags.js';
+import d02 from '../defense/d02-intro.js';
+import d03 from '../defense/d03-objetivos.js';
+import d04 from '../defense/d04-exposicoes.js';
+import d05 from '../defense/d05-gaussian.js';
+import d06 from '../defense/d06-ambientes.js';
+import d07 from '../defense/d07-dsr.js';
+import d08 from '../defense/d08-exposicao-aquisicao.js';
+import d09 from '../defense/d09-preparacao.js';
+import d10 from '../defense/d10-reconstrucao.js';
+import d11 from '../defense/d11-otimizacao.js';
+import d12 from '../defense/d12-modelagem.js';
+import d13 from '../defense/d13-artefato.js';
+import d14 from '../defense/d14-avaliacao.js';
+import d15 from '../defense/d15-potencialidades.js';
+import d16 from '../defense/d16-acessibilidade.js';
+import d17 from '../defense/d17-generalizacao.js';
+import d18 from '../defense/d18-conclusao.js';
+
+export { VERSION };
 
 const IMPLEMENTED = {
   '01': cover,
@@ -85,6 +106,26 @@ const IMPLEMENTED = {
   a9: a09,
   a10: a10,
   a11: a11,
+  // versão de defesa: capa e demonstração idênticas às da versão completa
+  d01: cover,
+  d02,
+  d03,
+  d04,
+  d05,
+  d06,
+  d07,
+  d08,
+  d09,
+  d10,
+  d11,
+  d12,
+  d13,
+  d14,
+  d15,
+  d16,
+  d17,
+  d18,
+  d19: s24,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,
@@ -92,23 +133,26 @@ const IMPLEMENTED = {
 
 function build(plan, track, i, list) {
   const impl = IMPLEMENTED[plan.key];
+  const num = plan.num || plan.key; // defesa: chave d08 → número exibido e endereço 08
   const base = {
     ...plan,
     track,
     index: i,
     count: list.length,
     partTitle: PARTS[plan.part],
-    id: track === 'lab' ? plan.key : `slide-${plan.key}`,
-    hash: track === 'lab' ? `#${plan.key}` : `#slide-${plan.key}`,
-    label: track === 'main' ? plan.key : track === 'appendix' ? plan.key.toUpperCase() : plan.key.replace('lab-', '').toUpperCase(),
+    id: track === 'lab' ? plan.key : `slide-${num}`,
+    hash: track === 'lab' ? `#${plan.key}` : `#slide-${num}`,
+    label: track === 'main' ? num : track === 'appendix' ? plan.key.toUpperCase() : plan.key.replace('lab-', '').toUpperCase(),
     chrome: true,
     notes: PRIVATE_NOTES ? PRIVATE_NOTES[plan.key] || '' : null,
   };
   return impl ? { ...base, ...impl, status: impl.status || plan.status } : { ...base, ...pendingSlide(base) };
 }
 
+const MAIN_PLAN = VERSION === 'complete' ? MAIN : DEFENSE;
+
 export const TRACKS = {
-  main: MAIN.map((p, i) => build(p, 'main', i, MAIN)),
+  main: MAIN_PLAN.map((p, i) => build(p, 'main', i, MAIN_PLAN)),
   appendix: APPENDIX.map((p, i) => build(p, 'appendix', i, APPENDIX)),
   lab: LAB.map((p, i) => build(p, 'lab', i, LAB)),
   // percurso em imagens (contingência da demonstração): fora da navegação principal, tecla C
@@ -133,7 +177,7 @@ export const TRACKS = {
 
 export const HAS_PRIVATE_NOTES = !!PRIVATE_NOTES;
 
-export const TRACK_LABEL = { main: 'Apresentação', appendix: 'Apêndice', lab: 'Laboratório visual', contingency: 'Percurso em imagens' };
+export const TRACK_LABEL = { main: VERSION === 'complete' ? 'Apresentação completa' : 'Apresentação', appendix: 'Apêndice', lab: 'Laboratório visual', contingency: 'Percurso em imagens' };
 
 export function findByHash(hash) {
   const h = (hash || '').toLowerCase();
@@ -150,3 +194,7 @@ export function plannedElapsed(index) {
   return TRACKS.main.slice(0, index).reduce((a, s) => a + (s.duration || 0), 0);
 }
 export const PLANNED_TOTAL = TRACKS.main.reduce((a, s) => a + (s.duration || 0), 0);
+
+/** Meta de duração da versão ativa (defesa: 20 min; completa: 25 min) e limite máximo. */
+export const TARGET_MIN = VERSION === 'complete' ? COMPLETE_TARGET_MIN : DEFENSE_TARGET_MIN;
+export const MAX_MIN = PLAN_MAX_MIN;

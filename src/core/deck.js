@@ -10,7 +10,7 @@ import { createSync } from './sync.js';
 import { createOverview } from './overview.js';
 import { icons } from './icons.js';
 import { createAppendixIndex } from './appendix-index.js';
-import { LAB_ENABLED } from './flags.js';
+import { LAB_ENABLED, VERSION, versionHref } from './flags.js';
 
 export function createDeck(root) {
   const viewport = h('div', { class: 'viewport' });
@@ -50,7 +50,7 @@ export function createDeck(root) {
   });
 
   function broadcast() {
-    sync.send({ type: 'state', track: state.track, index: state.index, step: state.step, total: state.total });
+    sync.send({ type: 'state', track: state.track, index: state.index, step: state.step, total: state.total, version: VERSION });
   }
 
   function command(msg) {
@@ -123,7 +123,7 @@ export function createDeck(root) {
 
   // ---------- material suplementar (índice, tecla A) e percurso em imagens (tecla C) ----------
   const lastMain = () => ({ track: 'main', index: TRACKS.main.length - 1 });
-  /** Slide de retorno do material suplementar: o slide de saída ou, sem ele, o slide 24. */
+  /** Slide de retorno do material suplementar: o slide de saída ou, sem ele, o último slide (demonstração). */
   function apxOrigin() {
     if (state.track === 'main' || state.track === 'lab') return { track: state.track, index: state.index };
     return apxReturn || (state.track === 'contingency' && routeReturn && routeReturn.track !== 'appendix' ? routeReturn : null) || lastMain();
@@ -142,6 +142,9 @@ export function createDeck(root) {
       apxReturn = null;
       routeReturn = null;
       go(origin.track, origin.index, 0, { final: true });
+    } else if (action.type === 'version') {
+      // troca de versão (defesa ↔ completa): recarrega a página no início da outra versão
+      location.href = versionHref(action.target);
     } else if (action.type === 'route') {
       if (state.track !== 'appendix') apxReturn = state.track === 'contingency' ? apxReturn : null;
       enterRoute();

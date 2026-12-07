@@ -5,11 +5,13 @@
  *
  * Aberto a partir da apresentação principal, lista A1–A11 e o percurso em imagens; o foco começa no
  * último item suplementar visitado e Esc mantém o slide atual. Aberto dentro do material suplementar
- * (ou do percurso), inclui "Voltar ao slide NN" (slide de onde se saiu; 24 quando a página foi aberta
- * direto num endereço do apêndice) e o foco começa nele: A, Enter volta.
+ * (ou do percurso), inclui "Voltar ao slide NN" (slide de onde se saiu; o último slide, a demonstração,
+ * quando a página foi aberta direto num endereço do apêndice) e o foco começa nele: A, Enter volta.
+ * O rodapé dá acesso à outra versão da apresentação (defesa de 19 slides ↔ completa de 24).
  */
 import { h } from './dom.js';
 import { TRACKS } from './registry.js';
+import { VERSION } from './flags.js';
 
 const COL = 6; // A1–A6 na primeira coluna, A7–A11 na segunda
 
@@ -47,6 +49,9 @@ export function createAppendixIndex({ onSelect }) {
     } else foot.append(h('p', { class: 'apxi__stay' }, `Esc fecha e mantém o slide ${originSlide.label}`));
     const route = item({ type: 'route' }, `apxi__route ${o.track === 'contingency' ? 'is-current' : ''}`, h('span', {}, 'Percurso em imagens'));
     foot.append(route);
+    // acesso à outra versão da apresentação (recarrega a página no slide 01 da outra versão)
+    const other = VERSION === 'complete' ? { target: 'defense', text: 'Versão de defesa', sub: '19 slides' } : { target: 'complete', text: 'Versão completa', sub: '24 slides' };
+    foot.append(item({ type: 'version', target: other.target }, 'apxi__route apxi__version', h('span', {}, other.text), h('span', { class: 'apxi__sub' }, other.sub)));
 
     el.replaceChildren(
       h(
