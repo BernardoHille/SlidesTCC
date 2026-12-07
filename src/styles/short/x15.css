@@ -1,1 +1,128 @@
-/* Versão de 15 min · x15. Classes com prefixo .x15__ */
+/* Versão de 15 min · x15 (A15, Colisão, interação e navegação guiada). Classes com prefixo .x15__ */
+.x15 p,
+.x15 ul {
+  margin: 0;
+}
+.x15 .apx__body.x15__body {
+  bottom: 120px;
+}
+.x15__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.x15__fig .fcrop {
+  background: #fff;
+  outline: 1px solid var(--line);
+}
+.x15__p {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--fg);
+}
+.x15__p--sm {
+  font-size: 17px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+
+/* estado 0 */
+.x15__s0 {
+  display: grid;
+  grid-template-columns: 733px minmax(0, 1fr);
+  column-gap: 44px;
+  align-items: start;
+}
+.x15__right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.x15__kvs {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+}
+.x15__kv {
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+}
+.x15__kl {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg-faint);
+}
+.x15__kvv {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.x15__lead43 {
+  margin-bottom: 10px;
+}
+.x15__row42 {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 448px minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: start;
+}
+.x15__row42 .fcrop {
+  background: #fff;
+  outline: 1px solid var(--line);
+}
+.x15__t42 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* estado 1 */
+.x15__s1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.x15__top1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.x15__top1 .x15__fig {
+  width: 762px;
+}
+.x15__bot1 {
+  display: grid;
+  grid-template-columns: 748px minmax(0, 1fr);
+  column-gap: 44px;
+  align-items: start;
+}
+.x15__ul {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+.x15__ul b {
+  font-weight: 640;
+  color: var(--fg);
+}
+.x15__text1 .apx__note {
+  margin-top: 10px;
+  font-size: 16px;
+  padding: 8px 14px;
+}
+.x15 .x15__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 84px;
+  margin: 0;
+}

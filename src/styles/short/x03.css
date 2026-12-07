@@ -1,1 +1,138 @@
-/* Versão de 15 min · x03. Classes com prefixo .x03__ */
+/* Versão de 15 min · x03 (A03, src/short/x03-preparacao-completa.js). Classes com prefixo .x03__ */
+.x03 figure,
+.x03 p {
+  margin: 0;
+}
+.x03__body {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+.x03__left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.x03__q5 {
+  font-size: 17px;
+  line-height: 1.26;
+}
+.x03 .x03__q5 th,
+.x03 .x03__q5 td {
+  padding: 5px 12px 5px 0;
+}
+.x03 .x03__q5 thead th {
+  padding-top: 0;
+}
+.x03 .x03__q5 caption {
+  padding-bottom: 4px;
+}
+.x03 .x03__q5 tbody th[scope='row'] {
+  width: 168px;
+  white-space: nowrap;
+}
+.x03 .x03__mkc {
+  width: 34px;
+  padding-right: 6px !important;
+}
+.x03__ui {
+  display: block;
+  margin-top: 1px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--fg-faint);
+}
+.x03__mk {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-yellow);
+  color: #17241e;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1;
+  vertical-align: middle;
+}
+.x03__mk.is-off {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--c-earth-deep);
+  color: var(--c-earth-deep);
+}
+.x03__legend {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fg-muted);
+  white-space: pre-wrap;
+}
+.x03__legend .x03__mk {
+  width: 20px;
+  height: 20px;
+  font-size: 0;
+}
+
+/* painel inteiro com faixas numeradas */
+.x03__panel {
+  flex: none;
+  width: 765px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.x03__pwrap {
+  position: relative;
+  padding-left: 36px;
+}
+.x03__band {
+  position: absolute;
+  left: 36px;
+  border: 1.5px solid var(--c-yellow);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.x03__band .x03__mk {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  margin-top: -12px;
+}
+.x03__panel figcaption,
+.x03__panel .apx__src {
+  padding-left: 36px;
+}
+
+/* fotografias e recortes */
+.x03__bottom {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+.x03__fig {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: none;
+}
+.x03__fig figcaption {
+  max-width: 320px;
+}
+.x03__crops {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.x03__crow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.x03__note {
+  font-size: 16px;
+  line-height: 1.35;
+}
+

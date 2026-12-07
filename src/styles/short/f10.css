@@ -1,1 +1,151 @@
-/* Versão de 15 min · f10. Classes com prefixo .f10__ */
+/* Versão de 15 min · f10 (Três treinamentos, a mesma fotografia). Classes com prefixo .f10__ */
+.f10 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.f10 p {
+  margin: 0;
+}
+.f10__head {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.f10__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 54px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+}
+.f10__stage {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 178px;
+  bottom: 92px;
+}
+
+/* grade por coluna de treinamento: cabeçalho · vista geral · Fig. 59 · Fig. 60 · Fig. 61 */
+.f10__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 408px);
+  grid-template-rows: auto 210px auto 96px auto 96px auto 1fr;
+  column-gap: 16px;
+  align-items: start;
+}
+.f10__frame {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  margin: -8px -8px -8px;
+  border: 3px solid var(--c-yellow);
+  pointer-events: none;
+  z-index: 2;
+}
+.f10__ch {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+}
+.f10__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.f10__label b {
+  font-weight: 600;
+}
+.f10__label .pair__badge {
+  font-size: 15px;
+}
+.f10__count {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+.f10__read {
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.f10__read.is-key {
+  color: var(--accent-ink);
+}
+
+/* vista geral (Figura 58) e recortes */
+.f10__gv,
+.f10__det,
+.f10__r61 {
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #0b100d;
+}
+.f10__gv img,
+.f10__r61 img {
+  display: block;
+}
+.f10__det img {
+  position: absolute;
+  max-width: none;
+}
+.f10__hl {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed var(--c-yellow);
+  box-shadow: 0 0 0 1px rgba(15, 23, 19, 0.45);
+  pointer-events: none;
+}
+.f10__rl {
+  padding: 12px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.f10__rl--61 {
+  padding-left: 14px;
+}
+.f10__f61 {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* ressalva, fontes e referências (colunas da fotografia e do 30.000, última linha) */
+.f10__side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  padding-right: 20px;
+}
+.f10__caveat {
+  padding-left: 16px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 20px;
+  line-height: 1.34;
+}
+.f10__more {
+  font-size: 16px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+.f10__source {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.f10__refs {
+  font-size: 17px;
+}
+.f10__refs .refs__label {
+  font-size: 15px;
+}

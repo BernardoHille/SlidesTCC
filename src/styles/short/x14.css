@@ -1,1 +1,107 @@
-/* Versão de 15 min · x14. Classes com prefixo .x14__ */
+/* Versão de 15 min · x14 (A14, Arquitetura da aplicação web). Classes com prefixo .x14__ */
+.x14 p,
+.x14 ol {
+  margin: 0;
+}
+.x14 .apx__body.x14__body {
+  bottom: 124px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.x14__top {
+  display: grid;
+  grid-template-columns: 1022px minmax(0, 1fr);
+  column-gap: 48px;
+  align-items: start;
+}
+.x14__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x14__fig .fcrop {
+  background: #fff;
+  outline: 1px solid var(--line);
+}
+.x14__side {
+  display: flex;
+  flex-direction: column;
+}
+.x14__lead {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--fg);
+}
+.x14__p {
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.x14 .x14__k2 {
+  margin-top: 26px;
+}
+.x14__seq {
+  padding: 0;
+  list-style: none;
+  counter-reset: x14s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x14__seq li {
+  counter-increment: x14s;
+  position: relative;
+  padding-left: 34px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.x14__seq li::before {
+  content: counter(x14s);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--fg-faint);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--fg-muted);
+}
+.x14__legend {
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line-strong);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 40px;
+}
+.x14__legend li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+}
+.x14__lt {
+  font-size: 19px;
+  font-weight: 640;
+  line-height: 1.25;
+}
+.x14__ld {
+  margin-top: 3px;
+  font-size: 17px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+.x14 .x14__refs {
+  position: absolute;
+  left: var(--pad-x);
+  /* livra a área dos controles flutuantes do canto inferior direito */
+  right: calc(var(--pad-x) + 240px);
+  bottom: 84px;
+  margin: 0;
+}

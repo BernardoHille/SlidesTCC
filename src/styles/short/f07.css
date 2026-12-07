@@ -1,1 +1,264 @@
-/* Versão de 15 min · f07. Classes com prefixo .f07__ */
+/* Versão de 15 min · f07 (adapta d08-exposicao-aquisicao). Classes com prefixo .f07__ */
+.f07 {
+  position: absolute;
+  inset: 0;
+  padding: 62px var(--pad-x) 0;
+}
+.f07 dd {
+  margin: 0;
+}
+.f07__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.f07__kicker {
+  color: var(--c-yellow);
+  font-size: 16px;
+}
+.f07__title {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  font-variation-settings: 'opsz' 72;
+}
+.f07__program {
+  font-size: 25px;
+  color: var(--fg-muted);
+}
+.f07__program strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+.f07__sep {
+  margin: 0 12px;
+  color: var(--fg-faint);
+}
+.f07__k {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.f07__k--on {
+  color: var(--c-yellow);
+}
+.f07__cap,
+.f07__src {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.f07__cap {
+  margin-top: 8px;
+}
+
+/* faixa superior: exposição (Figura 19), câmera (Figura 22) e contagens */
+.f07__top {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 216px;
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+.f07__photo {
+  flex: none;
+}
+.f07__camera {
+  flex: none;
+}
+.f07__fig19 .afig__frame,
+.f07__fig22 .afig__frame {
+  background: #0b100d;
+}
+.f07__counts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.f07__counts .f07__k {
+  margin-bottom: 8px;
+}
+.f07__row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.f07__big {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 92px;
+  line-height: 0.98;
+}
+.f07__mid {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 58px;
+  line-height: 1;
+}
+.f07__lbl {
+  font-size: 22px;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.f07__x {
+  margin: 2px 0;
+  font-size: 19px;
+  color: var(--fg-muted);
+}
+.f07__note {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.36;
+  color: var(--fg-muted);
+}
+.f07__s25 {
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--c-earth);
+}
+.f07__counts > .f07__src {
+  margin-top: 10px;
+}
+
+/* faixa inferior: duas alturas, ajustes e fotografias de detalhe, roteiro */
+.f07__bottom {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 684px;
+  display: grid;
+  grid-template-columns: 600px 520px 1fr;
+  column-gap: 48px;
+  align-items: start;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.f07__passes-box .f07__k,
+.f07__mid-col .f07__k,
+.f07__rt .f07__k {
+  margin-bottom: 10px;
+}
+.f07__passes {
+  display: block;
+  overflow: visible;
+}
+.f07__floor {
+  stroke: var(--fg-muted);
+  stroke-width: 2;
+}
+.f07__tripod line,
+.f07__tripod path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.f07__cam {
+  fill: var(--c-sand);
+}
+.f07__tripod--2 .f07__cam {
+  fill: var(--c-earth);
+}
+.f07__lens {
+  fill: var(--c-yellow);
+}
+.f07__dim line {
+  stroke: var(--fg-muted);
+  stroke-width: 1.4;
+}
+.f07__dim text {
+  font-family: var(--font-text);
+  font-size: 19px;
+  fill: var(--fg);
+}
+.f07__pass {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 18px;
+  fill: var(--fg-muted);
+}
+.f07__passes-box .f07__src {
+  margin-top: 6px;
+}
+.f07__vals {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 40px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.f07__mid-col .f07__s25 {
+  margin-top: 26px;
+}
+.f07__mid-col > .f07__src {
+  margin-top: 10px;
+}
+.f07__roteiro {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  column-gap: 22px;
+  align-items: start;
+}
+.f07__cover {
+  margin: 0;
+  width: 116px;
+}
+.f07__cover img {
+  display: block;
+  width: 116px;
+  height: auto;
+  outline: 1px solid var(--line);
+}
+.f07__rt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.f07__rt-txt {
+  margin-bottom: 6px;
+  font-size: 20px;
+  line-height: 1.36;
+}
+.f07__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  top: 972px;
+  font-size: 17px;
+}
+.f07__refs .refs__label {
+  font-size: 15px;
+}
+.f07__nw {
+  white-space: nowrap;
+}
+
+/* acréscimo da versão de 15 min: especificação nominal do arquivo 360° (TCC, p. 53) */
+.f07__spec {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.f07__spec-px {
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 32px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.f07__spec-sub {
+  margin-top: 2px;
+  font-size: 18px;
+  line-height: 1.36;
+  color: var(--fg-muted);
+}
+.f07__counts > .f07__spec + .f07__src {
+  margin-top: 8px;
+}

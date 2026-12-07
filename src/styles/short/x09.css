@@ -1,1 +1,58 @@
-/* Versão de 15 min · x09. Classes com prefixo .x09__ */
+/* Material suplementar da versão de 15 min · x09 (A09 · Evolução das reconstruções). Prefixo .x09__ */
+.x09 p {
+  margin: 0;
+}
+.x09__grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.x09__row {
+  display: flex;
+  gap: 44px;
+  align-items: flex-start;
+}
+.x09__fig {
+  flex: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x09__fig--56 {
+  width: 1216px;
+}
+.x09__fig--57 {
+  width: 798px;
+}
+.x09__img {
+  cursor: zoom-in;
+}
+.x09__img img {
+  display: block;
+  max-width: none;
+}
+.x09__side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.x09__side .apx__k {
+  margin-bottom: 0;
+}
+.x09__side .apx__note {
+  font-size: 17px;
+}
+.x09__refs {
+  justify-content: flex-end;
+  font-size: 16px;
+}
+.x09__refs .refs__label {
+  font-size: 15px;
+}

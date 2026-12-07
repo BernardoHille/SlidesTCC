@@ -1,1 +1,145 @@
-/* Versão de 15 min · x11. Classes com prefixo .x11__ */
+/* Versão de 15 min · x11 (A11, Tratamento no SuperSplat). Classes com prefixo .x11__ */
+.x11 p {
+  margin: 0;
+}
+.x11 .apx__body.x11__body {
+  bottom: 124px;
+  display: grid;
+  grid-template-columns: 866px minmax(0, 1fr);
+  column-gap: 44px;
+  align-items: start;
+}
+.x11__left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.x11__fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.x11__fig .fcrop {
+  outline: 1px solid var(--line);
+}
+
+/* Tabela 3 como sequência */
+.x11__flow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+}
+.x11__cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.x11__cell {
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line-strong);
+}
+.x11__cell.is-key {
+  border: 2px solid var(--c-yellow);
+  background: color-mix(in srgb, var(--c-yellow) 9%, transparent);
+}
+.x11__cl {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg-muted);
+}
+.x11__cn {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--fg);
+}
+.x11__cs {
+  font-size: 17px;
+  color: var(--fg-muted);
+}
+.x11__arrow {
+  font-size: 26px;
+  color: var(--fg-faint);
+}
+
+/* lado direito */
+.x11__side {
+  display: flex;
+  flex-direction: column;
+}
+.x11__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.x11__steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+.x11__st {
+  font-size: 21px;
+  font-weight: 640;
+  line-height: 1.25;
+}
+.x11__sd {
+  margin-top: 2px;
+  font-size: 18px;
+  line-height: 1.38;
+  color: var(--fg-muted);
+}
+.x11__zrow {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 324px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+}
+.x11__zfig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.x11__zoom {
+  position: relative;
+  overflow: hidden;
+}
+.x11__zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.x11__box {
+  position: absolute;
+  border: 2px solid var(--c-yellow);
+  pointer-events: none;
+}
+.x11__znotes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.x11__next {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.x11 .x11__refs {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 84px;
+  margin: 0;
+}

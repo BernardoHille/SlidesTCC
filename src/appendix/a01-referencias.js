@@ -71,6 +71,33 @@ export const AXES = [
     ],
   },
 ];
+// versão de 15 min: acrescenta as referências citadas nos slides novos (principais e suplementares) e retira
+// as que essa versão não cita, para que o slide liste exatamente as referências desta apresentação
+if (VERSION === 'short') {
+  const ADD = {
+    'Gaussian Splatting e campos de radiância': ['deutsch2026', 'wangyuehao2024'],
+    'Digitalização 3D do patrimônio': ['mendes2010', 'cavalcanti2019'],
+    'Alinhamento e correspondência': ['hartley2004'],
+    'Modelos auxiliares e equipamento': ['metasd'],
+    'Publicação web': ['nextsd', 'w3c2026', 'khronosgroupsd', 'splattransformsd', 'turk1994'],
+    'Processamento e modelagem': ['spirula2026b', 'rother2004', 'chacon2014'],
+  };
+  const DROP = new Set(['londoncharter2009', 'nasem2019', 'dubrull2021', 'silva2019', 'lemos2020', 'jahn2016', 'simon2010', 'lee2025', 'liu2026', 'innoareasd']);
+  for (const a of AXES) {
+    a.groups = a.groups.map(([label, keys]) => [label, [...keys, ...(ADD[label] || [])].filter((k) => !DROP.has(k))]).filter(([, keys]) => keys.length);
+  }
+  const expo = AXES.find((a) => a.id === 'expografia');
+  // sete estados: rótulos curtos para a barra de estados caber na largura do cabeçalho
+  AXES.find((a) => a.id === 'captura').label = 'Captura';
+  AXES.find((a) => a.id === 'figuras').label = 'Figuras';
+  expo.groups.push(['Navegação e orientação no ambiente virtual', ['hart1968', 'yesiltepe2021', 'zhang2024', 'norman2008', 'pharr2023']]);
+  // com as novas referências, "Plataformas e IA" não cabe em um estado: publicação web em um, processamento e IA em outro
+  const plat = AXES.find((a) => a.id === 'plataformas');
+  const rest = plat.groups.filter(([label]) => label !== 'Publicação web');
+  plat.label = 'Publicação web';
+  plat.groups = plat.groups.filter(([label]) => label === 'Publicação web');
+  AXES.splice(AXES.indexOf(plat) + 1, 0, { id: 'processamento-ia', label: 'Processamento e IA', groups: rest });
+}
 const HIGHLIGHT = new Set(['kerbl2023', 'peffers2007']);
 export const AXIS_KEYS = AXES.flatMap((a) => a.groups.flatMap((g) => g[1]));
 const TOTAL = refsJson.references.length;

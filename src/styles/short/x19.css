@@ -1,1 +1,105 @@
-/* Versão de 15 min · x19. Classes com prefixo .x19__ */
+/* Versão de 15 min · x19 (A19 · Inspeção documental). Classes com prefixo .x19__ */
+.x19 .apx__body.x19__body {
+  top: 178px;
+  bottom: 92px;
+}
+.x19 .apx__state {
+  display: flex;
+  flex-direction: column;
+}
+.x19__table {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.x19__row {
+  display: grid;
+  grid-template-columns: 220px 290px 330px 230px 1fr;
+  column-gap: 22px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.x19__row--head {
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.x19__row.is-wide .x19__txt {
+  grid-column: 4 / 6;
+}
+
+/* unidade (texto do Quadro 13) */
+.x19__unit {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.x19__code {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--accent-ink);
+}
+.x19__unit b {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.x19__unit small {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+/* imagens */
+.x19__img {
+  justify-self: start;
+}
+.x19__img .fcrop {
+  box-shadow: 0 0 0 1px var(--line);
+}
+.x19__tag {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 1px 7px 2px;
+  border-radius: 2px;
+  background: rgba(15, 23, 19, 0.78);
+  color: #f1ede3;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+/* o que a comparação mostrou */
+.x19__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.x19__txt p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.36;
+}
+.x19__lim {
+  color: var(--fg-muted);
+}
+.x19__lk {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-earth-deep);
+}
+.x19__src {
+  margin-top: auto;
+  padding-top: 8px;
+}

@@ -18,7 +18,7 @@ export function apxHead(slide, { states, aside } = {}) {
   return h(
     'header',
     { class: `apx__head ${states ? 'srail-head' : ''}` },
-    h('div', { class: 'apx__titles' }, h('p', { class: 'apx__label' }, `Material suplementar / ${slide.key.toUpperCase()}`), h('h2', { class: 'apx__title' }, slide.title)),
+    h('div', { class: 'apx__titles' }, h('p', { class: 'apx__label' }, `Material suplementar / ${slide.label || slide.key.toUpperCase()}`), h('h2', { class: 'apx__title' }, slide.title)),
     states ? stateRail(states) : aside || null,
   );
 }

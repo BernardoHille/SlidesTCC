@@ -1,1 +1,65 @@
-/* Versão de 15 min · x06. Classes com prefixo .x06__ */
+/* Versão de 15 min · x06 (A06, src/short/x06-densa-mapas.js). Classes com prefixo .x06__ */
+.x06 figure,
+.x06 p,
+.x06 dl,
+.x06 dd {
+  margin: 0;
+}
+.x06__body {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+.x06__col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.x06__col--dense {
+  flex: none;
+  width: 700px;
+}
+.x06__col--maps {
+  flex: 1;
+}
+.x06__fig {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.x06__text {
+  font-size: 17px;
+  line-height: 1.38;
+}
+.x06__col .apx__k {
+  margin: 0;
+}
+.x06__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+.x06__fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  max-width: 215px;
+}
+.x06__fact dd {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.x06__fact dt {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--fg-muted);
+}
+.x06 .apx__note {
+  font-size: 17px;
+  padding: 8px 14px;
+}

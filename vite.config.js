@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
 /**
@@ -31,6 +31,19 @@ function collectAssets(code, stats) {
     const buf = readFileSync(file);
     stats.bytes += buf.length;
     stats.cache.set(m, `data:${MIME[ext.toLowerCase()]};base64,${buf.toString('base64')}`);
+  }
+  // capturas de tela (figures/screens): os slides montam o caminho a partir do diretório, então o
+  // diretório inteiro entra quando o código o cita
+  const SCREENS = 'assets/figures/screens/';
+  if (code.includes(SCREENS)) {
+    for (const name of readdirSync(resolve(__dirname, 'public', SCREENS))) {
+      const m = SCREENS + name;
+      const ext = (/\.(png|jpe?g|webp|svg)$/i.exec(name) || [])[1];
+      if (!ext || stats.cache.has(m)) continue;
+      const buf = readFileSync(resolve(__dirname, 'public', m));
+      stats.bytes += buf.length;
+      stats.cache.set(m, `data:${MIME[ext.toLowerCase()]};base64,${buf.toString('base64')}`);
+    }
   }
 }
 

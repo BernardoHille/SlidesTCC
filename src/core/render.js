@@ -3,7 +3,7 @@
  * Usada pela apresentação, pela visão geral, pelo apresentador e pela impressão.
  */
 import { h, pad2 } from './dom.js';
-import { TRACKS } from './registry.js';
+import { TRACKS, TRACK_LABEL } from './registry.js';
 
 export function countSteps(el, slide) {
   if (typeof slide.steps === 'number') return slide.steps;
@@ -43,7 +43,7 @@ function renderChrome(slide) {
   const list = TRACKS[slide.track];
   let num;
   if (slide.track === 'main') num = h('span', { class: 'chrome__number' }, h('b', {}, pad2(slide.index + 1)), ` / ${pad2(list.length)}`);
-  else if (slide.track === 'appendix') num = h('span', { class: 'chrome__number' }, h('b', {}, slide.label), ` · Apêndice`);
+  else if (slide.track === 'appendix') num = h('span', { class: 'chrome__number' }, h('b', {}, slide.label), ` · ${TRACK_LABEL.appendix}`);
   else if (slide.track === 'contingency') num = h('span', { class: 'chrome__number' }, h('b', {}, pad2(slide.index + 1)), ` / ${pad2(list.length)}`);
   else num = h('span', { class: 'chrome__number' }, h('b', {}, `Prévia ${slide.label}`), ` · não final`);
 
@@ -53,7 +53,7 @@ function renderChrome(slide) {
     h(
       'span',
       { class: 'chrome__section' },
-      slide.track === 'main' ? h('span', { class: 'chrome__part' }, slide.part) : h('span', { class: 'chrome__track' }, { lab: 'Laboratório visual', contingency: 'Percurso em imagens' }[slide.track] || 'Apêndice'),
+      slide.track === 'main' ? h('span', { class: 'chrome__part' }, slide.part) : h('span', { class: 'chrome__track' }, { lab: 'Laboratório visual', contingency: 'Percurso em imagens' }[slide.track] || TRACK_LABEL.appendix),
       h('span', {}, slide.track === 'main' ? slide.partTitle : slide.track === 'contingency' ? 'Registros da experiência documentados no TCC' : slide.title),
     ),
     num,
