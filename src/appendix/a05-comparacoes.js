@@ -13,6 +13,7 @@
  *       (comparação aproximada: enquadramentos distintos, cortina e detalhe sincronizado indisponíveis).
  * Nenhuma imagem é ampliada, desfocada ou filtrada; textos de leitura citados do TCC com página.
  */
+import { VERSION } from '../core/flags.js';
 import { h } from '../core/dom.js';
 import { crop, figure, figureCaption, rd, sourceLine } from '../core/data.js';
 import { apxHead, apxState } from '../components/appendix.js';
@@ -206,7 +207,7 @@ function irregularities() {
       { class: 'a5__regions' },
       region('Região 1 · manchas', 'a', 'b'),
       region('Região 2 · feições alongadas', 'c', 'd'),
-      h('p', { class: 'apx__src' }, `${figureCaption(fig61)}. Recortes correspondentes de 250 pixels de largura em tamanho nativo (no slide 11, ampliados 1,5× para projeção). ${sourceLine(fig61)}`),
+      h('p', { class: 'apx__src' }, `${figureCaption(fig61)}. Recortes correspondentes de 250 pixels de largura em tamanho nativo (no slide 11${VERSION === 'complete' ? '' : ' da versão completa'}, ampliados 1,5× para projeção). ${sourceLine(fig61)}`),
     ),
     h(
       'div',

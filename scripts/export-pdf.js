@@ -6,11 +6,12 @@
  *   node scripts/export-pdf.js --target dev    usa o servidor de desenvolvimento
  *
  * Conjuntos (saída em exports/):
- *   apresentacao            slides principais prontos (pendentes excluídos)
- *   planejamento            todos os 24 principais, inclusive pendentes (marcados)
- *   apendice                apêndice pronto (pendentes excluídos; omitido se não houver)
- *   apendice-planejamento   apêndice completo, inclusive pendentes
- *   previa-etapa1           capa + três protótipos do laboratório visual
+ *   apresentacao-defesa-20min   versão de defesa: 19 slides, uma página por slide (padrão)
+ *   apresentacao-completa       versão completa (?version=complete): 24 slides, 37 páginas
+ *   apresentacao-suplementares  material suplementar A1–A11 (uma página por estado)
+ *   planejamento                os 24 principais da versão completa, com marcação de status
+ *   apendice-planejamento       apêndice completo, inclusive pendentes
+ *   previa-etapa1               capa + três protótipos do laboratório visual
  *
  * Comparadores saem lado a lado; slides com estados exclusivos (p. ex., Protótipo B)
  * geram uma página por estado. Pré-requisito: `npm run build`.
@@ -21,9 +22,10 @@ import { launch } from './lib/browser.js';
 import { openTarget, ROOT } from './lib/target.js';
 
 const SETS = {
-  apresentacao: 'main',
-  planejamento: 'plan',
-  apendice: 'appendix',
+  'apresentacao-defesa-20min': 'main',
+  'apresentacao-completa': 'main&version=complete',
+  'apresentacao-suplementares': 'appendix',
+  planejamento: 'plan&version=complete',
   'apendice-planejamento': 'appendix&all=1',
   'previa-etapa1': 'preview',
 };
@@ -58,7 +60,7 @@ for (const name of names) {
   await page.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 60000 });
   const ready = Number(await page.evaluate(() => document.documentElement.dataset.printReady));
   const pages = await page.evaluate(() => document.querySelectorAll('.print__page:not(.print__empty)').length);
-  if (name === 'apendice' && ready === 0) {
+  if (name === 'apresentacao-suplementares' && ready === 0) {
     console.log(`  – ${name}: nenhum slide pronto; PDF não gerado (use apendice-planejamento)`);
     continue;
   }
@@ -66,7 +68,7 @@ for (const name of names) {
   const file = resolve(outDir, `${name}.pdf`);
   await page.pdf({ path: file, width: '1920px', height: '1080px', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   await page.emulateMedia({ media: 'screen' });
-  console.log(`  ✓ ${name}.pdf — ${pages} página(s), ${(statSync(file).size / 1024 / 1024).toFixed(1)} MB`);
+  console.log(`  ✓ ${name}.pdf · ${pages} página(s), ${(statSync(file).size / 1024 / 1024).toFixed(1)} MB`);
 }
 
 await browser.close();

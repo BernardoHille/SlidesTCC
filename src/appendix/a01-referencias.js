@@ -1,11 +1,12 @@
 /**
  * A1 — Referências principais (material suplementar).
  *
- * As referências citadas nos slides 01–24 e no material suplementar, com o texto ABNT integral da lista
+ * As referências citadas nos slides (versão de defesa e versão completa) e no material suplementar, com o texto ABNT integral da lista
  * do TCC (data/references.json, p. 162–173), agrupadas por eixo temático em seis estados (o último reúne as fontes das figuras de terceiros).
  * Kerbl et al. (2023) e Peffers et al. (2007) aparecem em destaque: fundamentam a técnica e o método.
  * O teste automático confere que toda chave citada na apresentação está em um dos eixos.
  */
+import { VERSION } from '../core/flags.js';
 import { h } from '../core/dom.js';
 import { ref } from '../core/data.js';
 import { apxHead, apxState } from '../components/appendix.js';
@@ -42,7 +43,8 @@ export const AXES = [
     label: 'Captura e avaliação',
     groups: [
       ['Alinhamento e correspondência', ['schonberger2016', 'lowe2004', 'edstedt2025']],
-      ['Modelos auxiliares e equipamento', ['carion2026', 'wangmoge2025', 'insta360sd']],
+      // Samsung (Galaxy S25): citada no slide 08 da versão de defesa
+      ['Modelos auxiliares e equipamento', ['carion2026', 'wangmoge2025', 'insta360sd', ...(VERSION === 'complete' ? [] : ['samsungsd'])]],
       ['Cor e qualidade de imagem', ['barberoalvarez2023', 'wangzhou2004']],
     ],
   },
@@ -60,7 +62,10 @@ export const AXES = [
     label: 'Fontes de figuras',
     groups: [
       ['Slide 02 · introdução e problematização', ['ibramsd']],
-      ['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd', 'innoareasd']],
+      // versão de defesa: a Figura 13 (Innoarea) fica só no slide 05 da versão completa
+      ...(VERSION === 'complete'
+        ? [['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd', 'innoareasd']]]
+        : [['Slide 05 · digitalização 3D e Gaussian Splatting', ['covincesd']], ['Slide 05 da versão completa · Figura 13', ['innoareasd']]]),
       ['Slide 06 · ambientes digitais interativos', ['playcanvas2024', 'nmnhsd', 'topshammuseumsd']],
     ],
   },

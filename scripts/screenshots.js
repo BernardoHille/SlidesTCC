@@ -5,9 +5,10 @@
  *   node scripts/screenshots.js --target dev    servidor de desenvolvimento
  *   node scripts/screenshots.js --all           inclui todos os slides pendentes e o apêndice
  *
- * Saída: exports/screenshots/<largura>/<slide>[-passoN].png
+ * Saída: exports/screenshots/<largura>/<slide>.png (versão de defesa, 19 slides) e
+ *        exports/screenshots/completa/<largura>/<slide>[-passoN].png (versão completa, ?version=complete)
  * Slides com passos: captura cada passo (estado inicial → final). Inclui o percurso em imagens
- * (slide-c1…) e o índice do material suplementar (tecla A) aberto a partir do slide 24 e dentro do A5.
+ * (slide-c1…) e o índice do material suplementar (tecla A) aberto a partir do último slide e dentro do A5.
  */
 import { mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -32,19 +33,27 @@ rmSync(out, { recursive: true, force: true });
 let n = 0;
 const errors = [];
 
+const VERSIONS = [
+  ['', ''],
+  ['?version=complete', 'completa'],
+];
+
+for (const [query, sub] of VERSIONS)
 for (const [w, hgt] of VIEWPORTS) {
-  const dir = resolve(out, String(w));
+  const dir = resolve(out, sub, String(w));
   mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: w, height: hgt } });
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(e.message));
-  await p.goto(t.url('#slide-01'), { waitUntil: 'load' });
+  await p.goto(t.url(`${query}#slide-01`), { waitUntil: 'load' });
   await p.waitForFunction(() => window.__deck && document.fonts.status === 'loaded');
   // lista de slides a capturar, lida do próprio registro
   const list = await p.evaluate((all) => {
     const st = window.__deck;
     st.go('contingency', 999, 0);
-    const tracks = { main: 24, appendix: 11, lab: 3, contingency: st.state.index + 1 };
+    const cn = st.state.index + 1;
+    st.go('main', 999, 0);
+    const tracks = { main: st.state.index + 1, appendix: 11, lab: 3, contingency: cn };
     const res = [];
     for (const [track, count] of Object.entries(tracks)) {
       for (let i = 0; i < count; i++) {
@@ -66,8 +75,12 @@ for (const [w, hgt] of VIEWPORTS) {
     }
   }
   // índice do material suplementar (tecla A)
+  const lastMain = await p.evaluate(() => {
+    window.__deck.go('main', 999, 0);
+    return window.__deck.state.index;
+  });
   for (const [track, index, name] of [
-    ['main', 23, 'indice-a-partir-do-24'],
+    ['main', lastMain, `indice-a-partir-do-${lastMain + 1}`],
     ['appendix', 4, 'indice-dentro-do-a5'],
   ]) {
     await p.evaluate(([tr, i]) => window.__deck.go(tr, i, 0), [track, index]);

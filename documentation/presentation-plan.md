@@ -2,11 +2,72 @@
 
 > Gerado por `node scripts/build-plan-doc.js` a partir de `src/slides/plan.js`. Não editar à mão.
 
+## Versão de defesa (padrão)
+
+Endereço padrão (`/#slide-01`). Meta: **20 min** (máximo 30 min). Soma planejada dos 19 slides: **20 min 00 s**, incluindo a demonstração de 4 min 00 s no slide 19. Um estado por slide: do 01 ao 19 em 18 avanços.
+
+| Slide | Origem (versão completa) | Título | Tema | Tempo | Acumulado |
+|---|---|---|---|---|---|
+| 01 | 01 | Capa | escuro | 15 s | 0:15 |
+| 02 | 02 | Introdução e problematização | escuro | 40 s | 0:55 |
+| 03 | 03 | Pergunta de pesquisa e objetivos | claro | 45 s | 1:40 |
+| 04 | 04 | Exposições museológicas e documentação | escuro | 30 s | 2:10 |
+| 05 | 05 | Digitalização 3D e Gaussian Splatting | claro | 60 s | 3:10 |
+| 06 | 06 | Ambientes digitais interativos | escuro | 30 s | 3:40 |
+| 07 | 07 | Design Science Research | terra | 45 s | 4:25 |
+| 08 | 08 + 09 | Exposição e aquisição | escuro | 70 s | 5:35 |
+| 09 | 10 | Preparação dos dados | claro | 65 s | 6:40 |
+| 10 | 11 | Reconstrução por Gaussian Splatting | claro | 65 s | 7:45 |
+| 11 | 12 | Compactação, LOD e streaming | claro | 70 s | 8:55 |
+| 12 | 13 | Modelagem complementar | claro | 70 s | 10:05 |
+| 13 | 14 + 15 + 16 | Artefato desenvolvido | escuro | 60 s | 11:05 |
+| 14 | 17 | Avaliação do artefato | claro | 65 s | 12:10 |
+| 15 | 18 + 19 | Potencialidades e limitações | escuro | 70 s | 13:20 |
+| 16 | 20 | Acessibilidade tecnológica e IA | claro | 50 s | 14:10 |
+| 17 | 21 | Generalização conforme a DSR | claro | 60 s | 15:10 |
+| 18 | 22 + 23 | Objetivos, conclusão e trabalhos futuros | claro | 50 s | 16:00 |
+| 19 | 24 | Explore a exposição | escuro | 240 s | 20:00 |
+| **Total** | | | | **1200 s** | **20:00** |
+
+| Parte | Slides | Tempo |
+|---|---|---|
+| I · Introdução e objetivos | 01, 02, 03 | 1 min 40 s |
+| II · Fundamentação teórica | 04, 05, 06 | 2 min 00 s |
+| III · Método | 07 | 45 s |
+| IV · Resultados | 08, 09, 10, 11, 12, 13, 14 | 7 min 45 s |
+| V · Discussão | 15, 16, 17 | 3 min 00 s |
+| VI · Considerações finais | 18 | 50 s |
+| VII · Demonstração | 19 | 4 min 00 s |
+
+- **01 · Capa**: Abertura, como na versão completa. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Marcas: UFPR e Programa Solo na Escola.
+- **02 · Introdução e problematização**: Pergunta "o que permanece de uma exposição depois que ela é desmontada?", fotografia e contraste objeto × configuração. Evidências: Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23).
+- **03 · Pergunta de pesquisa e objetivos**: Pergunta, objetivo geral e os quatro objetivos específicos em estado único. Evidências: Dado: Pergunta de pesquisa (p. 18); Dado: Objetivo geral (p. 19).
+- **04 · Exposições museológicas e documentação**: Fotografia anotada dos perfis de solo (Figura 91a) e registro das relações entre os elementos da montagem. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 1 — Tipologia das exposições museológicas (p. 27).
+- **05 · Digitalização 3D e Gaussian Splatting**: Composição única: tecnologias de contexto, as quatro etapas da Figura 12 e esquema da gaussiana; fotorrealismo ≠ precisão dimensional. Evidências: Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39); Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40).
+- **06 · Ambientes digitais interativos**: Uma reconstrução ainda não é um ambiente de consulta: três exemplos externos citados no TCC. Evidências: Fig. 15 — Exemplo de navegação híbrida em tour virtual museológico, com menu lateral, pontos de interesse e mapa de orientação (p. 43); Fig. 18 — Interface de navegação do Topsham Museum Virtual Tour, com camada de informação sobreposta ao espaço tridimensional (p. 47); Fig. 16 — Exemplo de integração entre Gaussian Splatting e interface informativa em ambiente web (p. 45).
+- **07 · Design Science Research**: Caracterização e as seis atividades da DSRM, com Design e desenvolvimento em destaque. Evidências: Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48).
+- **08 · Exposição e aquisição**: Exposição Didática de Solos e aquisição definitiva: 270 tomadas (540 fisheye), duas alturas, ajustes fixos e 211 fotografias de detalhe. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49); Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Fig. 53 — Posições estimadas no alinhamento e pontos da reconstrução esparsa (p. 96).
+- **09 · Preparação dos dados**: Spirula Studio e modelos integrados; imagens dos produtos intermediários e indicadores do alinhamento de referência (Tabela 1). Evidências: Fig. 23 — Sequência de preparação dos dados no Spirula Studio (p. 56); Fig. 26 — Demonstração complementar de segmentação com o SAM 3 (p. 59); Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61); Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95).
+- **10 · Reconstrução por Gaussian Splatting**: Fotografia de referência × 30k, 60k e 120k nos enquadramentos originais; 60k selecionado. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Tabela 2 — Duração e contagem das reconstruções de treinamento (p. 98).
+- **11 · Compactação, LOD e streaming**: 742,8 MB → 45,7 MB (−93,84%) e níveis de detalhe da Tabela 4 com as imagens reais. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 64 — Quatro níveis de detalhe na vista geral da exposição (p. 105).
+- **12 · Modelagem complementar**: Caixa 1: da fotografia à inspeção do modelo texturizado. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 37 — Ajuste de câmera, retificação e geração de relevo no Horizonte A (p. 71); Fig. 67 — Registros da modelagem complementar da maquete da voçoroca (p. 109).
+- **13 · Artefato desenvolvido**: Dimensão do artefato (Tabela 6) e capturas reais de navegação, inspeção e conteúdos. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
+- **14 · Avaliação do artefato**: Oito unidades de inspeção, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente). Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
+- **15 · Potencialidades e limitações**: O que o Gaussian Splatting documenta e o que precisa ser complementado, com o exemplo integrado da voçoroca. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Fig. 94 — Maquete da voçoroca na fotografia, no ambiente e na inspeção (p. 133); Quadro 16 — Finalidades documentais e recursos complementares (p. 153).
+- **16 · Acessibilidade tecnológica e IA**: Equipamentos de consumo, ferramentas abertas, modelos de IA e agentes de programação. Evidências: Quadro 15 — Recursos empregados e condições de acesso no estudo (p. 148); Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Fig. 62 — Modelo de 60.000 iterações durante o tratamento no SuperSplat (p. 103); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97); Fig. 75 — Destaque da estante e abertura da inspeção de rochas (p. 114).
+- **17 · Generalização conforme a DSR**: Caso → oito diretrizes (Quadro 17) → contextos de aplicação propostos, ainda não avaliados. Evidências: Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156).
+- **18 · Objetivos, conclusão e trabalhos futuros**: Objetivos com evidências, resposta à pergunta de pesquisa com limites e trabalhos futuros. Evidências: Dado: Resumo: base fotorrealista e navegável.
+- **19 · Explore a exposição**: Demonstração, como na versão completa. Evidências: Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111).
+
+## Versão completa (`?version=complete`)
+
+Preservada sem alterações de conteúdo (tag `v1.0-apresentacao-completa`). Acessível pelo endereço `?version=complete#slide-01` ou pelo índice do material suplementar (tecla A).
+
 Meta: **25 min** (máximo 30 min). Soma planejada dos 24 slides: **25 min 00 s**, incluindo a demonstração de 4 min 00 s no slide 24.
 
 Status: **pronto** = produção definitiva; **prévia** = protótipo do laboratório visual; **pendente** = apenas planejamento (Etapas 2–7). Páginas = numeração impressa do TCC.
 
-## Tempo por parte
+### Tempo por parte
 
 | Parte | Slides | Tempo |
 |---|---|---|
@@ -19,9 +80,9 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
 | VII · Demonstração | 24 | 4 min 00 s |
 | **Total** | 24 | **25 min 00 s** |
 
-## Slides principais
+### Slides principais
 
-### I · Introdução e objetivos
+#### I · Introdução e objetivos
 
 **01 · Capa** — pronto · tema escuro · 15 s (acumulado 0 s → 15 s)
 
@@ -51,7 +112,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Dado: Objetivo específico (c) (p. 19)
   - Dado: Objetivo específico (d) (p. 19)
 
-### II · Fundamentação teórica
+#### II · Fundamentação teórica
 
 **04 · Exposições museológicas e documentação** — pronto · tema escuro · 50 s (acumulado 2 min 00 s → 2 min 50 s)
 
@@ -85,7 +146,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Dado: Interagir (p. 42)
   - Dado: Modelo como base visual e espacial (p. 44)
 
-### III · Método
+#### III · Método
 
 **07 · Design Science Research** — pronto · tema terra · 1 min 00 s (acumulado 5 min 00 s → 6 min 00 s)
 
@@ -97,7 +158,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Dado: DSRM em seis atividades iterativas (p. 48)
   - Dado: Apresentação separada (Gregor e Hevner) (p. 48)
 
-### IV · Resultados
+#### IV · Resultados
 
 **08 · A exposição selecionada** — pronto · tema escuro · 45 s (acumulado 6 min 00 s → 6 min 45 s)
 
@@ -239,7 +300,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Dado: Sem visitantes nem aferições (p. 153)
   - Dado: Fora da avaliação realizada (p. 89)
 
-### V · Discussão
+#### V · Discussão
 
 **18 · Fotorrealismo como valor documental** — pronto · tema escuro · 1 min 00 s (acumulado 16 min 00 s → 17 min 00 s) · prévia em `lab-c`
 
@@ -301,7 +362,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Dado: Diretrizes como decisões a testar (p. 156)
   - Dado: Da que depende a utilidade das diretrizes (p. 156)
 
-### VI · Considerações finais
+#### VI · Considerações finais
 
 **22 · Retomada dos objetivos** — pronto · tema claro · 30 s (acumulado 20 min 00 s → 20 min 30 s)
 
@@ -330,7 +391,7 @@ Status: **pronto** = produção definitiva; **prévia** = protótipo do laborat�
   - Dado: Futuro: comparar técnicas (p. 160)
   - Dado: Contribuição à memória institucional (p. 161)
 
-### VII · Demonstração
+#### VII · Demonstração
 
 **24 · Explore a exposição** — pronto · tema escuro · 4 min 00 s (acumulado 21 min 00 s → 25 min 00 s)
 
