@@ -298,7 +298,7 @@ export const DEFINITIVE = [
   G('12', 'f12', ['k14'], 'Modelagem complementar', 'IV', 'light', 50, 'Caixa 1 de Formação do Solo em cinco etapas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo.', ['fig-035', 'fig-036', 'fig-088']),
   G('13', 'f13', ['k16'], 'O artefato desenvolvido', 'IV', 'dark', 45, 'Navegação, inspeção e conteúdos em três colunas; 27 módulos, 109 modelos 3D únicos, 14 clipes de animação e 125 faixas narradas.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
   G('14', 'f14', ['k18'], 'Avaliação do artefato', 'IV', 'light', 60, 'Oito unidades, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem estudo com visitantes.', ['quadro-13', 'quadro-14']),
-  G('15', 'f17', ['k17', 'p5'], 'Discussão, contribuição e conclusão', 'V', 'dark', 60, 'Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em uma linha.', ['fig-091', 'quadro-17'], { partTitle: 'Discussão e considerações finais' }),
+  G('15', 'f17', ['k17', 'p5'], 'Discussão, contribuição e conclusão', 'V', 'dark', 60, 'Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em quatro itens.', ['fig-091', 'quadro-17'], { partTitle: 'Discussão e considerações finais' }),
   G('16', '24', ['p6'], 'Demonstração e agradecimentos', 'VII', 'dark', 180, 'Demonstração de 3 minutos, QR Code, endereço e agradecimento.', ['fig-071']),
 ];
 
