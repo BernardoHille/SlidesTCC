@@ -88,7 +88,7 @@ function condensed(list, { heading, address, target, originLabel, demo = true })
 // e versão de 20 min (?version=20min)
 condensed(plan.DEFINITIVE, {
   heading: 'Apresentação definitiva de defesa (padrão)',
-  address: 'Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 dez. 2026, depois do ensaio que passou de 30 minutos com a versão consolidada: 14 slides, um arquivo por slide em `src/definitive/` (gNN), com 9 min 45 s de exposição oral e 3 min de demonstração. Pontos de controle do tempo acumulado: 2:30 (fim do 05), 5:20 (fim do 08), 7:45 (fim do 11), 9:45 (fim do 13) e 12:45 (fim do 14). Tempos planejados, a validar em ensaio cronometrado. Origem: slide da versão consolidada (kNN) ou conteúdo que estava fora da sequência (pN).',
+  address: 'Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 dez. 2026, depois do ensaio que passou de 30 minutos com a versão consolidada: 16 slides, um arquivo por slide em `src/definitive/` (gNN), com 9 min 45 s de exposição oral e 3 min de demonstração. Eram 14: a pedido do autor, a exposição-caso e a aquisição (06 e 07) e a preparação no Spirula Studio (08 e 09) foram divididas em dois slides cada, sem aumentar o tempo. Pontos de controle do tempo acumulado: 2:30 (fim do 05), 5:20 (fim do 10), 7:45 (fim do 13), 9:45 (fim do 15) e 12:45 (fim do 16). Tempos planejados, a validar em ensaio cronometrado. Origem: slide da versão consolidada (kNN) ou conteúdo que estava fora da sequência (pN).',
   target: plan.DEFINITIVE_TARGET_MIN,
   originLabel: 'Origem (consolidada)',
 });

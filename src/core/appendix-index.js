@@ -25,7 +25,7 @@ const NCOLS = () => (TRACKS.appendix.length > 40 ? 4 : NSUP() > 12 ? 3 : 2);
 const COL = () => Math.ceil(NSUP() / NCOLS());
 const STRIP_TITLE = VERSION === 'definitive' ? 'Slides completos da versão consolidada · demais conteúdos' : 'Conteúdos a definir · fora da sequência principal';
 const VERSIONS = [
-  { target: 'definitive', text: 'Definitiva', sub: '14 slides' },
+  { target: 'definitive', text: 'Definitiva', sub: '16 slides' },
   { target: 'final', text: 'Consolidada', sub: '18 slides' },
   { target: 'short', text: '15 min', sub: '18 slides' },
   { target: 'defense', text: '20 min', sub: '19 slides' },

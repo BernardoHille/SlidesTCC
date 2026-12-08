@@ -1,30 +1,52 @@
-/* Apresentação definitiva · slide 09 (src/definitive/g09-otimizacao.js). Cópia de final/k13.css com prefixo
-   .g09__, sem os rótulos de bloco, o fluxo do carregamento progressivo e a chamada para o suplementar; números,
-   glosas e rótulos dos níveis maiores do que na origem (nenhuma fonte diminuiu). */
+/* Apresentação definitiva · slide 09 · Preparação dos dados: resultados intermediários
+   (src/definitive/g09-preparacao-resultados.js). Classes com prefixo .g09__
+   Par do slide 08 (.g08): mesma faixa de etapas (aqui compacta, com as etapas 5 e 7 em destaque), mesmos
+   números de etapa, ressalvas e créditos. Base: .k11 (versão consolidada) e .s10 estado 1 (versão completa). */
+.g09 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.g09 p,
+.g09 h3,
+.g09 dl,
+.g09 dd {
+  margin: 0;
+}
+.g09__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
+}
 .g09__title {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 380;
   font-size: 54px;
   line-height: 1.05;
   letter-spacing: -0.01em;
   font-variation-settings: 'opsz' 72;
+  white-space: nowrap;
 }
-.g09__src {
+.g09__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 19px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.g09__meta b {
+  font-weight: 640;
+}
+.g09__pg {
   font-size: 15px;
-  line-height: 1.35;
+  line-height: 20px;
   color: var(--fg-faint);
-}
-.g09 dd {
-  margin: 0;
-}
-
-.g09 {
-  position: absolute;
-  inset: 0;
-  padding: 76px var(--pad-x) 0;
-}
-.g09 p {
-  margin: 0;
 }
 .g09__stage {
   position: absolute;
@@ -32,174 +54,145 @@
   right: var(--pad-x);
   top: 184px;
   bottom: 92px;
-  display: flex;
-  flex-direction: column;
 }
 
-/* ---------- faixa superior: armazenamento (Tabela 3) e quatro recursos ---------- */
-.g09__top {
+/* ---------- faixa compacta das nove etapas (mesma grade do slide 08) ---------- */
+.g09__steps {
   display: grid;
-  grid-template-columns: 900px 1fr;
-  column-gap: 96px;
-  padding-top: 8px;
-}
-
-/* barras em escala, linha de base comum (zero à esquerda) */
-.g09__bars {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  column-gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.g09__bn {
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.g09__bline {
+.g09__step {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 4px;
+  flex-direction: column;
+  min-height: 61px;
+  padding: 9px 0 0;
+  border-top: 4px solid var(--line-strong);
+  color: var(--fg-faint);
 }
-.g09__bar {
-  display: block;
-  flex: none;
-  height: 42px;
-  background: var(--c-earth);
+.g09__step--first {
+  margin-left: 16px;
 }
-.is-sog .g09__bar {
-  background: var(--c-green);
+.g09__step--hot {
+  border-top-color: var(--c-yellow);
+  color: var(--fg);
 }
-.g09__bv {
-  font-size: 42px;
-  font-weight: 600;
-  line-height: 1.2;
+.g09__n {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 22px;
+}
+/* só as etapas em destaque têm nome; o da etapa 7 avança sob o número da etapa 8 */
+.g09__pt {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 24px;
   white-space: nowrap;
-}
-.g09__red {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin-top: 28px;
-}
-.g09__redv {
-  flex: none;
-  font-family: var(--font-display);
-  font-size: 112px;
-  font-weight: 380;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-.g09__redt {
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.g09__redn {
-  margin-top: 2px !important;
-  font-size: 22px;
-  line-height: 1.3;
-  color: var(--fg-muted);
+  align-self: flex-start;
+  width: max-content;
 }
 
-/* quatro recursos: glosas de uma linha */
-.g09__clist {
-  margin: 0;
-}
-.g09__clist div {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  align-items: baseline;
-  padding: 13px 0;
-  border-top: 1px solid var(--line);
-}
-.g09__clist div:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.g09__clist dt {
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.g09__clist dd {
-  margin: 0;
-  font-size: 26px;
-  line-height: 1.25;
-  color: var(--fg-muted);
-}
-.g09__caveat {
-  margin-top: 24px !important;
-  padding-left: 16px;
-  border-left: 3px solid var(--c-yellow);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-/* ---------- níveis de detalhe: Figura 65 (recortes reais, 0,92×) ---------- */
-.g09__lods {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-.g09__lrow {
+/* ---------- dois resultados: nuvem esparsa (etapa 5) × nuvem densa (etapa 7) ---------- */
+.g09__results {
   display: flex;
   justify-content: space-between;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  align-items: flex-start;
+  margin-top: 32px;
 }
-/* larguras e alturas definidas no módulo (recorte × escala) */
-.g09__limg {
-  cursor: zoom-in;
-  background: #0b100d;
-}
-.g09__limg img {
-  display: block;
-}
-.g09__lcap {
-  margin-top: 10px;
-}
-/* nome e proporção juntos, à esquerda: com 15 px entre os recortes, a proporção à direita encostaria no nome seguinte */
-.g09__lname {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  height: 34px;
-  font-size: 26px;
-  line-height: 34px;
-}
-.g09__lname b {
-  font-weight: 600;
-}
-.g09__lpct {
-  font-weight: 600;
-  color: var(--c-earth-deep);
-}
-.g09__lbar {
-  display: block;
-  height: 6px;
-  margin-top: 6px;
-  background: var(--line);
-}
-.g09__lbar i {
-  display: block;
-  height: 100%;
-  background: var(--c-green);
-}
-
-/* ---------- rodapé: crédito curto e referências ---------- */
-.g09__foot {
-  margin-top: auto;
+.g09__res {
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
-.g09__refs {
-  font-size: 17px;
+.g09__res--sparse {
+  width: 896px;
+}
+.g09__res--dense {
+  width: 724px;
+}
+.g09 .g09__rhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-weight: inherit;
+}
+.g09__rn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 2px solid var(--c-yellow);
+  font-family: var(--font-text);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1;
+}
+.g09__rname {
+  font-family: var(--font-display);
+  font-weight: 440;
+  font-size: 34px;
+  line-height: 36px;
+}
+.g09__shot {
+  background: #0b100d;
+}
+
+/* indicadores (Tabela 1) */
+.g09 .g09__ind {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+.g09__m {
+  display: flex;
+  flex-direction: column-reverse; /* valor acima do rótulo */
+  gap: 4px;
+}
+.g09__mv {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 48px;
+  height: 48px;
+  white-space: nowrap;
+}
+.g09__unit {
+  font-size: 34px;
+  line-height: 1;
+}
+.g09__ml {
+  font-size: 19px;
+  line-height: 24px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.g09 .g09__caveat {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 19px;
+  line-height: 25px;
+  text-wrap: balance;
+}
+
+/* créditos das capturas e referências */
+.g09__foot {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.g09__src {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--fg-faint);
 }
 .g09__refs .refs__label {
   font-size: 15px;

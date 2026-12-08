@@ -7,8 +7,8 @@
  *   node scripts/export-pdf.js --out <pasta>   grava os PDFs em outra pasta (padrão: exports/)
  *
  * Conjuntos (saída em exports/):
- *   apresentacao-definitiva                       apresentação definitiva de defesa (padrão): 14 slides, uma página por slide
- *   apresentacao-definitiva-com-suplementares     os 14 slides seguidos do material suplementar A01–A50
+ *   apresentacao-definitiva                       apresentação definitiva de defesa (padrão): 16 slides, uma página por slide
+ *   apresentacao-definitiva-com-suplementares     os 16 slides seguidos do material suplementar A01–A50
  *   apresentacao-consolidada                      versão consolidada (?version=consolidada): 18 slides, uma página por slide
  *   apresentacao-consolidada-com-suplementares    os 18 slides seguidos de A01–A28 e dos conteúdos a definir P1–P6
  *   apresentacao-defesa-15min                     defesa de 15 minutos (?version=15min): 18 slides, uma página por slide

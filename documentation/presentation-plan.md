@@ -4,7 +4,7 @@
 
 ## Apresentação definitiva de defesa (padrão)
 
-Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 dez. 2026, depois do ensaio que passou de 30 minutos com a versão consolidada: 14 slides, um arquivo por slide em `src/definitive/` (gNN), com 9 min 45 s de exposição oral e 3 min de demonstração. Pontos de controle do tempo acumulado: 2:30 (fim do 05), 5:20 (fim do 08), 7:45 (fim do 11), 9:45 (fim do 13) e 12:45 (fim do 14). Tempos planejados, a validar em ensaio cronometrado. Origem: slide da versão consolidada (kNN) ou conteúdo que estava fora da sequência (pN). Meta: **15 min** (máximo 30 min). Soma planejada dos 14 slides: **12 min 45 s**, incluindo a demonstração de 3 min 00 s no slide 14. Um estado por slide: do 01 ao 14 em 13 avanços.
+Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 dez. 2026, depois do ensaio que passou de 30 minutos com a versão consolidada: 16 slides, um arquivo por slide em `src/definitive/` (gNN), com 9 min 45 s de exposição oral e 3 min de demonstração. Eram 14: a pedido do autor, a exposição-caso e a aquisição (06 e 07) e a preparação no Spirula Studio (08 e 09) foram divididas em dois slides cada, sem aumentar o tempo. Pontos de controle do tempo acumulado: 2:30 (fim do 05), 5:20 (fim do 10), 7:45 (fim do 13), 9:45 (fim do 15) e 12:45 (fim do 16). Tempos planejados, a validar em ensaio cronometrado. Origem: slide da versão consolidada (kNN) ou conteúdo que estava fora da sequência (pN). Meta: **15 min** (máximo 30 min). Soma planejada dos 16 slides: **12 min 45 s**, incluindo a demonstração de 3 min 00 s no slide 16. Um estado por slide: do 01 ao 16 em 15 avanços.
 
 | Slide | Origem (consolidada) | Título | Tema | Tempo | Acumulado |
 |---|---|---|---|---|---|
@@ -13,15 +13,17 @@ Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 d
 | 03 | k03 | Pergunta de pesquisa e objetivos | claro | 30 s | 1:10 |
 | 04 | k05 | Digitalização 3D e Gaussian Splatting | claro | 45 s | 1:55 |
 | 05 | k07 | Design Science Research | terra | 35 s | 2:30 |
-| 06 | k08 + k09 | Exposição Didática de Solos e aquisição | escuro | 45 s | 3:15 |
-| 07 | k10 + k11 | Preparação dos dados no Spirula Studio | claro | 60 s | 4:15 |
-| 08 | k12 | Reconstrução por Gaussian Splatting | claro | 65 s | 5:20 |
-| 09 | k13 | Otimização para o navegador | claro | 50 s | 6:10 |
-| 10 | k14 | Modelagem complementar | claro | 50 s | 7:00 |
-| 11 | k16 | O artefato desenvolvido | escuro | 45 s | 7:45 |
-| 12 | k18 | Avaliação do artefato | claro | 60 s | 8:45 |
-| 13 | k17 + p5 | Discussão, contribuição e conclusão | escuro | 60 s | 9:45 |
-| 14 | p6 | Demonstração e agradecimentos | escuro | 180 s | 12:45 |
+| 06 | k08 | Exposição Didática de Solos | escuro | 20 s | 2:50 |
+| 07 | k09 | Aquisição das imagens | escuro | 25 s | 3:15 |
+| 08 | k10 | Preparação dos dados no Spirula Studio | claro | 35 s | 3:50 |
+| 09 | k11 | Preparação dos dados: resultados intermediários | claro | 30 s | 4:20 |
+| 10 | k12 | Três treinamentos, a mesma fotografia | claro | 60 s | 5:20 |
+| 11 | k13 | Otimização para o navegador | claro | 50 s | 6:10 |
+| 12 | k14 | Modelagem complementar | claro | 50 s | 7:00 |
+| 13 | k16 | O artefato desenvolvido | escuro | 45 s | 7:45 |
+| 14 | k18 | Avaliação do artefato | claro | 60 s | 8:45 |
+| 15 | k17 + p5 | Discussão, contribuição e conclusão | escuro | 60 s | 9:45 |
+| 16 | p6 | Demonstração e agradecimentos | escuro | 180 s | 12:45 |
 | **Total** | | | | **765 s** | **12:45** |
 
 | Parte | Slides | Tempo |
@@ -29,24 +31,26 @@ Endereço padrão (`/#slide-01`; também `?version=definitiva`). Revisão de 7 d
 | I · Introdução e objetivos | 01, 02, 03 | 1 min 10 s |
 | II · Fundamentação teórica | 04 | 45 s |
 | III · Método | 05 | 35 s |
-| IV · Resultados | 06, 07, 08, 09, 10, 11, 12 | 6 min 15 s |
-| V · Discussão | 13 | 1 min 00 s |
-| VII · Demonstração | 14 | 3 min 00 s |
+| IV · Resultados | 06, 07, 08, 09, 10, 11, 12, 13, 14 | 6 min 15 s |
+| V · Discussão | 15 | 1 min 00 s |
+| VII · Demonstração | 16 | 3 min 00 s |
 
 - **01 · Capa**: Como na versão consolidada. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Marcas: UFPR e Programa Solo na Escola.
 - **02 · Problematização**: Fotografia, pergunta e o contraste entre o que permanece e o que pode se perder; documentar uma exposição é registrar os objetos e as relações entre eles. Evidências: Fig. 2 — Sala expositiva do Museu Nacional de Belas Artes (MNBA) (p. 23).
 - **03 · Pergunta de pesquisa e objetivos**: Pergunta e objetivo geral do TCC; objetivos específicos pelos verbos caracterizar, capturar, reconstruir e otimizar, desenvolver. Evidências: Dado: Pergunta de pesquisa (p. 18); Dado: Objetivo geral (p. 19).
 - **04 · Digitalização 3D e Gaussian Splatting**: Tecnologias de digitalização, quatro etapas em rótulos curtos, atributos da gaussiana e a Figura 13 (Innoarea). Evidências: Fig. 12 — Etapas do processo de reconstrução tridimensional por Gaussian Splatting (p. 39); Fig. 13 — Exemplo de um modelo 3D feito em Gaussian Splatting, à esquerda a cena renderizada e à direita sua nuvem de pontos e gaussianas (p. 40).
 - **05 · Design Science Research**: Pesquisa aplicada, exploratória e qualitativa; seis atividades da DSRM com o desenvolvimento em destaque. Evidências: Quadro 3 — Aplicação das atividades da DSRM nesta pesquisa (p. 48).
-- **06 · Exposição Didática de Solos e aquisição**: Exposição-caso e captura em um slide: cerca de 100 m², 270 tomadas (540 imagens fisheye), 211 fotografias complementares e ajustes manuais fixos. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49); Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138).
-- **07 · Preparação dos dados no Spirula Studio**: Fluxo simplificado, capturas reais de correspondências, nuvem esparsa, nuvem densa e mapas geométricos; 540/540, 1,162 px e 15,43 milhões de pontos, com as ressalvas essenciais. Evidências: Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95).
-- **08 · Reconstrução por Gaussian Splatting**: Fotografia de referência e 30.000, 60.000 e 120.000 iterações; 60.000 selecionada; os ensaios também diferiram em parâmetros de treinamento. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101); Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102); Quadro 6 — Parâmetros do treinamento selecionado de 60.000 iterações (p. 62); Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64).
-- **09 · Otimização para o navegador**: 742,8 MB → 45,7 MB (93,84% de redução de armazenamento) e quatro níveis de detalhe; armazenamento ≠ carga gráfica. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106).
-- **10 · Modelagem complementar**: Caixa 1 de Formação do Solo em cinco etapas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127).
-- **11 · O artefato desenvolvido**: Navegação, inspeção e conteúdos em três colunas; 27 módulos, 109 modelos 3D únicos, 14 clipes de animação e 125 faixas narradas. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
-- **12 · Avaliação do artefato**: Oito unidades, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem estudo com visitantes. Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
-- **13 · Discussão, contribuição e conclusão**: Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em uma linha. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156).
-- **14 · Demonstração e agradecimentos**: Demonstração de 3 minutos, QR Code, endereço e agradecimento. Evidências: Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111).
+- **06 · Exposição Didática de Solos**: A exposição-caso: fotografias da montagem, cerca de 100 m² e o roteiro institucional. Evidências: Fig. 19 — Vistas das áreas de circulação e das bancadas da Exposição Didática de Solos (p. 49).
+- **07 · Aquisição das imagens**: Captura com a Insta360 X5 em duas alturas: 270 tomadas (540 imagens fisheye), ajustes manuais fixos e 211 fotografias complementares. Evidências: Fig. 22 — Posicionamento da câmera Insta360 X5 em um ponto de captura (p. 54); Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138).
+- **08 · Preparação dos dados no Spirula Studio**: As nove etapas do fluxo e o que cada modelo integrado faz (SAM 3, SIFT, RoMa v2, MoGe-2), com imagens reais. Evidências: Fig. 26 — Demonstração complementar de segmentação com o SAM 3 (p. 59); Fig. 27 — Matriz de correspondências e feições em duas imagens fisheye (p. 60); Fig. 28 — Estimativas geométricas a partir de uma fotografia fisheye (p. 61).
+- **09 · Preparação dos dados: resultados intermediários**: Nuvem esparsa com as câmeras e nuvem densa intermediária; 540 de 540 imagens, erro de reprojeção e 15,43 milhões de pontos, com as ressalvas essenciais. Evidências: Fig. 54 — Nuvem esparsa e posições estimadas das câmeras (p. 96); Fig. 55 — Nuvem densa intermediária e posições das imagens no Spirula Studio (p. 97); Tabela 1 — Indicadores de aquisição e processamento das imagens panorâmicas (p. 95).
+- **10 · Três treinamentos, a mesma fotografia**: Fotografia de referência e 30.000, 60.000 e 120.000 iterações, como no slide 12 da versão consolidada; 60.000 selecionada; os ensaios também diferiram em parâmetros de treinamento. Evidências: Fig. 58 — Comparação da aparência geral entre três treinamentos e a fotografia de referência (p. 100); Fig. 59 — Comparação de um detalhe expositivo nas três reconstruções (p. 101); Fig. 60 — Representação dos textos e contornos de um painel nos três treinamentos (p. 101); Fig. 61 — Irregularidades localizadas nas reconstruções de 60.000 e 120.000 iterações (p. 102); Quadro 7 — Configurações que diferiram entre os ensaios de treinamento (p. 64).
+- **11 · Otimização para o navegador**: 742,8 MB → 45,7 MB (93,84% de redução de armazenamento) e quatro níveis de detalhe; armazenamento ≠ carga gráfica. Evidências: Tabela 3 — Reconstruções obtidas no treinamento, no tratamento e na exportação (p. 104); Tabela 4 — Níveis de detalhe no conjunto Streamed SOG (p. 105); Fig. 65 — Recorte equivalente da vista geral nos quatro níveis publicados (p. 106).
+- **12 · Modelagem complementar**: Caixa 1 de Formação do Solo em cinco etapas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo. Evidências: Fig. 35 — Da silhueta fotográfica ao modelo da Caixa 1 (p. 70); Fig. 36 — Projeção e mapas de material da rocha da Caixa 1 (p. 70); Fig. 88 — Caixa 1 de Formação do Solo no roteiro, no gaussian e na inspeção (p. 127).
+- **13 · O artefato desenvolvido**: Navegação, inspeção e conteúdos em três colunas; 27 módulos, 109 modelos 3D únicos, 14 clipes de animação e 125 faixas narradas. Evidências: Tabela 6 — Síntese quantitativa da produção para a documentação da exposição (p. 138); Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111); Fig. 76 — Inspeção da amostra de granito antes e após a manipulação (p. 115); Fig. 80 — Estados da animação e do texto no aquário com cobertura vegetal (p. 120).
+- **14 · Avaliação do artefato**: Oito unidades, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem estudo com visitantes. Evidências: Quadro 13 — Unidades da inspeção documental e evidências (p. 124); Quadro 14 — Síntese da verificação dos requisitos do artefato (p. 136).
+- **15 · Discussão, contribuição e conclusão**: Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em uma linha. Evidências: Fig. 91 — Coleção de perfis de solo na documentação institucional e na reconstrução (p. 130); Quadro 17 — Diretrizes para documentar digitalmente outras montagens expositivas (p. 156).
+- **16 · Demonstração e agradecimentos**: Demonstração de 3 minutos, QR Code, endereço e agradecimento. Evidências: Fig. 71 — Vista da entrada com minimapa e indicação da primeira etapa guiada (p. 111).
 
 ### Material suplementar da apresentação definitiva (A01–A50; tecla A, fora do tempo)
 

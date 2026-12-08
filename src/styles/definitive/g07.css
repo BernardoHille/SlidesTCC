@@ -1,186 +1,193 @@
-/* Apresentação definitiva · slide 07 (src/definitive/g07-preparacao.js). Classes com prefixo .g07__
-   Três áreas: fluxo simplificado e barra de etapas (topo) · quatro registros (centro) · indicadores e ressalvas (base). */
+/* Apresentação definitiva · slide 07 · Aquisição das imagens (src/definitive/g07-aquisicao.js).
+   Classes com prefixo .g07__ (cabeçalho, esquema e indicadores vindos do antigo slide combinado, short/f07.css). */
 .g07 {
   position: absolute;
   inset: 0;
-  padding: 46px var(--pad-x) 0;
-}
-.g07 p,
-.g07 figure,
-.g07 ol {
-  margin: 0;
+  padding: 62px var(--pad-x) 0;
 }
 .g07__head {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.g07__kicker {
+  color: var(--c-yellow);
+  font-size: 16px;
 }
 .g07__title {
   font-family: var(--font-display);
   font-weight: 380;
-  font-size: 52px;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
   font-variation-settings: 'opsz' 72;
+}
+.g07__program {
+  font-size: 25px;
+  color: var(--fg-muted);
+}
+.g07__sep {
+  margin: 0 12px;
+  color: var(--fg-faint);
+}
+.g07__k {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
 }
 .g07__src {
   font-size: 15px;
-  line-height: 1.32;
+  line-height: 1.35;
   color: var(--fg-faint);
 }
 
-/* ---------- topo: fluxo simplificado ---------- */
-.g07__flow {
+/* corpo em três colunas: Figura 22 · 270 → 540 com a Figura 52 · esquema, configuração e fotografias complementares */
+.g07__body {
   position: absolute;
   left: var(--pad-x);
   right: var(--pad-x);
-  top: 130px;
-  display: flex;
-  align-items: baseline;
-  padding: 0;
-  list-style: none;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 34px;
-  white-space: nowrap;
-}
-.g07__flow li + li::before {
-  content: '→';
-  margin: 0 20px;
-  font-weight: 400;
-  color: var(--accent-ink);
-}
-
-/* barra de etapas real (1,0×), como evidência */
-.g07__bar {
-  position: absolute;
-  left: var(--pad-x);
-  right: var(--pad-x);
-  top: 178px;
-  display: flex;
-  gap: 40px;
-  align-items: center;
-}
-.g07__bar .fcrop {
-  border-radius: 2px;
-}
-.g07__bar .g07__src {
-  flex: 1;
-  min-width: 0;
-}
-
-/* ---------- centro: quatro registros ---------- */
-.g07__center {
-  position: absolute;
-  left: var(--pad-x);
-  right: var(--pad-x);
-  top: 240px;
-  height: 552px;
+  top: 236px;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: stretch;
 }
-.g07__col {
+.g07__camera {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
-.g07__p {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.g07__fig22 .afig__frame {
+  flex: none;
+  background: #0b100d;
 }
-.g07__cap {
-  height: 26px;
-  font-size: 22px;
-  line-height: 26px;
-  white-space: nowrap;
-}
-.g07__cap b {
-  font-weight: 640;
-}
-.g07__shot {
-  background: #1e1f22;
-  outline: 1px solid rgba(32, 39, 32, 0.25);
-}
-.g07__maps {
-  gap: 0;
-}
-.g07__maps .g07__cap {
-  margin-bottom: 8px;
-}
-.g07__lbl {
-  margin-top: 4px;
-  font-size: 20px;
-  line-height: 24px;
-  color: var(--fg-muted);
-}
-.g07__lbl + .g07__shot {
+.g07__camera .g07__src,
+.g07__main .g07__src {
   margin-top: 10px;
 }
 
-/* ---------- base: indicadores (Tabelas 1 e 7) e ressalvas ---------- */
-.g07__inds {
-  position: absolute;
-  left: var(--pad-x);
-  right: var(--pad-x);
-  top: 806px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line-strong);
-}
-.g07__indk {
+/* coluna principal: o indicador dominante no alto, as duas imagens fisheye alinhadas à base da Figura 22 */
+.g07__main {
+  flex: none;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  flex-direction: column;
 }
-.g07__note {
-  padding-left: 10px;
-  border-left: 3px solid var(--c-yellow);
-  font-size: 18px;
-  line-height: 24px;
-  white-space: nowrap;
-}
-.g07__ms {
-  display: flex;
-  align-items: flex-start;
-  gap: 56px;
-  margin-top: 12px;
-}
-.g07__mv {
-  display: flex;
-  align-items: flex-end;
-  height: 58px;
+.g07__hero {
+  margin-top: 2px; /* alinha o topo dos algarismos ao topo da fotografia */
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 58px;
+  font-weight: 360;
+  font-size: 144px;
   line-height: 1;
   white-space: nowrap;
 }
-.g07__unit {
-  font-size: 42px;
+.g07__arrow {
+  margin: 0 16px;
+  font-family: var(--font-text);
+  font-size: 72px;
+  font-weight: 400;
+  color: var(--c-yellow);
+  vertical-align: 0.2em;
 }
-.g07__ml {
+.g07__lbl {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.g07__lbl--hero {
+  margin-top: 10px;
+  font-size: 26px;
+  text-wrap: balance;
+}
+.g07__note {
   margin-top: 6px;
   font-size: 20px;
-  line-height: 25px;
+  line-height: 1.32;
   color: var(--fg-muted);
+}
+.g07__note--hero {
+  font-size: 22px;
+}
+.g07__pair {
+  margin-top: auto;
+  display: flex;
+}
+
+/* coluna lateral: como a captura foi feita e o conjunto complementar */
+.g07__side {
+  flex: none;
+  box-sizing: content-box;
+  width: 506px;
+  padding-left: 40px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.g07__passes-box .g07__k {
+  margin-bottom: 14px;
+}
+.g07__passes {
+  display: block;
+  overflow: visible;
+}
+.g07__floor {
+  stroke: var(--fg-muted);
+  stroke-width: 2;
+}
+.g07__tripod line,
+.g07__tripod path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+.g07__cam-body {
+  fill: var(--c-sand);
+}
+.g07__tripod--2 .g07__cam-body {
+  fill: var(--c-earth);
+}
+.g07__lens {
+  fill: var(--c-yellow);
+}
+.g07__dim line {
+  stroke: var(--fg-muted);
+  stroke-width: 1.4;
+}
+.g07__dim text {
+  font-family: var(--font-text);
+  font-size: 19px;
+  fill: var(--fg);
+}
+.g07__pass {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 18px;
+  fill: var(--fg-muted);
+}
+.g07__vals {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: 40px;
+  line-height: 1.05;
   white-space: nowrap;
 }
-.g07__m .g07__note {
-  margin-top: 4px;
+.g07__big {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: 104px;
+  line-height: 0.94;
+  white-space: nowrap;
 }
-.g07__m--sec {
-  padding-left: 40px;
-  border-left: 1px solid var(--line-strong);
-}
-.g07__m--sec .g07__mv {
-  font-size: 38px;
-}
+
 .g07__refs {
   position: absolute;
   left: var(--pad-x);
   right: var(--pad-x);
-  top: 988px;
-  font-size: 16px;
+  top: 972px;
+  font-size: 17px;
 }
 .g07__refs .refs__label {
   font-size: 15px;

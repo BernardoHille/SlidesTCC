@@ -11,7 +11,7 @@ export const LAB_ENABLED = import.meta.env.DEV || params.has('lab');
 
 /**
  * Versão da apresentação principal.
- *   (padrão)             apresentação definitiva de defesa: 14 slides, um arquivo por slide em
+ *   (padrão)             apresentação definitiva de defesa: 16 slides, um arquivo por slide em
  *                        src/definitive/ (gNN), um estado por slide, 12 min 45 s planejados; material
  *                        suplementar A01–A50. Também em ?version=definitiva.
  *   ?version=consolidada versão consolidada (seleção dos melhores slides das três versões): 18 slides,

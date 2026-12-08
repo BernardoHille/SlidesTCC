@@ -12,7 +12,7 @@
  * anteriores), a defesa de 15 minutos (?version=15min, 18 slides e suplementares A01–A28), a defesa de
  * 20 minutos (?version=20min, 19 slides; Etapa 6.1), a versão consolidada (?version=consolidada; 18 slides
  * de src/final/, suplementares A01–A28 e conteúdos a definir P1–P6) e a apresentação definitiva (padrão,
- * sem parâmetro ou ?version=definitiva; 14 slides de src/definitive/, suplementares A01–A50).
+ * sem parâmetro ou ?version=definitiva; 16 slides de src/definitive/, suplementares A01–A50).
  * Pré-requisito para file/preview: `npm run build`.
  * Resultado: tabela no terminal e logs/test-report.json. Código de saída 1 se algo falhar.
  */
@@ -860,14 +860,15 @@ async function defensePlanChecksAsync() {
   const perSlide = [15, 40, 45, 30, 60, 30, 45, 70, 65, 65, 70, 70, 60, 65, 70, 50, 60, 50, 240];
   R('versão de 20 min: tempo de cada slide conforme o plano da Etapa 6.1', D.every((s, i) => s.duration === perSlide[i]), D.map((s) => s.duration).join(','));
   R('versão completa preservada: 24 slides no plano', plan.MAIN.length === 24);
-  // apresentação definitiva (padrão): 14 slides, 12 min 45 s (9 min 45 s de exposição e 3 min de demonstração)
+  // apresentação definitiva (padrão): 16 slides, 12 min 45 s (9 min 45 s de exposição e 3 min de demonstração)
   const G = plan.DEFINITIVE;
-  R('apresentação definitiva: 14 slides numerados de 01 a 14', numbered(G, 14), G.map((s) => s.num).join(','));
+  R('apresentação definitiva: 16 slides numerados de 01 a 16', numbered(G, 16), G.map((s) => s.num).join(','));
   R('apresentação definitiva: soma dos tempos = 765 s (12 min 45 s, margem de 2 min 15 s até 15 min)', sum(G) === 765, `${sum(G)} s`);
-  const perG = [10, 30, 30, 45, 35, 45, 60, 65, 50, 50, 45, 60, 60, 180];
+  // os 45 s da exposição e aquisição e os 60 s da preparação foram divididos em dois slides cada (20 + 25 e 35 + 30, com 60 s para a comparação dos treinamentos)
+  const perG = [10, 30, 30, 45, 35, 20, 25, 35, 30, 60, 50, 50, 45, 60, 60, 180];
   R('apresentação definitiva: tempo de cada slide conforme o pedido do autor', G.every((s, i) => s.duration === perG[i]), G.map((s) => s.duration).join(','));
   const atG = (n) => sum(G.slice(0, n));
-  R('apresentação definitiva: pontos de controle 2:30 (fim do 05), 5:20 (08), 7:45 (11), 9:45 (13) e 12:45 (14)', atG(5) === 150 && atG(8) === 320 && atG(11) === 465 && atG(13) === 585 && atG(14) === 765, [atG(5), atG(8), atG(11), atG(13), atG(14)].join(','));
+  R('apresentação definitiva: pontos de controle 2:30 (fim do 05), 5:20 (10), 7:45 (13), 9:45 (15) e 12:45 (16)', atG(5) === 150 && atG(10) === 320 && atG(13) === 465 && atG(15) === 585 && atG(16) === 765, [atG(5), atG(10), atG(13), atG(15), atG(16)].join(','));
   const A = [...plan.SUPPLEMENT, ...plan.ARCHIVE];
   R('apresentação definitiva: material suplementar A01–A50 fora da contagem de tempo, numerado pela posição', A.length === 50 && A.every((s, i) => s.num === `a${String(i + 1).padStart(2, '0')}` && s.duration === 0) && new Set(A.map((s) => s.key)).size === 50, A.map((s) => `${s.key}:${s.num}`).join(','));
   R('apresentação definitiva: os slides 02 a 18 da versão consolidada e os conteúdos P1–P5 ficam no material suplementar', plan.FINAL.slice(1).every((k) => plan.ARCHIVE.some((a) => a.key === k.key)) && ['p1', 'p2', 'p3', 'p4', 'p5'].every((k) => plan.ARCHIVE.some((a) => a.key === k)));
@@ -1155,7 +1156,7 @@ async function runDefense(browser, kind, which = '15min') {
 
 /**
  * Versões de um arquivo por slide e um estado por slide:
- *   definitiva (padrão, sem parâmetro; também ?version=definitiva): 14 slides (src/definitive/), 13 avanços;
+ *   definitiva (padrão, sem parâmetro; também ?version=definitiva): 16 slides (src/definitive/), 15 avanços;
  *     material suplementar A01–A50 (A29–A50 em faixa própria: slides completos da consolidada e P1–P5).
  *   consolidada (?version=consolidada): 18 slides (src/final/), 17 avanços; material suplementar A01–A28 e
  *     conteúdos a definir P1–P6 fora da sequência.
@@ -1167,7 +1168,7 @@ const SINGLE_VERSIONS = {
     list: 'DEFINITIVE',
     extra: 'ARCHIVE',
     prefix: 'g',
-    n: 14,
+    n: 16,
     param: null,
     alias: 'definitiva',
     selfSearch: '',

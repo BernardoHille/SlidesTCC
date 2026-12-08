@@ -1,6 +1,6 @@
 /**
  * Registro dos slides: combina o plano (plan.js) com os módulos implementados.
- * Trilha principal conforme a versão (flags.js): apresentação definitiva (padrão, 14 slides em
+ * Trilha principal conforme a versão (flags.js): apresentação definitiva (padrão, 16 slides em
  * src/definitive/), versão consolidada (?version=consolidada, 18 slides em src/final/),
  * defesa de 15 minutos (?version=15min, 18 slides em src/short/), defesa de 20 minutos (?version=20min,
  * src/defense/) ou versão completa de 24 slides (?version=complete, src/slides/). O material suplementar
@@ -129,15 +129,17 @@ import g02 from '../definitive/g02-problematizacao.js';
 import g03 from '../definitive/g03-objetivos.js';
 import g04 from '../definitive/g04-gaussian.js';
 import g05 from '../definitive/g05-dsr.js';
-import g06 from '../definitive/g06-exposicao-aquisicao.js';
-import g07 from '../definitive/g07-preparacao.js';
-import g08 from '../definitive/g08-reconstrucao.js';
-import g09 from '../definitive/g09-otimizacao.js';
-import g10 from '../definitive/g10-modelagem.js';
-import g11 from '../definitive/g11-artefato.js';
-import g12 from '../definitive/g12-avaliacao.js';
-import g13 from '../definitive/g13-conclusao.js';
-import g14 from '../definitive/g14-demonstracao.js';
+import g06 from '../definitive/g06-exposicao.js';
+import g07 from '../definitive/g07-aquisicao.js';
+import g08 from '../definitive/g08-preparacao-fluxo.js';
+import g09 from '../definitive/g09-preparacao-resultados.js';
+import g10 from '../definitive/g10-reconstrucao.js';
+import g11 from '../definitive/g11-otimizacao.js';
+import g12 from '../definitive/g12-modelagem.js';
+import g13 from '../definitive/g13-artefato.js';
+import g14 from '../definitive/g14-avaliacao.js';
+import g15 from '../definitive/g15-conclusao.js';
+import g16 from '../definitive/g16-demonstracao.js';
 
 export { VERSION };
 
@@ -275,7 +277,7 @@ const IMPLEMENTED = {
   p4: s22,
   p5: f17,
   p6: s24,
-  // apresentação definitiva de defesa (padrão): g01–g14, um módulo por slide (src/definitive/)
+  // apresentação definitiva de defesa (padrão): g01–g16, um módulo por slide (src/definitive/)
   g01,
   g02,
   g03,
@@ -290,6 +292,8 @@ const IMPLEMENTED = {
   g12,
   g13,
   g14,
+  g15,
+  g16,
   'lab-a': labA,
   'lab-b': labB,
   'lab-c': labC,

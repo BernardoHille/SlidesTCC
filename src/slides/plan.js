@@ -268,13 +268,15 @@ export const PENDING = [
 
 /**
  * Apresentação definitiva de defesa (padrão; também ?version=definitiva): revisão de 7 dez. 2026 depois do ensaio
- * que passou de 30 minutos com a versão consolidada. 14 slides de estado único, um arquivo por slide em
+ * que passou de 30 minutos com a versão consolidada. 16 slides de estado único, um arquivo por slide em
  * src/definitive/ (gNN-*.js), 765 s planejados (12 min 45 s: 9 min 45 s de exposição e 3 min de demonstração)
- * e 2 min 15 s de margem até 15 min. Pontos de controle do tempo acumulado: 2:30 fim da fundamentação e do
- * método (05) · 5:20 fim da reconstrução (08) · 7:45 artefato apresentado (11) · 9:45 fim da exposição oral
- * (13) · 12:45 fim da demonstração (14). `from` indica o slide da versão consolidada (kNN) de origem.
- * Tempos planejados, a validar em ensaio cronometrado. Material suplementar: SUPPLEMENT (A01–A28) seguido
- * de ARCHIVE (A29–A50: slides completos da versão consolidada e conteúdos que ficaram fora da sequência).
+ * e 2 min 15 s de margem até 15 min. Eram 14 slides: a pedido do autor, a exposição-caso e a aquisição (06 e 07)
+ * e a preparação no Spirula Studio (08 e 09) foram divididas em dois slides cada, sem aumentar o tempo.
+ * Pontos de controle do tempo acumulado: 2:30 fim da fundamentação e do método (05) · 5:20 fim da reconstrução
+ * (10) · 7:45 artefato apresentado (13) · 9:45 fim da exposição oral (15) · 12:45 fim da demonstração (16).
+ * `from` indica o slide da versão consolidada (kNN) de origem. Tempos planejados, a validar em ensaio
+ * cronometrado. Material suplementar: SUPPLEMENT (A01–A28) seguido de ARCHIVE (A29–A50: slides completos da
+ * versão consolidada e conteúdos que ficaram fora da sequência).
  */
 const G = (num, alias, from, title, part, theme, duration, purpose, sources = [], extra = {}) =>
   S(`g${num}`, title, part, theme, duration, purpose, sources, { num, alias, from, status: 'final', ...extra });
@@ -287,15 +289,17 @@ export const DEFINITIVE = [
   G('03', 'f03', ['k03'], 'Pergunta de pesquisa e objetivos', 'I', 'light', 30, 'Pergunta e objetivo geral do TCC; objetivos específicos pelos verbos caracterizar, capturar, reconstruir e otimizar, desenvolver.', ['rd:pesquisa.pergunta', 'rd:pesquisa.objetivo-geral']),
   G('04', 'f05', ['k05'], 'Digitalização 3D e Gaussian Splatting', 'II', 'light', 45, 'Tecnologias de digitalização, quatro etapas em rótulos curtos, atributos da gaussiana e a Figura 13 (Innoarea).', ['fig-012', 'fig-013']),
   G('05', 'f06', ['k07'], 'Design Science Research', 'III', 'earth', 35, 'Pesquisa aplicada, exploratória e qualitativa; seis atividades da DSRM com o desenvolvimento em destaque.', ['quadro-03']),
-  G('06', 'f07', ['k08', 'k09'], 'Exposição Didática de Solos e aquisição', 'IV', 'dark', 45, 'Exposição-caso e captura em um slide: cerca de 100 m², 270 tomadas (540 imagens fisheye), 211 fotografias complementares e ajustes manuais fixos.', ['fig-019', 'fig-022', 'tabela-06']),
-  G('07', 'f08', ['k10', 'k11'], 'Preparação dos dados no Spirula Studio', 'IV', 'light', 60, 'Fluxo simplificado, capturas reais de correspondências, nuvem esparsa, nuvem densa e mapas geométricos; 540/540, 1,162 px e 15,43 milhões de pontos, com as ressalvas essenciais.', ['fig-027', 'fig-054', 'fig-055', 'fig-028', 'tabela-01']),
-  G('08', 'f10', ['k12'], 'Reconstrução por Gaussian Splatting', 'IV', 'light', 65, 'Fotografia de referência e 30.000, 60.000 e 120.000 iterações; 60.000 selecionada; os ensaios também diferiram em parâmetros de treinamento.', ['fig-058', 'fig-059', 'fig-061', 'quadro-06', 'quadro-07']),
-  G('09', 'f11', ['k13'], 'Otimização para o navegador', 'IV', 'light', 50, '742,8 MB → 45,7 MB (93,84% de redução de armazenamento) e quatro níveis de detalhe; armazenamento ≠ carga gráfica.', ['tabela-03', 'tabela-04', 'fig-065']),
-  G('10', 'f12', ['k14'], 'Modelagem complementar', 'IV', 'light', 50, 'Caixa 1 de Formação do Solo em cinco etapas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo.', ['fig-035', 'fig-036', 'fig-088']),
-  G('11', 'f13', ['k16'], 'O artefato desenvolvido', 'IV', 'dark', 45, 'Navegação, inspeção e conteúdos em três colunas; 27 módulos, 109 modelos 3D únicos, 14 clipes de animação e 125 faixas narradas.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
-  G('12', 'f14', ['k18'], 'Avaliação do artefato', 'IV', 'light', 60, 'Oito unidades, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem estudo com visitantes.', ['quadro-13', 'quadro-14']),
-  G('13', 'f17', ['k17', 'p5'], 'Discussão, contribuição e conclusão', 'V', 'dark', 60, 'Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em uma linha.', ['fig-091', 'quadro-17'], { partTitle: 'Discussão e considerações finais' }),
-  G('14', '24', ['p6'], 'Demonstração e agradecimentos', 'VII', 'dark', 180, 'Demonstração de 3 minutos, QR Code, endereço e agradecimento.', ['fig-071']),
+  G('06', 'f07', ['k08'], 'Exposição Didática de Solos', 'IV', 'dark', 20, 'A exposição-caso: fotografias da montagem, cerca de 100 m² e o roteiro institucional.', ['fig-019']),
+  G('07', 'f07', ['k09'], 'Aquisição das imagens', 'IV', 'dark', 25, 'Captura com a Insta360 X5 em duas alturas: 270 tomadas (540 imagens fisheye), ajustes manuais fixos e 211 fotografias complementares.', ['fig-022', 'tabela-06']),
+  G('08', 'f08', ['k10'], 'Preparação dos dados no Spirula Studio', 'IV', 'light', 35, 'As nove etapas do fluxo e o que cada modelo integrado faz (SAM 3, SIFT, RoMa v2, MoGe-2), com imagens reais.', ['fig-026', 'fig-027', 'fig-028']),
+  G('09', 'f08', ['k11'], 'Preparação dos dados: resultados intermediários', 'IV', 'light', 30, 'Nuvem esparsa com as câmeras e nuvem densa intermediária; 540 de 540 imagens, erro de reprojeção e 15,43 milhões de pontos, com as ressalvas essenciais.', ['fig-054', 'fig-055', 'tabela-01']),
+  G('10', 'f10', ['k12'], 'Três treinamentos, a mesma fotografia', 'IV', 'light', 60, 'Fotografia de referência e 30.000, 60.000 e 120.000 iterações, como no slide 12 da versão consolidada; 60.000 selecionada; os ensaios também diferiram em parâmetros de treinamento.', ['fig-058', 'fig-059', 'fig-060', 'fig-061', 'quadro-07']),
+  G('11', 'f11', ['k13'], 'Otimização para o navegador', 'IV', 'light', 50, '742,8 MB → 45,7 MB (93,84% de redução de armazenamento) e quatro níveis de detalhe; armazenamento ≠ carga gráfica.', ['tabela-03', 'tabela-04', 'fig-065']),
+  G('12', 'f12', ['k14'], 'Modelagem complementar', 'IV', 'light', 50, 'Caixa 1 de Formação do Solo em cinco etapas; o Gaussian Splatting localiza o objeto, a modelagem complementar permite examiná-lo.', ['fig-035', 'fig-036', 'fig-088']),
+  G('13', 'f13', ['k16'], 'O artefato desenvolvido', 'IV', 'dark', 45, 'Navegação, inspeção e conteúdos em três colunas; 27 módulos, 109 modelos 3D únicos, 14 clipes de animação e 125 faixas narradas.', ['tabela-06', 'fig-071', 'fig-076', 'fig-080']),
+  G('14', 'f14', ['k18'], 'Avaliação do artefato', 'IV', 'light', 60, 'Oito unidades, 27 módulos, 79 testes e os 12 requisitos (10 atendidos, 2 parcialmente); avaliação pelo pesquisador, sem estudo com visitantes.', ['quadro-13', 'quadro-14']),
+  G('15', 'f17', ['k17', 'p5'], 'Discussão, contribuição e conclusão', 'V', 'dark', 60, 'Potencialidades e limitações com a Figura 91, resposta à pergunta de pesquisa, contribuição e trabalhos futuros em uma linha.', ['fig-091', 'quadro-17'], { partTitle: 'Discussão e considerações finais' }),
+  G('16', '24', ['p6'], 'Demonstração e agradecimentos', 'VII', 'dark', 180, 'Demonstração de 3 minutos, QR Code, endereço e agradecimento.', ['fig-071']),
 ];
 
 /**

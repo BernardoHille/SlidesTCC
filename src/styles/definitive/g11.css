@@ -1,25 +1,7 @@
-/* Apresentação definitiva · slide 11 (src/definitive/g11-artefato.js). Cópia de final/k16.css com prefixo .g11__, simplificada. */
-
-.g11 {
-  position: absolute;
-  inset: 0;
-  padding: 70px var(--pad-x) 0;
-}
-.g11 p,
-.g11 ul {
-  margin: 0;
-}
-.g11__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 56px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line-strong);
-}
+/* Apresentação definitiva · slide 09 (src/definitive/g11-otimizacao.js). Cópia de final/k13.css com prefixo
+   .g11__, sem os rótulos de bloco, o fluxo do carregamento progressivo e a chamada para o suplementar; números,
+   glosas e rótulos dos níveis maiores do que na origem (nenhuma fonte diminuiu). */
 .g11__title {
-  margin: 0;
-  flex: none;
   font-family: var(--font-display);
   font-weight: 380;
   font-size: 54px;
@@ -27,146 +9,198 @@
   letter-spacing: -0.01em;
   font-variation-settings: 'opsz' 72;
 }
-.g11__origin {
-  padding-bottom: 4px;
-  font-size: 22px;
-  line-height: 1.32;
-  text-align: right;
-  color: var(--fg);
+.g11__src {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--fg-faint);
+}
+.g11 dd {
+  margin: 0;
+}
+
+.g11 {
+  position: absolute;
+  inset: 0;
+  padding: 76px var(--pad-x) 0;
+}
+.g11 p {
+  margin: 0;
 }
 .g11__stage {
   position: absolute;
   left: var(--pad-x);
   right: var(--pad-x);
-  top: 168px;
-  bottom: 86px;
+  top: 184px;
+  bottom: 92px;
   display: flex;
   flex-direction: column;
 }
-.g11__src {
-  font-size: 15px;
-  line-height: 1.32;
-  color: var(--fg-faint);
-}
 
-/* três colunas: mesma altura de captura, três palavras-chave em uma linha */
-.g11__cols {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.g11__col {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-.g11__lab {
-  margin-bottom: 10px;
-  font-size: 19px;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--accent-ink);
-}
-.g11__feats {
-  list-style: none;
-  padding: 0;
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 20px;
-  font-size: 21px;
-  font-weight: 560;
-  line-height: 1.3;
-  color: var(--fg);
-}
-.g11__feats li {
-  position: relative;
-  padding-left: 14px;
-  white-space: nowrap;
-}
-.g11__feats li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 6px;
-  height: 6px;
-  background: var(--c-yellow);
-}
-.g11__col .g11__src {
-  margin-top: 8px;
-}
-
-/* faixa de números (Tabela 6) e intervalo (Tabela 7) */
-.g11__nums {
-  margin-top: auto;
+/* ---------- faixa superior: armazenamento (Tabela 3) e quatro recursos ---------- */
+.g11__top {
   display: grid;
-  grid-template-columns: repeat(4, auto) minmax(0, 1fr);
-  column-gap: 56px;
-  align-items: start;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-strong);
+  grid-template-columns: 900px 1fr;
+  column-gap: 96px;
+  padding-top: 8px;
 }
-.g11__n {
-  font-family: var(--font-display);
-  font-weight: 380;
-  font-size: 78px;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--fg);
+
+/* barras em escala, linha de base comum (zero à esquerda) */
+.g11__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.g11__t {
-  margin-top: 6px;
+.g11__bn {
   font-size: 22px;
   font-weight: 600;
-  line-height: 1.2;
-  color: var(--fg);
-}
-/* ressalva curta junto do número correspondente */
-.g11__note {
-  margin-top: 6px;
-  font-size: 18px;
   line-height: 1.3;
-  color: var(--fg-muted);
 }
-.g11__note span {
+.g11__bline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 4px;
+}
+.g11__bar {
   display: block;
+  flex: none;
+  height: 42px;
+  background: var(--c-earth);
+}
+.is-sog .g11__bar {
+  background: var(--c-green);
+}
+.g11__bv {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
 }
-.g11__span {
-  align-self: stretch;
-  padding-left: 30px;
-  border-left: 1px solid var(--line-strong);
+.g11__red {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 28px;
+  margin-top: 28px;
 }
-.g11__sn {
+.g11__redv {
+  flex: none;
   font-family: var(--font-display);
+  font-size: 112px;
   font-weight: 380;
-  font-size: 46px;
   line-height: 1;
-  color: var(--fg-muted);
+  letter-spacing: -0.02em;
 }
-.g11__sd {
-  margin-top: 4px;
-  max-width: 300px;
-  font-size: 18px;
+.g11__redt {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.g11__redn {
+  margin-top: 2px !important;
+  font-size: 22px;
   line-height: 1.3;
   color: var(--fg-muted);
 }
-.g11 .g11__refs {
-  flex: none;
-  margin: 10px 0 0;
+
+/* quatro recursos: glosas de uma linha */
+.g11__clist {
+  margin: 0;
 }
-.g11 .g11__refs .refs__label {
-  font-size: 15px;
+.g11__clist div {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
 }
-.g11 .g11__refs .refs__extra {
-  margin-left: 10px;
+.g11__clist div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.g11__clist dt {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.g11__clist dd {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--fg-muted);
+}
+.g11__caveat {
+  margin-top: 24px !important;
+  padding-left: 16px;
+  border-left: 3px solid var(--c-yellow);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- níveis de detalhe: Figura 65 (recortes reais, 0,92×) ---------- */
+.g11__lods {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.g11__lrow {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* larguras e alturas definidas no módulo (recorte × escala) */
+.g11__limg {
+  cursor: zoom-in;
+  background: #0b100d;
+}
+.g11__limg img {
+  display: block;
+}
+.g11__lcap {
+  margin-top: 10px;
+}
+/* nome e proporção juntos, à esquerda: com 15 px entre os recortes, a proporção à direita encostaria no nome seguinte */
+.g11__lname {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 34px;
+  font-size: 26px;
+  line-height: 34px;
+}
+.g11__lname b {
+  font-weight: 600;
+}
+.g11__lpct {
+  font-weight: 600;
+  color: var(--c-earth-deep);
+}
+.g11__lbar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--line);
+}
+.g11__lbar i {
+  display: block;
+  height: 100%;
+  background: var(--c-green);
+}
+
+/* ---------- rodapé: crédito curto e referências ---------- */
+.g11__foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.g11__refs {
+  font-size: 17px;
+}
+.g11__refs .refs__label {
   font-size: 15px;
-  color: var(--fg-faint);
 }

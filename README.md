@@ -11,7 +11,7 @@ Apresentação própria em HTML/CSS/JS (Vite), palco 16:9 de 1920 × 1080 escala
 tela, totalmente offline (fontes, imagens e código locais; nenhuma CDN ou serviço externo). Só a
 demonstração usa a internet, em janela separada.
 
-> **Estado: apresentação definitiva de defesa.** A versão padrão é a definitiva: 14 slides, um estado
+> **Estado: apresentação definitiva de defesa.** A versão padrão é a definitiva: 16 slides, um estado
 > por slide, 12 min 45 s planejados (9 min 45 s de exposição + 3 min de demonstração), com o material
 > suplementar A01–A50 (tecla A), que guarda os slides completos da versão consolidada. Os tempos são
 > metas para um novo ensaio cronometrado, não durações validadas. A versão consolidada (18 slides)
@@ -25,7 +25,7 @@ demonstração usa a internet, em janela separada.
 
 | Versão | Endereço | Slides | Tempo planejado |
 |---|---|---|---|
-| **Definitiva (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> (também `?version=definitiva`) | 14, um estado cada; suplementares A01–A50 | 12 min 45 s (meta para ensaio; limite 15 min) |
+| **Definitiva (padrão)** | `dist/index.html#slide-01` · <https://slides-tcc-nine.vercel.app/> (também `?version=definitiva`) | 16, um estado cada; suplementares A01–A50 | 12 min 45 s (meta para ensaio; limite 15 min) |
 | Consolidada | `dist/index.html?version=consolidada#slide-01` · <https://slides-tcc-nine.vercel.app/?version=consolidada> | 18, um estado cada; suplementares A01–A28 e conteúdos a definir P1–P6 | 12 min 50 s provisórios (meta 15 min), máximo 30 min |
 | Defesa de 15 min | `dist/index.html?version=15min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=15min> | 18, um estado cada; suplementares A01–A28 | 12 min 30 s (meta 15 min), máximo 30 min |
 | Defesa de 20 min | `dist/index.html?version=20min#slide-01` · <https://slides-tcc-nine.vercel.app/?version=20min> | 19, um estado cada; apêndice A1–A11 | 20 min (meta), máximo 30 min |
@@ -54,10 +54,13 @@ lado a lado, slide a slide, em `exports/comparacao-sintese/` (local).
 ### Apresentação definitiva de defesa (padrão)
 
 Revisão de objetividade, síntese visual e controle de tempo feita a partir da versão consolidada, sem
-alterá-la. São 14 slides, cada um num arquivo próprio em `src/definitive/` (gNN), com estilos em
+alterá-la. São 16 slides, cada um num arquivo próprio em `src/definitive/` (gNN), com estilos em
 `src/styles/definitive/gNN.css`: mudar um slide da definitiva não muda nenhum slide das outras
-versões. A capa, a pergunta com os objetivos e a demonstração reaproveitam módulos existentes; os
-demais foram recompostos com menos texto e imagens maiores, na mesma linguagem visual.
+versões. A capa, a pergunta com os objetivos, a comparação dos treinamentos e a demonstração
+reaproveitam módulos existentes; os demais foram recompostos com menos texto e imagens maiores, na
+mesma linguagem visual. A primeira revisão tinha 14 slides; a pedido do autor, a exposição-caso e a
+aquisição (06 e 07) e a preparação no Spirula Studio (08 e 09) passaram a dois slides cada, sem
+aumentar o tempo, e a comparação dos treinamentos (10) voltou à composição da versão consolidada.
 
 | Slide | Título | Origem na consolidada | Tempo máximo | Acumulado |
 |---|---|---|---|---|
@@ -66,35 +69,38 @@ demais foram recompostos com menos texto e imagens maiores, na mesma linguagem v
 | 03 | Pergunta de pesquisa e objetivos | 03 | 30 s | 1:10 |
 | 04 | Digitalização 3D e Gaussian Splatting | 05 | 45 s | 1:55 |
 | 05 | Design Science Research | 07 | 35 s | **2:30** |
-| 06 | Exposição Didática de Solos e aquisição | 08 e 09 | 45 s | 3:15 |
-| 07 | Preparação dos dados no Spirula Studio | 10 e 11 | 60 s | 4:15 |
-| 08 | Reconstrução por Gaussian Splatting | 12 | 65 s | **5:20** |
-| 09 | Otimização para o navegador | 13 | 50 s | 6:10 |
-| 10 | Modelagem complementar | 14 | 50 s | 7:00 |
-| 11 | O artefato desenvolvido | 16 | 45 s | **7:45** |
-| 12 | Avaliação do artefato | 18 | 60 s | 8:45 |
-| 13 | Discussão, contribuição e conclusão | 17 e a conclusão | 60 s | **9:45** |
-| 14 | Demonstração e agradecimentos | demonstração | 180 s | **12:45** |
+| 06 | Exposição Didática de Solos | 08 | 20 s | 2:50 |
+| 07 | Aquisição das imagens | 09 | 25 s | 3:15 |
+| 08 | Preparação dos dados no Spirula Studio | 10 | 35 s | 3:50 |
+| 09 | Preparação dos dados: resultados intermediários | 11 | 30 s | 4:20 |
+| 10 | Três treinamentos, a mesma fotografia | 12 | 60 s | **5:20** |
+| 11 | Otimização para o navegador | 13 | 50 s | 6:10 |
+| 12 | Modelagem complementar | 14 | 50 s | 7:00 |
+| 13 | O artefato desenvolvido | 16 | 45 s | **7:45** |
+| 14 | Avaliação do artefato | 18 | 60 s | 8:45 |
+| 15 | Discussão, contribuição e conclusão | 17 e a conclusão | 60 s | **9:45** |
+| 16 | Demonstração e agradecimentos | demonstração | 180 s | **12:45** |
 
 Em negrito, os pontos de controle do ensaio. A janela do apresentador (N) mostra o previsto acumulado
 de cada slide e o restante até 15 min; nada disso aparece na tela projetada.
 
 | Comparação | Consolidada | Definitiva |
 |---|---|---|
-| Slides principais | 18 | 14 |
-| Palavras expositivas nos slides (sem créditos e referências) | 2.023 | 863 (redução de 57%) |
-| Palavras em créditos e referências | 1.215 | 528 |
+| Slides principais | 18 | 16 |
+| Palavras expositivas nos slides (sem créditos e referências) | 2.023 | 1.026 (redução de 49%) |
+| Palavras em créditos e referências | 1.215 | 569 |
 | Tempo planejado | 12 min 50 s provisórios | 12 min 45 s (9:45 de exposição + 3:00 de demonstração) |
-| Fala da parte expositiva (roteiro, com transições) | sem roteiro | 1.017 palavras |
+| Fala da parte expositiva (roteiro, com transições) | sem roteiro | 1.044 palavras |
 | Material suplementar | A01–A28 e P1–P6 | A01–A50 |
 
 Contagem feita no navegador, slide a slide, pelo texto visível do palco. Nenhum conteúdo saiu da
 apresentação: os slides 02 a 18 da consolidada estão inteiros em A29–A45 e os conteúdos P1 a P5 em
 A46–A50, depois dos suplementares A01–A28, que mantêm a numeração. Os slides 04 (documentar uma
 exposição), 06 (uma reconstrução ainda não é um ambiente de consulta) e 15 (condições tecnológicas)
-da consolidada estão em A31, A33 e A42. Os slides 03, 12 e 13 ficam acima de 50 palavras porque
-levam textos que precisam aparecer inteiros (pergunta e objetivo geral, matriz dos 12 requisitos,
-resposta e contribuição).
+da consolidada estão em A31, A33 e A42. Ficam acima de 50 palavras os slides que levam textos que
+precisam aparecer inteiros: 03 (pergunta e objetivo geral), 08 e 09 (as nove etapas, o papel de cada
+modelo e os indicadores), 10 (comparação dos treinamentos), 14 (matriz dos 12 requisitos) e 15
+(resposta e contribuição).
 
 ### Versão consolidada (`?version=consolidada`)
 
@@ -172,7 +178,7 @@ simulação (`DRYRUN=1`); a abertura da janela em si não foi automatizada.
 | Esc | fechar sobreposição |
 
 Endereços diretos: `#slide-01` … `#slide-19` (defesas; `?version=complete#slide-01` … `#slide-24` na
-versão completa; `#slide-01` … `#slide-14` na definitiva), `#slide-a01` … `#slide-a28` (suplementares das versões definitiva, consolidada e de 15 min; `#slide-a29` … `#slide-a50` na definitiva; `#slide-p1` … `#slide-p6` na consolidada), `#slide-a1` …
+versão completa; `#slide-01` … `#slide-16` na definitiva), `#slide-a01` … `#slide-a28` (suplementares das versões definitiva, consolidada e de 15 min; `#slide-a29` … `#slide-a50` na definitiva; `#slide-p1` … `#slide-p6` na consolidada), `#slide-a1` …
 `#slide-a11` (apêndice das versões de 20 min e completa, com `?version=20min` ou `?version=complete`),
 `#slide-c1` …
 Componentes focados com Tab (cortina, alternador de variantes) usam as setas; PgUp/PgDn sempre
@@ -256,11 +262,11 @@ Onze slides de consulta para a arguição, fora da sequência principal (→ no 
 
 ## Demonstração e contingência
 
-Na apresentação definitiva, a demonstração tem 3 min no slide 14: entrada (20 s), navegação e minimapa
+Na apresentação definitiva, a demonstração tem 3 min no slide 16: entrada (20 s), navegação e minimapa
 (30 s), seleção da estante de rochas (20 s), inspeção e manipulação de um modelo (40 s), animação e
 narração (50 s) e encerramento (20 s). A aplicação não tem endereço direto para um módulo: o acesso
 rápido é a tecla M (mapa e visita), o catálogo e "Ir para esta etapa", e convém deixar a experiência
-aberta e carregada antes da defesa. O roteiro fica nas notas do slide 14 e em `private/`.
+aberta e carregada antes da defesa. O roteiro fica nas notas do slide 16 e em `private/`.
 
 Na versão de 15 min, a demonstração tem 1 min 30 s e fica num único módulo (entrada, minimapa, seleção
 e inspeção da Caixa 1 em Formação do Solo, mudança de etapa, encerramento); o roteiro está nas notas
@@ -337,7 +343,7 @@ exclusivos geram uma página por estado. Notas do apresentador nunca entram no P
 
 | Arquivo | Conteúdo |
 |---|---|
-| `exports/apresentacao-definitiva.pdf` | apresentação definitiva (padrão): 14 páginas, uma por slide |
+| `exports/apresentacao-definitiva.pdf` | apresentação definitiva (padrão): 16 páginas, uma por slide |
 | `exports/apresentacao-definitiva-com-suplementares.pdf` | apresentação definitiva seguida de A01–A50 (uma página por estado) |
 | `exports/apresentacao-consolidada.pdf` | versão consolidada: 18 páginas, uma por slide |
 | `exports/apresentacao-consolidada-com-suplementares.pdf` | versão consolidada seguida de A01–A28 e P1–P6 (uma página por estado) |

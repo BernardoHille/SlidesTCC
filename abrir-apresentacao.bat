@@ -3,7 +3,7 @@ setlocal
 rem ------------------------------------------------------------------
 rem  Defesa do TCC - abre a apresentacao no Chrome ou no Edge.
 rem
-rem    abrir-apresentacao.bat            abre dist\index.html (apresentacao definitiva, 14 slides, offline, sem servidor)
+rem    abrir-apresentacao.bat            abre dist\index.html (apresentacao definitiva, 16 slides, offline, sem servidor)
 rem    abrir-apresentacao.bat servidor   inicia "vite preview" e abre http://localhost:4173
 rem    abrir-apresentacao.bat unico      abre dist-standalone\defesa-tcc.html (arquivo unico)
 rem    abrir-apresentacao.bat 15min      abre dist\index.html na versao de 15 min (?version=15min)
